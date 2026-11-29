@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+import { claudeCode } from "./claude-code/index.js";
 import type { Compiler } from "./types.js";
 
-/** Every registered target compiler, in priority order. Compiler stories add themselves here. */
-export const COMPILERS: Compiler[] = [];
+/** Every registered target compiler, in priority order. */
+export const COMPILERS: Compiler[] = [claudeCode];
 
 export const compilerFor = (id: string): Compiler => {
   const c = COMPILERS.find((x) => x.id === id);

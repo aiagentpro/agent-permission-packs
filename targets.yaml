@@ -14,4 +14,26 @@
 #   header          comment prefix for the generated header, or none when the format has no comments
 #   limits          documented ways this target can differ from the reference decision;
 #                   the parity runner allows exactly these and nothing else
-targets: {}
+targets:
+  claude-code:
+    name: Claude Code
+    priority: P0
+    format_version: "2026-11"
+    docs: https://code.claude.com/docs/en/permissions.md
+    checked: "2026-11-29"
+    files:
+      project: .claude/settings.json
+      user: ~/.claude/settings.json
+      out: claude-code.{profile}.json
+    header: none
+    precedence: deny, then ask, then allow; first match wins; no match prompts
+    notes:
+      - Project allow rules apply only after the folder's workspace trust is accepted; deny and ask apply at once.
+      - MCP rules with parentheses are skipped, so argument constraints are never written.
+      - Characters outside [A-Za-z0-9_-] in server names become underscores.
+    limits:
+      - id: unknown-tool-prompts
+        from: deny
+        to: ask
+        when: unknown-tool
+        note: A tool missing from the pack prompts instead of being denied, because a server-wide deny would beat every allow. The nightly drift job adds new tools quickly.
