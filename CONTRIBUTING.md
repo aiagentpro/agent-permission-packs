@@ -9,7 +9,7 @@ Thank you for helping make AI agents safer. Most contributions here are YAML pac
 3. **Verify your own server's pack** if you maintain the server. This needs one extra independent reviewer.
 4. **Improve a compiler** when an agent or gateway changes its settings format.
 
-The step-by-step guides for packs arrive with the pack tooling. Until then, open an issue to discuss what you want to add.
+Read [docs/format.md](docs/format.md) for the pack format and [docs/drafting.md](docs/drafting.md) to generate a draft from a real server, including hosted servers that need a login.
 
 ## Development setup
 

@@ -1,0 +1,35 @@
+# Settings for `draft`: how tools are pre-classified and how servers are sandboxed.
+#
+# Heuristics only ever raise a class (read < write < egress < destructive < privilege).
+# They match whole words in the tool name (split on _, -, . and camelCase).
+heuristics:
+  destructive:
+    verbs: [delete, remove, drop, destroy, purge, truncate, wipe, merge, force, reset, overwrite, kill, terminate, archive]
+  privilege:
+    # A privilege verb plus a privilege noun in the same name, such as add_collaborator or create_token.
+    verbs: [add, invite, grant, create, set, update, assign, remove, revoke, rotate, change, manage]
+    nouns: [collaborator, collaborators, member, members, role, roles, permission, permissions, token, tokens, key, keys, secret, secrets, access, ruleset, rulesets, admin, admins, owner, owners, policy, policies, acl]
+  egress:
+    verbs: [send, post, publish, email, notify, pay, charge, transfer, refund, tweet, broadcast, sms, invoice, payout]
+
+sandbox:
+  # Container images used to install and start servers. Pin by tag; update deliberately.
+  images:
+    npm: node:20-slim
+    pypi: python:3.12-slim
+  memory: 512m
+  cpus: "1"
+  install_timeout_seconds: 180
+  start_timeout_seconds: 30
+  # Placeholder values tried when a server refuses to start without credentials.
+  placeholder_env:
+    GITHUB_PERSONAL_ACCESS_TOKEN: placeholder
+    GITHUB_TOKEN: placeholder
+    API_KEY: placeholder
+    ACCESS_TOKEN: placeholder
+    DATABASE_URL: postgresql://placeholder:placeholder@127.0.0.1:5432/placeholder
+
+mcp:
+  protocol_version: "2025-06-18"
+  client_name: awesome-agent-permissions-draft
+  max_pages: 50

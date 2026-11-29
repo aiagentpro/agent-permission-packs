@@ -1,0 +1,208 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { loadDraftConfig } from "./build.js";
+import { assertPublicUrl, listToolsHttp, listToolsStdio } from "./mcp-client.js";
+import { draftServer, failureReason } from "./run.js";
+import { planSandbox } from "./sandbox.js";
+
+const fake = fileURLToPath(new URL("./__fixtures__/fake-server.mjs", import.meta.url));
+const opts = {
+  protocolVersion: "2025-06-18",
+  clientName: "test",
+  clientVersion: "1",
+  maxPages: 10,
+  timeoutMs: 5000,
+};
+const config = loadDraftConfig();
+
+describe("stdio MCP client", () => {
+  it("lists every tool across pages and reads the server version", async () => {
+    const r = await listToolsStdio(process.execPath, [fake], {}, opts);
+    expect(r.tools.map((t) => t.name)).toEqual([
+      "get_item",
+      "create_item",
+      "delete_item",
+      "add_member",
+    ]);
+    expect(r.serverVersion).toBe("9.9.9");
+  });
+
+  it("reports a server that needs credentials, and works with placeholders", async () => {
+    const e = await listToolsStdio(
+      process.execPath,
+      [fake],
+      { FAKE_MODE: "needs-creds" },
+      opts,
+    ).catch((x: Error) => x);
+    expect(failureReason((e as Error).message)).toBe("needs-credentials");
+    const ok = await listToolsStdio(
+      process.execPath,
+      [fake],
+      { FAKE_MODE: "needs-creds", API_KEY: "placeholder" },
+      opts,
+    );
+    expect(ok.tools).toHaveLength(4);
+  });
+
+  it("reports crashes and timeouts", async () => {
+    const crash = await listToolsStdio(
+      process.execPath,
+      [fake],
+      { FAKE_MODE: "crash" },
+      opts,
+    ).catch((x: Error) => x);
+    expect(failureReason((crash as Error).message)).toBe("crashed");
+    const slow = await listToolsStdio(
+      process.execPath,
+      [fake],
+      { FAKE_MODE: "slow" },
+      { ...opts, timeoutMs: 300 },
+    ).catch((x: Error) => x);
+    expect(failureReason((slow as Error).message)).toBe("timeout");
+  });
+
+  it("does not pass the host environment to the server", async () => {
+    process.env.AAP_SECRET_TEST = "do-not-leak";
+    const probe = `process.stdout.write(JSON.stringify({jsonrpc:"2.0",id:1,result:{serverInfo:{name:String(process.env.AAP_SECRET_TEST)}}})+"\\n");process.stdin.on("data",d=>{for(const l of String(d).split("\\n").filter(Boolean)){const m=JSON.parse(l);if(m.method==="tools/list")process.stdout.write(JSON.stringify({jsonrpc:"2.0",id:m.id,result:{tools:[]}})+"\\n")}})`;
+    const r = await listToolsStdio(process.execPath, ["-e", probe], {}, opts);
+    expect(r.serverName).toBe("undefined");
+    Reflect.deleteProperty(process.env, "AAP_SECRET_TEST");
+  });
+});
+
+describe("HTTP MCP client", () => {
+  const serve = (
+    handler: (
+      body: { method: string; id?: number },
+      res: import("node:http").ServerResponse,
+    ) => void,
+  ) =>
+    new Promise<{ url: string; close: () => void }>((resolve) => {
+      const s = createServer((req, res) => {
+        let b = "";
+        req.on("data", (c) => {
+          b += c;
+        });
+        req.on("end", () => handler(JSON.parse(b), res));
+      });
+      s.listen(0, "127.0.0.1", () =>
+        resolve({
+          url: `http://127.0.0.1:${(s.address() as AddressInfo).port}/mcp`,
+          close: () => s.close(),
+        }),
+      );
+    });
+
+  it("lists tools from JSON and event-stream responses", async () => {
+    const srv = await serve((m, res) => {
+      if (m.id === undefined) return void res.writeHead(202).end();
+      if (m.method === "initialize") {
+        res.writeHead(200, { "content-type": "application/json", "mcp-session-id": "s1" });
+        return void res.end(
+          JSON.stringify({
+            jsonrpc: "2.0",
+            id: m.id,
+            result: { serverInfo: { name: "h", version: "2.0.0" } },
+          }),
+        );
+      }
+      res.writeHead(200, { "content-type": "text/event-stream" });
+      res.end(
+        `event: message\ndata: ${JSON.stringify({ jsonrpc: "2.0", id: m.id, result: { tools: [{ name: "ping", annotations: { readOnlyHint: true } }] } })}\n\n`,
+      );
+    });
+    const r = await listToolsHttp(srv.url, {}, opts, true);
+    srv.close();
+    expect(r).toMatchObject({ serverVersion: "2.0.0", tools: [{ name: "ping" }] });
+  });
+
+  it("tells the user to use --from-tools-json when a login is needed", async () => {
+    const srv = await serve((_m, res) => void res.writeHead(401).end());
+    const e = await listToolsHttp(srv.url, {}, opts, true).catch((x: Error) => x);
+    srv.close();
+    expect((e as Error).message).toMatch(/--from-tools-json/);
+    expect(failureReason((e as Error).message)).toBe("login-required");
+  });
+
+  it("refuses non-public URLs unless allowed", () => {
+    expect(() => assertPublicUrl("http://example.com/mcp")).toThrow(/only https/);
+    expect(() => assertPublicUrl("https://localhost/mcp")).toThrow(/local host/);
+    expect(() => assertPublicUrl("https://192.168.1.4/mcp")).toThrow(/private address/);
+    expect(() => assertPublicUrl("https://[::1]/mcp")).toThrow(/private address/);
+    expect(assertPublicUrl("https://mcp.example.com/mcp").hostname).toBe("mcp.example.com");
+  });
+
+  it("drafts a remote server end to end", async () => {
+    const srv = await serve((m, res) => {
+      if (m.id === undefined) return void res.writeHead(202).end();
+      res.writeHead(200, { "content-type": "application/json" });
+      const result =
+        m.method === "initialize"
+          ? { serverInfo: { name: "Tracker", version: "3.1.0" } }
+          : {
+              tools: [
+                { name: "list_tickets", annotations: { readOnlyHint: true } },
+                { name: "close_ticket" },
+              ],
+            };
+      res.end(JSON.stringify({ jsonrpc: "2.0", id: m.id, result }));
+    });
+    const d = await draftServer(
+      {
+        distribution: { type: "remote", url: "https://mcp.tracker.example/mcp" },
+        listUrl: srv.url,
+        id: "tracker",
+        allowLocal: true,
+      },
+      config,
+    );
+    srv.close();
+    expect(d.pack.tools).toMatchObject({
+      list_tickets: { class: "read" },
+      close_ticket: { class: "write" },
+    });
+    expect(d.yaml).toMatch(/server 3\.1\.0/);
+  });
+});
+
+describe("sandbox plan", () => {
+  it("installs with network, then runs with no network, read-only and limited", () => {
+    const p = planSandbox({ type: "npm", package: "@scope/server" }, "1.2.3", config, {
+      API_KEY: "placeholder",
+    });
+    expect(p.setup[0]).toContain("@scope/server@1.2.3");
+    expect(p.setup[0]).toContain("--ignore-scripts");
+    const run = p.run.args.join(" ");
+    expect(run).toMatch(/--network none/);
+    expect(run).toMatch(/--read-only/);
+    expect(run).toMatch(/--memory 512m/);
+    expect(run).toMatch(/--cap-drop ALL/);
+    expect(run).toMatch(/-e API_KEY=placeholder/);
+  });
+
+  it("removes the named container before its volume", () => {
+    const p = planSandbox({ type: "npm", package: "srv" }, "1.0.0", config);
+    const name = p.run.args[p.run.args.indexOf("--name") + 1];
+    expect(p.cleanup[0]).toEqual(["docker", "rm", "-f", name]);
+    expect(p.cleanup[1]?.slice(0, 3)).toEqual(["docker", "volume", "rm"]);
+  });
+
+  it("refuses values that could inject extra arguments", () => {
+    expect(() => planSandbox({ type: "npm", package: "x; rm -rf /" }, "1.0.0", config)).toThrow(
+      /unsafe package/,
+    );
+    expect(() => planSandbox({ type: "npm", package: "ok" }, "1.0.0 --foo", config)).toThrow(
+      /unsafe version/,
+    );
+  });
+
+  it("has no sandbox for binaries; points to the alternatives", () => {
+    expect(() =>
+      planSandbox({ type: "binary", repo: "https://github.com/x/y" }, "1.0.0", config),
+    ).toThrow(/--from-tools-json/);
+  });
+});
