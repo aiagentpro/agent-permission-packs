@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "draft:list_things",
+    "draft:make_thing"
+  ]
+}

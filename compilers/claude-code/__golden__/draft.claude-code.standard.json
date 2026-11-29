@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__draft__list_things"
+    ],
+    "ask": [
+      "mcp__draft__make_thing"
+    ],
+    "deny": []
+  }
+}

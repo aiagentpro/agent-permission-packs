@@ -50,8 +50,14 @@ Every pack compiles to each target's native format, and the same test cases run 
 ## Packs
 
 <!-- packs:start -->
-The pack table is generated from `packs/` and appears here once the first packs land.
+| Pack | Status | Tools | Outputs |
+| --- | --- | --- | --- |
+| [GitHub](packs/mcp/github/pack.yaml) | draft | 96 | [out/](packs/mcp/github/out/) |
+
+This table will be generated from `packs/`. Draft packs are classed with care but are not yet human-verified.
 <!-- packs:end -->
+
+New to the format? Read [docs/format.md](docs/format.md).
 
 ## What this project does not do
 

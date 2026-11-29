@@ -1,0 +1,25 @@
+# Hand-written cases. The parity runner also checks every tool in every profile automatically.
+cases:
+  # read
+  - { profile: read-only, tool: get_file_contents, expect: allow }
+  - { profile: read-only, tool: search_code, expect: allow }
+  # write
+  - { profile: read-only, tool: create_pull_request, expect: deny }
+  - { profile: standard, tool: create_pull_request, expect: ask }
+  - { profile: full, tool: issue_write, expect: allow }
+  # destructive
+  - { name: "read-only denies push_files", profile: read-only, tool: push_files, expect: deny }
+  - { profile: standard, tool: merge_pull_request, expect: deny }
+  - { profile: full, tool: delete_repository, expect: ask }
+  # privilege
+  - { profile: standard, tool: create_repository_ruleset, expect: deny }
+  - { profile: full, tool: create_repository_ruleset, expect: ask }
+  # egress
+  - { profile: read-only, tool: create_gist, expect: deny }
+  - { profile: standard, tool: create_gist, expect: ask }
+  # constraints (gateways only)
+  - { name: "full blocks a push to main", profile: full, tool: push_files, args: { branch: main }, expect: deny }
+  - { name: "full asks before a push to a feature branch", profile: full, tool: push_files, args: { branch: feature/login }, expect: ask }
+  - { profile: full, tool: delete_file, args: { branch: master }, expect: deny }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

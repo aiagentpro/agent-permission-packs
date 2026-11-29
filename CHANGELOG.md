@@ -7,3 +7,9 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Added
 
 - Repository scaffold, licences (MIT for code, CC0 for packs) and contribution guidelines.
+- Pack format: JSON Schema for `pack.yaml` and `tests.yaml`, five risk classes, three profiles and semantic lints that reject profiles looser than the canonical matrix.
+- Reference decision engine: the single answer every compiled output is tested against. Tools missing from a pack are treated as destructive.
+- Compilers for Claude Code, Codex, Cursor CLI, Cursor IDE, Cedar and OPA / Rego, with golden-file tests and pinned formats in `targets.yaml`.
+- Parity runner: every test case runs against every compiled output, using the official Cedar engine and OPA; only documented target limits may differ.
+- GitHub pack for the official GitHub MCP server (v2.3.0, 96 tools), as a draft awaiting human verification.
+- Pack format guide in `docs/format.md`.

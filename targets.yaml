@@ -12,6 +12,131 @@
 #   checked         date the docs were last checked against the compiler
 #   files           where the user's settings live (project, user) and the out/ file name
 #   header          comment prefix for the generated header, or none when the format has no comments
+#   parity          exact: every decision must equal the reference (gateways);
+#                   stricter-ok: a stricter decision also passes (agent settings files)
 #   limits          documented ways this target can differ from the reference decision;
 #                   the parity runner allows exactly these and nothing else
-targets: {}
+targets:
+  claude-code:
+    parity: stricter-ok
+    name: Claude Code
+    priority: P0
+    format_version: "2026-11"
+    docs: https://code.claude.com/docs/en/permissions.md
+    checked: "2026-11-29"
+    files:
+      project: .claude/settings.json
+      user: ~/.claude/settings.json
+      out: claude-code.{profile}.json
+    header: none
+    precedence: deny, then ask, then allow; first match wins; no match prompts
+    notes:
+      - Project allow rules apply only after the folder's workspace trust is accepted; deny and ask apply at once.
+      - MCP rules with parentheses are skipped, so argument constraints are never written.
+      - Characters outside [A-Za-z0-9_-] in server names become underscores.
+    limits:
+      - id: unknown-tool-prompts
+        from: deny
+        to: ask
+        when: unknown-tool
+        note: A tool missing from the pack prompts instead of being denied, because a server-wide deny would beat every allow. The nightly drift job adds new tools quickly.
+
+  codex:
+    parity: stricter-ok
+    name: Codex
+    priority: P0
+    format_version: "2026-11"
+    docs: https://developers.openai.com/codex/mcp
+    checked: "2026-11-29"
+    files:
+      project: .codex/config.toml
+      user: ~/.codex/config.toml
+      out: codex.{profile}.toml
+    header: "#"
+    # Values for default_tools_approval_mode and per-tool approval_mode.
+    # Documented values: auto, prompt, writes, approve. Their exact meaning is still to be re-checked against the docs.
+    approval_modes:
+      allow: auto
+      ask: prompt
+    notes:
+      - Project .codex/config.toml applies only in trusted projects.
+      - enabled_tools is an allowlist, so tools a server adds later stay disabled (stricter than the reference).
+      - disabled_tools is applied after enabled_tools.
+    limits: []
+
+  cursor-cli:
+    parity: stricter-ok
+    name: Cursor CLI
+    priority: P0
+    format_version: "2026-11"
+    docs: https://cursor.com/docs/cli/reference/permissions
+    checked: "2026-11-29"
+    files:
+      project: .cursor/cli.json
+      user: ~/.cursor/cli-config.json
+      out: cursor-cli.{profile}.json
+    header: none
+    precedence: deny wins over allow; a tool in neither list prompts
+    limits:
+      - id: unknown-tool-prompts
+        from: deny
+        to: ask
+        when: unknown-tool
+        note: A tool missing from the pack prompts instead of being denied, because a server-wide deny would beat every allow.
+
+  cursor-ide:
+    parity: stricter-ok
+    name: Cursor IDE
+    priority: P1
+    format_version: "2026-11"
+    docs: https://cursor.com/docs/reference/permissions
+    checked: "2026-11-29"
+    files:
+      project: .cursor/permissions.json
+      user: ~/.cursor/permissions.json
+      out: cursor-ide.{profile}.json
+    header: none
+    notes:
+      - mcpAllowlist only marks tools that may run without a prompt; there is no deny list.
+      - Cursor documents these allowlists as not a security boundary.
+    limits:
+      - id: no-deny
+        from: deny
+        to: ask
+        when: always
+        note: Cursor IDE cannot deny; tools outside the allowlist prompt.
+
+  cedar:
+    parity: exact
+    name: Cedar
+    priority: P1
+    format_version: "cedar-4"
+    engine: "@cedar-policy/cedar-wasm 4.14.0"
+    docs: https://docs.cedarpolicy.com/
+    checked: "2026-11-29"
+    files:
+      out: "{id}.cedar"
+    header: "//"
+    # Ask is a permit carrying this annotation; the gateway must hold the call for approval.
+    approval_annotation:
+      key: approval
+      value: required
+    notes:
+      - "Entity model: principal Agent, action Action::\"call_tool\", resource McpServer::\"<server>\", context {tool, profile, args?}."
+      - Argument constraints use like (wildcards only); regular-expression constraints are skipped.
+    limits: []
+
+  rego:
+    parity: exact
+    name: OPA / Rego
+    priority: P1
+    format_version: "rego-v1"
+    engine: "opa 1.22.4 (config/tools.env)"
+    docs: https://www.openpolicyagent.org/docs/policy-language
+    checked: "2026-11-29"
+    files:
+      out: "{id}.rego"
+    header: "#"
+    notes:
+      - "Query data.agent_permissions.<server>.decision with input {profile, tool, args?}; returns allow, ask or deny."
+    limits: []
