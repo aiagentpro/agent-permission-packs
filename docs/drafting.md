@@ -5,7 +5,7 @@
 ## From a server package
 
 ```sh
-npx awesome-agent-permissions draft npm:@modelcontextprotocol/server-memory --version 2.2.2
+npx awesome-agent-permissions draft npm:@modelcontextprotocol/server-memory --server-version 2.2.2
 ```
 
 The server is installed in a fresh Docker volume, then started with no network, a read-only file system, limited memory and CPU, and none of your environment variables. If it refuses to start without credentials, `draft` retries once with placeholder values (see `config/draft.yaml`). Docker must be running.
@@ -20,7 +20,7 @@ Hosted servers such as GitHub, Linear, Notion, Atlassian, Sentry or Stripe only 
 4. Draft from it:
 
 ```sh
-npx awesome-agent-permissions draft remote:https://mcp.example.com/mcp --from-tools-json tools.json --version 1.4.0
+npx awesome-agent-permissions draft remote:https://mcp.example.com/mcp --from-tools-json tools.json --server-version 1.4.0
 ```
 
 Remove anything account-specific from the file before sharing it. Tool lists should not contain secrets, but check descriptions and examples anyway.

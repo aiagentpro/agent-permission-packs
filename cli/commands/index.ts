@@ -9,17 +9,6 @@ export interface CommandEntry {
   load: () => Promise<Command>;
 }
 
-const stub =
-  (name: string, summary: string, usage: string): CommandEntry["load"] =>
-  async () =>
-    (await import("./stub.js")).stubCommand(name, summary, usage);
-
-const entry = (name: string, summary: string, usage: string): CommandEntry => ({
-  name,
-  summary,
-  load: stub(name, summary, usage),
-});
-
 export const COMMANDS: CommandEntry[] = [
   {
     name: "add",
@@ -41,9 +30,9 @@ export const COMMANDS: CommandEntry[] = [
     summary: "Run a pack's tests.yaml against every compiled output",
     load: async () => (await import("./test.js")).testCommand,
   },
-  entry(
-    "draft",
-    "Draft a pack from a server's tool list",
-    "draft <server> [--from-tools-json <file>]",
-  ),
+  {
+    name: "draft",
+    summary: "Draft a pack from a server's tool list",
+    load: async () => (await import("./draft.js")).draftCommand,
+  },
 ];

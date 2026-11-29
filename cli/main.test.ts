@@ -67,20 +67,12 @@ describe("cli routing", () => {
 
   it("does not take the --packs-dir value for the command name", async () => {
     const r = await run(["--packs-dir", "somewhere", "draft"]);
-    expect(r.stderr).toMatch(/draft: not available yet/);
+    expect(r.stderr).toMatch(/draft needs one server/);
   });
 
-  it.each(["add", "test"])("%s without a pack is a usage error", async (name) => {
+  it.each(["add", "test", "draft"])("%s without a pack is a usage error", async (name) => {
     const r = await run([name]);
     expect(r.code).toBe(EXIT.usage);
     expect(r.stderr).toMatch(new RegExp(`${name} needs`));
-  });
-
-  it.each(["draft"])("registers %s as a stub that exits 1", async (name) => {
-    const r = await run([name]);
-    expect(r.code).toBe(EXIT.usage);
-    expect(r.stderr).toBe(`${name}: not available yet\n`);
-    const j = await run([name, "--json"]);
-    expect(JSON.parse(j.stdout)).toEqual({ ok: false, error: `${name}: not available yet` });
   });
 });

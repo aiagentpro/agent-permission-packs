@@ -102,7 +102,9 @@ export const draftServer = async (
     );
   } else {
     if (!req.version)
-      throw new Error("a version is needed to install the server, for example --version 1.2.3");
+      throw new Error(
+        "a version is needed to install the server, for example --server-version 1.2.3",
+      );
     listed = await listInSandbox(d, req.version, config);
   }
   const versions = d.type === "remote" ? undefined : `>=${req.version}`;
