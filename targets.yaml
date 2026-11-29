@@ -118,3 +118,17 @@ targets:
       - "Entity model: principal Agent, action Action::\"call_tool\", resource McpServer::\"<server>\", context {tool, profile, args?}."
       - Argument constraints use like (wildcards only); regular-expression constraints are skipped.
     limits: []
+
+  rego:
+    name: OPA / Rego
+    priority: P1
+    format_version: "rego-v1"
+    engine: "opa 1.22.4 (config/tools.env)"
+    docs: https://www.openpolicyagent.org/docs/policy-language
+    checked: "2026-11-29"
+    files:
+      out: "{id}.rego"
+    header: "#"
+    notes:
+      - "Query data.agent_permissions.<server>.decision with input {profile, tool, args?}; returns allow, ask or deny."
+    limits: []

@@ -5,10 +5,18 @@ import { claudeCode } from "./claude-code/index.js";
 import { codex } from "./codex/index.js";
 import { cursorCli } from "./cursor-cli/index.js";
 import { cursorIde } from "./cursor-ide/index.js";
+import { regoTarget } from "./rego/index.js";
 import type { Compiler } from "./types.js";
 
 /** Every registered target compiler, in priority order. */
-export const COMPILERS: Compiler[] = [claudeCode, codex, cursorCli, cursorIde, cedarTarget];
+export const COMPILERS: Compiler[] = [
+  claudeCode,
+  codex,
+  cursorCli,
+  cursorIde,
+  cedarTarget,
+  regoTarget,
+];
 
 export const compilerFor = (id: string): Compiler => {
   const c = COMPILERS.find((x) => x.id === id);
