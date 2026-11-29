@@ -36,7 +36,11 @@ export const COMMANDS: CommandEntry[] = [
     summary: "Check a pack's schema, lints, version ranges and tests.yaml",
     load: async () => (await import("./validate.js")).validateCommand,
   },
-  entry("test", "Run a pack's tests.yaml against every compiled output", "test <pack> | --all"),
+  {
+    name: "test",
+    summary: "Run a pack's tests.yaml against every compiled output",
+    load: async () => (await import("./test.js")).testCommand,
+  },
   entry(
     "draft",
     "Draft a pack from a server's tool list",
