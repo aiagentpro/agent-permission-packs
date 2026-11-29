@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aiagentpro/awesome-agent-permissions/schema/tests.schema.json",
+  "title": "awesome-agent-permissions pack tests",
+  "description": "Allow, ask and deny cases that run against every compiled output of a pack.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cases"],
+  "properties": {
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile", "tool", "expect"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "profile": { "enum": ["read-only", "standard", "full"] },
+          "tool": { "type": "string", "minLength": 1 },
+          "args": { "type": "object", "additionalProperties": { "type": "string" } },
+          "expect": { "enum": ["allow", "ask", "deny"] },
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+          }
+        }
+      }
+    }
+  }
+}
