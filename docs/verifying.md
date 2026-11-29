@@ -12,7 +12,7 @@ A verified pack is a promise to everyone who pastes it: a person checked every t
    - anything that creates keys, tokens, invites or roles (`privilege`);
    - anything that sends, posts, publishes or pays outside the system (`egress`);
    - annotations that look wrong (for example a merge tool without `destructiveHint`).
-4. **Mark each tool reviewed.** Set `source: human` on every tool you checked.
+4. **Mark each tool reviewed.** Set `source: human` on every tool you checked. Tools marked `assisted` were classed with AI help and still need you to confirm them.
 5. **Explain the surprises.** Add `notes` wherever the class is not obvious from the tool name.
 6. **Record argument risks.** Add `constraints` (with `requires: gateway-inspection`) for risks that depend on arguments, such as the target branch.
 7. **Test every class.** `tests.yaml` needs at least one hand-written case for each class in the pack. Run `make ci`.

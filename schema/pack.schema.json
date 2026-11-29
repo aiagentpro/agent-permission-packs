@@ -89,7 +89,9 @@
           "uniqueItems": true
         },
         "notes": { "type": "string" },
-        "source": { "enum": ["human", "annotation", "heuristic", "default", "drift", "tools-json"] }
+        "source": {
+          "enum": ["human", "assisted", "annotation", "heuristic", "default", "drift", "tools-json"]
+        }
       }
     },
     "profile": {

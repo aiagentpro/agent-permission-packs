@@ -30,8 +30,13 @@ export const CANONICAL_PROFILES: Record<ProfileName, Required<Profile>> = {
   full: { allow: ["read", "write"], ask: ["destructive", "privilege", "egress"], deny: [] },
 };
 
+/**
+ * Where a class came from. Only "human" means a person checked the tool; the verification gate
+ * requires it on every tool. "assisted" means classed with AI assistance and awaiting that check.
+ */
 export type ActionSource =
   | "human"
+  | "assisted"
   | "annotation"
   | "heuristic"
   | "default"

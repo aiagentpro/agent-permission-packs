@@ -65,6 +65,13 @@ describe("verify gate", () => {
     expect(gate({ after }).problems.join()).toMatch(/get_x \(annotation\)/);
   });
 
+  it("does not accept AI-assisted classes as reviewed", () => {
+    const after = verified({
+      tools: { ...verified().tools, drop_x: { class: "destructive", source: "assisted" } },
+    });
+    expect(gate({ after }).problems.join()).toMatch(/drop_x \(assisted\)/);
+  });
+
   it("needs the PR author in verified_by", () => {
     expect(gate({ prAuthor: "mallory" }).problems.join()).toMatch(/add the PR author \(mallory\)/);
   });
