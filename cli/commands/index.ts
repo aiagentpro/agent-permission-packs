@@ -27,11 +27,11 @@ export const COMMANDS: CommandEntry[] = [
     "add <server> --profile <p> --target <t> [--as <name>]",
   ),
   entry("scan", "List configured MCP servers, their pack and the profile applied", "scan"),
-  entry(
-    "validate",
-    "Check a pack's schema, lints, version ranges and tests.yaml",
-    "validate <pack> | --all",
-  ),
+  {
+    name: "validate",
+    summary: "Check a pack's schema, lints, version ranges and tests.yaml",
+    load: async () => (await import("./validate.js")).validateCommand,
+  },
   entry("test", "Run a pack's tests.yaml against every compiled output", "test <pack> | --all"),
   entry(
     "draft",
