@@ -70,13 +70,13 @@ describe("cli routing", () => {
     expect(r.stderr).toMatch(/draft: not available yet/);
   });
 
-  it.each(["test"])("%s without a pack is a usage error", async (name) => {
+  it.each(["add", "test"])("%s without a pack is a usage error", async (name) => {
     const r = await run([name]);
     expect(r.code).toBe(EXIT.usage);
     expect(r.stderr).toMatch(new RegExp(`${name} needs`));
   });
 
-  it.each(["add", "draft"])("registers %s as a stub that exits 1", async (name) => {
+  it.each(["draft"])("registers %s as a stub that exits 1", async (name) => {
     const r = await run([name]);
     expect(r.code).toBe(EXIT.usage);
     expect(r.stderr).toBe(`${name}: not available yet\n`);

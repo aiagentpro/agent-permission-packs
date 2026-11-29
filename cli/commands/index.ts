@@ -21,11 +21,11 @@ const entry = (name: string, summary: string, usage: string): CommandEntry => ({
 });
 
 export const COMMANDS: CommandEntry[] = [
-  entry(
-    "add",
-    "Apply a pack's profile to an agent settings file, showing a diff first",
-    "add <server> --profile <p> --target <t> [--as <name>]",
-  ),
+  {
+    name: "add",
+    summary: "Apply a pack's profile to an agent settings file, showing a diff first",
+    load: async () => (await import("./add.js")).addCommand,
+  },
   {
     name: "scan",
     summary: "List configured MCP servers, their pack and the profile applied",

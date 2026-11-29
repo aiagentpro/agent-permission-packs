@@ -10,6 +10,8 @@ export interface Io extends PathContext {
   stdout: (text: string) => void;
   stderr: (text: string) => void;
   cwd: string;
+  /** Ask a yes or no question. Absent when stdin is not a terminal, so writes need --yes. */
+  confirm?: (question: string) => Promise<boolean>;
 }
 
 /** Environment variable that points the CLI at a different packs folder (for development). */
@@ -21,7 +23,18 @@ export const defaultIo = (): Io => ({
   cwd: process.cwd(),
   env: process.env,
   platform: process.platform,
+  confirm: process.stdin.isTTY && process.stdout.isTTY ? askYesNo : undefined,
 });
+
+const askYesNo = async (question: string): Promise<boolean> => {
+  const { createInterface } = await import("node:readline/promises");
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    return /^y(es)?$/i.test((await rl.question(`${question} [y/N] `)).trim());
+  } finally {
+    rl.close();
+  }
+};
 
 /**
  * The packs folder: --packs-dir, else the env variable, else the packs bundled in the package.
