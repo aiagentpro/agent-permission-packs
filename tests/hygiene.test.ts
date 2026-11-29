@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const tracked = (): string[] => {
@@ -32,6 +32,20 @@ describe("repository hygiene", () => {
         /\/Users\/[A-Za-z0-9._-]+\/|\/home\/[A-Za-z0-9._-]+\//.test(readFileSync(f, "utf8")),
       );
     expect(hits).toEqual([]);
+  });
+
+  it("keeps doc links pointing at files that exist", () => {
+    const broken: string[] = [];
+    for (const f of files.filter((x) => x.endsWith(".md"))) {
+      const dir = f.includes("/") ? f.slice(0, f.lastIndexOf("/")) : ".";
+      for (const m of readFileSync(f, "utf8").matchAll(
+        /\]\((\.{1,2}\/[^)#\s]+|[A-Za-z0-9_-]+\.md)\)/g,
+      )) {
+        const target = `${dir}/${m[1]}`;
+        if (!existsSync(target)) broken.push(`${f} -> ${m[1]}`);
+      }
+    }
+    expect(broken).toEqual([]);
   });
 
   it("puts an SPDX header on every TypeScript source file", () => {
