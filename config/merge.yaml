@@ -1,0 +1,75 @@
+# How the CLI edits each agent's settings file (cli/merge). One entry per agent target,
+# keyed by the same id as the compiler and targets.yaml.
+#
+# The merge engine only changes rules it owns: rules that name this server and one of the
+# pack's tools, built from `rule`. Everything else in the file is kept as it is.
+#
+# Fields
+#   format          json or toml
+#   comments        json only: accept comments and trailing commas (JSONC), as Cursor does
+#   table           toml only: the table that holds the pack's keys; {server} is the server name
+#   lists           rule lists the pack writes: a path (inside `table` for toml) and the effect
+#                   of a rule in that list. allowlist: true means a non-empty list blocks
+#                   everything not in it (Codex enabled_tools), so it is never left half-owned
+#   rule            how a rule names one tool of one server; {server} and {tool} are filled in
+#   server_wide     rules that cover every tool of the server at once (reported as conflicts)
+#   wildcard        the wildcard character in rules; a wildcard rule matching a pack tool is a conflict
+#   scalars         toml only: keys of `table` the pack owns outright
+#   per_tool_table  toml only: sub-table of `table` keyed by tool name; entries for pack tools are owned
+#   dangerous       settings elsewhere in the file that undercut any profile (reported as conflicts);
+#                   path is from the root of the file
+targets:
+  claude-code:
+    format: json
+    comments: false
+    lists:
+      allow: { path: [permissions, allow], effect: allow }
+      ask: { path: [permissions, ask], effect: ask }
+      deny: { path: [permissions, deny], effect: deny }
+    rule: "mcp__{server}__{tool}"
+    server_wide: ["mcp__{server}"]
+    wildcard: "*"
+    dangerous:
+      - path: [permissions, defaultMode]
+        equals: bypassPermissions
+        message: "permissions.defaultMode is bypassPermissions, which skips every allow, ask and deny prompt"
+
+  cursor-cli:
+    format: json
+    comments: true
+    lists:
+      allow: { path: [permissions, allow], effect: allow }
+      deny: { path: [permissions, deny], effect: deny }
+    rule: "Mcp({server}:{tool})"
+    server_wide: []
+    wildcard: "*"
+    dangerous: []
+
+  cursor-ide:
+    format: json
+    comments: true
+    lists:
+      allow: { path: [mcpAllowlist], effect: allow }
+    rule: "{server}:{tool}"
+    server_wide: []
+    wildcard: "*"
+    dangerous: []
+
+  codex:
+    format: toml
+    table: [mcp_servers, "{server}"]
+    lists:
+      enabled_tools: { path: [enabled_tools], effect: allow, allowlist: true }
+      disabled_tools: { path: [disabled_tools], effect: deny }
+    rule: "{tool}"
+    server_wide: []
+    wildcard: "*"
+    scalars: [default_tools_approval_mode]
+    per_tool_table: tools
+    dangerous:
+      - path: [approval_policy]
+        equals: never
+        message: "approval_policy is never, so tools that should ask run without asking"
+      - path: [sandbox_mode]
+        equals: danger-full-access
+        message: "sandbox_mode is danger-full-access"

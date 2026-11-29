@@ -46,6 +46,8 @@ npm install
 make ci        # lint, type check and tests; CI runs exactly this
 ```
 
+Run the CLI from source with `npx tsx cli/index.ts --help`. It reads the packs bundled with the package; to point it at another packs folder, pass `--packs-dir <dir>` or set `AWESOME_AGENT_PERMISSIONS_PACKS_DIR`. The package size budget lives in `config/cli.yaml` and is checked by the test suite.
+
 ## Pull requests
 
 - Keep each PR to one pack or one change.
