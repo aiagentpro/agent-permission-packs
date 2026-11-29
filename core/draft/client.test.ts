@@ -185,6 +185,18 @@ describe("sandbox plan", () => {
     expect(run).toMatch(/-e API_KEY=placeholder/);
   });
 
+  it("passes extra start arguments after the package", () => {
+    const p = planSandbox(
+      { type: "npm", package: "@modelcontextprotocol/server-filesystem", args: "/tmp" },
+      "1.0.0",
+      config,
+    );
+    expect(p.run.args.slice(-2)).toEqual(["@modelcontextprotocol/server-filesystem", "/tmp"]);
+    expect(() =>
+      planSandbox({ type: "npm", package: "x", args: "/tmp;rm" }, "1.0.0", config),
+    ).toThrow(/unsafe args/);
+  });
+
   it("removes the named container before its volume", () => {
     const p = planSandbox({ type: "npm", package: "srv" }, "1.0.0", config);
     const name = p.run.args[p.run.args.indexOf("--name") + 1];

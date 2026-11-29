@@ -67,6 +67,8 @@ export interface Distribution {
   url?: string;
   repo?: string;
   command?: string;
+  /** Extra arguments used when starting the server (drafting, drift), such as an allowed folder. */
+  args?: string;
   versions?: string;
 }
 

@@ -36,6 +36,7 @@ export const draftCommand: Command = {
     "draft <npm:pkg | pypi:pkg | docker:image | remote:url> [--server-version <v>] [--from-tools-json <file>]",
   options: {
     "server-version": { type: "string" },
+    args: { type: "string" },
     "from-tools-json": { type: "string" },
     id: { type: "string" },
     name: { type: "string" },
@@ -45,6 +46,7 @@ export const draftCommand: Command = {
   },
   optionHelp: [
     "  --server-version <v>     server version to install (and the start of the pack's version range)",
+    '  --args "<a b>"           extra arguments to start the server with, such as an allowed folder',
     "  --from-tools-json <file> draft from a saved tools/list response instead of starting the server",
     "  --id <id>                pack id (default: from the package, image or host name)",
     "  --name <name>            display name",
@@ -58,7 +60,8 @@ export const draftCommand: Command = {
       throw new UsageError(
         "draft needs one server, for example: draft npm:@modelcontextprotocol/server-memory --server-version 2.2.2",
       );
-    const distribution = parseServerSpec(ctx.positionals[0] as string);
+    const parsed = parseServerSpec(ctx.positionals[0] as string);
+    const distribution = values.args ? { ...parsed, args: values.args as string } : parsed;
     const version = values["server-version"] as string | undefined;
     const id = slugify(
       (values.id as string | undefined) ??

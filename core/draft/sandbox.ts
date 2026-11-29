@@ -60,6 +60,12 @@ export const planSandbox = (
     ["docker", "rm", "-f", name],
     ["docker", "volume", "rm", "-f", vol],
   ];
+  const extraArgs = d.args
+    ? d.args
+        .split(" ")
+        .filter(Boolean)
+        .map((p) => safe("args", p))
+    : [];
   if (d.type === "npm") {
     const pkg = `${safe("package", d.package ?? "")}@${safe("version", version)}`;
     const image = safe("image", s.images.npm ?? "");
@@ -97,6 +103,7 @@ export const planSandbox = (
           "--offline",
           "--no-install",
           safe("package", d.package ?? ""),
+          ...extraArgs,
         ],
       },
       cleanup,
@@ -137,6 +144,7 @@ export const planSandbox = (
           "python",
           "-m",
           cmd.replace(/-/g, "_"),
+          ...extraArgs,
         ],
       },
       cleanup,
@@ -147,7 +155,10 @@ export const planSandbox = (
     const extra = d.command ? d.command.split(" ").map((p) => safe("command", p)) : [];
     return {
       setup: [["docker", "pull", image]],
-      run: { command: "docker", args: ["run", ...limits, ...envArgs, image, ...extra] },
+      run: {
+        command: "docker",
+        args: ["run", ...limits, ...envArgs, image, ...extra, ...extraArgs],
+      },
       cleanup: [],
     };
   }
