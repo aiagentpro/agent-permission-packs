@@ -1,4 +1,17 @@
-# Pinned settings-format version for every agent and gateway target.
-# A compiler refuses to run if its target is missing here.
-# Fields are filled in by the compiler stories; see docs/format.md.
+# Pinned settings format for every agent and gateway target.
+#
+# A compiler refuses to run when its target has no format_version here.
+# When an agent changes its settings format: update its compiler, its golden
+# files and this entry (format_version, docs, checked) in the same PR.
+#
+# Fields
+#   name            display name
+#   priority        P0 ships first, P1 should ship for launch, P2 can follow
+#   format_version  the documented format this compiler writes (a date or version)
+#   docs            where the format is documented
+#   checked         date the docs were last checked against the compiler
+#   files           where the user's settings live (project, user) and the out/ file name
+#   header          comment prefix for the generated header, or none when the format has no comments
+#   limits          documented ways this target can differ from the reference decision;
+#                   the parity runner allows exactly these and nothing else
 targets: {}
