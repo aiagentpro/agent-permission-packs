@@ -23,6 +23,8 @@ Every action gets exactly one class. When a tool does several things (for exampl
 
 `egress` is one class. Optional `tags` such as `sends-message`, `moves-money` or `publishes` add detail without changing the decision.
 
+The `optional` tag marks a tool that the server exposes only in some modes (for example behind a feature flag or toolset). It keeps its class everywhere, but drift detection does not report it as removed when a run does not list it.
+
 ## Profiles
 
 | Class | read-only | standard | full |

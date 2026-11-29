@@ -7,7 +7,7 @@ name: GitHub
 homepage: https://github.com/github/github-mcp-server
 server:
   distributions:
-    - { type: docker, image: ghcr.io/github/github-mcp-server, versions: ">=2.3.0 <3.0.0" }
+    - { type: docker, image: ghcr.io/github/github-mcp-server, versions: ">=2.3.0 <3.0.0", command: "stdio --toolsets all" }
     - { type: binary, repo: "https://github.com/github/github-mcp-server", versions: ">=2.3.0 <3.0.0" }
     - { type: remote, url: "https://api.githubcopilot.com/mcp/" }
 status: draft
@@ -29,7 +29,7 @@ tools:
   custom_properties_read: { class: read, source: annotation }
   custom_properties_write: { class: write, source: human }
   delete_file: { class: destructive, source: human }
-  delete_repository: { class: destructive, source: human }
+  delete_repository: { class: destructive, tags: [optional], notes: "Listed in the server README but not served with --toolsets all in v2.3.0; kept so it stays blocked wherever it appears.", source: human }
   discussion_comment_write: { class: destructive, notes: "One tool for add, reply, update and delete; classed by its most dangerous method.", source: human }
   dismiss_notification: { class: write, source: human }
   fork_repository: { class: write, source: human }
@@ -57,7 +57,7 @@ tools:
   issue_write: { class: write, source: human }
   label_write: { class: destructive, notes: "Can delete a label, which removes it from every issue and pull request.", source: human }
   list_branches: { class: read, source: annotation }
-  list_code_quality_findings: { class: read, notes: "Listed in the server README with no tool snapshot; a read-only listing.", source: human }
+  list_code_quality_findings: { class: read, tags: [optional], notes: "Listed in the server README with no tool snapshot and not served with --toolsets all in v2.3.0; a read-only listing.", source: human }
   list_code_scanning_alerts: { class: read, source: annotation }
   list_commits: { class: read, source: annotation }
   list_dependabot_alerts: { class: read, source: annotation }

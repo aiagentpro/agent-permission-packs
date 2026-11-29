@@ -9,3 +9,5 @@ coverage/
 *.bak
 .tools/
 parity-report.json
+drift-results.json
+drift-issues/

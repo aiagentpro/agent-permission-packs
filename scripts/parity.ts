@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
 // Run every pack's tests against every compiled output. --json writes a machine-readable report.
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { COMPILERS } from "../compilers/index.js";
 import { type ParityReport, formatParity, runParity } from "../compilers/parity.js";
 import { listPackDirs, loadPackDir } from "../core/packs.js";
@@ -23,6 +23,15 @@ for (const dir of listPackDirs(process.cwd())) {
     continue;
   }
   if (loaded.pack.kind === "cli") continue;
+  const driftReport = `drift/${loaded.pack.id}.json`;
+  if (existsSync(driftReport)) {
+    const removed = (JSON.parse(readFileSync(driftReport, "utf8")) as { removed: string[] })
+      .removed;
+    console.error(
+      `${dir}: the server no longer lists ${removed.join(", ")} (${driftReport}); remove or rename them, then delete the report`,
+    );
+    failed = true;
+  }
   for (const c of unknownToolCases(loaded.pack, loaded.cases)) {
     console.error(`${dir}/tests.yaml: case for '${c.tool}', which is not in the pack`);
     failed = true;
