@@ -1,0 +1,10 @@
+# Draft fixture: checks the DRAFT label in every output.
+id: draft
+kind: mcp
+server:
+  distributions:
+    - { type: remote, url: "https://mcp.example.com/mcp" }
+status: draft
+tools:
+  list_things: { class: read, source: annotation }
+  make_thing: { class: write, source: default }

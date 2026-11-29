@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "fixture:get_item",
+    "fixture:search_items"
+  ]
+}

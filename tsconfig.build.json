@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["core", "compilers", "cli"],
+  "exclude": ["**/*.test.ts", "compilers/testing.ts", "**/__golden__/**", "**/__fixtures__/**"]
+}
