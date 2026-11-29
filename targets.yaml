@@ -78,3 +78,24 @@ targets:
         to: ask
         when: unknown-tool
         note: A tool missing from the pack prompts instead of being denied, because a server-wide deny would beat every allow.
+
+  cursor-ide:
+    name: Cursor IDE
+    priority: P1
+    format_version: "2026-11"
+    docs: https://cursor.com/docs/reference/permissions
+    checked: "2026-11-29"
+    files:
+      project: .cursor/permissions.json
+      user: ~/.cursor/permissions.json
+      out: cursor-ide.{profile}.json
+    header: none
+    notes:
+      - mcpAllowlist only marks tools that may run without a prompt; there is no deny list.
+      - Cursor documents these allowlists as not a security boundary.
+    limits:
+      - id: no-deny
+        from: deny
+        to: ask
+        when: always
+        note: Cursor IDE cannot deny; tools outside the allowlist prompt.
