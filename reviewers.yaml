@@ -1,0 +1,5 @@
+# People whose approval counts towards verifying a pack (story: verification flow).
+# Maintainers can approve anything; reviewers can approve packs.
+maintainers:
+  - aiagentpro
+reviewers: []
