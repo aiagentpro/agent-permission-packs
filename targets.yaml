@@ -37,3 +37,25 @@ targets:
         to: ask
         when: unknown-tool
         note: A tool missing from the pack prompts instead of being denied, because a server-wide deny would beat every allow. The nightly drift job adds new tools quickly.
+
+  codex:
+    name: Codex
+    priority: P0
+    format_version: "2026-11"
+    docs: https://developers.openai.com/codex/mcp
+    checked: "2026-11-29"
+    files:
+      project: .codex/config.toml
+      user: ~/.codex/config.toml
+      out: codex.{profile}.toml
+    header: "#"
+    # Values for default_tools_approval_mode and per-tool approval_mode.
+    # Documented values: auto, prompt, writes, approve. Their exact meaning is still to be re-checked against the docs.
+    approval_modes:
+      allow: auto
+      ask: prompt
+    notes:
+      - Project .codex/config.toml applies only in trusted projects.
+      - enabled_tools is an allowlist, so tools a server adds later stay disabled (stricter than the reference).
+      - disabled_tools is applied after enabled_tools.
+    limits: []
