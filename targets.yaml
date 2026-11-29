@@ -59,3 +59,22 @@ targets:
       - enabled_tools is an allowlist, so tools a server adds later stay disabled (stricter than the reference).
       - disabled_tools is applied after enabled_tools.
     limits: []
+
+  cursor-cli:
+    name: Cursor CLI
+    priority: P0
+    format_version: "2026-11"
+    docs: https://cursor.com/docs/cli/reference/permissions
+    checked: "2026-11-29"
+    files:
+      project: .cursor/cli.json
+      user: ~/.cursor/cli-config.json
+      out: cursor-cli.{profile}.json
+    header: none
+    precedence: deny wins over allow; a tool in neither list prompts
+    limits:
+      - id: unknown-tool-prompts
+        from: deny
+        to: ask
+        when: unknown-tool
+        note: A tool missing from the pack prompts instead of being denied, because a server-wide deny would beat every allow.

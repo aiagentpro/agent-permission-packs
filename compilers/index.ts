@@ -2,10 +2,11 @@
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
 import { claudeCode } from "./claude-code/index.js";
 import { codex } from "./codex/index.js";
+import { cursorCli } from "./cursor-cli/index.js";
 import type { Compiler } from "./types.js";
 
 /** Every registered target compiler, in priority order. */
-export const COMPILERS: Compiler[] = [claudeCode, codex];
+export const COMPILERS: Compiler[] = [claudeCode, codex, cursorCli];
 
 export const compilerFor = (id: string): Compiler => {
   const c = COMPILERS.find((x) => x.id === id);
