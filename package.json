@@ -46,6 +46,7 @@
     "golden:update": "UPDATE_GOLDEN=1 vitest run compilers"
   },
   "dependencies": {
+    "@cedar-policy/cedar-wasm": "4.14.0",
     "ajv": "^8.20.0",
     "semver": "^7.8.6",
     "smol-toml": "^1.9.1",

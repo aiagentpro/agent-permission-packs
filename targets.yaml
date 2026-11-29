@@ -99,3 +99,22 @@ targets:
         to: ask
         when: always
         note: Cursor IDE cannot deny; tools outside the allowlist prompt.
+
+  cedar:
+    name: Cedar
+    priority: P1
+    format_version: "cedar-4"
+    engine: "@cedar-policy/cedar-wasm 4.14.0"
+    docs: https://docs.cedarpolicy.com/
+    checked: "2026-11-29"
+    files:
+      out: "{id}.cedar"
+    header: "//"
+    # Ask is a permit carrying this annotation; the gateway must hold the call for approval.
+    approval_annotation:
+      key: approval
+      value: required
+    notes:
+      - "Entity model: principal Agent, action Action::\"call_tool\", resource McpServer::\"<server>\", context {tool, profile, args?}."
+      - Argument constraints use like (wildcards only); regular-expression constraints are skipped.
+    limits: []
