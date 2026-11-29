@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
-// Run every pack's tests against every compiled output. --json writes a machine-readable report.
-import { writeFileSync } from "node:fs";
+// Run every pack's tests against every compiled output.
+//   --json <file>     write a machine-readable report
+//   --only a,b        only these pack ids (CI uses this for the packs a PR changed)
+//   --summary <file>  append a Markdown table (CI passes $GITHUB_STEP_SUMMARY)
+import { appendFileSync, writeFileSync } from "node:fs";
 import { COMPILERS } from "../compilers/index.js";
 import { type ParityReport, formatParity, runParity } from "../compilers/parity.js";
 import { listPackDirs, loadPackDir } from "../core/packs.js";
@@ -13,6 +16,16 @@ const jsonOut = (() => {
   return i >= 0 ? (process.argv[i + 1] ?? "parity-report.json") : undefined;
 })();
 
+const arg = (name: string) => {
+  const i = process.argv.indexOf(name);
+  return i >= 0 ? process.argv[i + 1] : undefined;
+};
+const only = arg("--only")
+  ?.split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+const summaryOut = arg("--summary");
+
 let failed = false;
 const reports: ParityReport[] = [];
 for (const dir of listPackDirs(process.cwd())) {
@@ -23,6 +36,7 @@ for (const dir of listPackDirs(process.cwd())) {
     continue;
   }
   if (loaded.pack.kind === "cli") continue;
+  if (only && !only.includes(loaded.pack.id)) continue;
   for (const c of unknownToolCases(loaded.pack, loaded.cases)) {
     console.error(`${dir}/tests.yaml: case for '${c.tool}', which is not in the pack`);
     failed = true;
@@ -39,5 +53,17 @@ for (const dir of listPackDirs(process.cwd())) {
   if (!report.ok) failed = true;
 }
 if (jsonOut) writeFileSync(jsonOut, `${JSON.stringify(reports, null, 2)}\n`);
-if (!reports.length) console.log("no packs yet");
+if (summaryOut) {
+  const rows = reports.flatMap((r) =>
+    r.targets.map((t) => {
+      const n = (o: (x: string) => boolean) => t.results.filter((x) => o(x.outcome)).length;
+      return `| ${r.pack} | ${t.target} | ${t.status} | ${n((o) => o === "equal")} | ${n((o) => o === "stricter")} | ${n((o) => o.startsWith("limit:"))} | ${n((o) => o === "skipped")} | ${n((o) => o === "fail")} |`;
+    }),
+  );
+  appendFileSync(
+    summaryOut,
+    `## Parity\n\n| Pack | Target | Status | Equal | Stricter | Documented limit | Skipped | Failed |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n${rows.join("\n")}\n`,
+  );
+}
+if (!reports.length) console.log(only ? "no matching packs" : "no packs yet");
 process.exit(failed ? 1 : 0);

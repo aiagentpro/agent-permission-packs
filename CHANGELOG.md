@@ -13,3 +13,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - Parity runner: every test case runs against every compiled output, using the official Cedar engine and OPA; only documented target limits may differ.
 - GitHub pack for the official GitHub MCP server (v2.3.0, 96 tools), as a draft awaiting human verification.
 - Pack format guide in `docs/format.md`.
+- `npx awesome-agent-permissions` CLI:
+  - `add`: merges a profile into Claude Code, Codex, Cursor CLI or Cursor IDE settings, shows a diff first and keeps a backup. It detects the server name from your MCP config and refuses draft packs without `--allow-draft`.
+  - `scan`: lists configured MCP servers, their pack and the profile applied, without printing any secrets from your configs.
+  - `validate` and `test`: check packs and run every test case against every compiled output.
+- Settings-file merge engine that keeps unrelated keys, comments and formatting in JSON, JSONC and TOML.
+- CI workflows: `validate.yml` and `test.yml`, with a parity summary on every PR.

@@ -13,11 +13,13 @@ export interface LoadedPack {
   issues: Issue[];
 }
 
-/** Every pack folder under packs/mcp and packs/cli. */
-export const listPackDirs = (root: string): string[] => {
+const PACK_KINDS = ["mcp", "cli"] as const;
+
+/** Every pack folder under a packs folder (its mcp/ and cli/ subfolders). */
+export const listPacksIn = (packsDir: string): string[] => {
   const dirs: string[] = [];
-  for (const kind of ["mcp", "cli"]) {
-    const base = join(root, "packs", kind);
+  for (const kind of PACK_KINDS) {
+    const base = join(packsDir, kind);
     if (!existsSync(base)) continue;
     for (const name of readdirSync(base).sort()) {
       const dir = join(base, name);
@@ -25,6 +27,18 @@ export const listPackDirs = (root: string): string[] => {
     }
   }
   return dirs;
+};
+
+/** Every pack folder under packs/mcp and packs/cli. */
+export const listPackDirs = (root: string): string[] => listPacksIn(join(root, "packs"));
+
+/** The folder of the pack with this id in a packs folder, or undefined. */
+export const findPackDir = (packsDir: string, id: string): string | undefined => {
+  for (const kind of PACK_KINDS) {
+    const dir = join(packsDir, kind, id);
+    if (existsSync(join(dir, "pack.yaml"))) return dir;
+  }
+  return undefined;
 };
 
 /** Load pack.yaml and tests.yaml from a folder. A missing tests.yaml is reported. */

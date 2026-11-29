@@ -2,7 +2,7 @@
 
 **Least-privilege permissions for AI agents, one ready-to-paste pack per tool.**
 
-[![CI](https://github.com/aiagentpro/awesome-agent-permissions/actions/workflows/ci.yml/badge.svg)](https://github.com/aiagentpro/awesome-agent-permissions/actions/workflows/ci.yml)
+[![Tests](https://github.com/aiagentpro/awesome-agent-permissions/actions/workflows/test.yml/badge.svg)](https://github.com/aiagentpro/awesome-agent-permissions/actions/workflows/test.yml)
 [![npm](https://img.shields.io/npm/v/awesome-agent-permissions)](https://www.npmjs.com/package/awesome-agent-permissions)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Packs: CC0](https://img.shields.io/badge/packs-CC0-green)](packs/LICENSE)
