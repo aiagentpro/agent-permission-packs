@@ -1,0 +1,4 @@
+# Pinned settings-format version for every agent and gateway target.
+# A compiler refuses to run if its target is missing here.
+# Fields are filled in by the compiler stories; see docs/format.md.
+targets: {}

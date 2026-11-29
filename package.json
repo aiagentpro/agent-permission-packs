@@ -1,0 +1,55 @@
+{
+  "name": "awesome-agent-permissions",
+  "version": "0.0.0",
+  "description": "Least-privilege permissions for AI agents, one ready-to-paste pack per tool.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "least-privilege",
+    "permissions",
+    "claude-code",
+    "codex",
+    "cursor",
+    "cedar",
+    "opa",
+    "rego",
+    "security"
+  ],
+  "license": "MIT",
+  "author": "The awesome-agent-permissions Authors",
+  "homepage": "https://github.com/aiagentpro/awesome-agent-permissions#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiagentpro/awesome-agent-permissions.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aiagentpro/awesome-agent-permissions/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "awesome-agent-permissions": "dist/cli/index.js"
+  },
+  "files": ["dist/", "schema/", "packs/", "targets.yaml", "LICENSE", "packs/LICENSE", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "ci": "npm run lint && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}
