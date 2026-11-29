@@ -1,0 +1,69 @@
+# Where `scan` looks for MCP servers and permission rules.
+#
+# Paths starting with ~ (or %USERPROFILE%) are in the user's home folder; other paths are
+# relative to the project folder (the current directory). Missing files are skipped.
+#
+# Each source can hold:
+#   servers          MCP server definitions: the agent that reads them and the key path of the
+#                    name-to-server map
+#   project_servers  per-project server maps inside a user file (Claude Code keeps these in
+#                    ~/.claude.json under projects.<project folder>.mcpServers); only the entry
+#                    for the current project is read
+#   rules            the merge target (config/merge.yaml) whose permission rules the file holds
+#
+# agents maps each agent to the targets that apply to its servers.
+
+command: npx awesome-agent-permissions
+suggested_profile: read-only
+request_pack_url: https://github.com/aiagentpro/awesome-agent-permissions/issues/new?template=pack-request.yml
+
+agents:
+  claude-code: [claude-code]
+  codex: [codex]
+  cursor: [cursor-cli, cursor-ide]
+
+sources:
+  # Claude Code
+  - path: .mcp.json
+    scope: project
+    servers: { agent: claude-code, at: [mcpServers] }
+  - path: ~/.claude.json
+    scope: user
+    servers: { agent: claude-code, at: [mcpServers] }
+    project_servers: { agent: claude-code, projects: [projects], at: [mcpServers] }
+  - path: .claude/settings.json
+    scope: project
+    rules: claude-code
+  - path: .claude/settings.local.json
+    scope: project
+    rules: claude-code
+  - path: ~/.claude/settings.json
+    scope: user
+    rules: claude-code
+
+  # Codex: servers and rules live in the same table
+  - path: .codex/config.toml
+    scope: project
+    servers: { agent: codex, at: [mcp_servers] }
+    rules: codex
+  - path: ~/.codex/config.toml
+    scope: user
+    servers: { agent: codex, at: [mcp_servers] }
+    rules: codex
+
+  # Cursor
+  - path: .cursor/mcp.json
+    scope: project
+    servers: { agent: cursor, at: [mcpServers] }
+  - path: ~/.cursor/mcp.json
+    scope: user
+    servers: { agent: cursor, at: [mcpServers] }
+  - path: .cursor/cli.json
+    scope: project
+    rules: cursor-cli
+  - path: ~/.cursor/cli-config.json
+    scope: user
+    rules: cursor-cli
+  - path: ~/.cursor/permissions.json
+    scope: user
+    rules: cursor-ide

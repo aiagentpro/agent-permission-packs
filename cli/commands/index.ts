@@ -26,7 +26,11 @@ export const COMMANDS: CommandEntry[] = [
     "Apply a pack's profile to an agent settings file, showing a diff first",
     "add <server> --profile <p> --target <t> [--as <name>]",
   ),
-  entry("scan", "List configured MCP servers, their pack and the profile applied", "scan"),
+  {
+    name: "scan",
+    summary: "List configured MCP servers, their pack and the profile applied",
+    load: async () => (await import("./scan.js")).scanCommand,
+  },
   {
     name: "validate",
     summary: "Check a pack's schema, lints, version ranges and tests.yaml",
