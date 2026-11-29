@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
 
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { slugify } from "../../core/draft/build.js";
 import type { Distribution } from "../../core/model.js";
 
@@ -59,3 +61,12 @@ export const pickDistribution = (
 export interface DraftState {
   done: Record<string, { id: string; ok: boolean; reason?: string; message?: string }>;
 }
+
+/** Write a draft only into a folder that has no pack yet. Existing packs (verified or not) are never touched. */
+export const writeDraftIfNew = (dir: string, d: { yaml: string; testsYaml: string }): boolean => {
+  if (existsSync(join(dir, "pack.yaml"))) return false;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "pack.yaml"), d.yaml);
+  writeFileSync(join(dir, "tests.yaml"), d.testsYaml);
+  return true;
+};

@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assignIds, pickDistribution } from "./bulk.js";
+import { assignIds, pickDistribution, writeDraftIfNew } from "./bulk.js";
 
 describe("bulk drafting", () => {
   it("assigns short ids and resolves collisions with the owner", () => {
@@ -47,5 +51,16 @@ describe("bulk drafting", () => {
     expect(
       pickDistribution({ rank: 1, name: "a", version: "latest", distributions: { npm: "a" } }),
     ).toBeUndefined();
+  });
+
+  it("drafts a newly listed server but never touches an existing verified pack", () => {
+    const root = mkdtempSync(join(tmpdir(), "aap-bulk-"));
+    mkdirSync(join(root, "verified"));
+    writeFileSync(join(root, "verified", "pack.yaml"), "status: verified\n");
+    const d = { yaml: "status: draft\n", testsYaml: "cases: []\n" };
+    expect(writeDraftIfNew(join(root, "verified"), d)).toBe(false);
+    expect(readFileSync(join(root, "verified", "pack.yaml"), "utf8")).toBe("status: verified\n");
+    expect(writeDraftIfNew(join(root, "newcomer"), d)).toBe(true);
+    expect(readFileSync(join(root, "newcomer", "pack.yaml"), "utf8")).toBe("status: draft\n");
   });
 });

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Draft every server in seed/servers.yaml. Resumable; never overwrites an existing pack.
 // Usage: tsx scripts/bulk-draft.ts [--limit N] [--dry-run]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -9,7 +10,13 @@ import { parse as parseYaml } from "yaml";
 import { loadDraftConfig } from "../core/draft/build.js";
 import { draftServer, failureReason } from "../core/draft/run.js";
 import { listPackDirs } from "../core/packs.js";
-import { type DraftState, type SeedServer, assignIds, pickDistribution } from "./seed/bulk.js";
+import {
+  type DraftState,
+  type SeedServer,
+  assignIds,
+  pickDistribution,
+  writeDraftIfNew,
+} from "./seed/bulk.js";
 import { pool } from "./seed/http.js";
 
 interface BulkConfig {
@@ -58,12 +65,7 @@ await pool(todo, cfg.concurrency, async (s) => {
       { distribution: pick.distribution, version: pick.version, id, name: s.title },
       draftConfig,
     );
-    const dir = join("packs", "mcp", id);
-    if (!existsSync(join(dir, "pack.yaml"))) {
-      mkdirSync(dir, { recursive: true });
-      writeFileSync(join(dir, "pack.yaml"), d.yaml);
-      writeFileSync(join(dir, "tests.yaml"), d.testsYaml);
-    }
+    writeDraftIfNew(join("packs", "mcp", id), d);
     state.done[s.name] = { id, ok: true };
   } catch (e) {
     const message = (e as Error).message.slice(0, 300);
