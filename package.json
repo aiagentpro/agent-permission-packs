@@ -40,10 +40,11 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "test": "vitest run",
-    "ci": "npm run lint && npm run typecheck && npm run test && npm run compile:check",
+    "ci": "npm run lint && npm run typecheck && npm run test && npm run compile:check && npm run parity",
     "compile": "tsx scripts/compile.ts",
     "compile:check": "tsx scripts/compile.ts --check",
-    "golden:update": "UPDATE_GOLDEN=1 vitest run compilers"
+    "golden:update": "UPDATE_GOLDEN=1 vitest run compilers",
+    "parity": "tsx scripts/parity.ts"
   },
   "dependencies": {
     "@cedar-policy/cedar-wasm": "4.14.0",

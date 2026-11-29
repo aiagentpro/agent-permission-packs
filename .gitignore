@@ -8,3 +8,4 @@ coverage/
 !.env.example
 *.bak
 .tools/
+parity-report.json

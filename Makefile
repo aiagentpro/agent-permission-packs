@@ -1,7 +1,7 @@
 # One command for local checks and CI. CI calls exactly these targets.
-.PHONY: ci lint typecheck test build compile compile-check golden-update format
+.PHONY: ci lint typecheck test build compile compile-check parity golden-update format
 
-ci: lint typecheck test compile-check
+ci: lint typecheck test compile-check parity
 
 lint:
 	npx biome check .
@@ -17,6 +17,9 @@ compile:
 
 compile-check:
 	npx tsx scripts/compile.ts --check
+
+parity:
+	npx tsx scripts/parity.ts
 
 golden-update:
 	UPDATE_GOLDEN=1 npx vitest run compilers
