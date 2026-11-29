@@ -33,7 +33,16 @@
   "bin": {
     "awesome-agent-permissions": "dist/cli/index.js"
   },
-  "files": ["dist/", "schema/", "packs/", "targets.yaml", "LICENSE", "packs/LICENSE", "README.md"],
+  "files": [
+    "dist/",
+    "config/",
+    "schema/",
+    "packs/",
+    "targets.yaml",
+    "LICENSE",
+    "packs/LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -43,7 +52,8 @@
     "ci": "npm run lint && npm run typecheck && npm run test && npm run compile:check",
     "compile": "tsx scripts/compile.ts",
     "compile:check": "tsx scripts/compile.ts --check",
-    "golden:update": "UPDATE_GOLDEN=1 vitest run compilers"
+    "golden:update": "UPDATE_GOLDEN=1 vitest run compilers",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "ajv": "^8.20.0",

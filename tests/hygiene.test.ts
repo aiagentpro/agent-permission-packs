@@ -35,9 +35,15 @@ describe("repository hygiene", () => {
   });
 
   it("puts an SPDX header on every TypeScript source file", () => {
+    // An executable entry point may start with a shebang; the header then follows on line 2.
     const missing = files
       .filter((f) => f.endsWith(".ts"))
-      .filter((f) => !readFileSync(f, "utf8").startsWith("// SPDX-License-Identifier: MIT"));
+      .filter(
+        (f) =>
+          !readFileSync(f, "utf8")
+            .replace(/^#![^\n]*\n/, "")
+            .startsWith("// SPDX-License-Identifier: MIT"),
+      );
     expect(missing).toEqual([]);
   });
 });
