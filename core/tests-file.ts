@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { type ArgSupport, decide } from "./decide.js";

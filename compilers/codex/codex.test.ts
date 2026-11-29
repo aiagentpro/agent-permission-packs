@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { parse } from "smol-toml";
 import { describe, expect, it } from "vitest";
 import { compileOne, expectGoldens } from "../testing.js";

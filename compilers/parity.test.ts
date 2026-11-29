@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { describe, expect, it } from "vitest";
 import { loadTargets } from "../core/targets.js";
 import type { TestCase } from "../core/tests-file.js";

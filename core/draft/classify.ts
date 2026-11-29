@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import type { ActionSource, RiskClass } from "../model.js";
 
 /** MCP tool annotations (only the hints used for classing). */

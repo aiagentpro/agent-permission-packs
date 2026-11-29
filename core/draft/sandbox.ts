@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import type { Distribution } from "../model.js";

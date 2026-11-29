@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // After a PR merges, add its points to contributors.json. Runs on trusted code (push to the default branch).
 // Usage: tsx scripts/award-points.ts --author <login> --from <sha> --to <sha>
 import { execFileSync } from "node:child_process";

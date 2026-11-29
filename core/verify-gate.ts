@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { type Pack, actionsOf } from "./model.js";
 import { type TestCase, classCoverage } from "./tests-file.js";
 

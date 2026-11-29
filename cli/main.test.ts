@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { run } from "./__fixtures__/io.js";

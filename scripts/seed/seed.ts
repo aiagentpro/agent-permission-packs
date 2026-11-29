@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Build seed/servers.yaml (top MCP servers) and seed/verified-shortlist.yaml.
 // Usage: GITHUB_TOKEN=... npx tsx scripts/seed/seed.ts [--skip-installs]
 import { mkdirSync, writeFileSync } from "node:fs";

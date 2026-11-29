@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Read the agent config files listed in config/scan.yaml.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import type { Io } from "../context.js";

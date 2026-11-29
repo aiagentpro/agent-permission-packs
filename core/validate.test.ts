@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { formatIssue, loadPackFile, validatePack } from "./validate.js";

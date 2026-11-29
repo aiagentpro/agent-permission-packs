@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Compile every pack into packs/<kind>/<id>/out/. With --check, fail if committed files are stale.
 import { buildAll } from "../compilers/compile.js";
 import { COMPILERS } from "../compilers/index.js";

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Format-preserving TOML edits through @decimalturn/toml-patch.
 import { patch, stringify } from "@decimalturn/toml-patch";
 import type { Doc } from "./doc.js";

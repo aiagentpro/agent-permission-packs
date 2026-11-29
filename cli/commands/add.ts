@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { existsSync } from "node:fs";
 import { claudeServerName } from "../../compilers/claude-code/index.js";
 import { compilePack } from "../../compilers/compile.js";

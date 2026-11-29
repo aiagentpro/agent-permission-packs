@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import type { SeedConfig } from "./http.js";
 import type { Candidate } from "./sources.js";
 

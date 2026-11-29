@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { serverNameOf, stableJson, toolsByDecision } from "../common.js";
 import type { Compiler } from "../types.js";
 

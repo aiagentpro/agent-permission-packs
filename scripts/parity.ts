@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Run every pack's tests against every compiled output.
 //   --json <file>     write a machine-readable report
 //   --only a,b        only these pack ids (CI uses this for the packs a PR changed)

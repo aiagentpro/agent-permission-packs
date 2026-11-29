@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import * as cedar from "@cedar-policy/cedar-wasm/nodejs";
 
 /** Split a policy file into single policies, so a decision can be traced to the policy that made it. */

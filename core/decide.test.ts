@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { describe, expect, it } from "vitest";
 import { decide, globMatch } from "./decide.js";
 import type { Decision, Pack, ProfileName, RiskClass } from "./model.js";

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 /**
  * The settings-file merge engine. Two steps, so `add` can show a diff and ask first:
  *

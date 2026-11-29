@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Reading settings files and compiled snippets into plain objects, for either format.
 import { isDeepStrictEqual } from "node:util";
 import { parse as parseTomlText } from "@decimalturn/toml-patch";

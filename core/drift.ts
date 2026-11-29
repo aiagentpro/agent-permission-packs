@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { readFileSync, writeFileSync } from "node:fs";
 import semver from "semver";
 import { parseDocument } from "yaml";

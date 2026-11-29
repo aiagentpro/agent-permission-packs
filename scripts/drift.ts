@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Install the newest server version in each pack's range, list its tools and record drift.
 // Usage: tsx scripts/drift.ts [--pack <id>] [--all] [--out drift-results.json]
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";

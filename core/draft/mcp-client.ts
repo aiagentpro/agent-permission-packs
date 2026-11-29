@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { spawn } from "node:child_process";
 import { isIP } from "node:net";
 import type { McpTool } from "./classify.js";

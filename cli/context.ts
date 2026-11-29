@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { join } from "node:path";
 import { packageRoot } from "./package.js";
 import type { PathContext } from "./paths.js";

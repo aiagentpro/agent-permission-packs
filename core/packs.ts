@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { Pack } from "./model.js";
