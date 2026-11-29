@@ -31,3 +31,15 @@ install_scan_requests_per_minute: 9
 shortlist:
   owner_verified: 25
   author_verified: 15
+# Bulk drafting (scripts/bulk-draft.ts).
+bulk_draft:
+  concurrency: 4
+  # Story target: at least this many of the seed list drafted successfully.
+  success_target: 400
+  state_file: seed/draft-state.json
+  report_file: seed/report.json
+# Tracking issues (scripts/tracking-issues.ts). Mention maintainers only for the top N, once (decision D7).
+tracking_issues:
+  mention_top: 100
+  per_batch: 20
+  pause_seconds_between_batches: 120
