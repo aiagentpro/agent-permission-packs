@@ -29,6 +29,7 @@ const targets = { dummy: spec };
 
 const dummy: Compiler = {
   id: "dummy",
+  kind: "agent",
   mode: "per-profile",
   argSupport: "none",
   compile(pack, profile, opts, s) {

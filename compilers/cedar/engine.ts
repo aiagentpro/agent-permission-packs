@@ -22,6 +22,8 @@ export interface CedarRequest {
   action: { type: string; id: string };
   resource: { type: string; id: string };
   context: Record<string, unknown>;
+  /** Entities in Cedar's JSON form, for dialects whose resources have parents or attributes. */
+  entities?: unknown[];
 }
 
 /** Authorise with the real engine. Returns the decision and the texts of the policies that decided it. */
@@ -31,11 +33,12 @@ export const authorize = (
 ): { decision: "allow" | "deny"; policies: string[] } => {
   const parts = splitPolicies(text);
   const ids = Object.fromEntries(parts.map((p, i) => [`p${i}`, p]));
+  const { entities = [], ...rest } = req;
   const r = cedar.isAuthorized({
-    ...req,
-    context: req.context as never,
+    ...rest,
+    context: rest.context as never,
     policies: { staticPolicies: ids },
-    entities: [],
+    entities: entities as never,
   });
   if (r.type !== "success")
     throw new Error(`Cedar authorisation failed: ${r.errors.map((e) => e.message).join("; ")}`);

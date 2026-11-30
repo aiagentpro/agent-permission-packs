@@ -77,5 +77,7 @@ The test runner checks every case against the reference decision engine and agai
 | Cursor IDE | yes | prompts | **no** | no | Cannot deny anything; Cursor documents the allowlist as not a security boundary. |
 | Cedar | yes | via `@approval("required")` | yes | wildcards only | Regular-expression constraints are skipped. |
 | OPA / Rego | yes | yes | yes | yes | None. |
+| Docker AI Governance | yes | via `@requireApproval` | yes | wildcards only | One policy per profile, applied to an org or team. Regular-expression constraints are skipped. |
+| ToolHive | yes | **no**: denied | yes | wildcards only | No approval step, so ask becomes deny. One config per profile. A constrained tool needs its arguments passed. |
 
 Each target's format version and limits are pinned in [`targets.yaml`](../targets.yaml). The test runner accepts exactly these differences and fails on any other.

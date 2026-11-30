@@ -65,12 +65,18 @@ const agentSection = (t: TargetView): string[] => {
 };
 
 const gatewaySection = (t: TargetView): string[] => {
-  if (!t.file) return [];
+  const first = t.files[0];
+  if (!first) return [];
+  const where = t.files.map((f) => `<code>out/${f.filename}</code>`).join(", ");
+  const intro =
+    t.files.length === 1
+      ? `One policy file holds every profile: [\`out/${first.filename}\`](./out/${first.filename}).`
+      : `One policy file per profile: ${t.files.map((f) => `[\`${f.profile}\`](./out/${f.filename})`).join(", ")}.`;
   return [
     "<details>",
-    `<summary><b>${t.name}</b>: <code>out/${t.file.filename}</code></summary>`,
+    `<summary><b>${t.name}</b>: ${where}</summary>`,
     "",
-    `One policy file holds every profile: [\`out/${t.file.filename}\`](./out/${t.file.filename}).`,
+    intro,
     "",
     ...t.usage.map((u) => `- ${u}`),
     "",

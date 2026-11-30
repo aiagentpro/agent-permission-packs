@@ -81,7 +81,7 @@ describe("pack README", () => {
   it("has a tool table with class and per-profile decisions, and labels constraints", () => {
     expect(verified).toContain("| `delete_item` | destructive | deny | deny | ask |  |");
     expect(verified).toContain(
-      "| `push_changes` | `branch` | not in main, master, release/* | needs a gateway | Cedar, OPA / Rego |",
+      "| `push_changes` | `branch` | not in main, master, release/* | needs a gateway | Cedar, OPA / Rego, Docker AI Governance, ToolHive |",
     );
     expect(draft).toContain("_Classed from the server's tool annotations; not yet reviewed._");
   });
