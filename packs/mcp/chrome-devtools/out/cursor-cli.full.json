@@ -4,6 +4,8 @@
       "Mcp(chrome-devtools:emulate)",
       "Mcp(chrome-devtools:get_console_message)",
       "Mcp(chrome-devtools:get_css_styles)",
+      "Mcp(chrome-devtools:get_network_request)",
+      "Mcp(chrome-devtools:hover)",
       "Mcp(chrome-devtools:list_console_messages)",
       "Mcp(chrome-devtools:list_network_requests)",
       "Mcp(chrome-devtools:list_pages)",

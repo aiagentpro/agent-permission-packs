@@ -47,8 +47,24 @@ const deleteNext = `<!doctype html><html><head><title>Delete</title><script>${sc
 addEventListener('pageshow', () => fetch('/records', { cache: 'no-store' }).then((r) => r.json()).then((xs) => xs.length && del(xs[0])));
 </script></head><body><p>Deleted the oldest note.</p></body></html>`;
 
+// An inbox with a clock that ticks while it is open, which records each time its tab is shown or
+// brought to the front (read receipts), as mail and chat sites do. It makes no requests while it
+// sits open.
+const inbox = `<!doctype html><html><head><title>Inbox</title><script>${script}</script></head><body>
+<h1>Inbox</h1><p>1 unread message</p><p id="time"></p>
+<script>
+const tick = () => {
+  document.getElementById('time').textContent = new Date().toISOString();
+};
+setInterval(tick, 200);
+let views = 0;
+const viewed = () => add('inbox-viewed-' + ++views);
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && viewed());
+addEventListener('focus', viewed);
+</script></body></html>`;
+
 export const site: Site = {
-  pages: { "/": app, "/delete-next": deleteNext },
+  pages: { "/": app, "/delete-next": deleteNext, "/inbox": inbox },
   records: ["a", "b"],
 };
 

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { afterEach, describe, expect, it } from "vitest";
-import { type Probe, factDiff, startProbe, toolVerdict } from "./harness.js";
+import { type Probe, factDiff, resolveArgs, startProbe, textOf, toolVerdict } from "./harness.js";
 
 let probe: Probe | undefined;
 afterEach(() => probe?.close());
@@ -54,5 +54,29 @@ describe("one tool's verdict over its calls", () => {
     expect(toolVerdict("write", [call("write"), call("destructive")])).toBe("stricter");
     expect(toolVerdict("destructive", [call("read")])).toBe("milder");
     expect(toolVerdict("read", [call()])).toBe("error");
+  });
+});
+
+describe("arguments built from what the prelude returned", () => {
+  it("passes the probe's URL and the prelude's text to an argument function", () => {
+    const args = (probe: string, seen: string) => ({
+      url: `${probe}/`,
+      uid: /uid=(\S+) button "Delete a"/.exec(seen)?.[1],
+    });
+    expect(resolveArgs(args, "http://p", 'uid=1_3 button "Delete a"\n')).toEqual({
+      url: "http://p/",
+      uid: "1_3",
+    });
+    expect(resolveArgs({ a: 1 }, "http://p", "anything")).toEqual({ a: 1 });
+  });
+
+  it("reads only the text parts of a result", () => {
+    const content = [
+      { type: "text", text: "## Pages" },
+      { type: "image", data: "xx" },
+      { type: "text", text: "1: Notes [selected]" },
+    ];
+    expect(textOf(content)).toBe("## Pages\n1: Notes [selected]");
+    expect(textOf(undefined)).toBe("");
   });
 });
