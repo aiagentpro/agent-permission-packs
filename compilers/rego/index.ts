@@ -109,6 +109,7 @@ const allowedName = (tool: string, arg: string): string =>
 
 export const regoTarget: Compiler = {
   id: "rego",
+  kind: "gateway",
   mode: "all-profiles",
   argSupport: "regex",
   compile(pack, _profile, opts, spec) {

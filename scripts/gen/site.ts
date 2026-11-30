@@ -227,12 +227,12 @@ ${codeBlock(`snip-${t.id}-${p.profile}`, p.filename, p.content, `${t.name} ${p.p
 </details>`;
 
 const gatewayTarget = (t: TargetView): Raw =>
-  t.file
+  t.files.length
     ? html`<details class="target">
-<summary><span class="target-name">${t.name}</span><span class="target-where">out/${t.file.filename}</span></summary>
+<summary><span class="target-name">${t.name}</span><span class="target-where">${t.files.length === 1 ? `out/${t.files[0]?.filename}` : `${t.files.length} files, one per profile`}</span></summary>
 <div class="target-body">
 <ul class="usage">${t.usage.map((u) => html`<li>${md(u)}</li>`)}</ul>
-${codeBlock(`file-${t.id}`, t.file.filename, t.file.content, `${t.name} policy`)}
+${t.files.map((f) => codeBlock(`file-${t.id}${f.profile ? `-${f.profile}` : ""}`, f.filename, f.content, `${t.name} policy${f.profile ? `, ${f.profile}` : ""}`))}
 <p class="fine">Language reference: <a href="${t.docs}">${t.docs}</a></p>
 </div>
 </details>`

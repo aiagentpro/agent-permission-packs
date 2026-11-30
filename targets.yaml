@@ -140,3 +140,50 @@ targets:
     notes:
       - "Query data.agent_permissions.<server>.decision with input {profile, tool, args?}; returns allow, ask or deny."
     limits: []
+
+  docker:
+    parity: exact
+    name: Docker AI Governance
+    priority: P2
+    format_version: "cedar_v1 mcp/v0"
+    engine: "@cedar-policy/cedar-wasm 4.14.0 (Docker's MCP entity model)"
+    docs: https://docs.docker.com/ai/governance/reference/mcp-policy/
+    checked: "2026-11-30"
+    files:
+      out: "docker.{profile}.cedar"
+    header: "//"
+    # The reference page uses invokeTool; the API schema example uses call_tool. Re-check on each docs check.
+    action: invokeTool
+    # Ask is a permit carrying this annotation; Docker asks the user through MCP elicitation.
+    approval_annotation:
+      key: requireApproval
+      value: agent-permission-packs asks before this tool
+    notes:
+      - For the MCP gateway in Docker Sandboxes, managed in Docker Home (AI Platform, MCP access) or the AI Governance API. The open-source Docker Desktop MCP Toolkit gateway does not read Cedar.
+      - Docker has no profile in its request, so paste one profile's file into the policy for an org or team.
+      - Policies match the server by `resource in MCP::Server::"<name>"`, the name the server was registered under.
+      - If the client cannot show Docker's approval prompt, an ask is denied.
+      - Argument constraints compare string arguments; a non-string value makes the forbid fail to evaluate.
+    limits: []
+
+  toolhive:
+    parity: stricter-ok
+    name: ToolHive
+    priority: P2
+    format_version: "authz 1.0 cedarv1"
+    engine: "@cedar-policy/cedar-wasm 4.14.0 (ToolHive's entity model)"
+    docs: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
+    checked: "2026-11-30"
+    files:
+      out: "toolhive.{profile}.yaml"
+    header: "#"
+    notes:
+      - "Load with `thv run --name <server> --authz-config toolhive.<profile>.yaml`; the server name must match the pack's (or the --as alias)."
+      - A tool with an argument constraint is allowed only when its arguments are passed and meet the constraint.
+      - ToolHive treats numbers as decimals and other non-string values as absent, so such arguments fail a constraint.
+    limits:
+      - id: no-approval
+        from: ask
+        to: deny
+        when: always
+        note: ToolHive has no approval step, so a tool that would ask is denied.

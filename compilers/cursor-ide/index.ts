@@ -22,6 +22,7 @@ const glob = (p: string, v: string) =>
 
 export const cursorIde: Compiler = {
   id: "cursor-ide",
+  kind: "agent",
   mode: "per-profile",
   argSupport: "none",
   compile(pack, profile, opts, spec) {
