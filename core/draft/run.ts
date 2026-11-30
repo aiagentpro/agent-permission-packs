@@ -115,7 +115,7 @@ export const draftServer = async (
       );
     listed = await listInSandbox(d, req.version, config);
   }
-  const versions = d.type === "remote" || !req.version ? undefined : rangeFrom(req.version);
+  const versions = d.type === "remote" || !req.version ? undefined : rangeFrom(req.version, d.type);
   return buildDraft(
     {
       id,

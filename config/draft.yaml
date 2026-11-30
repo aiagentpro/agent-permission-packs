@@ -33,6 +33,8 @@ sandbox:
     NOTION_TOKEN: placeholder
     SLACK_BOT_TOKEN: placeholder
     SENTRY_ACCESS_TOKEN: placeholder
+    # Lets GitPython-based servers (mcp-server-git) start in a sandbox image without the git binary.
+    GIT_PYTHON_REFRESH: quiet
 
 mcp:
   protocol_version: "2025-06-18"

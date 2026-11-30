@@ -169,4 +169,10 @@ describe("rangeFrom", () => {
     expect(rangeFrom("2.3.0")).toBe(">=2.3.0 <3.0.0");
     expect(rangeFrom("v0.9.1")).toBe(">=0.9.1 <1.0.0");
   });
+
+  it("writes a PEP 440 specifier for PyPI servers", () => {
+    expect(rangeFrom("2026.11.27", "pypi")).toBe(">=2026.11.27,<2027.0.0");
+    expect(rangeFrom("1.2.0", "pypi")).toBe(">=1.2.0,<2.0.0");
+    expect(rangeFrom("1.2.0", "npm")).toBe(">=1.2.0 <2.0.0");
+  });
 });
