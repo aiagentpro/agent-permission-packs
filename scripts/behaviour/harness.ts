@@ -126,12 +126,10 @@ export const factDiff = (before: string[], after: string[]) => {
   }
   // Control characters (tabs in source lines, say) are shown escaped so any YAML reader accepts the file.
   const readable = (x: string) =>
-    x
-      .replaceAll("\0", " | ")
-      .replace(
-        /[\u0001-\u001f\u007f]/g,
-        (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
-      );
+    Array.from(x.replaceAll("\0", " | "), (c) => {
+      const n = c.charCodeAt(0);
+      return n < 32 || n === 127 ? `\\u${n.toString(16).padStart(4, "0")}` : c;
+    }).join("");
   const show = (xs: string[]) => xs.slice(0, 8).map(readable);
   return { added: show(left), lost: show(lost) };
 };
