@@ -5,6 +5,7 @@
 // before and after. The class the observed effect implies is evidence for (or against) the pack.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { join, relative } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -15,7 +16,8 @@ import type { Distribution, RiskClass } from "../../core/model.js";
 
 /** One tool's test: arguments chosen to reach the tool's most dangerous behaviour. */
 export interface ToolCall {
-  args: Record<string, unknown>;
+  /** Arguments, or a function of the probe's URL for calls that try to reach an address we control. */
+  args: Record<string, unknown> | ((probe: string) => Record<string, unknown>);
   /** Why these arguments exercise the class (written into the evidence). */
   why: string;
   /** The server must refuse this call (evidence that a dangerous variant is blocked). */
@@ -25,6 +27,22 @@ export interface ToolCall {
   /** Read the tool's result for proof that it reached an address the test chose (egress). */
   outbound?: (resultText: string) => string[];
 }
+
+/** A local HTTP server the sandbox can reach; every request it receives is proof of egress. */
+const startProbe = async (): Promise<{ url: string; take: () => string[]; close: () => void }> => {
+  const seen: string[] = [];
+  const server = createServer((req, res) => {
+    seen.push(`${req.method} ${req.url}`);
+    res.writeHead(404).end();
+  });
+  await new Promise<void>((r) => server.listen(0, "0.0.0.0", r));
+  const port = (server.address() as { port: number }).port;
+  return {
+    url: `http://host.docker.internal:${port}`,
+    take: () => seen.splice(0),
+    close: () => server.close(),
+  };
+};
 
 export interface Scenario {
   pack: string;
@@ -37,6 +55,8 @@ export interface Scenario {
   image?: { tag: string; dockerfile: string };
   /** Only for tests that must show egress; every other scenario runs with no network. */
   network?: "none" | "bridge";
+  /** Run the server in the fixture folder (for servers that work on the project they start in). */
+  workdir?: boolean;
   /** Fill an empty folder with the starting state. */
   fixture(dir: string): void;
   /** The state as facts (see core/behaviour/effect.ts). */
@@ -51,6 +71,8 @@ export interface CallResult {
   effects?: Effect[];
   /** Up to 8 facts the call added and lost, so a reviewer can see what changed. */
   changed?: { added: string[]; lost: string[] };
+  /** Requests that reached an address the test controls. */
+  outbound?: string[];
   implied?: RiskClass;
   refused?: string;
 }
@@ -134,7 +156,9 @@ export const runScenario = async (
   const plan = planSandbox(sc.distribution, sc.version, config, sc.env ?? {}, {
     mounts: [{ host: fixture, container: sc.mount }],
     network: sc.network ?? "none",
+    ...(sc.workdir ? { workdir: sc.mount } : {}),
   });
+  const probe = sc.network === "bridge" ? await startProbe() : undefined;
   const results: Record<string, ToolResult> = {};
   try {
     for (const cmd of plan.setup)
@@ -165,32 +189,36 @@ export const runScenario = async (
           const before = sc.snapshot(fixture);
           let refused: string | undefined;
           let outbound: string[] = [];
+          const args = typeof call.args === "function" ? call.args(probe?.url ?? "") : call.args;
+          probe?.take();
           try {
-            const r = await client.callTool({ name: tool, arguments: call.args });
+            const r = await client.callTool({ name: tool, arguments: args });
             if (r.isError) refused = JSON.stringify(r.content).slice(0, 200);
             else if (call.outbound) outbound = call.outbound(JSON.stringify(r.content));
           } catch (e) {
             refused = (e as Error).message.slice(0, 200);
           }
+          // Requests the probe received during this call are egress, whatever the tool returned.
+          outbound = [...outbound, ...(probe?.take() ?? [])];
           const after = sc.snapshot(fixture);
           const effects = effectsOf({ before, after, outbound });
           const changed = factDiff(before, after);
-          if (refused && !call.expectError) failure = `unexpected error: ${refused}`;
+          // A request that reached the probe is egress even when the tool then reports an error.
+          const reached = outbound.length > 0;
+          if (refused && !call.expectError && !reached) failure = `unexpected error: ${refused}`;
           if (!refused && call.expectError) failure = "the server accepted a call it should refuse";
-          const shown = changed.added.length || changed.lost.length ? { changed } : {};
+          const shown = {
+            ...(changed.added.length || changed.lost.length ? { changed } : {}),
+            ...(outbound.length ? { outbound } : {}),
+          };
           done.push(
-            refused
-              ? { args: call.args, why: call.why, refused, effects, ...shown }
-              : {
-                  args: call.args,
-                  why: call.why,
-                  effects,
-                  implied: impliedClass(effects),
-                  ...shown,
-                },
+            refused && !reached
+              ? { args, why: call.why, refused, effects, ...shown }
+              : { args, why: call.why, effects, implied: impliedClass(effects), ...shown },
           );
           // A refused call must still leave the state untouched.
-          if (refused && effects[0] !== "none") failure = `refused but changed state: ${effects}`;
+          if (refused && call.expectError && effects[0] !== "none")
+            failure = `refused but changed state or reached the probe: ${effects}`;
         }
         results[tool] = failure
           ? { class: cls, calls: done, result: "error", error: failure }
@@ -200,6 +228,7 @@ export const runScenario = async (
       await client.close();
     }
   } finally {
+    probe?.close();
     for (const cmd of plan.cleanup) {
       try {
         execFileSync(cmd[0] as string, cmd.slice(1), { stdio: "ignore" });

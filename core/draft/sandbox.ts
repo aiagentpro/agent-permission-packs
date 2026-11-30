@@ -69,6 +69,8 @@ const safe = (label: string, v: string): string => {
 export interface SandboxOptions {
   /** Extra folders to bind into the container (behaviour tests mount their fixture). */
   mounts?: { host: string; container: string; readOnly?: boolean }[];
+  /** Working folder for an npm server (a project folder); the package stays installed in /srv. */
+  workdir?: string;
   /** Docker network for the running server; "none" (the default) unless a test needs egress. */
   network?: "none" | "bridge";
 }
@@ -146,9 +148,10 @@ export const planSandbox = (
           "-v",
           `${vol}:/srv:ro`,
           "-w",
-          "/srv",
+          opts.workdir ? safe("workdir", opts.workdir) : "/srv",
           image,
           "npx",
+          ...(opts.workdir ? ["--prefix", "/srv"] : []),
           "--offline",
           "--no-install",
           safe("package", d.package ?? ""),

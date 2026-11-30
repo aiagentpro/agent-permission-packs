@@ -247,6 +247,28 @@ describe("sandbox plan", () => {
     ]);
   });
 
+  it("runs an npm server in a project folder when asked, finding the package in /srv", () => {
+    const a = planSandbox(
+      { type: "npm", package: "shadcn", args: "mcp" },
+      "4.23.1",
+      config,
+      {},
+      {
+        workdir: "/work",
+      },
+    ).run.args;
+    expect(a[a.indexOf("-w") + 1]).toBe("/work");
+    expect(a.slice(a.indexOf("npx"))).toEqual([
+      "npx",
+      "--prefix",
+      "/srv",
+      "--offline",
+      "--no-install",
+      "shadcn",
+      "mcp",
+    ]);
+  });
+
   it("keeps the server off the network unless a test asks for bridge networking", () => {
     const off = planSandbox({ type: "npm", package: "srv" }, "1.0.0", config).run.args;
     expect(off[off.indexOf("--network") + 1]).toBe("none");

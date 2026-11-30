@@ -2,18 +2,31 @@
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Print each tool's arguments as the real server declares them, to write a behaviour scenario.
-// Usage: tsx scripts/behaviour/schemas.ts <npm|pypi> <package> <version> [ENV=value ...]
+// Usage: tsx scripts/behaviour/schemas.ts <npm|pypi|docker> <package or image> <version> [ENV=value ...]
+// For an image that needs a start command, set SERVER_COMMAND (for example "stdio --toolsets all");
+// for a package that needs start arguments, set SERVER_ARGS (for example "mcp").
 import { execFileSync } from "node:child_process";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { loadDraftConfig } from "../../core/draft/build.js";
 import { planSandbox } from "../../core/draft/sandbox.js";
+import type { Distribution } from "../../core/model.js";
 
 const [type, pkg, version, ...envArgs] = process.argv.slice(2);
-if ((type !== "npm" && type !== "pypi") || !pkg || !version)
-  throw new Error("usage: schemas.ts <npm|pypi> <package> <version> [ENV=value ...]");
+if ((type !== "npm" && type !== "pypi" && type !== "docker") || !pkg || !version)
+  throw new Error(
+    "usage: schemas.ts <npm|pypi|docker> <package or image> <version> [ENV=value ...]",
+  );
 const env = Object.fromEntries(envArgs.map((a) => a.split(/=(.*)/s, 2) as [string, string]));
-const plan = planSandbox({ type, package: pkg }, version, loadDraftConfig(), env);
+const dist: Distribution =
+  type === "docker"
+    ? {
+        type,
+        image: pkg,
+        ...(process.env.SERVER_COMMAND ? { command: process.env.SERVER_COMMAND } : {}),
+      }
+    : { type, package: pkg, ...(process.env.SERVER_ARGS ? { args: process.env.SERVER_ARGS } : {}) };
+const plan = planSandbox(dist, version, loadDraftConfig(), env);
 type Prop = { type?: string; anyOf?: { type?: string }[] };
 try {
   for (const c of plan.setup) execFileSync(c[0] as string, c.slice(1), { stdio: "ignore" });
