@@ -41,8 +41,10 @@ describe("stdio MCP client", () => {
         require("node:fs").closeSync(0);
         setTimeout(() => {}, 3000);
       });`;
+    // Usually our next write hits EPIPE; under load the server may exit first. Either way the draft
+    // fails on its own, and an unhandled EPIPE (the bug) would fail this test as an unhandled error.
     await expect(listToolsStdio(process.execPath, ["-e", script], {}, opts)).rejects.toThrow(
-      /closed its input/,
+      /closed its input|exited with code/,
     );
   });
 
