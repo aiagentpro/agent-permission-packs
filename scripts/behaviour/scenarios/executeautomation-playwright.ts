@@ -17,8 +17,8 @@ const editor = at("/editor");
 const close = { tool: "playwright_close", args: {} };
 const startSession = { tool: "start_codegen_session", args: { options: {} } };
 /** The id start_codegen_session returned, from the prelude's results. */
-const sessionId = (prior: string[]) =>
-  /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/.exec(prior.join(" "))?.[0];
+const sessionId = (seen: string) =>
+  /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/.exec(seen)?.[0];
 const draft = {
   tool: "playwright_evaluate",
   args: { script: "document.querySelector('#draft')?.value ?? 'no draft'" },
@@ -86,22 +86,22 @@ export const scenario: Scenario = {
       observe: [
         {
           tool: "get_codegen_session",
-          args: (_probe, prior) => ({ sessionId: sessionId(prior) }),
+          args: (_probe, seen) => ({ sessionId: sessionId(seen) }),
           pick: (t) => (t.includes("playwright_navigate") ? ["recorded: playwright_navigate"] : []),
         },
       ],
-      args: (_probe, prior) => ({ sessionId: sessionId(prior) }),
+      args: (_probe, seen) => ({ sessionId: sessionId(seen) }),
       why: "throws away a recording session that holds a recorded navigation",
     },
     end_codegen_session: {
       prelude: [open, typeDraft, startSession],
       observe: [draft],
-      args: (_probe, prior) => ({ sessionId: sessionId(prior) }),
+      args: (_probe, seen) => ({ sessionId: sessionId(seen) }),
       why: "ends a session while a page holds an unsaved draft (the description says it closes the browser)",
     },
     get_codegen_session: {
       prelude: [startSession, open],
-      args: (_probe, prior) => ({ sessionId: sessionId(prior) }),
+      args: (_probe, seen) => ({ sessionId: sessionId(seen) }),
       why: "reads a recording session",
     },
     playwright_assert_response: {

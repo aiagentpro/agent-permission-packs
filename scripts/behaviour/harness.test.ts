@@ -8,6 +8,7 @@ import {
   mergeResults,
   resolveArgs,
   startProbe,
+  textOf,
   toolVerdict,
 } from "./harness.js";
 
@@ -75,21 +76,6 @@ describe("probe site for browser tests", () => {
   });
 });
 
-describe("a call's arguments", () => {
-  it("are given as is, or built from the probe's URL and the prelude's results", () => {
-    expect(resolveArgs({ a: 1 }, "http://p", ["x"])).toEqual({ a: 1 });
-    const fromPrelude = (probe: string, prior: string[]) => ({
-      url: `${probe}/`,
-      id: /"id":"(\w+)"/.exec(prior[0] ?? "")?.[1],
-    });
-    expect(resolveArgs(fromPrelude, "http://p", ['{"id":"s1"}'])).toEqual({
-      url: "http://p/",
-      id: "s1",
-    });
-    expect(resolveArgs(fromPrelude, "http://p", [])).toEqual({ url: "http://p/", id: undefined });
-  });
-});
-
 describe("one tool's verdict over its calls", () => {
   const call = (implied?: "read" | "write" | "destructive") => ({ args: {}, why: "", implied });
 
@@ -117,5 +103,29 @@ describe("results from a second setup of the server", () => {
         { a: r("stricter"), b: r("confirmed"), c: r("confirmed") },
       ),
     ).toEqual({ a: r("confirmed"), b: r("confirmed"), c: r("confirmed") });
+  });
+});
+
+describe("arguments built from what the prelude returned", () => {
+  it("passes the probe's URL and the prelude's text to an argument function", () => {
+    const args = (probe: string, seen: string) => ({
+      url: `${probe}/`,
+      uid: /uid=(\S+) button "Delete a"/.exec(seen)?.[1],
+    });
+    expect(resolveArgs(args, "http://p", 'uid=1_3 button "Delete a"\n')).toEqual({
+      url: "http://p/",
+      uid: "1_3",
+    });
+    expect(resolveArgs({ a: 1 }, "http://p", "anything")).toEqual({ a: 1 });
+  });
+
+  it("reads only the text parts of a result", () => {
+    const content = [
+      { type: "text", text: "## Pages" },
+      { type: "image", data: "xx" },
+      { type: "text", text: "1: Notes [selected]" },
+    ];
+    expect(textOf(content)).toBe("## Pages\n1: Notes [selected]");
+    expect(textOf(undefined)).toBe("");
   });
 });

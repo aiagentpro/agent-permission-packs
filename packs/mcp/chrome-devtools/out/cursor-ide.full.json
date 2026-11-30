@@ -3,6 +3,8 @@
     "chrome-devtools:emulate",
     "chrome-devtools:get_console_message",
     "chrome-devtools:get_css_styles",
+    "chrome-devtools:get_network_request",
+    "chrome-devtools:hover",
     "chrome-devtools:list_console_messages",
     "chrome-devtools:list_network_requests",
     "chrome-devtools:list_pages",

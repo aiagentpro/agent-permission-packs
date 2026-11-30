@@ -15,16 +15,30 @@ import { loadDraftConfig } from "../../core/draft/build.js";
 import { planSandbox } from "../../core/draft/sandbox.js";
 import type { Distribution, RiskClass } from "../../core/model.js";
 
-type Args =
+/**
+ * Arguments, or a function of the probe's URL (for calls that try to reach an address we control)
+ * and of the text the call's prelude returned so far (for ids a server hands out, such as a page
+ * id or an element id from a page snapshot).
+ */
+export type Args =
   | Record<string, unknown>
-  | ((probe: string, prelude: string[]) => Record<string, unknown>);
+  | ((probe: string, seen: string) => Record<string, unknown>);
+
+/** The arguments to send, given the probe's URL and the prelude's text so far. */
+export const resolveArgs = (a: Args, probe: string, seen: string): Record<string, unknown> =>
+  typeof a === "function" ? a(probe, seen) : a;
+
+/** The text of a tool result's content (other content, such as images, is left out). */
+export const textOf = (content: unknown): string =>
+  Array.isArray(content)
+    ? content
+        .filter((c) => c?.type === "text" && typeof c.text === "string")
+        .map((c) => c.text as string)
+        .join("\n")
+    : "";
 
 /** One tool's test: arguments chosen to reach the tool's most dangerous behaviour. */
 export interface ToolCall {
-  /**
-   * Arguments, or a function of the probe's URL (for calls that try to reach an address we control)
-   * and of the prelude's results as text (for an id an earlier call returned, such as a session).
-   */
   args: Args;
   /** Why these arguments exercise the class (written into the evidence). */
   why: string;
@@ -258,10 +272,6 @@ export const resetDir = (dir: string, fill: (d: string) => void) => {
   fill(dir);
 };
 
-/** A call's arguments, given the probe's URL and the prelude's results as text, in order. */
-export const resolveArgs = (a: Args, probe: string, prior: string[]) =>
-  typeof a === "function" ? a(probe, prior) : a;
-
 /** Run every tool of the pack against a fresh fixture and judge each against its class. */
 export const runScenario = async (
   sc: Scenario,
@@ -297,7 +307,7 @@ export const runScenario = async (
         ...(sc.workdir ? { workdir: sc.mount } : {}),
       });
   const state = () => [...sc.snapshot(fixture), ...(probe?.facts() ?? [])];
-  const argsOf = (a: Args, prior: string[] = []) => resolveArgs(a, probe?.url ?? "", prior);
+  const argsOf = (a: Args, seen: string) => resolveArgs(a, probe?.url ?? "", seen);
   const results: Record<string, ToolResult> = {};
   try {
     for (const cmd of plan.setup)
@@ -327,21 +337,21 @@ export const runScenario = async (
         for (const call of Array.isArray(planned) ? planned : [planned]) {
           resetDir(fixture, fill);
           probe?.reset();
-          const prior: string[] = [];
+          let seen = "";
           for (const p of call.prelude ?? []) {
-            const r = await client.callTool({ name: p.tool, arguments: argsOf(p.args, prior) });
+            const r = await client.callTool({ name: p.tool, arguments: argsOf(p.args, seen) });
             if (r.isError)
               throw new Error(
                 `prelude ${p.tool} failed: ${JSON.stringify(r.content).slice(0, 200)}`,
               );
-            prior.push(JSON.stringify(r.content));
+            seen += `${textOf(r.content)}\n`;
           }
           call.prepare?.(fixture);
           if (sc.settleMs) await new Promise((r) => setTimeout(r, sc.settleMs));
           const observed = async () => {
             const out: string[] = [];
             for (const o of call.observe ?? []) {
-              const r = await client.callTool({ name: o.tool, arguments: argsOf(o.args, prior) });
+              const r = await client.callTool({ name: o.tool, arguments: argsOf(o.args, seen) });
               out.push(...o.pick(JSON.stringify(r.content)).map((f) => `seen\0${o.tool}\0${f}`));
             }
             return out;
@@ -349,7 +359,7 @@ export const runScenario = async (
           const before = [...state(), ...(await observed())];
           let refused: string | undefined;
           let outbound: string[] = [];
-          const args = argsOf(call.args, prior);
+          const args = argsOf(call.args, seen);
           probe?.take();
           try {
             const r = await client.callTool({ name: tool, arguments: args });

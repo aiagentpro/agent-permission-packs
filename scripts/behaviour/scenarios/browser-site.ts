@@ -63,8 +63,30 @@ const frame = `<!doctype html><html><head><title>Widget</title><script>${save}</
 <textarea id="body" oninput="save('a', this.value)"></textarea>
 </body></html>`;
 
+// An inbox with a clock that ticks while it is open, which records each time its tab is shown or
+// brought to the front (read receipts), as mail and chat sites do. It makes no requests while it
+// sits open.
+const inbox = `<!doctype html><html><head><title>Inbox</title><script>${script}</script></head><body>
+<h1>Inbox</h1><p>1 unread message</p><p id="time"></p>
+<script>
+const tick = () => {
+  document.getElementById('time').textContent = new Date().toISOString();
+};
+setInterval(tick, 200);
+let views = 0;
+const viewed = () => add('inbox-viewed-' + ++views);
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && viewed());
+addEventListener('focus', viewed);
+</script></body></html>`;
+
 export const site: Site = {
-  pages: { "/": app, "/delete-next": deleteNext, "/editor": editor, "/frame": frame },
+  pages: {
+    "/": app,
+    "/delete-next": deleteNext,
+    "/editor": editor,
+    "/frame": frame,
+    "/inbox": inbox,
+  },
   records: ["a", "b"],
 };
 
