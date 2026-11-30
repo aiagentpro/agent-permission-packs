@@ -269,6 +269,24 @@ describe("sandbox plan", () => {
     ]);
   });
 
+  it("starts a scoped npm package in a project folder by its program name", () => {
+    // npx --prefix finds a package's program only by the program's own name, not by a scoped package name.
+    const a = planSandbox(
+      { type: "npm", package: "@playwright/mcp", command: "playwright-mcp", args: "--headless" },
+      "0.0.86",
+      config,
+      {},
+      { workdir: "/work" },
+    ).run.args;
+    expect(a.slice(a.indexOf("--no-install") + 1)).toEqual(["playwright-mcp", "--headless"]);
+    const b = planSandbox(
+      { type: "npm", package: "@playwright/mcp", command: "playwright-mcp" },
+      "0.0.86",
+      config,
+    ).run.args;
+    expect(b.at(-1)).toBe("@playwright/mcp");
+  });
+
   it("keeps the server off the network unless a test asks for bridge networking", () => {
     const off = planSandbox({ type: "npm", package: "srv" }, "1.0.0", config).run.args;
     expect(off[off.indexOf("--network") + 1]).toBe("none");

@@ -4,7 +4,8 @@
 // Behaviour-test one pack: start the real server in the sandbox with a throwaway fixture, call
 // every tool, and write packs/<kind>/<id>/behaviour.yaml. With --apply, tools whose observed
 // behaviour shows exactly their class get source: tested in pack.yaml; nothing else changes.
-// Usage: tsx scripts/behaviour/run.ts <pack id> [--apply]
+// Usage: tsx scripts/behaviour/run.ts <pack id> [--apply] [--only tool,tool]
+// --only runs some tools while writing a scenario; the evidence then marks the rest not-tested.
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -16,7 +17,7 @@ import { type Scenario, runScenario } from "./harness.js";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
-  options: { apply: { type: "boolean", default: false } },
+  options: { apply: { type: "boolean", default: false }, only: { type: "string" } },
 });
 const id = positionals[0];
 if (!id || !/^[a-z0-9-]+$/.test(id)) throw new Error("usage: run.ts <pack id> [--apply]");
@@ -24,7 +25,12 @@ const { scenario } = (await import(`./scenarios/${id}.js`)) as { scenario: Scena
 const packFile = join("packs", "mcp", id, "pack.yaml");
 const pack = loadPackFile(packFile).pack;
 if (!pack) throw new Error(`${packFile} is not a valid pack`);
-const classes = Object.fromEntries(Object.entries(actionsOf(pack)).map(([n, a]) => [n, a.class]));
+const only = values.only?.split(",");
+const classes = Object.fromEntries(
+  Object.entries(actionsOf(pack))
+    .filter(([n]) => !only || only.includes(n))
+    .map(([n, a]) => [n, a.class]),
+);
 
 const results = await runScenario(scenario, classes, mkdtempSync(join(tmpdir(), "aap-behaviour-")));
 const date = new Date().toISOString().slice(0, 10);

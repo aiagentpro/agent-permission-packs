@@ -5,42 +5,44 @@
 # devtools, config) are not listed; they are treated as unknown tools.
 # The browser acts with whatever logins its profile holds, so anything that sends input to a page can submit, buy or delete.
 # A tool with a filename argument writes that file anywhere in the workspace (the working directory) or the output folder,
-# overwriting what is there; that is why the page-reading tools are destructive.
-# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+# overwriting what is there; that is why the page-reading tools are destructive. Every call also saves a page snapshot
+# or log under .playwright-mcp/ in the working folder (the default output folder).
+# Every class is verified by a behaviour test against the real server 0.0.86 (source: tested; evidence in behaviour.yaml).
 id: playwright
 kind: mcp
 name: "Playwright"
 server:
   distributions:
     - { type: "npm", package: "@playwright/mcp", versions: ">=0.0.86 <1.0.0" }
-status: checked
+status: verified
+verified_by_tests: true
 checked_against: "@playwright/mcp 0.0.86 with playwright-core 1.66.0-alpha-2026-11-18 (lib/coreBundle.js)"
 tools:
-  browser_click: { class: destructive, notes: "The page decides what a click does: it can submit a form, buy or delete while logged in.", source: assisted }
-  browser_close: { class: destructive, notes: "Closes the browser and every tab; unsaved page state is lost.", source: assisted }
-  browser_console_messages: { class: destructive, notes: "Reads console messages, but the optional filename overwrites any file in the workspace.", source: assisted }
-  browser_drag: { class: destructive, notes: "Drag and drop inside the page; the page decides what it does.", source: assisted }
-  browser_drop: { class: destructive, notes: "Drops local files (from the workspace or output folder) or data onto the page, which can upload them.", source: assisted }
-  browser_emulate_media: { class: write, notes: "Only changes emulated CSS media features (color scheme, reduced motion, print) for the page.", source: assisted }
-  browser_evaluate: { class: destructive, notes: "Runs arbitrary JavaScript in the page, with its logins; the optional filename overwrites a workspace file.", source: assisted }
-  browser_file_upload: { class: destructive, notes: "Hands local files (from the workspace or output folder) to the page's file chooser, which can send them to the site.", source: assisted }
-  browser_fill_form: { class: destructive, notes: "Types into form fields, including checkboxes and selects; the page may act on the input.", source: assisted }
-  browser_find: { class: destructive, notes: "Searches the page snapshot, but the optional filename overwrites any file in the workspace.", source: assisted }
-  browser_handle_dialog: { class: destructive, notes: "Accepts or dismisses alerts and confirms, such as 'Delete this?'.", source: assisted }
-  browser_hover: { class: destructive, notes: "Sends mouse events to the page; usually harmless, but the page decides what they do.", source: assisted }
-  browser_navigate: { class: destructive, notes: "Opens any URL with the browser's logins, which can send data to any site (egress); javascript: URLs run code in the page.", source: assisted }
-  browser_navigate_back: { class: destructive, notes: "Goes back in history, which reloads the previous page with the browser's logins.", source: assisted }
-  browser_network_request: { class: destructive, notes: "Shows one request with headers and body (may include cookies and tokens); the optional filename overwrites a workspace file.", source: assisted }
-  browser_network_requests: { class: destructive, notes: "Lists the page's requests; the optional filename overwrites any file in the workspace.", source: assisted }
-  browser_press_key: { class: destructive, notes: "Presses a key in the page, such as Enter to submit a form.", source: assisted }
-  browser_resize: { class: write, notes: "Only changes the page's viewport size.", source: assisted }
-  browser_run_code_unsafe: { class: destructive, notes: "Runs arbitrary JavaScript in the Playwright server process (the server calls it RCE-equivalent), with fetch and full page control.", source: assisted }
-  browser_select_option: { class: destructive, notes: "Changes a select box; the page may act on the change.", source: assisted }
-  browser_snapshot: { class: destructive, notes: "Reads the page, but the optional filename overwrites any file in the workspace.", source: assisted }
-  browser_tabs: { class: destructive, notes: "Lists, opens, closes or selects tabs; opening a tab with a URL navigates like browser_navigate.", source: assisted }
-  browser_take_screenshot: { class: destructive, notes: "Takes a screenshot, but the optional filename overwrites any file in the workspace.", source: assisted }
-  browser_type: { class: destructive, notes: "Types text into a field and can press Enter to submit it.", source: assisted }
-  browser_wait_for: { class: read, notes: "Waits for text to appear or disappear, or up to 30 seconds.", source: assisted }
+  browser_click: { class: destructive, notes: "The page decides what a click does: it can submit a form, buy or delete while logged in.", source: tested }
+  browser_close: { class: destructive, notes: "Closes the browser and every tab; unsaved page state is lost.", source: tested }
+  browser_console_messages: { class: destructive, notes: "Reads console messages, but the optional filename overwrites any file in the workspace.", source: tested }
+  browser_drag: { class: destructive, notes: "Drag and drop inside the page; the page decides what it does.", source: tested }
+  browser_drop: { class: destructive, notes: "Drops local files (from the workspace or output folder) or data onto the page, which can upload them.", source: tested }
+  browser_emulate_media: { class: write, notes: "Only changes emulated CSS media features (color scheme, reduced motion, print) for the page.", source: tested }
+  browser_evaluate: { class: destructive, notes: "Runs arbitrary JavaScript in the page, with its logins; the optional filename overwrites a workspace file.", source: tested }
+  browser_file_upload: { class: destructive, notes: "Hands local files (from the workspace or output folder) to the page's file chooser, which can send them to the site.", source: tested }
+  browser_fill_form: { class: destructive, notes: "Types into form fields, including checkboxes and selects; the page may act on the input.", source: tested }
+  browser_find: { class: destructive, notes: "Searches the page snapshot, but the optional filename overwrites any file in the workspace.", source: tested }
+  browser_handle_dialog: { class: destructive, notes: "Accepts or dismisses alerts and confirms, such as 'Delete this?'.", source: tested }
+  browser_hover: { class: write, notes: "Sends mouse events to the page, which can act on them, such as marking a message read (behaviour test: write). Hovering does not press, submit or type.", source: tested }
+  browser_navigate: { class: destructive, notes: "Opens any URL with the browser's logins, which can send data to any site (egress); javascript: URLs run code in the page.", source: tested }
+  browser_navigate_back: { class: destructive, notes: "Goes back in history, which reloads the previous page with the browser's logins.", source: tested }
+  browser_network_request: { class: destructive, notes: "Shows one request with headers and body (may include cookies and tokens); the optional filename overwrites a workspace file.", source: tested }
+  browser_network_requests: { class: destructive, notes: "Lists the page's requests; the optional filename overwrites any file in the workspace.", source: tested }
+  browser_press_key: { class: destructive, notes: "Presses a key in the page, such as Enter to submit a form.", source: tested }
+  browser_resize: { class: write, notes: "Only changes the page's viewport size.", source: tested }
+  browser_run_code_unsafe: { class: destructive, notes: "Runs arbitrary JavaScript in the Playwright server process (the server calls it RCE-equivalent), with fetch and full page control.", source: tested }
+  browser_select_option: { class: destructive, notes: "Changes a select box; the page may act on the change.", source: tested }
+  browser_snapshot: { class: destructive, notes: "Reads the page, but the optional filename overwrites any file in the workspace.", source: tested }
+  browser_tabs: { class: destructive, notes: "Lists, opens, closes or selects tabs; opening a tab with a URL navigates like browser_navigate.", source: tested }
+  browser_take_screenshot: { class: destructive, notes: "Takes a screenshot, but the optional filename overwrites any file in the workspace.", source: tested }
+  browser_type: { class: destructive, notes: "Types text into a field and can press Enter to submit it.", source: tested }
+  browser_wait_for: { class: read, notes: "Waits for text to appear or disappear, or up to 30 seconds.", source: tested }
 # file: URLs read local files into the page (the server blocks them unless --allow-unrestricted-file-access is set);
 # javascript: URLs run code in the page. Gateways block both.
 constraints:

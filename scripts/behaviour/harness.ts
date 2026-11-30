@@ -32,12 +32,23 @@ export interface ToolCall {
   prepare?: (dir: string) => void;
   /** Read the tool's result for proof that it reached an address the test chose (egress). */
   outbound?: (resultText: string) => string[];
+  /**
+   * State only the server can show, such as text typed into an open page: these calls run
+   * before and after the call, and the facts picked from their results join the state.
+   */
+  observe?: {
+    tool: string;
+    args: Record<string, unknown>;
+    pick: (resultText: string) => string[];
+  }[];
 }
 
 /**
  * A web site for browser tests: pages the probe serves, and records a page can add (POST) or
  * delete (DELETE) under /records/<name>. The records are state like the fixture folder, so a
- * click that makes the page delete one shows as lost, as it would on a real site.
+ * click that makes the page delete one shows as lost, as it would on a real site. A page's own
+ * calls to its records are the site working, not egress, so they are not logged; opening a page
+ * is a request to an address the agent chose, so it is.
  */
 export interface Site {
   pages: Record<string, string>;
@@ -63,16 +74,16 @@ export const startProbe = async (site?: Site, host = "host.docker.internal"): Pr
     const path = (req.url ?? "/").split("?")[0] as string;
     // Browsers ask for an icon on their own, sometimes late; it is not something a tool did.
     if (path === "/favicon.ico") return void res.writeHead(204).end();
-    seen.push(`${req.method} ${req.url}`);
-    const page = site?.pages[path];
-    if (req.method === "GET" && page !== undefined)
-      return void res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page);
     const rec = /^\/records\/([\w.-]+)$/.exec(path)?.[1];
     if (site && rec && (req.method === "POST" || req.method === "DELETE")) {
       records = records.filter((r) => r !== rec);
       if (req.method === "POST") records.push(rec);
       return void res.writeHead(204).end();
     }
+    seen.push(`${req.method} ${req.url}`);
+    const page = site?.pages[path];
+    if (req.method === "GET" && page !== undefined)
+      return void res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page);
     if (site && path === "/records")
       return void res
         .writeHead(200, { "content-type": "application/json" })
@@ -101,6 +112,10 @@ export interface Scenario {
   env?: Record<string, string>;
   /** A sandbox image built for this test, such as the Python image plus git. */
   image?: { tag: string; dockerfile: string };
+  /** Memory for the sandbox when the default is too small (a browser needs more). */
+  memory?: string;
+  /** Wait this long after each call before reading the state (a page's requests finish late). */
+  settleMs?: number;
   /** Only for tests that must show egress; every other scenario runs with no network. */
   network?: "none" | "bridge";
   /** Run the server in the fixture folder (for servers that work on the project they start in). */
@@ -201,12 +216,14 @@ export const runScenario = async (
       stdio: ["pipe", "ignore", "inherit"],
     });
   const type = sc.distribution.type as "npm" | "pypi";
-  const config = sc.image
-    ? {
-        ...base,
-        sandbox: { ...base.sandbox, images: { ...base.sandbox.images, [type]: sc.image.tag } },
-      }
-    : base;
+  const config = {
+    ...base,
+    sandbox: {
+      ...base.sandbox,
+      ...(sc.memory ? { memory: sc.memory } : {}),
+      images: { ...base.sandbox.images, ...(sc.image ? { [type]: sc.image.tag } : {}) },
+    },
+  };
   const fixture = join(workDir, "fixture");
   resetDir(fixture, sc.fixture);
   // A hosted server runs elsewhere: nothing is installed, and it cannot reach a local probe.
@@ -258,7 +275,15 @@ export const runScenario = async (
               );
           }
           call.prepare?.(fixture);
-          const before = state();
+          const observed = async () => {
+            const out: string[] = [];
+            for (const o of call.observe ?? []) {
+              const r = await client.callTool({ name: o.tool, arguments: o.args });
+              out.push(...o.pick(JSON.stringify(r.content)).map((f) => `seen\0${o.tool}\0${f}`));
+            }
+            return out;
+          };
+          const before = [...state(), ...(await observed())];
           let refused: string | undefined;
           let outbound: string[] = [];
           const args = argsOf(call.args);
@@ -270,9 +295,10 @@ export const runScenario = async (
           } catch (e) {
             refused = (e as Error).message.slice(0, 200);
           }
+          if (sc.settleMs) await new Promise((r) => setTimeout(r, sc.settleMs));
           // Requests the probe received during this call are egress, whatever the tool returned.
           outbound = [...outbound, ...(probe?.take() ?? [])];
-          const after = state();
+          const after = [...state(), ...(await observed())];
           const effects = effectsOf({ before, after, outbound });
           const changed = factDiff(before, after);
           // A request that reached the probe is egress even when the tool then reports an error.
