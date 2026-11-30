@@ -29,6 +29,16 @@ describe("probe site for browser tests", () => {
     expect(probe.facts()).toEqual(before);
   });
 
+  it("answers a POST from the site's api with the request body, and logs it as egress", async () => {
+    probe = await startProbe(
+      { pages: {}, records: [], api: { "/v1/chat": (b) => JSON.stringify({ echo: b }) } },
+      "127.0.0.1",
+    );
+    const res = await fetch(`${probe.url}/v1/chat`, { method: "POST", body: "hi" });
+    expect(await res.json()).toEqual({ echo: "hi" });
+    expect(probe.take()).toEqual(["POST /v1/chat"]);
+  });
+
   it("does not count the browser's own icon request as something a tool did", async () => {
     probe = await startProbe(site, "127.0.0.1");
     await fetch(`${probe.url}/favicon.ico`);

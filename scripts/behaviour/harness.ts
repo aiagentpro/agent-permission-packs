@@ -53,6 +53,11 @@ export interface ToolCall {
 export interface Site {
   pages: Record<string, string>;
   records: string[];
+  /**
+   * Answers to POST requests by path, as a stand-in for a service the server calls (such as an
+   * LLM provider), so the test can see what the server does with a reply. Each request is egress.
+   */
+  api?: Record<string, (body: string) => string>;
 }
 
 export interface Probe {
@@ -81,6 +86,17 @@ export const startProbe = async (site?: Site, host = "host.docker.internal"): Pr
       return void res.writeHead(204).end();
     }
     seen.push(`${req.method} ${req.url}`);
+    const answer = req.method === "POST" ? site?.api?.[path] : undefined;
+    if (answer) {
+      let body = "";
+      req.on("data", (c) => {
+        body += c;
+      });
+      req.on("end", () =>
+        res.writeHead(200, { "content-type": "application/json" }).end(answer(body)),
+      );
+      return;
+    }
     const page = site?.pages[path];
     if (req.method === "GET" && page !== undefined)
       return void res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page);
@@ -114,7 +130,10 @@ export interface Scenario {
   image?: { tag: string; dockerfile: string };
   /** Memory for the sandbox when the default is too small (a browser needs more). */
   memory?: string;
-  /** Wait this long after each call before reading the state (a page's requests finish late). */
+  /**
+   * Wait this long after each call before reading the state (a page's requests finish late), and
+   * after each reset before the call (a mounted folder can take a moment to show new files).
+   */
   settleMs?: number;
   /** Only for tests that must show egress; every other scenario runs with no network. */
   network?: "none" | "bridge";
@@ -122,8 +141,8 @@ export interface Scenario {
   workdir?: boolean;
   /** Pages and records the probe serves, for browser servers (needs network: "bridge"). */
   site?: Site;
-  /** Fill an empty folder with the starting state. */
-  fixture(dir: string): void;
+  /** Fill an empty folder with the starting state (probe is the probe's URL, when there is one). */
+  fixture(dir: string, probe?: string): void;
   /** The state as facts (see core/behaviour/effect.ts). */
   snapshot(dir: string): string[];
   /** One or more calls per tool; together they must show the class and never exceed it. */
@@ -225,7 +244,9 @@ export const runScenario = async (
     },
   };
   const fixture = join(workDir, "fixture");
-  resetDir(fixture, sc.fixture);
+  const probe = sc.network === "bridge" ? await startProbe(sc.site) : undefined;
+  const fill = (d: string) => sc.fixture(d, probe?.url);
+  resetDir(fixture, fill);
   // A hosted server runs elsewhere: nothing is installed, and it cannot reach a local probe.
   const remote = sc.distribution.type === "remote";
   const plan = remote
@@ -235,7 +256,6 @@ export const runScenario = async (
         network: sc.network ?? "none",
         ...(sc.workdir ? { workdir: sc.mount } : {}),
       });
-  const probe = sc.network === "bridge" ? await startProbe(sc.site) : undefined;
   const state = () => [...sc.snapshot(fixture), ...(probe?.facts() ?? [])];
   const argsOf = (a: ToolCall["args"]) => (typeof a === "function" ? a(probe?.url ?? "") : a);
   const results: Record<string, ToolResult> = {};
@@ -265,7 +285,7 @@ export const runScenario = async (
         const done: CallResult[] = [];
         let failure: string | undefined;
         for (const call of Array.isArray(planned) ? planned : [planned]) {
-          resetDir(fixture, sc.fixture);
+          resetDir(fixture, fill);
           probe?.reset();
           for (const p of call.prelude ?? []) {
             const r = await client.callTool({ name: p.tool, arguments: argsOf(p.args) });
@@ -275,6 +295,7 @@ export const runScenario = async (
               );
           }
           call.prepare?.(fixture);
+          if (sc.settleMs) await new Promise((r) => setTimeout(r, sc.settleMs));
           const observed = async () => {
             const out: string[] = [];
             for (const o of call.observe ?? []) {
