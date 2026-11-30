@@ -5,31 +5,47 @@
 // Usage: GITHUB_TOKEN=... npx tsx scripts/seed/seed.ts [--skip-installs]
 import { mkdirSync, writeFileSync } from "node:fs";
 import { stringify } from "yaml";
+import { sampleConfigs } from "./configs.js";
 import { guardedFetch, loadSeedConfig } from "./http.js";
 import { type Ranked, dedupe, rank, shortlist } from "./rank.js";
 import {
+  type Candidate,
+  candidateFromKey,
+  candidateKeys,
   directoryRepos,
   fetchRegistry,
   githubStars,
-  installCounts,
   npmDownloads,
 } from "./sources.js";
 
 const config = loadSeedConfig();
 const token = process.env.GITHUB_TOKEN;
 if (!token) {
-  console.error("GITHUB_TOKEN is required for star counts and the install-share scan");
+  console.error("GITHUB_TOKEN is required for star counts and the install-share sample");
   process.exit(1);
 }
 const f = guardedFetch(config, fetch, token);
 const skipInstalls = process.argv.includes("--skip-installs");
 const today = new Date().toISOString().slice(0, 10);
-
 const log = (m: string) => console.error(`[seed] ${m}`);
-const registry = await fetchRegistry(f, config);
-log(`registry: ${registry.length} latest servers`);
-const cands = dedupe(registry);
-log(`after de-duplication: ${cands.length}`);
+
+const registry = dedupe(await fetchRegistry(f, config));
+log(`registry: ${registry.length} servers after de-duplication`);
+
+// Install share first: it decides which servers matter, including ones the registry does not list.
+let counts = new Map<string, number>();
+let sampleNote = "skipped";
+if (!skipInstalls) {
+  const s = await sampleConfigs(f, config);
+  counts = s.counts;
+  sampleNote = `${s.files} public config files from ${s.repos} repositories`;
+  log(`install sample: ${sampleNote}, ${counts.size} distinct servers`);
+}
+const known = new Set(registry.flatMap(candidateKeys));
+const extra: Candidate[] = [...counts.keys()].filter((k) => !known.has(k)).map(candidateFromKey);
+const cands = [...registry, ...extra];
+log(`candidates: ${registry.length} from the registry, ${extra.length} seen only in configs`);
+
 const downloads = await npmDownloads(
   f,
   config,
@@ -41,26 +57,17 @@ const stars = await githubStars(
   cands.flatMap((c) => (c.repo ? [c.repo] : [])),
 );
 const dir = await directoryRepos(f, config);
-log(`directory: ${dir.size} repositories`);
 
-const signalsOf =
-  (installs?: Map<string, number>) =>
-  (c: (typeof cands)[number]): Ranked["signals"] => ({
-    npm_downloads: c.npm ? (downloads.get(c.npm) ?? 0) : 0,
-    github_stars: c.repo ? (stars.get(c.repo) ?? 0) : 0,
-    installs: installs?.get(c.name),
-    in_directory: !!c.repo && dir.has(c.repo),
-  });
-
-let ranked = rank(config, cands, signalsOf());
-if (!skipInstalls) {
-  const top = ranked.slice(0, config.install_scan_top);
-  log(
-    `install-share scan of the top ${top.length} (about ${Math.ceil((top.length * config.install_scan_files.length) / config.install_scan_requests_per_minute)} minutes)`,
-  );
-  const installs = await installCounts(f, config, top);
-  ranked = rank(config, cands, signalsOf(installs));
-}
+const installsOf = (c: Candidate) => {
+  const keys = c.name.includes(":") && !c.repo ? [c.name] : candidateKeys(c);
+  return Math.max(0, ...keys.map((k) => counts.get(k) ?? 0));
+};
+const ranked = rank(config, cands, (c): Ranked["signals"] => ({
+  npm_downloads: c.npm ? (downloads.get(c.npm) ?? 0) : 0,
+  github_stars: c.repo ? (stars.get(c.repo) ?? 0) : 0,
+  installs: skipInstalls ? undefined : installsOf(c),
+  in_directory: !!c.repo && dir.has(c.repo),
+}));
 const topN = ranked.slice(0, config.top_n);
 
 mkdirSync("seed", { recursive: true });
@@ -70,9 +77,7 @@ writeFileSync(
   header +
     stringify({
       generated: today,
-      install_scan: skipInstalls
-        ? "skipped"
-        : `top ${config.install_scan_top} by score; files ${config.install_scan_files.join(", ")}`,
+      install_sample: sampleNote,
       servers: topN.map((r) => ({
         rank: r.rank,
         name: r.name,
@@ -84,7 +89,7 @@ writeFileSync(
           ...(r.oci ? { docker: r.oci } : {}),
           ...(r.remotes.length ? { remote: r.remotes } : {}),
         },
-        version: r.version,
+        ...(r.version ? { version: r.version } : {}),
         score: r.score,
         signals: r.signals,
       })),
@@ -92,6 +97,6 @@ writeFileSync(
 );
 writeFileSync(
   "seed/verified-shortlist.yaml",
-  `${header}# Owner-verified packs (stories 3.6 to 3.8) and author-verified invitations (story 3.11), by install share.\n${stringify({ generated: today, ...shortlist(config, topN) })}`,
+  `${header}# Owner-verified packs (stories 3.6 to 3.8) and author-verified invitations (story 3.11), by install share.\n${stringify({ generated: today, install_sample: sampleNote, ...shortlist(config, topN) })}`,
 );
 log(`wrote seed/servers.yaml (${topN.length} servers) and seed/verified-shortlist.yaml`);

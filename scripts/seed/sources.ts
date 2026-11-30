@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
+import { imageName, urlKey } from "../../cli/scan/match.js";
 import { type Fetcher, type SeedConfig, pool } from "./http.js";
 
 export interface Candidate {
@@ -131,40 +132,28 @@ export const directoryRepos = async (f: Fetcher, c: SeedConfig): Promise<Set<str
   return repos;
 };
 
-/** The term that identifies a server inside someone's MCP config file. */
-export const configTerm = (c: Candidate): string | undefined => {
-  if (c.npm) return c.npm;
-  if (c.pypi) return c.pypi;
-  if (c.oci) return c.oci.split(":")[0];
-  const r = c.remotes[0];
-  return r ? new URL(r).host : undefined;
+/** The keys this registry entry is known by in config files (same format as configs.ts serverKey). */
+export const candidateKeys = (c: Candidate): string[] => {
+  const keys: string[] = [];
+  if (c.npm) keys.push(`npm:${c.npm.toLowerCase()}`);
+  if (c.pypi) keys.push(`pypi:${c.pypi.toLowerCase().replace(/[-_.]+/g, "-")}`);
+  if (c.oci) keys.push(`oci:${imageName(c.oci)}`);
+  for (const r of c.remotes) {
+    const u = urlKey(r);
+    if (u) keys.push(`url:${u.replace(/^http:/, "https:")}`);
+  }
+  return keys;
 };
 
-const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
-
-/**
- * Count public MCP config files that mention each candidate, using GitHub code search.
- * Only the total counts are kept; file contents are never fetched or stored.
- */
-export const installCounts = async (
-  f: Fetcher,
-  c: SeedConfig,
-  candidates: Candidate[],
-  wait: (ms: number) => Promise<void> = sleep,
-): Promise<Map<string, number>> => {
-  const out = new Map<string, number>();
-  const gap = Math.ceil(60_000 / c.install_scan_requests_per_minute);
-  for (const cand of candidates) {
-    const term = configTerm(cand);
-    if (!term) continue;
-    let total = 0;
-    for (const file of c.install_scan_files) {
-      const q = `${JSON.stringify(term)} filename:${file}`;
-      const res = await f(`${c.sources.github_code_search}?per_page=1&q=${encodeURIComponent(q)}`);
-      if (res.ok) total += ((await res.json()) as { total_count?: number }).total_count ?? 0;
-      await wait(gap);
-    }
-    out.set(cand.name, total);
-  }
-  return out;
+/** A candidate for a server seen in public configs but not listed in the registry. */
+export const candidateFromKey = (key: string): Candidate => {
+  const [kind, ...rest] = key.split(":");
+  const id = rest.join(":");
+  return {
+    name: key,
+    remotes: kind === "url" ? [id] : [],
+    ...(kind === "npm" ? { npm: id } : {}),
+    ...(kind === "pypi" ? { pypi: id } : {}),
+    ...(kind === "oci" ? { oci: id } : {}),
+  };
 };

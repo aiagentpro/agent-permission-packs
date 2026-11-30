@@ -24,10 +24,21 @@ weights:
   installs: 2.0
   in_directory: 0.5
 top_n: 500
-# Install-share scan (GitHub code search is rate limited, so only the top candidates are scanned).
-install_scan_top: 150
-install_scan_files: [".mcp.json", "mcp.json", "claude_desktop_config.json"]
+# Install share: a sample of public MCP config files found with GitHub code search. Each file is
+# reduced in memory to the servers it uses; only per-server repository counts are kept.
+# Code search returns at most 1000 results per query, so queries are split by file size.
 install_scan_requests_per_minute: 9
+install_sample:
+  max_pages_per_query: 10
+  max_files: 6000
+  queries:
+    - "mcpServers filename:.mcp.json size:<400"
+    - "mcpServers filename:.mcp.json size:400..1000"
+    - "mcpServers filename:.mcp.json size:>1000"
+    - "mcpServers filename:mcp.json path:.cursor size:<500"
+    - "mcpServers filename:mcp.json path:.cursor size:>=500"
+    - "servers filename:mcp.json path:.vscode"
+    - "mcpServers filename:claude_desktop_config.json"
 shortlist:
   owner_verified: 25
   author_verified: 15

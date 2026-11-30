@@ -9,11 +9,13 @@ import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { loadDraftConfig } from "../core/draft/build.js";
 import { draftServer, failureReason } from "../core/draft/run.js";
-import { listPackDirs } from "../core/packs.js";
+import type { Pack } from "../core/model.js";
+import { listPackDirs, loadPackDir } from "../core/packs.js";
 import {
   type DraftState,
   type SeedServer,
   assignIds,
+  existingPackFor,
   pickDistribution,
   writeDraftIfNew,
 } from "./seed/bulk.js";
@@ -42,6 +44,14 @@ const state: DraftState = existsSync(cfg.state_file)
 const save = () => writeFileSync(cfg.state_file, `${JSON.stringify(state, null, 2)}\n`);
 const draftConfig = loadDraftConfig();
 
+const packs = listPackDirs(".")
+  .map((d) => loadPackDir(d).pack)
+  .filter((p): p is Pack => !!p);
+// Servers that an existing pack already covers are recorded under that pack and not drafted again.
+for (const s of servers) {
+  const covered = existingPackFor(s, packs);
+  if (covered && !state.done[s.name]) state.done[s.name] = { id: covered, ok: true };
+}
 const todo = servers.filter((s) => !state.done[s.name]);
 console.error(`[bulk] ${servers.length} servers, ${todo.length} to draft`);
 await pool(todo, cfg.concurrency, async (s) => {

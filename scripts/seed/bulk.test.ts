@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assignIds, pickDistribution, writeDraftIfNew } from "./bulk.js";
+import { assignIds, existingPackFor, pickDistribution, writeDraftIfNew } from "./bulk.js";
 
 describe("bulk drafting", () => {
   it("assigns short ids and resolves collisions with the owner", () => {
@@ -62,5 +62,34 @@ describe("bulk drafting", () => {
     expect(readFileSync(join(root, "verified", "pack.yaml"), "utf8")).toBe("status: verified\n");
     expect(writeDraftIfNew(join(root, "newcomer"), d)).toBe(true);
     expect(readFileSync(join(root, "newcomer", "pack.yaml"), "utf8")).toBe("status: draft\n");
+  });
+
+  it("finds the existing pack that already covers a seed server", () => {
+    const packs = [
+      {
+        id: "github",
+        kind: "mcp" as const,
+        status: "draft" as const,
+        server: {
+          distributions: [
+            {
+              type: "docker" as const,
+              image: "ghcr.io/github/github-mcp-server",
+              versions: ">=2.3.0",
+            },
+          ],
+        },
+        tools: {},
+      },
+    ];
+    expect(
+      existingPackFor(
+        { rank: 1, name: "x", distributions: { docker: "ghcr.io/github/github-mcp-server:2.4.0" } },
+        packs,
+      ),
+    ).toBe("github");
+    expect(
+      existingPackFor({ rank: 1, name: "y", distributions: { npm: "other" } }, packs),
+    ).toBeUndefined();
   });
 });

@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { slugify } from "../../core/draft/build.js";
-import type { Distribution } from "../../core/model.js";
+import type { Distribution, Pack } from "../../core/model.js";
 
 export interface SeedServer {
   rank: number;
@@ -69,4 +69,38 @@ export const writeDraftIfNew = (dir: string, d: { yaml: string; testsYaml: strin
   writeFileSync(join(dir, "pack.yaml"), d.yaml);
   writeFileSync(join(dir, "tests.yaml"), d.testsYaml);
   return true;
+};
+
+/** Keys of a seed server's distributions, in the same format as the config sample. */
+export const seedKeys = (s: SeedServer): string[] => {
+  const keys: string[] = [];
+  if (s.distributions.npm) keys.push(`npm:${s.distributions.npm.toLowerCase()}`);
+  if (s.distributions.pypi)
+    keys.push(`pypi:${s.distributions.pypi.toLowerCase().replace(/[-_.]+/g, "-")}`);
+  if (s.distributions.docker)
+    keys.push(`oci:${s.distributions.docker.toLowerCase().split(":")[0]}`);
+  for (const r of s.distributions.remote ?? [])
+    keys.push(`url:${r.toLowerCase().replace(/\/+$/, "").split("?")[0]}`);
+  return keys;
+};
+
+/** The id of an existing pack that already covers this seed server, if any. */
+export const existingPackFor = (s: SeedServer, packs: Pack[]): string | undefined => {
+  const want = new Set(seedKeys(s));
+  for (const p of packs) {
+    for (const d of p.server.distributions) {
+      const k =
+        d.type === "npm" && d.package
+          ? `npm:${d.package.toLowerCase()}`
+          : d.type === "pypi" && d.package
+            ? `pypi:${d.package.toLowerCase().replace(/[-_.]+/g, "-")}`
+            : d.type === "docker" && d.image
+              ? `oci:${d.image.toLowerCase()}`
+              : d.type === "remote" && d.url
+                ? `url:${d.url.toLowerCase().replace(/\/+$/, "").split("?")[0]}`
+                : undefined;
+      if (k && want.has(k)) return p.id;
+    }
+  }
+  return undefined;
 };

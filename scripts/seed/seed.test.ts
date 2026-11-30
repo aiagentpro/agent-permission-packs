@@ -5,10 +5,10 @@ import { describe, expect, it } from "vitest";
 import { type Fetcher, checkUrl, guardedFetch, loadSeedConfig } from "./http.js";
 import { dedupe, rank, shortlist } from "./rank.js";
 import {
-  configTerm,
+  candidateFromKey,
+  candidateKeys,
   directoryRepos,
   fetchRegistry,
-  installCounts,
   normRepo,
   npmDownloads,
 } from "./sources.js";
@@ -102,32 +102,6 @@ describe("sources", () => {
       "https://github.com/baz/qux",
     ]);
   });
-
-  it("sums code-search counts across config file names and keeps only counts", async () => {
-    const queries: string[] = [];
-    const f: Fetcher = async (url) => {
-      queries.push(new URL(url).searchParams.get("q") ?? "");
-      return json({
-        total_count: 10,
-        items: [{ path: ".mcp.json", text_matches: "TOKEN=secret" }],
-      });
-    };
-    const m = await installCounts(
-      f,
-      config,
-      [{ name: "a/one", npm: "one-mcp", remotes: [] }],
-      async () => {},
-    );
-    expect(m.get("a/one")).toBe(30);
-    expect(queries[0]).toBe('"one-mcp" filename:.mcp.json');
-    expect(JSON.stringify([...m])).not.toContain("secret");
-  });
-
-  it("matches remote servers by host", () => {
-    expect(configTerm({ name: "x", remotes: ["https://mcp.linear.app/mcp"] })).toBe(
-      "mcp.linear.app",
-    );
-  });
 });
 
 describe("ranking", () => {
@@ -158,5 +132,33 @@ describe("ranking", () => {
     ]);
     const s = shortlist({ ...config, shortlist: { owner_verified: 2, author_verified: 1 } }, r);
     expect(s).toEqual({ owner_verified: ["c", "a"], author_verified: ["b"] });
+  });
+});
+
+describe("candidate keys", () => {
+  it("maps registry entries to the keys configs use", () => {
+    expect(
+      candidateKeys({
+        name: "x",
+        npm: "@Scope/Srv",
+        pypi: "mcp_server.git",
+        oci: "ghcr.io/o/i:1.0",
+        remotes: ["https://mcp.linear.app/mcp/"],
+      }),
+    ).toEqual([
+      "npm:@scope/srv",
+      "pypi:mcp-server-git",
+      "oci:ghcr.io/o/i",
+      "url:https://mcp.linear.app/mcp",
+    ]);
+  });
+  it("builds a candidate for a server seen only in configs", () => {
+    expect(candidateFromKey("npm:@modelcontextprotocol/server-github")).toMatchObject({
+      npm: "@modelcontextprotocol/server-github",
+      remotes: [],
+    });
+    expect(candidateFromKey("url:https://mcp.linear.app/mcp").remotes).toEqual([
+      "https://mcp.linear.app/mcp",
+    ]);
   });
 });

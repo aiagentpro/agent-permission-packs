@@ -17,9 +17,8 @@ export interface SeedConfig {
   request_timeout_seconds: number;
   weights: { npm_downloads: number; github_stars: number; installs: number; in_directory: number };
   top_n: number;
-  install_scan_top: number;
-  install_scan_files: string[];
   install_scan_requests_per_minute: number;
+  install_sample: { max_pages_per_query: number; max_files: number; queries: string[] };
   shortlist: { owner_verified: number; author_verified: number };
 }
 
