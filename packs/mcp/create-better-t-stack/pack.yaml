@@ -2,19 +2,20 @@
 # Drafted from 3.49.2; tool list and behaviour re-checked against the 3.49.2 source (dist/cli.mjs, dist/src-DswDqMzo.mjs):
 # the same 6 tools, and every class below matches what the code does, not only its annotations.
 # The plan tools run the same flow with dryRun and write nothing. Project paths must stay inside the working directory.
-# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+# Every class is verified by a behaviour test against the real server 3.49.2 (source: tested; evidence in behaviour.yaml).
 id: create-better-t-stack
 kind: mcp
 name: "create-better-t-stack"
 server:
   distributions:
     - { type: "npm", package: "create-better-t-stack", args: "mcp", versions: ">=3.49.2 <4.0.0" }
-status: checked
+status: verified
+verified_by_tests: true
 checked_against: "create-better-t-stack 3.49.2 source (dist/cli.mjs, dist/src-DswDqMzo.mjs)"
 tools:
-  bts_add_addons: { class: destructive, notes: "Writes addon files into an existing project, overwriting files it manages, and can install dependencies (runs the package manager).", source: assisted }
-  bts_create_project: { class: destructive, notes: "Scaffolds a project; directoryConflict overwrite empties the target folder first (projectName \".\" is the working directory). Can init git, provision a cloud database and send usage analytics.", source: assisted }
-  bts_get_schema: { class: read, source: assisted }
-  bts_get_stack_guidance: { class: read, source: assisted }
-  bts_plan_addons: { class: read, notes: "Dry run: reads the project and previews changes without writing.", source: assisted }
-  bts_plan_project: { class: read, notes: "Dry run: validates the config and previews the project without writing files.", source: assisted }
+  bts_add_addons: { class: destructive, notes: "Writes addon files into an existing project, overwriting files it manages, and can install dependencies (runs the package manager).", source: tested }
+  bts_create_project: { class: destructive, notes: "Scaffolds a project; directoryConflict overwrite empties the target folder first (projectName \".\" is the working directory). Can init git, provision a cloud database and send usage analytics.", source: tested }
+  bts_get_schema: { class: read, source: tested }
+  bts_get_stack_guidance: { class: read, source: tested }
+  bts_plan_addons: { class: read, notes: "Dry run: reads the project and previews changes without writing.", source: tested }
+  bts_plan_project: { class: read, notes: "Dry run: validates the config and previews the project without writing files.", source: tested }
