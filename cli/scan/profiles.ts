@@ -27,7 +27,7 @@ export const compilerProvider = (): ProfileRulesProvider => {
   }
   return (pack, target, serverName) => {
     const compiler = COMPILERS.find((c) => c.id === target);
-    if (!compiler || compiler.mode !== "per-profile") return undefined;
+    if (!compiler || compiler.kind !== "agent") return undefined;
     try {
       const spec = requireTarget(target, targets);
       return PROFILES.map((profile) => ({

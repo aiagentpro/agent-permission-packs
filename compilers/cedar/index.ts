@@ -109,6 +109,7 @@ export const compileCedar = (
 
 export const cedarTarget: Compiler = {
   id: "cedar",
+  kind: "gateway",
   mode: "all-profiles",
   argSupport: "glob",
   compile(pack, _profile, opts, spec) {

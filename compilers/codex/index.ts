@@ -33,6 +33,7 @@ interface CodexServer {
 
 export const codex: Compiler = {
   id: "codex",
+  kind: "agent",
   mode: "per-profile",
   argSupport: "none",
   compile(pack, profile, opts, spec) {

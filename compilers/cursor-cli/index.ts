@@ -25,6 +25,7 @@ const matches = (rule: string, server: string, tool: string): boolean => {
 
 export const cursorCli: Compiler = {
   id: "cursor-cli",
+  kind: "agent",
   mode: "per-profile",
   argSupport: "none",
   compile(pack, profile, opts, spec) {
