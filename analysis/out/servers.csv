@@ -157,15 +157,10 @@ rank,id,tools,read,write,destructive,privilege,egress,annotated
 466,gpu-prices,4,4,0,0,0,0,4
 471,analytics,27,20,6,1,0,0,27
 475,besidka,67,28,15,23,1,0,66
-480,hasdata,88,81,3,3,0,1,88
-481,hasdata,88,81,3,3,0,1,88
-482,hasdata,88,81,3,3,0,1,88
 484,geonode,16,12,0,2,0,2,16
 485,br-fipex,4,0,4,0,0,0,0
 486,diagrams,1,1,0,0,0,0,1
 488,foura,5,5,0,0,0,0,5
 490,rental-cars,1,1,0,0,0,0,1
-491,hasdata,88,81,3,3,0,1,88
-492,hasdata,88,81,3,3,0,1,88
 493,discovery-engine,14,5,6,3,0,0,14
 500,observability,13,0,13,0,0,0,0

@@ -1,8 +1,8 @@
-# Two in five popular MCP servers can delete data or grant access
+# Nearly two in five popular MCP servers can delete data or grant access
 
 An AI agent connected to an MCP server gets every tool on it. We looked at what those tools can do.
 
-Of the 170 servers in the top 500 that start without an account, **39.4% ship at least one tool that deletes, overwrites or grants access**, and **37.6% do so with no built-in read-only mode or opt-in flag**. Our automatic classes, which those shares come from, miss destructive tools more often than they invent them, so the true shares are likely higher.
+Of the 165 servers in the top 500 that start without an account, **37.6% ship at least one tool that deletes, overwrites or grants access**, and **35.8% do so with no built-in read-only mode or opt-in flag**. Our automatic classes, which those shares come from, miss destructive tools more often than they invent them, so the true shares are likely higher.
 
 The data, the script and every pack are public: re-run `npx tsx analysis/finding.ts` on a clone and you get the same numbers.
 
@@ -19,11 +19,11 @@ Two incidents from the past year show the failure mode:
 
 | | Share | Of |
 | --- | --- | --- |
-| Servers with a destructive or access-granting tool | 39.4% | 170 servers |
-| ... with no built-in read-only mode or opt-in flag | 37.6% | 170 servers |
-| Servers with an access-granting tool (teams, keys, invites) | 6.5% | 170 servers |
-| Tools with any MCP annotation | 61.2% | 4,534 tools |
-| Tools annotated `readOnlyHint` | 40.4% | 4,534 tools |
+| Servers with a destructive or access-granting tool | 37.6% | 165 servers |
+| ... with no built-in read-only mode or opt-in flag | 35.8% | 165 servers |
+| Servers with an access-granting tool (teams, keys, invites) | 6.7% | 165 servers |
+| Tools in automatic drafts classed from the server's own annotations | 65.3% | 3,576 tools |
+| Tools in automatic drafts annotated `readOnlyHint` | 39.8% | 3,576 tools |
 
 The most common access-granting tools were `create_team`, `add_team_member`, `add_team_to_project` and `create_api_key`.
 
@@ -32,7 +32,7 @@ The most common access-granting tools were `create_team`, `add_team_member`, `ad
 ## How we measured it
 
 1. **Which servers.** We ranked MCP servers by MCP Registry entries, npm downloads, GitHub stars and how often they appear in a sample of up to 4,500 public MCP config files, and took the top 500 (`seed/servers.yaml`).
-2. **Their tools.** Each server was installed and started in a sandbox (no network after install, read-only root, limited memory) and asked for its tool list. 329 of the 500 did not start without credentials or a login, so the shares above are of the 170 that did.
+2. **Their tools.** Each server was installed and started in a sandbox (no network after install, read-only root, limited memory) and asked for its tool list. 329 of the 500 did not start without credentials or a login. The rest are 165 distinct servers (a package and its hosted URL count once), and the shares above are of those.
 3. **Classes.** Every tool got one of five classes: read, write, egress, destructive or privilege. A class comes from the server's MCP annotations (with the MCP spec defaults), then from name rules that can only raise it; a tool with no annotations counts as write.
 4. **Terms.** "Destructive or access-granting" means at least one tool classed destructive or privilege. "No safe default" means such a server has no built-in read-only mode or opt-in flag. We checked the docs of the 20 highest-ranked dangerous servers by hand and found one in three: Supabase (`read_only=true`), the reference Filesystem server (`--read-only`) and GitHub (`--read-only`). For the other servers we assumed none, so that share is an upper bound.
 

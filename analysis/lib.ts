@@ -17,6 +17,8 @@ export interface ServerStats {
   /** Repositories in the install sample that configure this server. */
   installs: number;
   verified: boolean;
+  /** Still an automatic draft: its sources show where each class came from. */
+  draft: boolean;
 }
 
 const empty = (): Record<RiskClass, number> => ({
@@ -26,6 +28,24 @@ const empty = (): Record<RiskClass, number> => ({
   privilege: 0,
   egress: 0,
 });
+
+/**
+ * One row per pack: several seed entries (a package and its hosted URL, say) can resolve to the
+ * same pack. The pack keeps its best rank and the installs of all its entries.
+ */
+export const onePerPack = (rows: ServerStats[]): ServerStats[] => {
+  const by = new Map<string, ServerStats>();
+  for (const r of rows) {
+    const seen = by.get(r.id);
+    by.set(
+      r.id,
+      seen
+        ? { ...seen, rank: Math.min(seen.rank, r.rank), installs: seen.installs + r.installs }
+        : r,
+    );
+  }
+  return [...by.values()];
+};
 
 export const statsFor = (pack: Pack, rank: number, installs = 0): ServerStats => {
   const classes = empty();
@@ -49,6 +69,7 @@ export const statsFor = (pack: Pack, rank: number, installs = 0): ServerStats =>
     privilegeTools,
     installs,
     verified: pack.status === "verified",
+    draft: pack.status === "draft",
   };
 };
 
@@ -78,6 +99,8 @@ export const summarise = (
   const safe = opts.safeDefaults ?? new Set<string>();
   const allInstalls = s.reduce((n, x) => n + x.installs, 0);
   const tools = s.reduce((n, x) => n + x.tools, 0);
+  const drafts = s.filter((x) => x.draft);
+  const draftTools = drafts.reduce((n, x) => n + x.tools, 0);
   const words = new Map<string, number>();
   for (const x of s) for (const t of x.privilegeTools) words.set(t, (words.get(t) ?? 0) + 1);
   return {
@@ -90,13 +113,15 @@ export const summarise = (
       allInstalls,
     ),
     privilegeShare: pct(s.filter((x) => x.classes.privilege > 0).length, s.length),
+    // Checked and verified packs replaced each tool's source, so only drafts still show which
+    // classes came from the server's annotations.
     annotatedToolShare: pct(
-      s.reduce((n, x) => n + x.annotated, 0),
-      tools,
+      drafts.reduce((n, x) => n + x.annotated, 0),
+      draftTools,
     ),
     readOnlyHintShare: pct(
-      s.reduce((n, x) => n + x.readOnlyHinted, 0),
-      tools,
+      drafts.reduce((n, x) => n + x.readOnlyHinted, 0),
+      draftTools,
     ),
     tools,
     failedToStart,
