@@ -49,7 +49,7 @@ export const seedOf = (
  */
 export const fixtureRepo = (readme?: string): string => {
   const root = mkdtempSync(join(tmpdir(), "aap-gen-"));
-  for (const p of ["config", "schema", "targets.yaml", "site/assets"]) {
+  for (const p of ["config", "schema", "targets.yaml", "site/assets", "contributors.json"]) {
     if (existsSync(join(repoRoot, p)))
       cpSync(join(repoRoot, p), join(root, p), { recursive: true });
   }

@@ -78,6 +78,13 @@ body {
   color: var(--ink);
   font: 400 1rem / 1.55 var(--sans);
   overflow-wrap: break-word;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
 }
 
 a {
@@ -984,6 +991,10 @@ input[type="search"]::placeholder {
 
 .pack-head {
   padding: 2rem 0 2rem;
+}
+
+.pack-head .section-lede {
+  margin: 1rem 0 0;
 }
 
 .pack-title {

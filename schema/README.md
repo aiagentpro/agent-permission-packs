@@ -1,3 +1,3 @@
 # Schemas
 
-JSON Schemas for `pack.yaml` and `tests.yaml`.
+JSON Schemas for `pack.yaml`, `tests.yaml` and `contributors.json` (the leaderboard, which stores public GitHub handles only).

@@ -18,6 +18,13 @@ import {
   loadSeed,
 } from "./catalog.js";
 import { type SiteConfig, loadSiteConfig } from "./config.js";
+import {
+  type RankedContributor,
+  loadContributors,
+  mergedPrsUrl,
+  profileUrl,
+  rankContributors,
+} from "./contributors.js";
 import { type Raw, copyButton, esc, html, page, raw, riskBar } from "./html.js";
 import { sourceNote } from "./pack-readme.js";
 import { type PackView, type TargetView, buildPackView, profileLine } from "./view.js";
@@ -347,6 +354,47 @@ ${x.extra ?? ""}
   );
 };
 
+/* ----------------------------------------------------------------------------- leaderboard */
+
+export const renderLeaderboard = (ranked: RankedContributor[], cfg: SiteConfig): string => {
+  const body = html`<header class="pack-head">
+<p class="kicker">Contributors</p>
+<div class="pack-title"><h1>Leaderboard</h1></div>
+<p class="section-lede">Points for packs drafted and verified, server authors verifying their own packs, drift fixes and test cases, awarded when a pull request merges. Ties go to more packs verified, then more packs drafted. Only public GitHub handles are stored.</p>
+</header>
+<section class="block" aria-labelledby="board-h">
+<h2 id="board-h" class="sr-only">Ranking</h2>
+${
+  ranked.length
+    ? html`<div class="table-wrap"><table class="board stack">
+<caption class="sr-only">Contributors ranked by points</caption>
+<thead><tr><th scope="col" class="n">Rank</th><th scope="col">Contributor</th><th scope="col" class="n">Points</th><th scope="col" class="n">Verified</th><th scope="col" class="n">Drafted</th><th scope="col">Last contribution</th><th scope="col">Pull requests</th></tr></thead>
+<tbody>${ranked.map(
+        (c) => html`<tr>
+<td class="n rank" data-label="Rank">${c.rank}</td>
+<th scope="row" data-label="Contributor"><a href="${profileUrl(c.handle)}">@${c.handle}</a></th>
+<td class="n" data-label="Points">${c.points}</td>
+<td class="n" data-label="Verified">${c.packs_verified}</td>
+<td class="n" data-label="Drafted">${c.packs_drafted}</td>
+<td data-label="Last contribution">${c.last_contribution}</td>
+<td data-label="Pull requests"><a href="${mergedPrsUrl(c.handle, cfg)}">Merged PRs<span class="sr-only"> by ${c.handle}</span></a></td>
+</tr>`,
+      )}</tbody></table></div>`
+    : html`<p class="empty">No contributions recorded yet. <a href="${cfg.repo_url}/blob/main/CONTRIBUTING.md">Verify a draft pack</a> to be first on the board.</p>`
+}
+</section>`;
+  return page(
+    {
+      title: `Leaderboard: ${cfg.site_title}`,
+      description: "Contributors to awesome-agent-permissions, ranked by points.",
+      base: "../",
+      current: "leaderboard",
+      body,
+    },
+    cfg,
+  );
+};
+
 /* ----------------------------------------------------------------------------- build */
 
 export interface SiteReport {
@@ -370,6 +418,7 @@ export const buildSite = (root: string, outDir: string): SiteReport => {
   write(".nojekyll", "");
   write("index.html", renderIndex(entries, cfg, coverage(entries, seed)));
   write("search-index.json", `${JSON.stringify(searchIndex(entries))}\n`);
+  write("leaderboard/index.html", renderLeaderboard(rankContributors(loadContributors(root)), cfg));
   for (const e of entries) {
     const v = buildPackView(e, targets);
     write(`packs/${e.pack.id}/index.html`, renderPackPage(v, cfg));

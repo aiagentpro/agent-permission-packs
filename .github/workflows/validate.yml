@@ -23,3 +23,5 @@ jobs:
         run: make compile-check
       - name: README matches the packs
         run: make readme-check
+      - name: contributors.json matches its schema
+        run: make contributors-check

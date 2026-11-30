@@ -88,7 +88,7 @@ ${
 <header class="masthead">
 <div class="wrap masthead-in">
 <a class="brand" href="${o.base}">${BRAND_MARK}<span>${cfg.site_title}</span></a>
-<nav aria-label="Site">${nav("", "Packs", "packs")}<a href="${cfg.repo_url}">GitHub</a></nav>
+<nav aria-label="Site">${nav("", "Packs", "packs")}${nav("leaderboard/", "Leaderboard", "leaderboard")}<a href="${cfg.repo_url}">GitHub</a></nav>
 </div>
 </header>
 <main id="main" class="wrap">
