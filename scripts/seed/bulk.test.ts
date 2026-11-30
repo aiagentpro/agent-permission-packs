@@ -20,6 +20,57 @@ describe("bulk drafting", () => {
     expect([...ids.values()]).toEqual(["postgres", "example-postgres", "zed-github"]);
   });
 
+  it("derives meaningful ids from every kind of seed name", () => {
+    const names = [
+      "com.cloudflare.mcp/mcp",
+      "com.figma.mcp/mcp",
+      "app.linear/linear",
+      "url:https://mcp.slack.com/mcp",
+      "url:https://mcp.vercel.com",
+      "url:https://api.githubcopilot.com/mcp",
+      "url:https://learn.microsoft.com/api/mcp",
+      "url:https://drivemcp.googleapis.com/mcp/v1",
+      "npm:@upstash/context7-mcp",
+      "npm:@playwright/mcp",
+      "npm:@modelcontextprotocol/server-sequential-thinking",
+      "npm:chrome-devtools-mcp",
+      "npm:firecrawl-mcp",
+      "pypi:mcp-server-git",
+      "pypi:awslabs-aws-documentation-mcp-server",
+      "oci:hashicorp/terraform-mcp-server",
+      "io.github.someone/weather-mcp-server",
+    ];
+    const ids = assignIds(names.map((name, i) => ({ rank: i + 1, name, distributions: {} })));
+    expect(names.map((n) => ids.get(n))).toEqual([
+      "cloudflare",
+      "figma",
+      "linear",
+      "slack",
+      "vercel",
+      "githubcopilot",
+      "microsoft-learn",
+      "googleapis-drivemcp",
+      "context7",
+      "playwright",
+      "sequential-thinking",
+      "chrome-devtools",
+      "firecrawl",
+      "git",
+      "awslabs-aws-documentation",
+      "terraform",
+      "weather",
+    ]);
+  });
+
+  it("never gives an id that is empty or only a generic word", () => {
+    const ids = assignIds([
+      { rank: 1, name: "url:https://mcp.example.com/mcp", distributions: {} },
+      { rank: 2, name: "url:https://api.example.com/mcp", distributions: {} },
+      { rank: 3, name: "npm:mcp", distributions: {} },
+    ]);
+    expect([...ids.values()]).toEqual(["example", "example-2", "mcp"]);
+  });
+
   it("prefers npm, then PyPI, then Docker, then a remote URL", () => {
     expect(
       pickDistribution({
