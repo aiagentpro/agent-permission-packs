@@ -22,6 +22,7 @@ export interface SeedConfig {
     | "registry"
     | "npm_downloads"
     | "npm_registry"
+    | "pypi_json"
     | "github_graphql"
     | "github_code_search"
     | "directory_readme",

@@ -17,6 +17,7 @@ import {
   githubStars,
   npmDownloads,
   npmStatus,
+  pypiLatest,
 } from "./sources.js";
 
 const config = loadSeedConfig();
@@ -81,14 +82,22 @@ const unpublished = ranked.filter(
   (r) => r.npm && npm.missing.has(r.npm) && !r.pypi && !r.oci && !r.remotes.length,
 );
 const dropped = new Set(unpublished.map((r) => r.name));
-const topN: Ranked[] = ranked
-  .filter((r) => !dropped.has(r.name))
-  .slice(0, config.top_n)
-  .map((r, i) => ({
-    ...r,
-    rank: i + 1,
-    ...(r.npm && npm.deprecated.has(r.npm) ? { deprecated: npm.deprecated.get(r.npm) } : {}),
-  }));
+const kept = ranked.filter((r) => !dropped.has(r.name)).slice(0, config.top_n);
+// Servers seen only in configs have no registry version; the drafter needs one to install them.
+const pypi = await pypiLatest(
+  f,
+  config,
+  kept.flatMap((r) => (r.pypi && !r.version && !r.npm ? [r.pypi] : [])),
+);
+const topN: Ranked[] = kept.map((r, i) => ({
+  ...r,
+  rank: i + 1,
+  version:
+    r.version ??
+    (r.npm ? npm.latest.get(r.npm) : undefined) ??
+    (r.pypi ? pypi.get(r.pypi) : undefined),
+  ...(r.npm && npm.deprecated.has(r.npm) ? { deprecated: npm.deprecated.get(r.npm) } : {}),
+}));
 log(
   `npm: ${npm.deprecated.size} deprecated, ${unpublished.length} never published, in the top ${config.npm_status_window}`,
 );

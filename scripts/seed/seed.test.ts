@@ -12,6 +12,7 @@ import {
   normRepo,
   npmDownloads,
   npmStatus,
+  pypiLatest,
 } from "./sources.js";
 
 const config = loadSeedConfig();
@@ -160,7 +161,20 @@ describe("deprecated servers", () => {
     const s = await npmStatus(f, config, ["@scope/old", "fixed", "@guess/server-x", "flaky"]);
     expect([...s.deprecated]).toEqual([["@scope/old", "Archived and unmaintained"]]);
     expect([...s.missing]).toEqual(["@guess/server-x"]);
+    expect([...s.latest]).toEqual([
+      ["@scope/old", "2.0.0"],
+      ["fixed", "2.0.0"],
+    ]);
     expect(seen[0]).toContain("application/vnd.npm.install-v1+json");
+  });
+
+  it("reads the latest PyPI version, skipping packages it cannot find", async () => {
+    const f: Fetcher = async (url) =>
+      url.endsWith("/mcp-server-git/json")
+        ? json({ info: { version: "2025.9.25" } })
+        : json({}, 404);
+    const v = await pypiLatest(f, config, ["mcp-server-git", "nope"]);
+    expect([...v]).toEqual([["mcp-server-git", "2025.9.25"]]);
   });
 
   it("leaves deprecated servers off the shortlist when configured", () => {

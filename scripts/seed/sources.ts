@@ -98,7 +98,11 @@ export const npmStatus = async (
   f: Fetcher,
   c: SeedConfig,
   pkgs: string[],
-): Promise<{ deprecated: Map<string, string>; missing: Set<string> }> => {
+): Promise<{
+  deprecated: Map<string, string>;
+  missing: Set<string>;
+  latest: Map<string, string>;
+}> => {
   const unique = [...new Set(pkgs)];
   const results = await pool(unique, c.concurrency, async (p) => {
     try {
@@ -112,19 +116,48 @@ export const npmStatus = async (
         versions?: Record<string, { deprecated?: string }>;
       };
       const latest = doc["dist-tags"]?.latest;
-      return { deprecated: latest ? doc.versions?.[latest]?.deprecated || undefined : undefined };
+      return {
+        latest,
+        deprecated: latest ? doc.versions?.[latest]?.deprecated || undefined : undefined,
+      };
     } catch {
       return {};
     }
   });
   const deprecated = new Map<string, string>();
   const missing = new Set<string>();
+  const latest = new Map<string, string>();
   unique.forEach((p, i) => {
-    const r = results[i] as { deprecated?: string; missing?: boolean };
+    const r = results[i] as { deprecated?: string; missing?: boolean; latest?: string };
     if (r.deprecated) deprecated.set(p, r.deprecated);
     if (r.missing) missing.add(p);
+    if (r.latest) latest.set(p, r.latest);
   });
-  return { deprecated, missing };
+  return { deprecated, missing, latest };
+};
+
+/** The latest release on PyPI, for servers known only by package name. */
+export const pypiLatest = async (
+  f: Fetcher,
+  c: SeedConfig,
+  pkgs: string[],
+): Promise<Map<string, string>> => {
+  const unique = [...new Set(pkgs)];
+  const versions = await pool(unique, c.concurrency, async (p) => {
+    try {
+      const res = await f(`${c.sources.pypi_json}/${encodeURIComponent(p)}/json`);
+      if (!res.ok) return undefined;
+      return ((await res.json()) as { info?: { version?: string } }).info?.version;
+    } catch {
+      return undefined;
+    }
+  });
+  const out = new Map<string, string>();
+  unique.forEach((p, i) => {
+    const v = versions[i];
+    if (v) out.set(p, v);
+  });
+  return out;
 };
 
 /** Star counts for GitHub repositories, 50 per GraphQL query. Needs a token. */
