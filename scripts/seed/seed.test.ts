@@ -10,8 +10,8 @@ import {
   directoryRepos,
   fetchRegistry,
   normRepo,
-  npmDeprecations,
   npmDownloads,
+  npmStatus,
 } from "./sources.js";
 
 const config = loadSeedConfig();
@@ -140,7 +140,7 @@ describe("ranking", () => {
 });
 
 describe("deprecated servers", () => {
-  it("reads npm's deprecation notice for the latest version only", async () => {
+  it("reads npm's deprecation notice for the latest version, and finds unpublished packages", async () => {
     const seen: string[] = [];
     const f: Fetcher = async (url, init) => {
       seen.push(`${url} ${(init?.headers as Record<string, string>)?.accept ?? ""}`);
@@ -154,10 +154,12 @@ describe("deprecated servers", () => {
           "dist-tags": { latest: "2.0.0" },
           versions: { "1.0.0": { deprecated: "use 2" }, "2.0.0": {} },
         });
-      return json({}, 404);
+      if (url.endsWith("/flaky")) return json({}, 503);
+      return json({ error: "Not found" }, 404);
     };
-    const d = await npmDeprecations(f, config, ["@scope/old", "fixed", "gone"]);
-    expect([...d]).toEqual([["@scope/old", "Archived and unmaintained"]]);
+    const s = await npmStatus(f, config, ["@scope/old", "fixed", "@guess/server-x", "flaky"]);
+    expect([...s.deprecated]).toEqual([["@scope/old", "Archived and unmaintained"]]);
+    expect([...s.missing]).toEqual(["@guess/server-x"]);
     expect(seen[0]).toContain("application/vnd.npm.install-v1+json");
   });
 

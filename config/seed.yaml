@@ -25,6 +25,9 @@ weights:
   installs: 2.0
   in_directory: 0.5
 top_n: 500
+# Packages checked on npm (deprecated or never published), from the top of the ranking. Larger than
+# top_n so the list still holds top_n servers after unpublished packages are dropped.
+npm_status_window: 600
 # Install share: a sample of public MCP config files found with GitHub code search. Each file is
 # reduced in memory to the servers it uses; only per-server repository counts are kept.
 # Code search returns at most 1000 results per query, so queries are split by file size.
