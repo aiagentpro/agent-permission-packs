@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [
+      "mcp__tailwindcss__convert_css_to_tailwind",
+      "mcp__tailwindcss__generate_color_palette",
+      "mcp__tailwindcss__generate_component_template",
+      "mcp__tailwindcss__get_tailwind_colors",
+      "mcp__tailwindcss__get_tailwind_config_guide",
+      "mcp__tailwindcss__get_tailwind_utilities",
+      "mcp__tailwindcss__install_tailwind",
+      "mcp__tailwindcss__search_tailwind_docs"
+    ],
+    "deny": []
+  }
+}

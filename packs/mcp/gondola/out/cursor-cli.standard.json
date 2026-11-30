@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(gondola:compare_rates)",
+      "Mcp(gondola:credit_card_coverage)",
+      "Mcp(gondola:diagnose_rates)",
+      "Mcp(gondola:get_booking)",
+      "Mcp(gondola:get_booking_link)",
+      "Mcp(gondola:get_favorite_hotels)",
+      "Mcp(gondola:get_flight_booking)",
+      "Mcp(gondola:get_flight_credits)",
+      "Mcp(gondola:get_flight_points)",
+      "Mcp(gondola:get_flight_seats)",
+      "Mcp(gondola:get_free_night_credits)",
+      "Mcp(gondola:get_hotel_details)",
+      "Mcp(gondola:get_hotel_rates)",
+      "Mcp(gondola:get_hotel_reviews)",
+      "Mcp(gondola:get_hotel_stats)",
+      "Mcp(gondola:get_loyalty_accounts)",
+      "Mcp(gondola:get_multi_night_rates)",
+      "Mcp(gondola:get_past_trips)",
+      "Mcp(gondola:get_payment_methods)",
+      "Mcp(gondola:get_promotions)",
+      "Mcp(gondola:get_rate_alerts)",
+      "Mcp(gondola:get_similar_hotels)",
+      "Mcp(gondola:get_suggested_searches)",
+      "Mcp(gondola:get_suite_upgrade_credits)",
+      "Mcp(gondola:get_travel_feed)",
+      "Mcp(gondola:get_travel_profiles)",
+      "Mcp(gondola:get_traveler_context)",
+      "Mcp(gondola:get_upcoming_trips)",
+      "Mcp(gondola:get_vehicle_booking)",
+      "Mcp(gondola:get_vehicle_booking_coverage)",
+      "Mcp(gondola:get_vehicle_booking_link)",
+      "Mcp(gondola:get_vehicle_details)",
+      "Mcp(gondola:optimize_loyalty_portfolio)",
+      "Mcp(gondola:predict_price)",
+      "Mcp(gondola:search_events)",
+      "Mcp(gondola:search_flights)",
+      "Mcp(gondola:search_hotels)",
+      "Mcp(gondola:search_vehicles)"
+    ],
+    "deny": [
+      "Mcp(gondola:book_flight)",
+      "Mcp(gondola:book_hotel)",
+      "Mcp(gondola:book_vehicle)",
+      "Mcp(gondola:cancel_flight_booking)",
+      "Mcp(gondola:cancel_vehicle_booking)",
+      "Mcp(gondola:delete_rate_alert)"
+    ]
+  }
+}

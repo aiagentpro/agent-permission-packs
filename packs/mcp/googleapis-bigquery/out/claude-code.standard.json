@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__googleapis-bigquery__execute_sql_readonly",
+      "mcp__googleapis-bigquery__get_dataset_info",
+      "mcp__googleapis-bigquery__get_job",
+      "mcp__googleapis-bigquery__get_query_results",
+      "mcp__googleapis-bigquery__get_table_info",
+      "mcp__googleapis-bigquery__list_dataset_ids",
+      "mcp__googleapis-bigquery__list_table_ids"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__googleapis-bigquery__cancel_job",
+      "mcp__googleapis-bigquery__execute_sql"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(rental-cars:search)"
+    ],
+    "deny": []
+  }
+}

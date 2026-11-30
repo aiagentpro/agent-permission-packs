@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "nuxt-ui:get-component",
+    "nuxt-ui:get-component-metadata",
+    "nuxt-ui:get-documentation-page",
+    "nuxt-ui:get-example",
+    "nuxt-ui:get-migration-guide",
+    "nuxt-ui:get-template",
+    "nuxt-ui:list-examples",
+    "nuxt-ui:list-templates",
+    "nuxt-ui:search-components",
+    "nuxt-ui:search-composables",
+    "nuxt-ui:search-documentation",
+    "nuxt-ui:search-icons"
+  ]
+}

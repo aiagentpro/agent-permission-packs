@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "keylineicons:describe_set",
+    "keylineicons:get_icon",
+    "keylineicons:get_react_usage",
+    "keylineicons:search_icons"
+  ]
+}

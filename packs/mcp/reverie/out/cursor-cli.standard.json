@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(reverie:delete_connection)",
+      "Mcp(reverie:delete_memory)"
+    ]
+  }
+}

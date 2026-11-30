@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(affiliate-networks:affiliate_awin-advertiser_propose_publisher_decision)",
+      "Mcp(affiliate-networks:affiliate_awin-advertiser_report_publisher_decision_result)",
+      "Mcp(affiliate-networks:affiliate_awin_propose_application)",
+      "Mcp(affiliate-networks:affiliate_awin_report_application_result)",
+      "Mcp(affiliate-networks:affiliate_impact-advertiser_get_contract)",
+      "Mcp(affiliate-networks:affiliate_impact-advertiser_list_contracts)",
+      "Mcp(affiliate-networks:affiliate_impact-advertiser_propose_contract)",
+      "Mcp(affiliate-networks:affiliate_list_actions)",
+      "Mcp(affiliate-networks:affiliate_query_brand_data)"
+    ],
+    "deny": []
+  }
+}

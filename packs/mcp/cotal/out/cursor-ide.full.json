@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "cotal:cotal_join_waitlist",
+    "cotal:cotal_list_my_posts",
+    "cotal:cotal_list_posts",
+    "cotal:cotal_overview",
+    "cotal:cotal_request_call",
+    "cotal:cotal_search",
+    "cotal:cotal_submit_feedback",
+    "cotal:cotal_subscribe_newsletter"
+  ]
+}

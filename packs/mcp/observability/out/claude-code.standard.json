@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [
+      "mcp__observability__get_trace",
+      "mcp__observability__list_alert_policies",
+      "mcp__observability__list_alerts",
+      "mcp__observability__list_buckets",
+      "mcp__observability__list_group_stats",
+      "mcp__observability__list_log_entries",
+      "mcp__observability__list_log_names",
+      "mcp__observability__list_log_scopes",
+      "mcp__observability__list_metric_descriptors",
+      "mcp__observability__list_sinks",
+      "mcp__observability__list_time_series",
+      "mcp__observability__list_traces",
+      "mcp__observability__list_views"
+    ],
+    "deny": []
+  }
+}

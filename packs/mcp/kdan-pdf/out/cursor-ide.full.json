@@ -1,0 +1,19 @@
+{
+  "mcpAllowlist": [
+    "kdan-pdf:batch_upload_pdf",
+    "kdan-pdf:change_password",
+    "kdan-pdf:check_upload_status",
+    "kdan-pdf:compare_pdfs",
+    "kdan-pdf:compress_pdf",
+    "kdan-pdf:create_upload_page",
+    "kdan-pdf:get_latest_comparison",
+    "kdan-pdf:get_pdf_info",
+    "kdan-pdf:get_pdf_page_images",
+    "kdan-pdf:get_pdf_status",
+    "kdan-pdf:list_redactable_line_text",
+    "kdan-pdf:redact_by_text_range",
+    "kdan-pdf:set_password",
+    "kdan-pdf:upload_pdf",
+    "kdan-pdf:view_pdf"
+  ]
+}

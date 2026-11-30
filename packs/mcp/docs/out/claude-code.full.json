@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__docs__current_release",
+      "mcp__docs__list_docs",
+      "mcp__docs__read_docs",
+      "mcp__docs__search_docs"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "kernelcad:dfm_review",
+    "kernelcad:get_model_mesh",
+    "kernelcad:get_project",
+    "kernelcad:get_project_revision",
+    "kernelcad:hardware_pack",
+    "kernelcad:inspect",
+    "kernelcad:lookup_api",
+    "kernelcad:lookup_authoring_skill",
+    "kernelcad:lookup_cookbook",
+    "kernelcad:price_part",
+    "kernelcad:search_tools",
+    "kernelcad:verify"
+  ]
+}

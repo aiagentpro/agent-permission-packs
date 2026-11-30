@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "googleapis-gmailmcp:get_draft",
+    "googleapis-gmailmcp:get_message",
+    "googleapis-gmailmcp:get_thread",
+    "googleapis-gmailmcp:list_drafts",
+    "googleapis-gmailmcp:list_filters",
+    "googleapis-gmailmcp:list_labels",
+    "googleapis-gmailmcp:search_threads"
+  ]
+}

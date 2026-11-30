@@ -1,0 +1,5 @@
+{
+  "mcpAllowlist": [
+    "astro:search_astro_docs"
+  ]
+}

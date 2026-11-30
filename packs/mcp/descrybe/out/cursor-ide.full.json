@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "descrybe:analyze_legal_question",
+    "descrybe:check_case_status",
+    "descrybe:extract_case_references",
+    "descrybe:find_case_from_reference",
+    "descrybe:find_cases_that_cite",
+    "descrybe:get_case_details",
+    "descrybe:get_case_passages",
+    "descrybe:get_case_summary",
+    "descrybe:search_case_text",
+    "descrybe:search_cases_by_concept",
+    "descrybe:search_laws_and_rules",
+    "descrybe:verify_quote"
+  ]
+}

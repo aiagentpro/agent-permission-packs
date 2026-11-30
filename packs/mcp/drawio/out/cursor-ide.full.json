@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "drawio:get_drawio_reference",
+    "drawio:get_page",
+    "drawio:list_pages",
+    "drawio:open_drawio_csv",
+    "drawio:open_drawio_mermaid",
+    "drawio:open_drawio_xml",
+    "drawio:search_shapes",
+    "drawio:set_page"
+  ]
+}

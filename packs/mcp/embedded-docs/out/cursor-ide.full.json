@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "embedded-docs:get_context",
+    "embedded-docs:request_document",
+    "embedded-docs:search_docs"
+  ]
+}

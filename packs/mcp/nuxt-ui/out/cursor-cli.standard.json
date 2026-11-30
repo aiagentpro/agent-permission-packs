@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(nuxt-ui:get-component)",
+      "Mcp(nuxt-ui:get-component-metadata)",
+      "Mcp(nuxt-ui:get-documentation-page)",
+      "Mcp(nuxt-ui:get-example)",
+      "Mcp(nuxt-ui:get-migration-guide)",
+      "Mcp(nuxt-ui:get-template)",
+      "Mcp(nuxt-ui:list-examples)",
+      "Mcp(nuxt-ui:list-templates)",
+      "Mcp(nuxt-ui:search-components)",
+      "Mcp(nuxt-ui:search-composables)",
+      "Mcp(nuxt-ui:search-documentation)",
+      "Mcp(nuxt-ui:search-icons)"
+    ],
+    "deny": []
+  }
+}

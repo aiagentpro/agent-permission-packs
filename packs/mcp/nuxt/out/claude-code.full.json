@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__nuxt__get-changelog",
+      "mcp__nuxt__get-deploy-provider",
+      "mcp__nuxt__get-documentation-page",
+      "mcp__nuxt__get-getting-started-guide",
+      "mcp__nuxt__get-module",
+      "mcp__nuxt__get-nuxter",
+      "mcp__nuxt__list-blog-posts",
+      "mcp__nuxt__list-deploy-providers",
+      "mcp__nuxt__list-documentation-pages",
+      "mcp__nuxt__list-modules",
+      "mcp__nuxt__list-nuxters",
+      "mcp__nuxt__search-documentation"
+    ],
+    "ask": [
+      "mcp__nuxt__get-blog-post"
+    ],
+    "deny": []
+  }
+}

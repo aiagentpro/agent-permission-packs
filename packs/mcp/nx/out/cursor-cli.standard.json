@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(nx:nx_docs)"
+    ],
+    "deny": []
+  }
+}

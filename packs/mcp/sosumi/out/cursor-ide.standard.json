@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "sosumi:fetchAppleDocumentation",
+    "sosumi:fetchAppleVideoTranscript",
+    "sosumi:fetchExternalDocumentation",
+    "sosumi:searchAppleDocumentation"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__ac-tandem-docs__answer_how_to",
+      "mcp__ac-tandem-docs__get_doc",
+      "mcp__ac-tandem-docs__get_docs_cache_status",
+      "mcp__ac-tandem-docs__get_start_path",
+      "mcp__ac-tandem-docs__get_tandem_guide",
+      "mcp__ac-tandem-docs__recommend_next_docs",
+      "mcp__ac-tandem-docs__search_docs"
+    ],
+    "ask": [
+      "mcp__ac-tandem-docs__compare_doc_page_refresh",
+      "mcp__ac-tandem-docs__compare_docs_index_refresh",
+      "mcp__ac-tandem-docs__invalidate_docs_cache",
+      "mcp__ac-tandem-docs__refresh_doc_page",
+      "mcp__ac-tandem-docs__refresh_docs_index",
+      "mcp__ac-tandem-docs__warmup_docs_cache"
+    ],
+    "deny": []
+  }
+}

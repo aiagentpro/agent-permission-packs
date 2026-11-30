@@ -1,0 +1,24 @@
+{
+  "mcpAllowlist": [
+    "dexpaprika:filterNetworkTokens",
+    "dexpaprika:getCapabilities",
+    "dexpaprika:getDexPools",
+    "dexpaprika:getNetworkDexes",
+    "dexpaprika:getNetworkPools",
+    "dexpaprika:getNetworkPoolsFilter",
+    "dexpaprika:getNetworks",
+    "dexpaprika:getPoolDetails",
+    "dexpaprika:getPoolIndicator",
+    "dexpaprika:getPoolOHLCV",
+    "dexpaprika:getPoolTransactions",
+    "dexpaprika:getStats",
+    "dexpaprika:getTokenDetails",
+    "dexpaprika:getTokenIndicator",
+    "dexpaprika:getTokenMultiPrices",
+    "dexpaprika:getTokenOHLCV",
+    "dexpaprika:getTokenPools",
+    "dexpaprika:getTopTokens",
+    "dexpaprika:search",
+    "dexpaprika:submitFeedback"
+  ]
+}

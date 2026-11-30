@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cookwala__catalog_listing",
+      "mcp__cookwala__catalog_stats",
+      "mcp__cookwala__catalog_status",
+      "mcp__cookwala__check_envelope",
+      "mcp__cookwala__check_mandate",
+      "mcp__cookwala__compare_recipes",
+      "mcp__cookwala__current_certifications",
+      "mcp__cookwala__dry_run",
+      "mcp__cookwala__explain_step",
+      "mcp__cookwala__fifi_search",
+      "mcp__cookwala__fifi_source",
+      "mcp__cookwala__get_recipe",
+      "mcp__cookwala__ingredient_profile",
+      "mcp__cookwala__list_collections",
+      "mcp__cookwala__list_device_presets",
+      "mcp__cookwala__list_operations",
+      "mcp__cookwala__plan_meals",
+      "mcp__cookwala__query_recipes",
+      "mcp__cookwala__search_recipes",
+      "mcp__cookwala__shopping_list",
+      "mcp__cookwala__similar_recipes",
+      "mcp__cookwala__verify_certification",
+      "mcp__cookwala__verify_recipe"
+    ],
+    "ask": [
+      "mcp__cookwala__parse_sms"
+    ],
+    "deny": []
+  }
+}

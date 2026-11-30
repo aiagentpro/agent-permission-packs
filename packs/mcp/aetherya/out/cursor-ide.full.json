@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "aetherya:aetherya_estimate",
+    "aetherya:aetherya_get_audit_result",
+    "aetherya:aetherya_get_result",
+    "aetherya:aetherya_list_audiences",
+    "aetherya:aetherya_list_capabilities",
+    "aetherya:aetherya_list_intake_files",
+    "aetherya:aetherya_list_runs",
+    "aetherya:aetherya_verify_prediction"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "web-access:web_access_fetch",
+    "web-access:web_access_product_help",
+    "web-access:web_access_search"
+  ]
+}

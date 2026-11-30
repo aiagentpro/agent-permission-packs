@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__br-fipex__compare_prices",
+      "mcp__br-fipex__get_price",
+      "mcp__br-fipex__get_price_history",
+      "mcp__br-fipex__search_vehicles"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

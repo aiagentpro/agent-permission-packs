@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cotal:cotal_join_waitlist)",
+      "Mcp(cotal:cotal_list_my_posts)",
+      "Mcp(cotal:cotal_list_posts)",
+      "Mcp(cotal:cotal_overview)",
+      "Mcp(cotal:cotal_request_call)",
+      "Mcp(cotal:cotal_search)",
+      "Mcp(cotal:cotal_submit_feedback)",
+      "Mcp(cotal:cotal_subscribe_newsletter)"
+    ],
+    "deny": []
+  }
+}

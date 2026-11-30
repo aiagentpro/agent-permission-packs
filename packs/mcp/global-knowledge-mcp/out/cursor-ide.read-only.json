@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "global-knowledge-mcp:aws___get_regional_availability",
+    "global-knowledge-mcp:aws___list_regions",
+    "global-knowledge-mcp:aws___read_documentation",
+    "global-knowledge-mcp:aws___retrieve_skill",
+    "global-knowledge-mcp:aws___search_documentation"
+  ]
+}

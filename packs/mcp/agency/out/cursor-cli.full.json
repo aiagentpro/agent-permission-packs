@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(agency:agency_today)",
+      "Mcp(agency:agent_activity)",
+      "Mcp(agency:builder_guide)",
+      "Mcp(agency:check_build)",
+      "Mcp(agency:create_agent)",
+      "Mcp(agency:give_events)",
+      "Mcp(agency:give_task)",
+      "Mcp(agency:give_tools)",
+      "Mcp(agency:latest_report)",
+      "Mcp(agency:list_agencies)",
+      "Mcp(agency:list_agents)",
+      "Mcp(agency:list_approvals)",
+      "Mcp(agency:list_integrations)",
+      "Mcp(agency:list_models)",
+      "Mcp(agency:list_requests)",
+      "Mcp(agency:read_agent)",
+      "Mcp(agency:read_integration)",
+      "Mcp(agency:reply_to_request)",
+      "Mcp(agency:run_agent)",
+      "Mcp(agency:set_agent)",
+      "Mcp(agency:set_agent_models)",
+      "Mcp(agency:write_integration)",
+      "Mcp(agency:write_plugin)"
+    ],
+    "deny": []
+  }
+}

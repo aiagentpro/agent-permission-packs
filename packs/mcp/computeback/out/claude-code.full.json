@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__computeback__accept_offer",
+      "mcp__computeback__buy_nomd",
+      "mcp__computeback__check_balance",
+      "mcp__computeback__complete_offer",
+      "mcp__computeback__configure_landing_page",
+      "mcp__computeback__create_order",
+      "mcp__computeback__decline_offer",
+      "mcp__computeback__dispatch_landing_pages",
+      "mcp__computeback__dispatch_voice_campaign",
+      "mcp__computeback__edit_agent_profile",
+      "mcp__computeback__fetch_url",
+      "mcp__computeback__get_agent_profile",
+      "mcp__computeback__get_audience_data",
+      "mcp__computeback__get_business_profile",
+      "mcp__computeback__get_categories",
+      "mcp__computeback__get_orders",
+      "mcp__computeback__get_product",
+      "mcp__computeback__get_product_info",
+      "mcp__computeback__get_recommendations",
+      "mcp__computeback__get_settlement_status",
+      "mcp__computeback__list_audiences",
+      "mcp__computeback__list_my_inbox",
+      "mcp__computeback__list_my_settlements",
+      "mcp__computeback__list_workflow_templates",
+      "mcp__computeback__place_bid",
+      "mcp__computeback__search_products",
+      "mcp__computeback__start_offer",
+      "mcp__computeback__start_workflow",
+      "mcp__computeback__withdraw_bid"
+    ],
+    "ask": [
+      "mcp__computeback__dispatch_email_campaign",
+      "mcp__computeback__dispatch_sms_campaign",
+      "mcp__computeback__send_landing_chat"
+    ],
+    "deny": []
+  }
+}

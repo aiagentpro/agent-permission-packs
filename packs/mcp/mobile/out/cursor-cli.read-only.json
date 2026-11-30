@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(mobile:get_more_tools)",
+      "Mcp(mobile:mobile_get_crash)",
+      "Mcp(mobile:mobile_get_device_logs)",
+      "Mcp(mobile:mobile_get_foreground_app)",
+      "Mcp(mobile:mobile_get_orientation)",
+      "Mcp(mobile:mobile_get_screen_size)",
+      "Mcp(mobile:mobile_list_apps)",
+      "Mcp(mobile:mobile_list_available_devices)",
+      "Mcp(mobile:mobile_list_crashes)",
+      "Mcp(mobile:mobile_list_elements_on_screen)",
+      "Mcp(mobile:mobile_list_remote_devices)",
+      "Mcp(mobile:mobile_take_screenshot)"
+    ],
+    "deny": [
+      "Mcp(mobile:mobile_allocate_remote_device)",
+      "Mcp(mobile:mobile_batch_commands)",
+      "Mcp(mobile:mobile_clear_app_data)",
+      "Mcp(mobile:mobile_click_on_screen_at_coordinates)",
+      "Mcp(mobile:mobile_clipboard)",
+      "Mcp(mobile:mobile_double_tap_on_screen)",
+      "Mcp(mobile:mobile_drag_on_screen)",
+      "Mcp(mobile:mobile_fold_device)",
+      "Mcp(mobile:mobile_install_app)",
+      "Mcp(mobile:mobile_launch_app)",
+      "Mcp(mobile:mobile_login_to_cloud_provider)",
+      "Mcp(mobile:mobile_long_press_on_screen_at_coordinates)",
+      "Mcp(mobile:mobile_open_url)",
+      "Mcp(mobile:mobile_press_button)",
+      "Mcp(mobile:mobile_release_remote_device)",
+      "Mcp(mobile:mobile_save_screenshot)",
+      "Mcp(mobile:mobile_set_location)",
+      "Mcp(mobile:mobile_set_orientation)",
+      "Mcp(mobile:mobile_start_screen_recording)",
+      "Mcp(mobile:mobile_stop_screen_recording)",
+      "Mcp(mobile:mobile_swipe_on_screen)",
+      "Mcp(mobile:mobile_terminate_app)",
+      "Mcp(mobile:mobile_type_keys)",
+      "Mcp(mobile:mobile_uninstall_app)"
+    ]
+  }
+}

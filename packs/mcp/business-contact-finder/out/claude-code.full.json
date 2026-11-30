@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__business-contact-finder__check_contact_path"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

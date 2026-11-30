@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(everyinfra:everyinfra_call_api)",
+      "Mcp(everyinfra:everyinfra_chat)",
+      "Mcp(everyinfra:everyinfra_get_account)",
+      "Mcp(everyinfra:everyinfra_get_job)",
+      "Mcp(everyinfra:everyinfra_get_ticket)",
+      "Mcp(everyinfra:everyinfra_get_topup_link)",
+      "Mcp(everyinfra:everyinfra_list_capabilities)",
+      "Mcp(everyinfra:everyinfra_list_captcha_types)",
+      "Mcp(everyinfra:everyinfra_list_requests)",
+      "Mcp(everyinfra:everyinfra_search)",
+      "Mcp(everyinfra:everyinfra_solve_captcha)"
+    ],
+    "deny": [
+      "Mcp(everyinfra:everyinfra_create_ticket)"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__better-auth__get_doc",
+      "mcp__better-auth__search_docs"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

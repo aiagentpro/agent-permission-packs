@@ -1,0 +1,18 @@
+{
+  "mcpAllowlist": [
+    "godot:add_node",
+    "godot:create_scene",
+    "godot:export_mesh_library",
+    "godot:get_debug_output",
+    "godot:get_godot_version",
+    "godot:get_project_info",
+    "godot:get_uid",
+    "godot:launch_editor",
+    "godot:list_projects",
+    "godot:load_sprite",
+    "godot:run_project",
+    "godot:save_scene",
+    "godot:stop_project",
+    "godot:update_project_uids"
+  ]
+}

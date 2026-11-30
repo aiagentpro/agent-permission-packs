@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__grep__searchGitHub"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(observability:get_trace)",
+      "Mcp(observability:list_alert_policies)",
+      "Mcp(observability:list_alerts)",
+      "Mcp(observability:list_buckets)",
+      "Mcp(observability:list_group_stats)",
+      "Mcp(observability:list_log_entries)",
+      "Mcp(observability:list_log_names)",
+      "Mcp(observability:list_log_scopes)",
+      "Mcp(observability:list_metric_descriptors)",
+      "Mcp(observability:list_sinks)",
+      "Mcp(observability:list_time_series)",
+      "Mcp(observability:list_traces)",
+      "Mcp(observability:list_views)"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(execbro:delete_account)",
+      "Mcp(execbro:ios_terminate_app)"
+    ]
+  }
+}

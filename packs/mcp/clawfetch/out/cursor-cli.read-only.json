@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(clawfetch:check_domains)",
+      "Mcp(clawfetch:enrich_company)",
+      "Mcp(clawfetch:extract_data)",
+      "Mcp(clawfetch:fetch_url)",
+      "Mcp(clawfetch:health_check)",
+      "Mcp(clawfetch:list_extractors)",
+      "Mcp(clawfetch:parse_document)",
+      "Mcp(clawfetch:render_page)",
+      "Mcp(clawfetch:research_topic)",
+      "Mcp(clawfetch:suggest_domains)",
+      "Mcp(clawfetch:wallet_info)"
+    ]
+  }
+}

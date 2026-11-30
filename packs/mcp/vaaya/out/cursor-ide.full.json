@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "vaaya:logout",
+    "vaaya:reauthorize"
+  ]
+}

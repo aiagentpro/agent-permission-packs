@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(aetherwealth:delete_alert)",
+      "Mcp(aetherwealth:delete_indicator_alert)",
+      "Mcp(aetherwealth:delete_trade)",
+      "Mcp(aetherwealth:delete_trades)"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(global-knowledge-mcp:aws___get_regional_availability)",
+      "Mcp(global-knowledge-mcp:aws___list_regions)",
+      "Mcp(global-knowledge-mcp:aws___read_documentation)",
+      "Mcp(global-knowledge-mcp:aws___retrieve_skill)",
+      "Mcp(global-knowledge-mcp:aws___search_documentation)"
+    ],
+    "deny": []
+  }
+}

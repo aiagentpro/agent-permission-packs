@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "chord-intelligence:analyze_chord",
+    "chord-intelligence:conduct_band",
+    "chord-intelligence:generate_voicing",
+    "chord-intelligence:reharmonize",
+    "chord-intelligence:resolve_chord"
+  ]
+}

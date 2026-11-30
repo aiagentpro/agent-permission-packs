@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "acquisition-gov:get_rfo_agency_deviation",
+    "acquisition-gov:get_rfo_guidance",
+    "acquisition-gov:get_rfo_part",
+    "acquisition-gov:list_rfo_agency_deviations",
+    "acquisition-gov:list_rfo_parts"
+  ]
+}

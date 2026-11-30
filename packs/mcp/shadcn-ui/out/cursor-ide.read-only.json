@@ -1,0 +1,13 @@
+{
+  "mcpAllowlist": [
+    "shadcn-ui:get_block",
+    "shadcn-ui:get_component",
+    "shadcn-ui:get_component_demo",
+    "shadcn-ui:get_component_metadata",
+    "shadcn-ui:get_directory_structure",
+    "shadcn-ui:get_theme",
+    "shadcn-ui:list_blocks",
+    "shadcn-ui:list_components",
+    "shadcn-ui:list_themes"
+  ]
+}

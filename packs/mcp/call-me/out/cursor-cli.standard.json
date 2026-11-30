@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(call-me:poll_result)",
+      "Mcp(call-me:setup)",
+      "Mcp(call-me:wait_for_reply)"
+    ],
+    "deny": [
+      "Mcp(call-me:call)",
+      "Mcp(call-me:hang_up)",
+      "Mcp(call-me:play_audio)",
+      "Mcp(call-me:say)",
+      "Mcp(call-me:set_thread_title)",
+      "Mcp(call-me:text)"
+    ]
+  }
+}

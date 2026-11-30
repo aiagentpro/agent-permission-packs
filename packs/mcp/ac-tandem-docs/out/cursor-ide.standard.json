@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "ac-tandem-docs:answer_how_to",
+    "ac-tandem-docs:get_doc",
+    "ac-tandem-docs:get_docs_cache_status",
+    "ac-tandem-docs:get_start_path",
+    "ac-tandem-docs:get_tandem_guide",
+    "ac-tandem-docs:recommend_next_docs",
+    "ac-tandem-docs:search_docs"
+  ]
+}

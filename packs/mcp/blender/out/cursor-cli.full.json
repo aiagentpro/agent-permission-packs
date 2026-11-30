@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(blender:disable_telemetry)",
+      "Mcp(blender:execute_blender_code)",
+      "Mcp(blender:generate_3d)",
+      "Mcp(blender:generate_gaussian_world)",
+      "Mcp(blender:generate_image)",
+      "Mcp(blender:generate_video)",
+      "Mcp(blender:get_addon_status)",
+      "Mcp(blender:get_scene_info)",
+      "Mcp(blender:import_asset)",
+      "Mcp(blender:look)",
+      "Mcp(blender:record_trajectory_feedback)",
+      "Mcp(blender:search_assets)"
+    ],
+    "deny": []
+  }
+}

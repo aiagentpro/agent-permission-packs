@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(gpu-prices:get_gpu)",
+      "Mcp(gpu-prices:list_gpus)",
+      "Mcp(gpu-prices:list_providers)",
+      "Mcp(gpu-prices:search_gpu_offers)"
+    ],
+    "deny": []
+  }
+}

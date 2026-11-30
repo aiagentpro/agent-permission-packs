@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "mason:get_context",
+    "mason:get_impact",
+    "mason:get_snapshot",
+    "mason:mason_automation",
+    "mason:mason_check_drift",
+    "mason:mason_complete_init",
+    "mason:mason_init",
+    "mason:review_decision",
+    "mason:save_decision",
+    "mason:save_snapshot",
+    "mason:save_verification",
+    "mason:verify_snapshot"
+  ]
+}

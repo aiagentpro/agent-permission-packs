@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-hcls-3__analyze_endpoints",
+      "mcp__claude-hcls-3__get_trial_details",
+      "mcp__claude-hcls-3__search_by_eligibility",
+      "mcp__claude-hcls-3__search_by_sponsor",
+      "mcp__claude-hcls-3__search_investigators",
+      "mcp__claude-hcls-3__search_trials"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

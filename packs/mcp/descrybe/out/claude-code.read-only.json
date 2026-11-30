@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__descrybe__analyze_legal_question",
+      "mcp__descrybe__check_case_status",
+      "mcp__descrybe__extract_case_references",
+      "mcp__descrybe__find_case_from_reference",
+      "mcp__descrybe__find_cases_that_cite",
+      "mcp__descrybe__get_case_details",
+      "mcp__descrybe__get_case_passages",
+      "mcp__descrybe__get_case_summary",
+      "mcp__descrybe__search_case_text",
+      "mcp__descrybe__search_cases_by_concept",
+      "mcp__descrybe__search_laws_and_rules",
+      "mcp__descrybe__verify_quote"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__descrybe__get_case_pdf"
+    ]
+  }
+}

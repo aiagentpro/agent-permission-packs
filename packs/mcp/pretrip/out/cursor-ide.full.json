@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "pretrip:get_coverage",
+    "pretrip:scan_content"
+  ]
+}

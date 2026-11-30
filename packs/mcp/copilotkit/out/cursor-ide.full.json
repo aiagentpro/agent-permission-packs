@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "copilotkit:explore-code",
+    "copilotkit:explore-docs",
+    "copilotkit:search-ag-ui-code",
+    "copilotkit:search-ag-ui-docs",
+    "copilotkit:search-code",
+    "copilotkit:search-docs",
+    "copilotkit:submit-feedback"
+  ]
+}

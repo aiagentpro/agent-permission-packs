@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "geonode:batch_status",
+    "geonode:crawl_status",
+    "geonode:extract",
+    "geonode:job",
+    "geonode:jobs",
+    "geonode:map",
+    "geonode:map_job",
+    "geonode:map_jobs",
+    "geonode:search",
+    "geonode:search_job",
+    "geonode:search_jobs",
+    "geonode:statistics"
+  ]
+}

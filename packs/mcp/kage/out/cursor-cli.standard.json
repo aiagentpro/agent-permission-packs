@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(kage:kage_context_slot_delete)"
+    ]
+  }
+}

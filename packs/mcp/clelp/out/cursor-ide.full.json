@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "clelp:clelp_get_skill",
+    "clelp:clelp_rate",
+    "clelp:clelp_search"
+  ]
+}

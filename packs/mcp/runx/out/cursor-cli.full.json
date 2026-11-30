@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(runx:get_skill)",
+      "Mcp(runx:search_skills)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [
+      "mcp__clarx__analyze_clarx_manifest",
+      "mcp__clarx__analyze_manifest",
+      "mcp__clarx__get_ci_workflow"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cotal__cotal_join_waitlist",
+      "mcp__cotal__cotal_list_my_posts",
+      "mcp__cotal__cotal_list_posts",
+      "mcp__cotal__cotal_overview",
+      "mcp__cotal__cotal_request_call",
+      "mcp__cotal__cotal_search",
+      "mcp__cotal__cotal_submit_feedback",
+      "mcp__cotal__cotal_subscribe_newsletter"
+    ],
+    "ask": [
+      "mcp__cotal__cotal_draft_post",
+      "mcp__cotal__cotal_get_my_post",
+      "mcp__cotal__cotal_get_post",
+      "mcp__cotal__cotal_update_post"
+    ],
+    "deny": []
+  }
+}

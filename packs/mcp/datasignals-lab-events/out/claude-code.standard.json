@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__datasignals-lab-events__check_setup",
+      "mcp__datasignals-lab-events__company_events",
+      "mcp__datasignals-lab-events__feed_health",
+      "mcp__datasignals-lab-events__get_event",
+      "mcp__datasignals-lab-events__list_event_types",
+      "mcp__datasignals-lab-events__search_events",
+      "mcp__datasignals-lab-events__usage"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

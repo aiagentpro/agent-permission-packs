@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__arcangel__get_me",
+      "mcp__arcangel__get_patent",
+      "mcp__arcangel__get_trademark",
+      "mcp__arcangel__list_patents",
+      "mcp__arcangel__list_trademarks"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__arcangel__create_patent",
+      "mcp__arcangel__create_trademark",
+      "mcp__arcangel__update_patent",
+      "mcp__arcangel__update_trademark"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: count_documents, expect: allow }
+  - { profile: read-only, tool: create_firecms_webapp, expect: deny }
+  - { profile: read-only, tool: add_user, expect: deny }
+  - { profile: read-only, tool: update_user_roles, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

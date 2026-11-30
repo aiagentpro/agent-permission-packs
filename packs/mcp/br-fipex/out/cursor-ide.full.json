@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "br-fipex:compare_prices",
+    "br-fipex:get_price",
+    "br-fipex:get_price_history",
+    "br-fipex:search_vehicles"
+  ]
+}

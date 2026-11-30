@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "arcangel:get_me",
+    "arcangel:get_patent",
+    "arcangel:get_trademark",
+    "arcangel:list_patents",
+    "arcangel:list_trademarks"
+  ]
+}

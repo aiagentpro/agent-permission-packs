@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(discovery-engine:discovery_account)",
+      "Mcp(discovery-engine:discovery_estimate)",
+      "Mcp(discovery-engine:discovery_get_results)",
+      "Mcp(discovery-engine:discovery_list_plans)",
+      "Mcp(discovery-engine:discovery_status)"
+    ],
+    "deny": [
+      "Mcp(discovery-engine:discovery_add_payment_method)",
+      "Mcp(discovery-engine:discovery_analyze)",
+      "Mcp(discovery-engine:discovery_login)",
+      "Mcp(discovery-engine:discovery_login_verify)",
+      "Mcp(discovery-engine:discovery_purchase_credits)",
+      "Mcp(discovery-engine:discovery_signup)",
+      "Mcp(discovery-engine:discovery_signup_verify)",
+      "Mcp(discovery-engine:discovery_subscribe)",
+      "Mcp(discovery-engine:discovery_upload)"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mcpAllowlist": [
+    "mcpcap:analyze_capinfos",
+    "mcpcap:analyze_dhcp_packets",
+    "mcpcap:analyze_dns_packets",
+    "mcpcap:analyze_icmp_packets",
+    "mcpcap:analyze_sip_packets",
+    "mcpcap:analyze_tcp_anomalies",
+    "mcpcap:analyze_tcp_connections",
+    "mcpcap:analyze_tcp_retransmissions",
+    "mcpcap:analyze_traffic_flow"
+  ]
+}

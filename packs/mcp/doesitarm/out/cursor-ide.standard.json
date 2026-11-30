@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "doesitarm:check_apps",
+    "doesitarm:check_inventory",
+    "doesitarm:get_app",
+    "doesitarm:list_by_category",
+    "doesitarm:list_categories",
+    "doesitarm:list_devices",
+    "doesitarm:recent_updates",
+    "doesitarm:search_apps"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mcpAllowlist": [
+    "travel:create_booking_intent",
+    "travel:get_capabilities",
+    "travel:get_updates",
+    "travel:preview_booking_change",
+    "travel:search_activities",
+    "travel:search_dining",
+    "travel:search_events",
+    "travel:search_flights",
+    "travel:search_hotels"
+  ]
+}
