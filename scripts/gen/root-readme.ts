@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // The generated regions of the root README: quickstart, coverage and the pack table.
 import type { ProfileName } from "../../core/model.js";
@@ -34,7 +34,7 @@ export const renderQuickstart = (
   );
   if (!out) throw new Error(`no ${q.target} output for profile ${q.profile} of '${q.pack}'`);
   const spec = targets[q.target];
-  const command = `npx awesome-agent-permissions add ${q.pack} --profile ${q.profile} --target ${q.target}`;
+  const command = `npx agent-permission-packs add ${q.pack} --profile ${q.profile} --target ${q.target}`;
   const isJson = out.file.filename.endsWith(".json");
   const snippet = isJson
     ? abbreviateJson(out.file.content, q.snippet_items)

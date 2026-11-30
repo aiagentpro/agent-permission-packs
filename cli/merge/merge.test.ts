@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { chmodSync, mkdirSync, symlinkSync } from "node:fs";

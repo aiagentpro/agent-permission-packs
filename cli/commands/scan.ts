@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // scan: list configured MCP servers, the pack for each and the profile each target applies.
 // Output is built only from server names, file locations and pack data, never from a server's

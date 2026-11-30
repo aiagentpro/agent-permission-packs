@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -16,10 +16,7 @@ describe("packageRoot", () => {
   it("finds the package from source and from a nested build folder", () => {
     expect(packageRoot()).toBe(repoRoot);
     const fake = tempDir();
-    writeFileSync(
-      join(fake, "package.json"),
-      JSON.stringify({ name: "awesome-agent-permissions" }),
-    );
+    writeFileSync(join(fake, "package.json"), JSON.stringify({ name: "agent-permission-packs" }));
     const nested = join(fake, "dist", "cli");
     mkdirSync(nested, { recursive: true });
     expect(packageRoot(nested)).toBe(fake);
@@ -27,10 +24,7 @@ describe("packageRoot", () => {
 
   it("skips other packages on the way up", () => {
     const fake = tempDir();
-    writeFileSync(
-      join(fake, "package.json"),
-      JSON.stringify({ name: "awesome-agent-permissions" }),
-    );
+    writeFileSync(join(fake, "package.json"), JSON.stringify({ name: "agent-permission-packs" }));
     const dep = join(fake, "node_modules", "other");
     mkdirSync(dep, { recursive: true });
     writeFileSync(join(dep, "package.json"), JSON.stringify({ name: "other" }));

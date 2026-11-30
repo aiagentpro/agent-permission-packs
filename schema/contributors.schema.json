@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/aiagentpro/awesome-agent-permissions/schema/contributors.schema.json",
-  "title": "awesome-agent-permissions contributors",
+  "$id": "https://github.com/aiagentpro/agent-permission-packs/schema/contributors.schema.json",
+  "title": "agent-permission-packs contributors",
   "description": "Leaderboard points per contributor, written by the points workflow after each merged PR. Public GitHub handles only; never emails or names.",
   "type": "array",
   "items": {

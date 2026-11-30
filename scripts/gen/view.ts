@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // One view of a pack, shared by its README and its site page, so the two never disagree.
 import { COMPILERS } from "../../compilers/index.js";

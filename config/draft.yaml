@@ -35,5 +35,5 @@ sandbox:
 
 mcp:
   protocol_version: "2025-06-18"
-  client_name: awesome-agent-permissions-draft
+  client_name: agent-permission-packs-draft
   max_pages: 50

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { describe, expect, it } from "vitest";
 import { type Fetcher, checkUrl, guardedFetch, loadSeedConfig } from "./http.js";
@@ -44,7 +44,7 @@ describe("guarded fetch", () => {
     await f("https://api.npmjs.org/downloads/point/last-month/x");
     expect(seen["api.github.com"]?.authorization).toBe("bearer tok");
     expect(seen["api.npmjs.org"]?.authorization).toBeUndefined();
-    expect(seen["api.npmjs.org"]?.["user-agent"]).toBe("awesome-agent-permissions-seed");
+    expect(seen["api.npmjs.org"]?.["user-agent"]).toBe("agent-permission-packs-seed");
   });
 });
 

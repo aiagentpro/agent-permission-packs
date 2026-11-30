@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 /** The five risk classes. Order matters only for display. */
 export const RISK_CLASSES = ["read", "write", "destructive", "privilege", "egress"] as const;

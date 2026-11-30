@@ -3,10 +3,10 @@
 # repo_url      the GitHub repository; used for profile, PR search and source links
 # site_url      where GitHub Pages serves the site (no trailing slash); used in badge URLs
 # seed_file     the ranked seed list from scripts/seed; optional, the build works without it
-site_title: awesome-agent-permissions
+site_title: agent-permission-packs
 site_description: Least-privilege permissions for AI agents, one ready-to-paste pack per tool.
-repo_url: https://github.com/aiagentpro/awesome-agent-permissions
-site_url: https://aiagentpro.github.io/awesome-agent-permissions
+repo_url: https://github.com/aiagentpro/agent-permission-packs
+site_url: https://aiagentpro.github.io/agent-permission-packs
 seed_file: seed/servers.yaml
 
 # Root README (story 4.1).

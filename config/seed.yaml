@@ -1,5 +1,5 @@
 # Settings for the seed list of the most used MCP servers (scripts/seed).
-user_agent: awesome-agent-permissions-seed
+user_agent: agent-permission-packs-seed
 # Every URL the seed scripts fetch must be on one of these hosts.
 allowed_hosts:
   - registry.modelcontextprotocol.io

@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security issue privately
-    url: https://github.com/aiagentpro/awesome-agent-permissions/security/advisories/new
+    url: https://github.com/aiagentpro/agent-permission-packs/security/advisories/new
     about: Packs that mark dangerous tools as safe, or compiler bugs that loosen rules.

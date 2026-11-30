@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { decide } from "../core/decide.js";
 import { type Decision, type Pack, type ProfileName, actionsOf } from "../core/model.js";
 import type { TargetSpec } from "../core/targets.js";
 import type { CompileOptions } from "./types.js";
 
-export const GENERATOR = "awesome-agent-permissions";
+export const GENERATOR = "agent-permission-packs";
 
 export const serverNameOf = (pack: Pack, opts: CompileOptions): string =>
   opts.serverName ?? pack.id;

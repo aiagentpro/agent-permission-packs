@@ -1,5 +1,5 @@
 {
-  "name": "awesome-agent-permissions",
+  "name": "agent-permission-packs",
   "version": "0.0.0",
   "description": "Least-privilege permissions for AI agents, one ready-to-paste pack per tool.",
   "keywords": [
@@ -17,21 +17,21 @@
     "security"
   ],
   "license": "MIT",
-  "author": "The awesome-agent-permissions Authors",
-  "homepage": "https://github.com/aiagentpro/awesome-agent-permissions#readme",
+  "author": "The agent-permission-packs Authors",
+  "homepage": "https://github.com/aiagentpro/agent-permission-packs#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aiagentpro/awesome-agent-permissions.git"
+    "url": "git+https://github.com/aiagentpro/agent-permission-packs.git"
   },
   "bugs": {
-    "url": "https://github.com/aiagentpro/awesome-agent-permissions/issues"
+    "url": "https://github.com/aiagentpro/agent-permission-packs/issues"
   },
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "bin": {
-    "awesome-agent-permissions": "dist/cli/index.js"
+    "agent-permission-packs": "dist/cli/index.js"
   },
   "files": [
     "dist/",

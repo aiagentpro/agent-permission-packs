@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Set up throwaway agent configs with a pack's read-only profile applied, and print the manual checks.
 // Usage: tsx scripts/smoke.ts <pack id> [--print-only] [--as <server name>]

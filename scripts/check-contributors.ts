@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Validate contributors.json against schema/contributors.schema.json. Exits 1 on any problem.
 import { readFileSync } from "node:fs";

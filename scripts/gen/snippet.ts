@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { compilePack } from "../../compilers/compile.js";
 import { COMPILERS } from "../../compilers/index.js";
@@ -25,7 +25,7 @@ export const addCommand = (
   pack: Pack,
   profile: string,
   target: string,
-  pkg = "awesome-agent-permissions",
+  pkg = "agent-permission-packs",
 ): string =>
   `npx ${pkg} add ${pack.id} --profile ${profile} --target ${target}${pack.status === "verified" ? "" : " --allow-draft"}`;
 

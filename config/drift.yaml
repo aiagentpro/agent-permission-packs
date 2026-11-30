@@ -6,5 +6,5 @@ allowed_hosts:
   - pypi.org
   - ghcr.io
   - api.github.com
-user_agent: awesome-agent-permissions-drift
+user_agent: agent-permission-packs-drift
 request_timeout_seconds: 30

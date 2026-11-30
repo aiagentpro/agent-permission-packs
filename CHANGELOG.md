@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The project is now called **agent-permission-packs** (it was awesome-agent-permissions): it is a tested rule set, not an awesome list. The npm package, CLI command and repository use the new name, and `AGENT_PERMISSION_PACKS_DIR` replaces the old packs-folder variable.
+
 ### Added
 
 - Repository scaffold, licences (MIT for code, CC0 for packs) and contribution guidelines.
@@ -13,7 +17,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Parity runner: every test case runs against every compiled output, using the official Cedar engine and OPA; only documented target limits may differ.
 - GitHub pack for the official GitHub MCP server (v2.3.0, 96 tools), as a draft awaiting human verification.
 - Pack format guide in `docs/format.md`.
-- `npx awesome-agent-permissions` CLI:
+- `npx agent-permission-packs` CLI:
   - `add`: merges a profile into Claude Code, Codex, Cursor CLI or Cursor IDE settings, shows a diff first and keeps a backup. It detects the server name from your MCP config and refuses draft packs without `--allow-draft`.
   - `scan`: lists configured MCP servers, their pack and the profile applied, without printing any secrets from your configs.
   - `validate` and `test`: check packs and run every test case against every compiled output.

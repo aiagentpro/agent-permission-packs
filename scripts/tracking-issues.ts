@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Open one tracking issue per drafted pack, in rate-limited batches. Dry run unless --apply.
 // Usage: tsx scripts/tracking-issues.ts [--apply --repo owner/name]
@@ -22,7 +22,7 @@ const cfg = parseYaml(readFileSync("config/seed.yaml", "utf8")) as Cfg;
 const { values } = parseArgs({
   options: { apply: { type: "boolean", default: false }, repo: { type: "string" } },
 });
-const repo = values.repo ?? "aiagentpro/awesome-agent-permissions";
+const repo = values.repo ?? "aiagentpro/agent-permission-packs";
 if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(repo)) throw new Error("--repo must be owner/name");
 const servers = (parseYaml(readFileSync("seed/servers.yaml", "utf8")) as { servers: SeedServer[] })
   .servers;

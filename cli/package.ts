@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml } from "yaml";
 
-export const PACKAGE_NAME = "awesome-agent-permissions";
+export const PACKAGE_NAME = "agent-permission-packs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 

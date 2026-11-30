@@ -13,9 +13,9 @@
 #
 # agents maps each agent to the targets that apply to its servers.
 
-command: npx awesome-agent-permissions
+command: npx agent-permission-packs
 suggested_profile: read-only
-request_pack_url: https://github.com/aiagentpro/awesome-agent-permissions/issues/new?template=pack-request.yml
+request_pack_url: https://github.com/aiagentpro/agent-permission-packs/issues/new?template=pack-request.yml
 
 agents:
   claude-code: [claude-code]

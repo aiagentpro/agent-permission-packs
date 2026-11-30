@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -239,10 +239,10 @@ describe("scan", () => {
     const r = scan(ctxFor(w).ctx, claudeProvider);
     const s = (n: string) => r.servers.find((x) => x.name === n);
     expect(s("remote-thing")?.add).toBe(
-      "npx awesome-agent-permissions add remotepack --profile read-only --target claude-code --scope project --as remote-thing --allow-draft",
+      "npx agent-permission-packs add remotepack --profile read-only --target claude-code --scope project --as remote-thing --allow-draft",
     );
     expect(s("py")?.add).toBe(
-      "npx awesome-agent-permissions add pypipack --profile read-only --target claude-code --scope user --as py",
+      "npx agent-permission-packs add pypipack --profile read-only --target claude-code --scope user --as py",
     );
     // Cursor IDE only has a user file, so its fix uses the scope where its rules live.
     expect(s("cursor-remote")?.add).toMatch(/--target cursor-cli --scope user --as cursor-remote/);
@@ -266,9 +266,9 @@ describe("scan", () => {
       /work-fixture {2}\(\.mcp\.json, claude-code project, stdio\)\n {2}pack: fixture \(verified\)\n {2}claude-code: matches profile standard\n/,
     );
     expect(text).toMatch(
-      /fixture {2}\(\.mcp\.json, claude-code project, stdio\)\n {2}pack: none yet\. Request one: https:\/\/github\.com\/aiagentpro\/awesome-agent-permissions\/issues\/new/,
+      /fixture {2}\(\.mcp\.json, claude-code project, stdio\)\n {2}pack: none yet\. Request one: https:\/\/github\.com\/aiagentpro\/agent-permission-packs\/issues\/new/,
     );
-    expect(text).toMatch(/ {2}fix: npx awesome-agent-permissions add remotepack/);
+    expect(text).toMatch(/ {2}fix: npx agent-permission-packs add remotepack/);
     expect(text).toMatch(/1 of 8 server\(s\) have a profile applied\.$/);
   });
 
@@ -342,7 +342,7 @@ describe("scan", () => {
       pack: { id: "remotepack", status: "draft" },
       targets: [{ target: "claude-code", state: "no-rules" }],
       covered: false,
-      add: "npx awesome-agent-permissions add remotepack --profile read-only --target claude-code --scope project --as remote-thing --allow-draft",
+      add: "npx agent-permission-packs add remotepack --profile read-only --target claude-code --scope project --as remote-thing --allow-draft",
     });
   });
 

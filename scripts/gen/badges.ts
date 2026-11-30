@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // The "least-privilege ready" badge: a shields.io endpoint JSON per pack, and its Markdown.
 import type { CatalogEntry } from "./catalog.js";

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -62,7 +62,7 @@ describe("cli routing", () => {
   it("shows per-command help", async () => {
     const r = await run(["draft", "--help"]);
     expect(r.code).toBe(EXIT.ok);
-    expect(r.stdout).toMatch(/Usage: npx awesome-agent-permissions draft/);
+    expect(r.stdout).toMatch(/Usage: npx agent-permission-packs draft/);
     expect(JSON.parse((await run(["draft", "--help", "--json"])).stdout).name).toBe("draft");
   });
 

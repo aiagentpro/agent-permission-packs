@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Builds the npm package (prepack) and checks it against the size budget in config/cli.yaml.
 import { execFileSync } from "node:child_process";
@@ -58,7 +58,7 @@ describe("npm package", () => {
         JSON.parse(readFileSync(`${packageRoot()}/package.json`, "utf8")) as {
           bin: Record<string, string>;
         }
-      ).bin["awesome-agent-permissions"];
+      ).bin["agent-permission-packs"];
       expect(files).toContain(bin);
       expect(files).toContain("config/cli.yaml");
       expect(files).toContain("schema/pack.schema.json");
