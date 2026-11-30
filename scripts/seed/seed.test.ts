@@ -10,6 +10,7 @@ import {
   directoryRepos,
   fetchRegistry,
   normRepo,
+  npmDeprecations,
   npmDownloads,
 } from "./sources.js";
 
@@ -130,8 +131,53 @@ describe("ranking", () => {
       [2, "a"],
       [3, "b"],
     ]);
-    const s = shortlist({ ...config, shortlist: { owner_verified: 2, author_verified: 1 } }, r);
+    const s = shortlist(
+      { ...config, shortlist: { owner_verified: 2, author_verified: 1, skip_deprecated: true } },
+      r,
+    );
     expect(s).toEqual({ owner_verified: ["c", "a"], author_verified: ["b"] });
+  });
+});
+
+describe("deprecated servers", () => {
+  it("reads npm's deprecation notice for the latest version only", async () => {
+    const seen: string[] = [];
+    const f: Fetcher = async (url, init) => {
+      seen.push(`${url} ${(init?.headers as Record<string, string>)?.accept ?? ""}`);
+      if (url.endsWith("/@scope%2Fold"))
+        return json({
+          "dist-tags": { latest: "2.0.0" },
+          versions: { "1.0.0": {}, "2.0.0": { deprecated: "Archived and unmaintained" } },
+        });
+      if (url.endsWith("/fixed"))
+        return json({
+          "dist-tags": { latest: "2.0.0" },
+          versions: { "1.0.0": { deprecated: "use 2" }, "2.0.0": {} },
+        });
+      return json({}, 404);
+    };
+    const d = await npmDeprecations(f, config, ["@scope/old", "fixed", "gone"]);
+    expect([...d]).toEqual([["@scope/old", "Archived and unmaintained"]]);
+    expect(seen[0]).toContain("application/vnd.npm.install-v1+json");
+  });
+
+  it("leaves deprecated servers off the shortlist when configured", () => {
+    const sig = { npm_downloads: 1, github_stars: 1, installs: 1, in_directory: false };
+    const r = rank(
+      config,
+      [
+        { name: "old", remotes: [] },
+        { name: "a", remotes: [] },
+        { name: "b", remotes: [] },
+      ],
+      (c) => ({ ...sig, installs: c.name === "old" ? 99 : 5 }),
+    ).map((x) => (x.name === "old" ? { ...x, deprecated: "Archived" } : x));
+    const cfg = (skip: boolean) => ({
+      ...config,
+      shortlist: { owner_verified: 1, author_verified: 1, skip_deprecated: skip },
+    });
+    expect(shortlist(cfg(true), r)).toEqual({ owner_verified: ["a"], author_verified: ["b"] });
+    expect(shortlist(cfg(false), r).owner_verified).toEqual(["old"]);
   });
 });
 

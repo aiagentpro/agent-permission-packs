@@ -6,6 +6,8 @@ import type { Candidate } from "./sources.js";
 
 export interface Ranked extends Candidate {
   rank: number;
+  /** npm's deprecation notice, for archived or unmaintained servers. */
+  deprecated?: string;
   score: number;
   signals: {
     npm_downloads: number;
@@ -74,7 +76,8 @@ export const rank = (
 
 /** Top candidates by install share split into owner-verified and author-verified tiers. */
 export const shortlist = (c: SeedConfig, ranked: Ranked[]) => {
-  const byInstalls = [...ranked].sort(
+  const eligible = c.shortlist.skip_deprecated ? ranked.filter((r) => !r.deprecated) : ranked;
+  const byInstalls = [...eligible].sort(
     (a, b) => (b.signals.installs ?? -1) - (a.signals.installs ?? -1) || a.rank - b.rank,
   );
   const total = c.shortlist.owner_verified + c.shortlist.author_verified;

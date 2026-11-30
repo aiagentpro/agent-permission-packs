@@ -17,7 +17,12 @@ export interface SeedConfig {
   user_agent: string;
   allowed_hosts: string[];
   sources: Record<
-    "registry" | "npm_downloads" | "github_graphql" | "github_code_search" | "directory_readme",
+    | "registry"
+    | "npm_downloads"
+    | "npm_registry"
+    | "github_graphql"
+    | "github_code_search"
+    | "directory_readme",
     string
   >;
   registry_page_size: number;
@@ -33,7 +38,7 @@ export interface SeedConfig {
     queries: string[];
     key_rules: KeyRules;
   };
-  shortlist: { owner_verified: number; author_verified: number };
+  shortlist: { owner_verified: number; author_verified: number; skip_deprecated: boolean };
 }
 
 export const loadSeedConfig = (path = "config/seed.yaml"): SeedConfig =>

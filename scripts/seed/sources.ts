@@ -89,6 +89,37 @@ export const npmDownloads = async (
   return new Map(unique.map((p, i) => [p, counts[i] ?? 0]));
 };
 
+/** npm deprecation notices on each package's latest version (archived servers carry one). */
+export const npmDeprecations = async (
+  f: Fetcher,
+  c: SeedConfig,
+  pkgs: string[],
+): Promise<Map<string, string>> => {
+  const unique = [...new Set(pkgs)];
+  const notes = await pool(unique, c.concurrency, async (p) => {
+    try {
+      const res = await f(`${c.sources.npm_registry}/${p.replace("/", "%2F")}`, {
+        headers: { accept: "application/vnd.npm.install-v1+json" },
+      });
+      if (!res.ok) return undefined;
+      const doc = (await res.json()) as {
+        "dist-tags"?: { latest?: string };
+        versions?: Record<string, { deprecated?: string }>;
+      };
+      const latest = doc["dist-tags"]?.latest;
+      return latest ? doc.versions?.[latest]?.deprecated || undefined : undefined;
+    } catch {
+      return undefined;
+    }
+  });
+  const out = new Map<string, string>();
+  unique.forEach((p, i) => {
+    const n = notes[i];
+    if (n) out.set(p, n);
+  });
+  return out;
+};
+
 /** Star counts for GitHub repositories, 50 per GraphQL query. Needs a token. */
 export const githubStars = async (
   f: Fetcher,
