@@ -625,22 +625,34 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `append_file` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `copy_file` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `create_directory` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `directory_tree` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `edit_file` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_file_info` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_allowed_directories` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_directory` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_directory_with_sizes` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `move_file` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
-| `read_file` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `read_media_file` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `read_multiple_files` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `read_text_file` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `search_files` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `write_file` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `append_file` | write | deny | ask | allow | Adds to the end of a file (or creates it); existing content is never changed. Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
+| `copy_file` | write | deny | ask | allow | Fails if the destination exists; it never overwrites. Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
+| `create_directory` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
+| `directory_tree` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `edit_file` | destructive | deny | deny | ask | Replaces text inside an existing file. Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
+| `get_file_info` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_allowed_directories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_directory` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_directory_with_sizes` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `move_file` | destructive | deny | deny | ask | Removes the file from its old path. Fails if the destination exists. Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
+| `read_file` | read | allow | allow | allow | Deprecated alias of read_text_file. Reads any file in the allowed folders, including secrets such as .env. _Classed from assisted; not yet reviewed._ |
+| `read_media_file` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `read_multiple_files` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `read_text_file` | read | allow | allow | allow | Reads any file in the allowed folders, including secrets such as .env. _Classed from assisted; not yet reviewed._ |
+| `search_files` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `write_file` | destructive | deny | deny | ask | Overwrites an existing file without warning. Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
+
+## Constraints
+
+Agent settings files cannot inspect tool arguments, so these rules **need a gateway**. Agents fall back to the tool's class decision.
+
+| Tool | Argument | Rule | Label | Enforced by |
+| --- | --- | --- | --- | --- |
+| `append_file` | `path` | not in .git/*, */.git/* | needs a gateway | Cedar, OPA / Rego, Docker AI Governance, ToolHive |
+| `copy_file` | `destination` | not in .git/*, */.git/* | needs a gateway | Cedar, OPA / Rego, Docker AI Governance, ToolHive |
+| `edit_file` | `path` | not in .git/*, */.git/* | needs a gateway | Cedar, OPA / Rego, Docker AI Governance, ToolHive |
+| `move_file` | `destination` | not in .git/*, */.git/* | needs a gateway | Cedar, OPA / Rego, Docker AI Governance, ToolHive |
+| `write_file` | `path` | not in .git/*, */.git/* | needs a gateway | Cedar, OPA / Rego, Docker AI Governance, ToolHive |
 
 ## Known limits by target
 

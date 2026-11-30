@@ -62,3 +62,98 @@ class := "destructive" if not classes[input.tool]
 decision := "deny" if violated
 
 decision := profiles[input.profile][class] if not violated
+
+# Constraint: append_file.path
+violated if {
+	input.tool == "append_file"
+	is_object(input.args)
+	not input.args.path
+}
+
+violated if {
+	input.tool == "append_file"
+	is_object(input.args)
+	regex.match("^\\.git/.*$", input.args.path)
+}
+
+violated if {
+	input.tool == "append_file"
+	is_object(input.args)
+	regex.match("^.*/\\.git/.*$", input.args.path)
+}
+
+# Constraint: copy_file.destination
+violated if {
+	input.tool == "copy_file"
+	is_object(input.args)
+	not input.args.destination
+}
+
+violated if {
+	input.tool == "copy_file"
+	is_object(input.args)
+	regex.match("^\\.git/.*$", input.args.destination)
+}
+
+violated if {
+	input.tool == "copy_file"
+	is_object(input.args)
+	regex.match("^.*/\\.git/.*$", input.args.destination)
+}
+
+# Constraint: edit_file.path
+violated if {
+	input.tool == "edit_file"
+	is_object(input.args)
+	not input.args.path
+}
+
+violated if {
+	input.tool == "edit_file"
+	is_object(input.args)
+	regex.match("^\\.git/.*$", input.args.path)
+}
+
+violated if {
+	input.tool == "edit_file"
+	is_object(input.args)
+	regex.match("^.*/\\.git/.*$", input.args.path)
+}
+
+# Constraint: move_file.destination
+violated if {
+	input.tool == "move_file"
+	is_object(input.args)
+	not input.args.destination
+}
+
+violated if {
+	input.tool == "move_file"
+	is_object(input.args)
+	regex.match("^\\.git/.*$", input.args.destination)
+}
+
+violated if {
+	input.tool == "move_file"
+	is_object(input.args)
+	regex.match("^.*/\\.git/.*$", input.args.destination)
+}
+
+# Constraint: write_file.path
+violated if {
+	input.tool == "write_file"
+	is_object(input.args)
+	not input.args.path
+}
+
+violated if {
+	input.tool == "write_file"
+	is_object(input.args)
+	regex.match("^\\.git/.*$", input.args.path)
+}
+
+violated if {
+	input.tool == "write_file"
+	is_object(input.args)
+	regex.match("^.*/\\.git/.*$", input.args.path)
+}

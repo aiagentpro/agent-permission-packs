@@ -1,6 +1,22 @@
-# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+# Hand-written cases: at least one per class in the pack (read, write, destructive), plus the .git constraint.
 cases:
-  - { profile: read-only, tool: directory_tree, expect: allow }
-  - { profile: read-only, tool: append_file, expect: deny }
+  # read
+  - { name: "read-only lets the agent read a file", profile: read-only, tool: read_text_file, expect: allow }
+  - { profile: read-only, tool: list_directory, expect: allow }
+  - { profile: standard, tool: search_files, expect: allow }
+  # write
+  - { name: "read-only blocks appending to a file", profile: read-only, tool: append_file, expect: deny }
+  - { profile: standard, tool: copy_file, expect: ask }
+  - { profile: full, tool: create_directory, expect: allow }
+  # destructive
+  - { name: "standard blocks overwriting a file", profile: standard, tool: write_file, expect: deny }
   - { profile: read-only, tool: edit_file, expect: deny }
+  - { name: "full asks before moving a file", profile: full, tool: move_file, expect: ask }
+  # constraints (gateways only)
+  - { name: "full blocks writing a git hook", profile: full, tool: write_file, args: { path: /work/repo/.git/hooks/pre-commit }, expect: deny }
+  - { profile: full, tool: append_file, args: { path: .git/config }, expect: deny }
+  - { name: "full allows appending to an ordinary file", profile: full, tool: append_file, args: { path: /work/repo/notes.md }, expect: allow }
+  - { profile: full, tool: copy_file, args: { destination: /work/repo/.git/hooks/post-checkout }, expect: deny }
+  # tools the server adds later
   - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

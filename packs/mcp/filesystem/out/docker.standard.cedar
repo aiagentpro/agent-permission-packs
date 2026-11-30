@@ -8,3 +8,20 @@ when { resource in MCP::Server::"filesystem" && ["directory_tree", "get_file_inf
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
 when { resource in MCP::Server::"filesystem" && ["append_file", "copy_file", "create_directory"].contains(resource.name) };
+
+// Argument constraints. A forbid beats every permit.
+
+forbid (principal, action == MCP::Action::"invokeTool", resource)
+when { resource in MCP::Server::"filesystem" && resource.name == "append_file" && context has args && (!(context.args has "path") || (context.args["path"] like ".git/*" || context.args["path"] like "*/.git/*")) };
+
+forbid (principal, action == MCP::Action::"invokeTool", resource)
+when { resource in MCP::Server::"filesystem" && resource.name == "copy_file" && context has args && (!(context.args has "destination") || (context.args["destination"] like ".git/*" || context.args["destination"] like "*/.git/*")) };
+
+forbid (principal, action == MCP::Action::"invokeTool", resource)
+when { resource in MCP::Server::"filesystem" && resource.name == "edit_file" && context has args && (!(context.args has "path") || (context.args["path"] like ".git/*" || context.args["path"] like "*/.git/*")) };
+
+forbid (principal, action == MCP::Action::"invokeTool", resource)
+when { resource in MCP::Server::"filesystem" && resource.name == "move_file" && context has args && (!(context.args has "destination") || (context.args["destination"] like ".git/*" || context.args["destination"] like "*/.git/*")) };
+
+forbid (principal, action == MCP::Action::"invokeTool", resource)
+when { resource in MCP::Server::"filesystem" && resource.name == "write_file" && context has args && (!(context.args has "path") || (context.args["path"] like ".git/*" || context.args["path"] like "*/.git/*")) };

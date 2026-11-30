@@ -6,5 +6,9 @@ version: "1.0"
 type: cedarv1
 cedar:
   policies:
-    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"filesystem" && [Tool::"append_file", Tool::"copy_file", Tool::"create_directory", Tool::"directory_tree", Tool::"get_file_info", Tool::"list_allowed_directories", Tool::"list_directory", Tool::"list_directory_with_sizes", Tool::"read_file", Tool::"read_media_file", Tool::"read_multiple_files", Tool::"read_text_file", Tool::"search_files"].contains(resource) };
+    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"filesystem" && [Tool::"create_directory", Tool::"directory_tree", Tool::"get_file_info", Tool::"list_allowed_directories", Tool::"list_directory", Tool::"list_directory_with_sizes", Tool::"read_file", Tool::"read_media_file", Tool::"read_multiple_files", Tool::"read_text_file", Tool::"search_files"].contains(resource) };
+    - permit(principal, action == Action::"call_tool", resource == Tool::"append_file") when { resource in MCP::"filesystem" && (context has "arg_path" && !(context["arg_path"] like ".git/*" || context["arg_path"] like "*/.git/*")) };
+    - permit(principal, action == Action::"read_tool", resource == Tool::"append_file") when { resource in MCP::"filesystem" };
+    - permit(principal, action == Action::"call_tool", resource == Tool::"copy_file") when { resource in MCP::"filesystem" && (context has "arg_destination" && !(context["arg_destination"] like ".git/*" || context["arg_destination"] like "*/.git/*")) };
+    - permit(principal, action == Action::"read_tool", resource == Tool::"copy_file") when { resource in MCP::"filesystem" };
   entities_json: '[{"uid":{"type":"MCP","id":"filesystem"},"parents":[],"attrs":{}}]'
