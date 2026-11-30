@@ -142,8 +142,14 @@ export const planSandbox = (
           "-v",
           `${vol}:/srv:ro`,
           image,
-          "python",
-          "-m",
+          // pip --target puts console scripts in /srv/bin; they are the package's real entry point
+          // (namespace packages such as awslabs.* have no runnable top-level module). The names are
+          // positional arguments, never part of the script text.
+          "sh",
+          "-c",
+          'if [ -x "/srv/bin/$1" ]; then s="$1"; shift 2; exec "/srv/bin/$s" "$@"; else m="$2"; shift 2; exec python -m "$m" "$@"; fi',
+          "sh",
+          cmd,
           cmd.replace(/-/g, "_"),
           ...extraArgs,
         ],

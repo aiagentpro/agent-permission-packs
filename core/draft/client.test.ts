@@ -213,6 +213,25 @@ describe("sandbox plan", () => {
     ).toThrow(/unsafe args/);
   });
 
+  it("starts a PyPI server by its console script, falling back to python -m, without shell interpolation", () => {
+    const p = planSandbox(
+      { type: "pypi", package: "awslabs.aws-documentation-mcp-server", args: "--verbose" },
+      "1.1.2",
+      config,
+    );
+    const a = p.run.args;
+    const i = a.indexOf("-c");
+    expect(a[i - 1]).toBe("sh");
+    // The script is fixed text; the names arrive as positional arguments ($1, $2), never inside it.
+    expect(a[i + 1]).not.toContain("awslabs");
+    expect(a.slice(i + 2)).toEqual([
+      "sh",
+      "awslabs.aws-documentation-mcp-server",
+      "awslabs.aws_documentation_mcp_server",
+      "--verbose",
+    ]);
+  });
+
   it("removes the named container before its volume", () => {
     const p = planSandbox({ type: "npm", package: "srv" }, "1.0.0", config);
     const name = p.run.args[p.run.args.indexOf("--name") + 1];
