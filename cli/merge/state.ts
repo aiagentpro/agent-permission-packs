@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Which profile, if any, a settings file currently applies for one server.
 import type { Dialect } from "./dialects.js";

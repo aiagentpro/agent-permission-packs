@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Reading settings files and compiled snippets into plain objects, for either format.
 import { isDeepStrictEqual } from "node:util";

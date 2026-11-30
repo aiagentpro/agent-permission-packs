@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { decide } from "../../core/decide.js";
 import { type ArgRule, PROFILES, type Pack, constraintArgs } from "../../core/model.js";

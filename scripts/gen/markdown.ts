@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 /** Text safe inside a Markdown table cell. */
 export const cell = (s: string): string => s.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");

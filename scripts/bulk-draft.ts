@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Draft every server in seed/servers.yaml. Resumable; never overwrites an existing pack.
 // Usage: tsx scripts/bulk-draft.ts [--limit N] [--dry-run]

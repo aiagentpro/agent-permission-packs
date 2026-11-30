@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 // A tiny stdio MCP server for tests. FAKE_MODE: ok (default), needs-creds, crash, slow.
 import { createInterface } from "node:readline";
 

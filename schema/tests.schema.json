@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/aiagentpro/awesome-agent-permissions/schema/tests.schema.json",
-  "title": "awesome-agent-permissions pack tests",
+  "$id": "https://github.com/aiagentpro/agent-permission-packs/schema/tests.schema.json",
+  "title": "agent-permission-packs pack tests",
   "description": "Allow, ask and deny cases that run against every compiled output of a pack.",
   "type": "object",
   "additionalProperties": false,

@@ -19,4 +19,4 @@ body:
     id: version
     attributes:
       label: Version and OS
-      placeholder: "awesome-agent-permissions 1.0.0, macOS 15, Node 20"
+      placeholder: "agent-permission-packs 1.0.0, macOS 15, Node 20"

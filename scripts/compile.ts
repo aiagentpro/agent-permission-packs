@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Compile every pack into packs/<kind>/<id>/out/ and write its README.md next to pack.yaml.
 // With --check, fail if committed files are stale.

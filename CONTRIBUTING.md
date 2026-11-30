@@ -13,7 +13,7 @@ Read [docs/format.md](docs/format.md) for the pack format and [docs/drafting.md]
 
 ## Drafting a pack
 
-1. Run `npx awesome-agent-permissions draft <server>` (see [docs/drafting.md](docs/drafting.md)), or write `pack.yaml` by hand.
+1. Run `npx agent-permission-packs draft <server>` (see [docs/drafting.md](docs/drafting.md)), or write `pack.yaml` by hand.
 2. Check that every tool the server exposes is listed, then run `make ci`.
 3. Open a PR with the **new pack** template. New packs land as `status: draft`.
 
@@ -46,7 +46,7 @@ npm install
 make ci        # lint, type check and tests; CI runs exactly this
 ```
 
-Run the CLI from source with `npx tsx cli/index.ts --help`. It reads the packs bundled with the package; to point it at another packs folder, pass `--packs-dir <dir>` or set `AWESOME_AGENT_PERMISSIONS_PACKS_DIR`. The package size budget lives in `config/cli.yaml` and is checked by the test suite.
+Run the CLI from source with `npx tsx cli/index.ts --help`. It reads the packs bundled with the package; to point it at another packs folder, pass `--packs-dir <dir>` or set `AGENT_PERMISSION_PACKS_DIR`. The package size budget lives in `config/cli.yaml` and is checked by the test suite.
 
 ## Pull requests
 

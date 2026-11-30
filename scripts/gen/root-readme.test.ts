@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -143,7 +143,7 @@ describe("snippets", () => {
 
   it("adds --allow-draft only for packs nobody has verified", () => {
     expect(addCommand(makePack("v", "verified"), "standard", "codex")).toBe(
-      "npx awesome-agent-permissions add v --profile standard --target codex",
+      "npx agent-permission-packs add v --profile standard --target codex",
     );
     expect(addCommand(makePack("d", "draft"), "full", "claude-code")).toMatch(/--allow-draft$/);
   });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { join } from "node:path";
 import { packageRoot } from "./package.js";
@@ -16,7 +16,7 @@ export interface Io extends PathContext {
 }
 
 /** Environment variable that points the CLI at a different packs folder (for development). */
-export const PACKS_DIR_ENV = "AWESOME_AGENT_PERMISSIONS_PACKS_DIR";
+export const PACKS_DIR_ENV = "AGENT_PERMISSION_PACKS_DIR";
 
 export const defaultIo = (): Io => ({
   stdout: (t) => process.stdout.write(t),

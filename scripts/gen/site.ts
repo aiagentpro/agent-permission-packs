@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // The static site in site/dist: index with search, one page per pack, built from the pack views.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -141,7 +141,7 @@ export const renderIndex = (
   const verified = entries.filter((e) => e.pack.status === "verified").length;
   const tools = entries.reduce((n, e) => n + e.tools, 0);
   const q = cfg.readme.quickstart;
-  const command = `npx awesome-agent-permissions add ${q.pack} --profile ${q.profile} --target ${q.target}`;
+  const command = `npx agent-permission-packs add ${q.pack} --profile ${q.profile} --target ${q.target}`;
   const sample = entries.find((e) => e.pack.id === q.pack);
   const body = html`<section class="hero" aria-labelledby="hero-h">
 <div class="hero-main">
@@ -386,7 +386,7 @@ ${
   return page(
     {
       title: `Leaderboard: ${cfg.site_title}`,
-      description: "Contributors to awesome-agent-permissions, ranked by points.",
+      description: "Contributors to agent-permission-packs, ranked by points.",
       base: "../",
       current: "leaderboard",
       body,

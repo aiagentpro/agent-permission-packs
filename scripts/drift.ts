@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Install the newest server version in each pack's range, list its tools and record drift.
 // Usage: tsx scripts/drift.ts [--pack <id>] [--all] [--out drift-results.json]

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/aiagentpro/awesome-agent-permissions/schema/pack.schema.json",
-  "title": "awesome-agent-permissions pack",
+  "$id": "https://github.com/aiagentpro/agent-permission-packs/schema/pack.schema.json",
+  "title": "agent-permission-packs pack",
   "description": "Risk classes for every action of one tool, and the profiles that map classes to allow, ask or deny.",
   "type": "object",
   "additionalProperties": false,

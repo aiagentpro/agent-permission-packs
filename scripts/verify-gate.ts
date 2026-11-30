@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Check every pack a PR moves to verified. Run from the BASE branch's checkout so a PR cannot change the rules.
 // Usage: tsx scripts/verify-gate.ts --root <pr checkout> --base <base sha> --author <login> --approvals a,b

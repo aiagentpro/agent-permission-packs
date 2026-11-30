@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Turn drift-results.json into issue files for the workflow: <out>/<pack>.title and <out>/<pack>.md.
 // Tool names come from servers, so they are written to files, never interpolated into shell commands.
