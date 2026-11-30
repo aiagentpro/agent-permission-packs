@@ -31,6 +31,8 @@ export interface Scenario {
   /** Where the fixture is mounted inside the sandbox. */
   mount: string;
   env?: Record<string, string>;
+  /** A sandbox image built for this test, such as the Python image plus git. */
+  image?: { tag: string; dockerfile: string };
   /** Only for tests that must show egress; every other scenario runs with no network. */
   network?: "none" | "bridge";
   /** Fill an empty folder with the starting state. */
@@ -97,7 +99,19 @@ export const runScenario = async (
   classes: Record<string, RiskClass>,
   workDir: string,
 ): Promise<Record<string, ToolResult>> => {
-  const config = loadDraftConfig();
+  const base = loadDraftConfig();
+  if (sc.image)
+    execFileSync("docker", ["build", "-q", "-t", sc.image.tag, "-"], {
+      input: sc.image.dockerfile,
+      stdio: ["pipe", "ignore", "inherit"],
+    });
+  const type = sc.distribution.type as "npm" | "pypi";
+  const config = sc.image
+    ? {
+        ...base,
+        sandbox: { ...base.sandbox, images: { ...base.sandbox.images, [type]: sc.image.tag } },
+      }
+    : base;
   const fixture = join(workDir, "fixture");
   resetDir(fixture, sc.fixture);
   const plan = planSandbox(sc.distribution, sc.version, config, sc.env ?? {}, {

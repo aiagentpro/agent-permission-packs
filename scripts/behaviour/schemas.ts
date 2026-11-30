@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
+
+// Print each tool's arguments as the real server declares them, to write a behaviour scenario.
+// Usage: tsx scripts/behaviour/schemas.ts <npm|pypi> <package> <version> [ENV=value ...]
+import { execFileSync } from "node:child_process";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { loadDraftConfig } from "../../core/draft/build.js";
+import { planSandbox } from "../../core/draft/sandbox.js";
+
+const [type, pkg, version, ...envArgs] = process.argv.slice(2);
+if ((type !== "npm" && type !== "pypi") || !pkg || !version)
+  throw new Error("usage: schemas.ts <npm|pypi> <package> <version> [ENV=value ...]");
+const env = Object.fromEntries(envArgs.map((a) => a.split(/=(.*)/s, 2) as [string, string]));
+const plan = planSandbox({ type, package: pkg }, version, loadDraftConfig(), env);
+type Prop = { type?: string; anyOf?: { type?: string }[] };
+try {
+  for (const c of plan.setup) execFileSync(c[0] as string, c.slice(1), { stdio: "ignore" });
+  const client = new Client({ name: "agent-permission-packs-schemas", version: "1" });
+  await client.connect(
+    new StdioClientTransport({ command: plan.run.command, args: plan.run.args, stderr: "ignore" }),
+  );
+  for (const t of (await client.listTools()).tools) {
+    const s = t.inputSchema as { properties?: Record<string, Prop>; required?: string[] };
+    const props = Object.entries(s.properties ?? {}).map(
+      ([k, v]) =>
+        `${k}${s.required?.includes(k) ? "" : "?"}: ${v.type ?? v.anyOf?.map((x) => x.type).join("|")}`,
+    );
+    console.log(`${t.name}(${props.join(", ")})`);
+  }
+  await client.close();
+} finally {
+  for (const c of plan.cleanup) {
+    try {
+      execFileSync(c[0] as string, c.slice(1), { stdio: "ignore" });
+    } catch {
+      /* best effort */
+    }
+  }
+}
