@@ -87,7 +87,6 @@ enabled_tools = [
   "update_gist",
   "update_issue_comment",
   "update_pull_request",
-  "update_pull_request_branch",
 ]
 disabled_tools = [
   "actions_run_trigger",
@@ -102,6 +101,7 @@ disabled_tools = [
   "push_files",
   "update_code_scanning_alert",
   "update_dependabot_alert",
+  "update_pull_request_branch",
   "update_secret_scanning_alert",
 ]
 default_tools_approval_mode = "prompt"
@@ -350,7 +350,4 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.github.tools.update_pull_request]
-approval_mode = "prompt"
-
-[mcp_servers.github.tools.update_pull_request_branch]
 approval_mode = "prompt"

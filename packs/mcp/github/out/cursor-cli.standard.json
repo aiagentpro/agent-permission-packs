@@ -73,6 +73,7 @@
       "Mcp(github:push_files)",
       "Mcp(github:update_code_scanning_alert)",
       "Mcp(github:update_dependabot_alert)",
+      "Mcp(github:update_pull_request_branch)",
       "Mcp(github:update_secret_scanning_alert)"
     ]
   }

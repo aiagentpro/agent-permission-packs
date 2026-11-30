@@ -79,7 +79,6 @@
     "github:ui_get",
     "github:unstar_repository",
     "github:update_issue_comment",
-    "github:update_pull_request",
-    "github:update_pull_request_branch"
+    "github:update_pull_request"
   ]
 }

@@ -10,6 +10,7 @@ cases:
   # destructive
   - { name: "read-only denies push_files", profile: read-only, tool: push_files, expect: deny }
   - { profile: standard, tool: merge_pull_request, expect: deny }
+  - { name: "standard denies updating a pull request branch (a merge into it)", profile: standard, tool: update_pull_request_branch, expect: deny }
   - { profile: full, tool: delete_repository, expect: ask }
   # privilege
   - { profile: standard, tool: create_repository_ruleset, expect: deny }
