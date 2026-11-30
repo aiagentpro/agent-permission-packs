@@ -29,6 +29,7 @@ const ruleMatches = (rule: string, server: string, tool: string): boolean => {
 
 export const claudeCode: Compiler = {
   id: "claude-code",
+  kind: "agent",
   mode: "per-profile",
   argSupport: "none",
   compile(pack, profile, opts, spec) {

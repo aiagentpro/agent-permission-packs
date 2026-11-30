@@ -343,6 +343,31 @@ Language reference: https://www.openpolicyagent.org/docs/policy-language
 
 </details>
 
+<details>
+<summary><b>Docker AI Governance</b>: <code>out/docker.read-only.cedar</code>, <code>out/docker.standard.cedar</code>, <code>out/docker.full.cedar</code></summary>
+
+One policy file per profile: [\`read-only\`](./out/docker.read-only.cedar), [\`standard\`](./out/docker.standard.cedar), [\`full\`](./out/docker.full.cedar).
+
+- Paste one profile's file into a policy in Docker Home (AI Platform, MCP access) or send it through the AI Governance API as \`cedar_v1\`, and assign it to an org or team.
+- Policies match tools of \`MCP::Server::"draft"\`, the name the server is registered under.
+- A permit annotated \`@requireApproval\` asks the user before the call runs.
+
+Language reference: https://docs.docker.com/ai/governance/reference/mcp-policy/
+
+</details>
+
+<details>
+<summary><b>ToolHive</b>: <code>out/toolhive.read-only.yaml</code>, <code>out/toolhive.standard.yaml</code>, <code>out/toolhive.full.yaml</code></summary>
+
+One policy file per profile: [\`read-only\`](./out/toolhive.read-only.yaml), [\`standard\`](./out/toolhive.standard.yaml), [\`full\`](./out/toolhive.full.yaml).
+
+- Run the server with \`thv run --name draft --authz-config <file>\`, using the file for the profile you want.
+- ToolHive has no approval step, so tools that would ask are denied.
+
+Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
+
+</details>
+
 ## Tools
 
 | Tool | Class | read-only | standard | full | Notes |
@@ -383,6 +408,21 @@ Language reference: https://www.openpolicyagent.org/docs/policy-language
 **OPA / Rego**
 
 - Query data.agent_permissions.<server>.decision with input {profile, tool, args?}; returns allow, ask or deny.
+
+**Docker AI Governance**
+
+- For the MCP gateway in Docker Sandboxes, managed in Docker Home (AI Platform, MCP access) or the AI Governance API. The open-source Docker Desktop MCP Toolkit gateway does not read Cedar.
+- Docker has no profile in its request, so paste one profile's file into the policy for an org or team.
+- Policies match the server by \`resource in MCP::Server::"<name>"\`, the name the server was registered under.
+- If the client cannot show Docker's approval prompt, an ask is denied.
+- Argument constraints compare string arguments; a non-string value makes the forbid fail to evaluate.
+
+**ToolHive**
+
+- ToolHive has no approval step, so a tool that would ask is denied.
+- Load with \`thv run --name <server> --authz-config toolhive.<profile>.yaml\`; the server name must match the pack's (or the --as alias).
+- A tool with an argument constraint is allowed only when its arguments are passed and meet the constraint.
+- ToolHive treats numbers as decimals and other non-string values as absent, so such arguments fail a constraint.
 
 ## Licence
 
@@ -817,6 +857,31 @@ Language reference: https://www.openpolicyagent.org/docs/policy-language
 
 </details>
 
+<details>
+<summary><b>Docker AI Governance</b>: <code>out/docker.read-only.cedar</code>, <code>out/docker.standard.cedar</code>, <code>out/docker.full.cedar</code></summary>
+
+One policy file per profile: [\`read-only\`](./out/docker.read-only.cedar), [\`standard\`](./out/docker.standard.cedar), [\`full\`](./out/docker.full.cedar).
+
+- Paste one profile's file into a policy in Docker Home (AI Platform, MCP access) or send it through the AI Governance API as \`cedar_v1\`, and assign it to an org or team.
+- Policies match tools of \`MCP::Server::"fixture"\`, the name the server is registered under.
+- A permit annotated \`@requireApproval\` asks the user before the call runs.
+
+Language reference: https://docs.docker.com/ai/governance/reference/mcp-policy/
+
+</details>
+
+<details>
+<summary><b>ToolHive</b>: <code>out/toolhive.read-only.yaml</code>, <code>out/toolhive.standard.yaml</code>, <code>out/toolhive.full.yaml</code></summary>
+
+One policy file per profile: [\`read-only\`](./out/toolhive.read-only.yaml), [\`standard\`](./out/toolhive.standard.yaml), [\`full\`](./out/toolhive.full.yaml).
+
+- Run the server with \`thv run --name fixture --authz-config <file>\`, using the file for the profile you want.
+- ToolHive has no approval step, so tools that would ask are denied.
+
+Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
+
+</details>
+
 ## Tools
 
 | Tool | Class | read-only | standard | full | Notes |
@@ -836,7 +901,7 @@ Agent settings files cannot inspect tool arguments, so these rules **need a gate
 
 | Tool | Argument | Rule | Label | Enforced by |
 | --- | --- | --- | --- | --- |
-| \`push_changes\` | \`branch\` | not in main, master, release/* | needs a gateway | Cedar, OPA / Rego |
+| \`push_changes\` | \`branch\` | not in main, master, release/* | needs a gateway | Cedar, OPA / Rego, Docker AI Governance, ToolHive |
 
 ## Known limits by target
 
@@ -871,6 +936,21 @@ Agent settings files cannot inspect tool arguments, so these rules **need a gate
 **OPA / Rego**
 
 - Query data.agent_permissions.<server>.decision with input {profile, tool, args?}; returns allow, ask or deny.
+
+**Docker AI Governance**
+
+- For the MCP gateway in Docker Sandboxes, managed in Docker Home (AI Platform, MCP access) or the AI Governance API. The open-source Docker Desktop MCP Toolkit gateway does not read Cedar.
+- Docker has no profile in its request, so paste one profile's file into the policy for an org or team.
+- Policies match the server by \`resource in MCP::Server::"<name>"\`, the name the server was registered under.
+- If the client cannot show Docker's approval prompt, an ask is denied.
+- Argument constraints compare string arguments; a non-string value makes the forbid fail to evaluate.
+
+**ToolHive**
+
+- ToolHive has no approval step, so a tool that would ask is denied.
+- Load with \`thv run --name <server> --authz-config toolhive.<profile>.yaml\`; the server name must match the pack's (or the --as alias).
+- A tool with an argument constraint is allowed only when its arguments are passed and meet the constraint.
+- ToolHive treats numbers as decimals and other non-string values as absent, so such arguments fail a constraint.
 
 ## Badge for server authors
 

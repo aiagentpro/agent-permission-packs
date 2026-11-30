@@ -27,7 +27,9 @@ export interface Call {
 
 export interface Compiler {
   id: string;
-  /** per-profile: one file per profile (agents). all-profiles: one file holding every profile (gateways). */
+  /** agent: a settings file the CLI can merge into. gateway: a policy the user loads into a gateway. */
+  kind: "agent" | "gateway";
+  /** per-profile: one file per profile. all-profiles: one file holding every profile. */
   mode: "per-profile" | "all-profiles";
   argSupport: ArgSupport;
   /** Compile one profile (per-profile) or every profile (all-profiles, profile ignored). */

@@ -23,7 +23,7 @@ import { addCommand, outputsOf } from "./snippet.js";
 export interface FileView {
   filename: string;
   content: string;
-  lang: "json" | "toml" | "cedar" | "rego" | "";
+  lang: "json" | "toml" | "cedar" | "rego" | "yaml" | "";
 }
 
 export interface ProfileSnippet extends FileView {
@@ -39,8 +39,8 @@ export interface TargetView {
   settings: { project?: string; user?: string };
   /** Agents: one snippet per profile. */
   profiles: ProfileSnippet[];
-  /** Gateways: the single policy file holding every profile. */
-  file?: FileView;
+  /** Gateways: the policy file holding every profile, or one file per profile. */
+  files: (FileView & { profile?: ProfileName })[];
   /** Gateways: how to query the policy. */
   usage: string[];
   /** Known limits: documented differences from the reference decision, then the target's notes. */
@@ -83,7 +83,9 @@ export interface PackView {
 
 const langOf = (filename: string): FileView["lang"] => {
   const ext = filename.slice(filename.lastIndexOf(".") + 1);
-  return ext === "json" || ext === "toml" || ext === "cedar" || ext === "rego" ? ext : "";
+  return ext === "json" || ext === "toml" || ext === "cedar" || ext === "rego" || ext === "yaml"
+    ? ext
+    : "";
 };
 
 const ruleText = (r: ArgRule): string =>
@@ -117,6 +119,24 @@ const usageOf = (id: string, spec: TargetSpec, file: FileView): string[] => {
         : "",
     ].filter(Boolean);
   }
+  if (id === "docker") {
+    const server = /resource in (MCP::Server::"[^"]+")/.exec(file.content)?.[1];
+    const ann = spec.approval_annotation as { key: string } | undefined;
+    return [
+      "Paste one profile's file into a policy in Docker Home (AI Platform, MCP access) or send it through the AI Governance API as `cedar_v1`, and assign it to an org or team.",
+      server
+        ? `Policies match tools of \`${server}\`, the name the server is registered under.`
+        : "",
+      ann ? `A permit annotated \`@${ann.key}\` asks the user before the call runs.` : "",
+    ].filter(Boolean);
+  }
+  if (id === "toolhive") {
+    const server = /resource in MCP::"([^"]+)"/.exec(file.content)?.[1];
+    return [
+      `Run the server with \`thv run --name ${server ?? "<server>"} --authz-config <file>\`, using the file for the profile you want.`,
+      "ToolHive has no approval step, so tools that would ask are denied.",
+    ];
+  }
   return [];
 };
 
@@ -133,10 +153,11 @@ export const buildPackView = (
     const view: TargetView = {
       id: c.id,
       name: spec.name,
-      kind: c.mode === "per-profile" ? "agent" : "gateway",
+      kind: c.kind,
       docs: spec.docs,
       settings: { project: spec.files.project, user: spec.files.user },
       profiles: [],
+      files: [],
       usage: [],
       limits: [
         ...(spec.limits ?? []).map((l) => l.note),
@@ -151,13 +172,14 @@ export const buildPackView = (
         content: o.file.content,
         lang: langOf(o.file.filename),
       }));
-    } else if (mine[0]) {
-      view.file = {
-        filename: mine[0].file.filename,
-        content: mine[0].file.content,
-        lang: langOf(mine[0].file.filename),
-      };
-      view.usage = usageOf(c.id, spec, view.file);
+    } else {
+      view.files = mine.map((o) => ({
+        filename: o.file.filename,
+        content: o.file.content,
+        lang: langOf(o.file.filename),
+        ...(c.mode === "per-profile" ? { profile: o.profile as ProfileName } : {}),
+      }));
+      if (view.files[0]) view.usage = usageOf(c.id, spec, view.files[0]);
     }
     return view;
   });
