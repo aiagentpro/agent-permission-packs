@@ -1,6 +1,7 @@
 {
   "mcpAllowlist": [
     "sentry:add_issue_note",
+    "sentry:create_dsn",
     "sentry:create_metric_monitor",
     "sentry:create_monitor",
     "sentry:find_alert_rules",

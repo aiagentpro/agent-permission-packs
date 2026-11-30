@@ -11,7 +11,7 @@ Least-privilege permissions for the firecrawl-fastmcp MCP server, ready to paste
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| AI-checked | 37 | 5 | 0 | npm `firecrawl-mcp` (>=3.42.0 <4.0.0) |
+| AI-checked | 37 | 4 | 0 | npm `firecrawl-mcp` (>=3.42.0 <4.0.0) |
 
 ## Profiles
 
@@ -123,6 +123,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__firecrawl__firecrawl_agent",
       "mcp__firecrawl__firecrawl_crawl",
       "mcp__firecrawl__firecrawl_feedback",
+      "mcp__firecrawl__firecrawl_interact_stop",
       "mcp__firecrawl__firecrawl_map",
       "mcp__firecrawl__firecrawl_monitor_create",
       "mcp__firecrawl__firecrawl_monitor_run",
@@ -136,7 +137,6 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     ],
     "deny": [
       "mcp__firecrawl__firecrawl_interact",
-      "mcp__firecrawl__firecrawl_interact_stop",
       "mcp__firecrawl__firecrawl_monitor_delete",
       "mcp__firecrawl__firecrawl_monitor_update",
       "mcp__firecrawl__firecrawl_save_skill"
@@ -166,6 +166,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__firecrawl__firecrawl_feedback",
       "mcp__firecrawl__firecrawl_find_tools",
       "mcp__firecrawl__firecrawl_gov_search",
+      "mcp__firecrawl__firecrawl_interact_stop",
       "mcp__firecrawl__firecrawl_monitor_check",
       "mcp__firecrawl__firecrawl_monitor_checks",
       "mcp__firecrawl__firecrawl_monitor_get",
@@ -183,7 +184,6 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__firecrawl__firecrawl_agent",
       "mcp__firecrawl__firecrawl_crawl",
       "mcp__firecrawl__firecrawl_interact",
-      "mcp__firecrawl__firecrawl_interact_stop",
       "mcp__firecrawl__firecrawl_map",
       "mcp__firecrawl__firecrawl_monitor_create",
       "mcp__firecrawl__firecrawl_monitor_delete",
@@ -350,6 +350,7 @@ enabled_tools = [
   "firecrawl_feedback",
   "firecrawl_find_tools",
   "firecrawl_gov_search",
+  "firecrawl_interact_stop",
   "firecrawl_map",
   "firecrawl_monitor_check",
   "firecrawl_monitor_checks",
@@ -373,7 +374,6 @@ enabled_tools = [
 ]
 disabled_tools = [
   "firecrawl_interact",
-  "firecrawl_interact_stop",
   "firecrawl_monitor_delete",
   "firecrawl_monitor_update",
   "firecrawl_save_skill",
@@ -415,6 +415,9 @@ approval_mode = "auto"
 
 [mcp_servers.firecrawl.tools.firecrawl_gov_search]
 approval_mode = "auto"
+
+[mcp_servers.firecrawl.tools.firecrawl_interact_stop]
+approval_mode = "prompt"
 
 [mcp_servers.firecrawl.tools.firecrawl_map]
 approval_mode = "prompt"
@@ -574,7 +577,7 @@ approval_mode = "auto"
 approval_mode = "prompt"
 
 [mcp_servers.firecrawl.tools.firecrawl_interact_stop]
-approval_mode = "prompt"
+approval_mode = "auto"
 
 [mcp_servers.firecrawl.tools.firecrawl_map]
 approval_mode = "prompt"
@@ -742,7 +745,6 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
     ],
     "deny": [
       "Mcp(firecrawl:firecrawl_interact)",
-      "Mcp(firecrawl:firecrawl_interact_stop)",
       "Mcp(firecrawl:firecrawl_monitor_delete)",
       "Mcp(firecrawl:firecrawl_monitor_update)",
       "Mcp(firecrawl:firecrawl_save_skill)"
@@ -772,6 +774,7 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
       "Mcp(firecrawl:firecrawl_feedback)",
       "Mcp(firecrawl:firecrawl_find_tools)",
       "Mcp(firecrawl:firecrawl_gov_search)",
+      "Mcp(firecrawl:firecrawl_interact_stop)",
       "Mcp(firecrawl:firecrawl_monitor_check)",
       "Mcp(firecrawl:firecrawl_monitor_checks)",
       "Mcp(firecrawl:firecrawl_monitor_get)",
@@ -882,6 +885,7 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
     "firecrawl:firecrawl_feedback",
     "firecrawl:firecrawl_find_tools",
     "firecrawl:firecrawl_gov_search",
+    "firecrawl:firecrawl_interact_stop",
     "firecrawl:firecrawl_monitor_check",
     "firecrawl:firecrawl_monitor_checks",
     "firecrawl:firecrawl_monitor_get",
@@ -969,7 +973,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `firecrawl_find_tools` | read | allow | allow | allow | Never listed but callable; browses Firecrawl's free provider catalogue and runs no providers. _Classed from assisted; not yet reviewed._ |
 | `firecrawl_gov_search` | read | allow | allow | allow | Searches Firecrawl's index of US government legal sources. _Classed from assisted; not yet reviewed._ |
 | `firecrawl_interact` | destructive | deny | deny | ask | Clicks, fills and submits forms on a live site or runs Bash, Python or Node code in Firecrawl's browser, optionally with a saved team browser profile. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_interact_stop` | destructive | deny | deny | ask | Ends a live browser session; it cannot be resumed. _Classed from assisted; not yet reviewed._ |
+| `firecrawl_interact_stop` | write | deny | ask | allow | Ends a remote browser session; it cannot be resumed, but nothing the user made is lost. _Classed from assisted; not yet reviewed._ |
 | `firecrawl_map` | egress | deny | ask | ask | Makes Firecrawl fetch any site the agent picks to list its URLs, so the URL can carry data to any host (the server annotates it read-only). _Classed from assisted; not yet reviewed._ |
 | `firecrawl_monitor_check` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `firecrawl_monitor_checks` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |

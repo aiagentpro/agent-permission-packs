@@ -14,16 +14,16 @@ when { context.profile == "standard" && ["alexandria_library_search", "firecrawl
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"firecrawl")
-when { context.profile == "standard" && ["alexandria_library_read", "firecrawl_agent", "firecrawl_crawl", "firecrawl_feedback", "firecrawl_map", "firecrawl_monitor_create", "firecrawl_monitor_run", "firecrawl_parse", "firecrawl_scrape", "firecrawl_search", "firecrawl_search_feedback", "jobs_search", "people_company_enrich", "people_company_search"].contains(context.tool) };
+when { context.profile == "standard" && ["alexandria_library_read", "firecrawl_agent", "firecrawl_crawl", "firecrawl_feedback", "firecrawl_interact_stop", "firecrawl_map", "firecrawl_monitor_create", "firecrawl_monitor_run", "firecrawl_parse", "firecrawl_scrape", "firecrawl_search", "firecrawl_search_feedback", "jobs_search", "people_company_enrich", "people_company_search"].contains(context.tool) };
 
 // Profile: full
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"firecrawl")
-when { context.profile == "full" && ["alexandria_library_search", "firecrawl_agent_status", "firecrawl_check_crawl_status", "firecrawl_credit_usage", "firecrawl_developer_search", "firecrawl_extract", "firecrawl_feedback", "firecrawl_find_tools", "firecrawl_gov_search", "firecrawl_monitor_check", "firecrawl_monitor_checks", "firecrawl_monitor_get", "firecrawl_monitor_list", "firecrawl_research_inspect_paper", "firecrawl_research_lookup_protein", "firecrawl_research_read_paper", "firecrawl_research_related_papers", "firecrawl_research_search_github", "firecrawl_research_search_papers", "firecrawl_search_feedback"].contains(context.tool) };
+when { context.profile == "full" && ["alexandria_library_search", "firecrawl_agent_status", "firecrawl_check_crawl_status", "firecrawl_credit_usage", "firecrawl_developer_search", "firecrawl_extract", "firecrawl_feedback", "firecrawl_find_tools", "firecrawl_gov_search", "firecrawl_interact_stop", "firecrawl_monitor_check", "firecrawl_monitor_checks", "firecrawl_monitor_get", "firecrawl_monitor_list", "firecrawl_research_inspect_paper", "firecrawl_research_lookup_protein", "firecrawl_research_read_paper", "firecrawl_research_related_papers", "firecrawl_research_search_github", "firecrawl_research_search_papers", "firecrawl_search_feedback"].contains(context.tool) };
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"firecrawl")
-when { context.profile == "full" && ["alexandria_library_read", "firecrawl_agent", "firecrawl_crawl", "firecrawl_interact", "firecrawl_interact_stop", "firecrawl_map", "firecrawl_monitor_create", "firecrawl_monitor_delete", "firecrawl_monitor_run", "firecrawl_monitor_update", "firecrawl_parse", "firecrawl_save_skill", "firecrawl_scrape", "firecrawl_search", "jobs_search", "people_company_enrich", "people_company_search"].contains(context.tool) };
+when { context.profile == "full" && ["alexandria_library_read", "firecrawl_agent", "firecrawl_crawl", "firecrawl_interact", "firecrawl_map", "firecrawl_monitor_create", "firecrawl_monitor_delete", "firecrawl_monitor_run", "firecrawl_monitor_update", "firecrawl_parse", "firecrawl_save_skill", "firecrawl_scrape", "firecrawl_search", "jobs_search", "people_company_enrich", "people_company_search"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")

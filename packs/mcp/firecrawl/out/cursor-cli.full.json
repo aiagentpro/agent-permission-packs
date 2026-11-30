@@ -10,6 +10,7 @@
       "Mcp(firecrawl:firecrawl_feedback)",
       "Mcp(firecrawl:firecrawl_find_tools)",
       "Mcp(firecrawl:firecrawl_gov_search)",
+      "Mcp(firecrawl:firecrawl_interact_stop)",
       "Mcp(firecrawl:firecrawl_monitor_check)",
       "Mcp(firecrawl:firecrawl_monitor_checks)",
       "Mcp(firecrawl:firecrawl_monitor_get)",

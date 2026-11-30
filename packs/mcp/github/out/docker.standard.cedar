@@ -7,7 +7,7 @@ when { resource in MCP::Server::"github" && ["actions_get", "actions_list", "cus
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"github" && ["add_comment_to_pending_review", "add_issue_comment", "add_reply_to_pull_request_comment", "assign_copilot_to_issue", "assign_copilot_to_issue_with_intent", "create_branch", "create_gist", "create_pull_request", "create_repository", "custom_properties_write", "dismiss_notification", "fork_repository", "issue_write", "manage_notification_subscription", "manage_repository_notification_subscription", "mark_all_notifications_read", "pull_request_review_write", "request_copilot_review", "star_repository", "sub_issue_write", "unstar_repository", "update_gist", "update_issue_comment", "update_pull_request", "update_pull_request_branch"].contains(resource.name) };
+when { resource in MCP::Server::"github" && ["add_comment_to_pending_review", "add_issue_comment", "add_reply_to_pull_request_comment", "assign_copilot_to_issue", "assign_copilot_to_issue_with_intent", "create_branch", "create_gist", "create_pull_request", "create_repository", "custom_properties_write", "dismiss_notification", "fork_repository", "issue_write", "manage_notification_subscription", "manage_repository_notification_subscription", "mark_all_notifications_read", "pull_request_review_write", "request_copilot_review", "star_repository", "sub_issue_write", "unstar_repository", "update_gist", "update_issue_comment", "update_pull_request"].contains(resource.name) };
 
 // Argument constraints. A forbid beats every permit.
 

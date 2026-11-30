@@ -17,6 +17,7 @@ enabled_tools = [
   "firecrawl_feedback",
   "firecrawl_find_tools",
   "firecrawl_gov_search",
+  "firecrawl_interact_stop",
   "firecrawl_map",
   "firecrawl_monitor_check",
   "firecrawl_monitor_checks",
@@ -40,7 +41,6 @@ enabled_tools = [
 ]
 disabled_tools = [
   "firecrawl_interact",
-  "firecrawl_interact_stop",
   "firecrawl_monitor_delete",
   "firecrawl_monitor_update",
   "firecrawl_save_skill",
@@ -82,6 +82,9 @@ approval_mode = "auto"
 
 [mcp_servers.firecrawl.tools.firecrawl_gov_search]
 approval_mode = "auto"
+
+[mcp_servers.firecrawl.tools.firecrawl_interact_stop]
+approval_mode = "prompt"
 
 [mcp_servers.firecrawl.tools.firecrawl_map]
 approval_mode = "prompt"

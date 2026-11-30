@@ -1,0 +1,23 @@
+# Task Master MCP server (task-master-ai, bin task-master-ai / task-master-mcp).
+# Drafted from 0.43.1; tool list and behaviour re-checked against the 0.43.1 source (dist/mcp-server.js, dist/dependency-manager-*.js):
+# the same 7 tools in the default "core" mode (TASK_MASTER_TOOLS unset), and every class below matches what the code does, not only its annotations.
+# Tools from the "standard" and "all" modes (TASK_MASTER_TOOLS=standard|all or a custom list) are not listed; they are treated as unknown tools.
+# The AI tools send task and PRD text to the configured LLM provider (Anthropic, OpenAI, Perplexity and others).
+# Every class is verified by a behaviour test against the real server 0.43.1 (source: tested; evidence in behaviour.yaml).
+id: task-master-ai
+kind: mcp
+name: "Task Master MCP Server"
+server:
+  distributions:
+    - { type: "npm", package: "task-master-ai", versions: ">=0.43.1 <1.0.0" }
+status: verified
+verified_by_tests: true
+checked_against: "task-master-ai 0.43.1 source (dist/mcp-server.js, default core tool set)"
+tools:
+  expand_task: { class: destructive, notes: "Sends the task to the LLM provider and adds subtasks; with force it first deletes the task's existing subtasks.", source: tested }
+  get_task: { class: read, source: tested }
+  get_tasks: { class: read, source: tested }
+  next_task: { class: read, source: tested }
+  parse_prd: { class: destructive, notes: "Sends any file named by input to the LLM provider; with force it overwrites the tasks file (output can be any path).", source: tested }
+  set_task_status: { class: write, notes: "Only changes task status in the tasks file; any status can be set back.", source: tested }
+  update_subtask: { class: egress, notes: "Sends the subtask and prompt to the LLM provider and appends the reply; existing content is kept.", source: tested }

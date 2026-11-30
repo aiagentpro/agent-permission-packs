@@ -29,7 +29,7 @@ tools:
   create_team: { class: privilege, tags: [optional], notes: "Creates a team in the organization; teams are how access to workspaces and projects is granted.", source: assisted }
   create_variable_in_variable_set: { class: destructive, tags: [optional], notes: "Adds a variable to a variable set, changing every workspace that uses the set.", source: assisted }
   create_variable_set: { class: destructive, tags: [optional], notes: "Creates a variable set; with global set it applies to every workspace in the organization.", source: assisted }
-  create_workspace: { class: write, tags: [optional], notes: "Creates a new workspace; with a VCS repo and auto_apply, later pushes apply without review.", source: assisted }
+  create_workspace: { class: destructive, tags: [optional], notes: "Creates a new workspace; one call can also connect a VCS repo with auto_apply on, after which pushes apply to real infrastructure without review.", source: assisted }
   create_workspace_tags: { class: write, tags: [optional], notes: "Adds tags to a workspace; existing tags are kept.", source: assisted }
   create_workspace_variable: { class: destructive, tags: [optional], notes: "Sets a variable the workspace's next runs use, which can change what they apply.", source: assisted }
   delete_project: { class: destructive, tags: [optional], notes: "Deletes a project. Needs ENABLE_TF_OPERATIONS=true.", source: assisted }

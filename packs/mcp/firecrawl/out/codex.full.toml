@@ -86,7 +86,7 @@ approval_mode = "auto"
 approval_mode = "prompt"
 
 [mcp_servers.firecrawl.tools.firecrawl_interact_stop]
-approval_mode = "prompt"
+approval_mode = "auto"
 
 [mcp_servers.firecrawl.tools.firecrawl_map]
 approval_mode = "prompt"

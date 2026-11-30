@@ -11,7 +11,7 @@ Least-privilege permissions for the Supabase MCP server, ready to paste into you
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| AI-checked | 39 | 11 | 1 | npm `@supabase/mcp-server-supabase` (>=0.21.0 <1.0.0), remote `https://mcp.supabase.com/mcp` |
+| AI-checked | 39 | 9 | 3 | npm `@supabase/mcp-server-supabase` (>=0.21.0 <1.0.0), remote `https://mcp.supabase.com/mcp` |
 
 ## Profiles
 
@@ -1000,7 +1000,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `apply_migration` | destructive | deny | deny | ask | Runs any SQL as a migration on the project database, including DROP, and records it in the migration history. _Classed from assisted; not yet reviewed._ |
+| `apply_migration` | privilege | deny | deny | ask | Runs any SQL as a migration on the project database, including DROP and GRANT (privilege), and records it in the migration history. _Classed from assisted; not yet reviewed._ |
 | `confirm_cost` | read | allow | allow | allow | Only hashes the quoted cost into the confirm_cost_id that create_project and create_branch ask for; the agent can call it without the user, so it is no spending gate. _Classed from assisted; not yet reviewed._ |
 | `create_branch` | egress | deny | ask | ask | Creates a development branch with its own database, which is billed hourly to the organization. _Classed from assisted; not yet reviewed._ |
 | `create_edge_function_secret` | privilege | deny | deny | ask | Creates or overwrites an Edge Function secret (the user types the value in the dashboard). Served only by hosted setups with secret collection (--http --secret-url-template) to clients that support URL elicitation. _Classed from assisted; not yet reviewed._ |
@@ -1010,7 +1010,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `delete_feedback` | destructive | deny | deny | ask | Deletes feedback sent with submit_feedback, given its delete token; it cannot be undone. _Classed from assisted; not yet reviewed._ |
 | `delete_notebook` | destructive | deny | deny | ask | Deletes a notebook for everyone with project access; it cannot be undone. _Classed from assisted; not yet reviewed._ |
 | `deploy_edge_function` | destructive | deny | deny | ask | Replaces a live function's code at its public URL right away. The code runs with the project's secrets (including the service role key) and can call any host; verify_jwt=false makes it public. _Classed from assisted; not yet reviewed._ |
-| `execute_sql` | destructive | deny | deny | ask | Runs any SQL as the database owner: it can delete data, GRANT roles or change RLS policies (privilege), and call out with extensions such as pg_net (egress). _Classed from assisted; not yet reviewed._ |
+| `execute_sql` | privilege | deny | deny | ask | Runs any SQL as the database owner: it can GRANT roles or change RLS policies (privilege, its most severe effect), delete data, and call out with extensions such as pg_net (egress). _Classed from assisted; not yet reviewed._ |
 | `generate_typescript_types` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_advisors` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_cost` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |

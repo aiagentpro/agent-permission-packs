@@ -21,7 +21,7 @@ cases:
   - { name: "full asks before deleting a monitor environment", profile: full, tool: delete_monitor_environment, expect: ask }
   - { profile: full, tool: update_project, expect: ask }
   # privilege
-  - { name: "standard blocks creating a DSN", profile: standard, tool: create_dsn, expect: deny }
+  - { name: "standard asks before creating a DSN", profile: standard, tool: create_dsn, expect: ask }
   - { name: "standard blocks granting a team access to a project", profile: standard, tool: add_team_to_project, expect: deny }
   - { name: "full asks before revoking a team's access", profile: full, tool: remove_team_from_project, expect: ask }
   - { profile: full, tool: create_project, expect: ask }

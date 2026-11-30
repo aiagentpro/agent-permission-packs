@@ -7,12 +7,27 @@ import {
   factDiff,
   mergeResults,
   resolveArgs,
+  sandboxText,
   startProbe,
   textOf,
   toolVerdict,
 } from "./harness.js";
 
 let probe: Probe | undefined;
+
+describe("sandbox description in the evidence", () => {
+  it("says no network only when the scenario has none", () => {
+    expect(sandboxText({ type: "npm", package: "x" })).toMatch(/no network/);
+    expect(sandboxText({ type: "npm", package: "x" }, "none")).toMatch(/no network/);
+    const bridged = sandboxText({ type: "docker", image: "x" }, "bridge");
+    expect(bridged).not.toMatch(/no network/);
+    expect(bridged).toMatch(/network on/);
+  });
+
+  it("describes a hosted server as called over HTTP", () => {
+    expect(sandboxText({ type: "remote", url: "https://x.example/mcp" })).toMatch(/hosted server/);
+  });
+});
 afterEach(() => probe?.close());
 
 describe("probe site for browser tests", () => {

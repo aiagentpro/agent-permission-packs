@@ -11,7 +11,7 @@ Least-privilege permissions for the terraform-mcp-server MCP server, ready to pa
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| AI-checked | 61 | 16 | 3 | docker `hashicorp/terraform-mcp-server` (>=1.4.1 <2.0.0) |
+| AI-checked | 61 | 17 | 3 | docker `hashicorp/terraform-mcp-server` (>=1.4.1 <2.0.0) |
 
 ## Profiles
 
@@ -164,7 +164,6 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     ],
     "ask": [
       "mcp__terraform__create_project",
-      "mcp__terraform__create_workspace",
       "mcp__terraform__create_workspace_tags",
       "mcp__terraform__get_sentinel_mock"
     ],
@@ -178,6 +177,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__terraform__create_team",
       "mcp__terraform__create_variable_in_variable_set",
       "mcp__terraform__create_variable_set",
+      "mcp__terraform__create_workspace",
       "mcp__terraform__create_workspace_variable",
       "mcp__terraform__delete_project",
       "mcp__terraform__delete_team",
@@ -206,7 +206,6 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
   "permissions": {
     "allow": [
       "mcp__terraform__create_project",
-      "mcp__terraform__create_workspace",
       "mcp__terraform__create_workspace_tags",
       "mcp__terraform__get_apply_details",
       "mcp__terraform__get_apply_logs",
@@ -258,6 +257,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__terraform__create_team",
       "mcp__terraform__create_variable_in_variable_set",
       "mcp__terraform__create_variable_set",
+      "mcp__terraform__create_workspace",
       "mcp__terraform__create_workspace_variable",
       "mcp__terraform__delete_project",
       "mcp__terraform__delete_team",
@@ -495,7 +495,6 @@ Or paste [`out/codex.standard.toml`](./out/codex.standard.toml) into your settin
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
   "create_project",
-  "create_workspace",
   "create_workspace_tags",
   "get_apply_details",
   "get_apply_logs",
@@ -547,6 +546,7 @@ disabled_tools = [
   "create_team",
   "create_variable_in_variable_set",
   "create_variable_set",
+  "create_workspace",
   "create_workspace_variable",
   "delete_project",
   "delete_team",
@@ -561,9 +561,6 @@ disabled_tools = [
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.terraform.tools.create_project]
-approval_mode = "prompt"
-
-[mcp_servers.terraform.tools.create_workspace]
 approval_mode = "prompt"
 
 [mcp_servers.terraform.tools.create_workspace_tags]
@@ -799,7 +796,7 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.terraform.tools.create_workspace]
-approval_mode = "auto"
+approval_mode = "prompt"
 
 [mcp_servers.terraform.tools.create_workspace_tags]
 approval_mode = "auto"
@@ -1100,6 +1097,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(terraform:create_team)",
       "Mcp(terraform:create_variable_in_variable_set)",
       "Mcp(terraform:create_variable_set)",
+      "Mcp(terraform:create_workspace)",
       "Mcp(terraform:create_workspace_variable)",
       "Mcp(terraform:delete_project)",
       "Mcp(terraform:delete_team)",
@@ -1128,7 +1126,6 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
   "permissions": {
     "allow": [
       "Mcp(terraform:create_project)",
-      "Mcp(terraform:create_workspace)",
       "Mcp(terraform:create_workspace_tags)",
       "Mcp(terraform:get_apply_details)",
       "Mcp(terraform:get_apply_logs)",
@@ -1300,7 +1297,6 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
 {
   "mcpAllowlist": [
     "terraform:create_project",
-    "terraform:create_workspace",
     "terraform:create_workspace_tags",
     "terraform:get_apply_details",
     "terraform:get_apply_logs",
@@ -1414,7 +1410,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `create_team` | privilege | deny | deny | ask | Creates a team in the organization; teams are how access to workspaces and projects is granted. _Classed from assisted; not yet reviewed._ |
 | `create_variable_in_variable_set` | destructive | deny | deny | ask | Adds a variable to a variable set, changing every workspace that uses the set. _Classed from assisted; not yet reviewed._ |
 | `create_variable_set` | destructive | deny | deny | ask | Creates a variable set; with global set it applies to every workspace in the organization. _Classed from assisted; not yet reviewed._ |
-| `create_workspace` | write | deny | ask | allow | Creates a new workspace; with a VCS repo and auto_apply, later pushes apply without review. _Classed from assisted; not yet reviewed._ |
+| `create_workspace` | destructive | deny | deny | ask | Creates a new workspace; one call can also connect a VCS repo with auto_apply on, after which pushes apply to real infrastructure without review. _Classed from assisted; not yet reviewed._ |
 | `create_workspace_tags` | write | deny | ask | allow | Adds tags to a workspace; existing tags are kept. _Classed from assisted; not yet reviewed._ |
 | `create_workspace_variable` | destructive | deny | deny | ask | Sets a variable the workspace's next runs use, which can change what they apply. _Classed from assisted; not yet reviewed._ |
 | `delete_project` | destructive | deny | deny | ask | Deletes a project. Needs ENABLE_TF_OPERATIONS=true. _Classed from assisted; not yet reviewed._ |

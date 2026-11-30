@@ -7,4 +7,4 @@ when { resource in MCP::Server::"firecrawl" && ["alexandria_library_search", "fi
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"firecrawl" && ["alexandria_library_read", "firecrawl_agent", "firecrawl_crawl", "firecrawl_feedback", "firecrawl_map", "firecrawl_monitor_create", "firecrawl_monitor_run", "firecrawl_parse", "firecrawl_scrape", "firecrawl_search", "firecrawl_search_feedback", "jobs_search", "people_company_enrich", "people_company_search"].contains(resource.name) };
+when { resource in MCP::Server::"firecrawl" && ["alexandria_library_read", "firecrawl_agent", "firecrawl_crawl", "firecrawl_feedback", "firecrawl_interact_stop", "firecrawl_map", "firecrawl_monitor_create", "firecrawl_monitor_run", "firecrawl_parse", "firecrawl_scrape", "firecrawl_search", "firecrawl_search_feedback", "jobs_search", "people_company_enrich", "people_company_search"].contains(resource.name) };

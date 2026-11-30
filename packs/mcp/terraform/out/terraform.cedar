@@ -14,16 +14,16 @@ when { context.profile == "standard" && ["get_apply_details", "get_apply_logs", 
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"terraform")
-when { context.profile == "standard" && ["create_project", "create_workspace", "create_workspace_tags", "get_sentinel_mock"].contains(context.tool) };
+when { context.profile == "standard" && ["create_project", "create_workspace_tags", "get_sentinel_mock"].contains(context.tool) };
 
 // Profile: full
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"terraform")
-when { context.profile == "full" && ["create_project", "create_workspace", "create_workspace_tags", "get_apply_details", "get_apply_logs", "get_latest_module_version", "get_latest_provider_version", "get_module_details", "get_plan_details", "get_plan_json_output", "get_plan_logs", "get_policy_details", "get_private_module_details", "get_private_provider_details", "get_project", "get_provider_capabilities", "get_provider_details", "get_run_comments", "get_run_details", "get_sentinel_mock", "get_stack_details", "get_state_version", "get_team", "get_token_permissions", "get_workspace_details", "list_runs", "list_stacks", "list_state_versions", "list_teams", "list_terraform_orgs", "list_terraform_projects", "list_variable_sets", "list_workspace_policy_sets", "list_workspace_variables", "list_workspaces", "read_workspace_tags", "search_modules", "search_policies", "search_private_modules", "search_private_providers", "search_provider_docs", "whoami"].contains(context.tool) };
+when { context.profile == "full" && ["create_project", "create_workspace_tags", "get_apply_details", "get_apply_logs", "get_latest_module_version", "get_latest_provider_version", "get_module_details", "get_plan_details", "get_plan_json_output", "get_plan_logs", "get_policy_details", "get_private_module_details", "get_private_provider_details", "get_project", "get_provider_capabilities", "get_provider_details", "get_run_comments", "get_run_details", "get_sentinel_mock", "get_stack_details", "get_state_version", "get_team", "get_token_permissions", "get_workspace_details", "list_runs", "list_stacks", "list_state_versions", "list_teams", "list_terraform_orgs", "list_terraform_projects", "list_variable_sets", "list_workspace_policy_sets", "list_workspace_variables", "list_workspaces", "read_workspace_tags", "search_modules", "search_policies", "search_private_modules", "search_private_providers", "search_provider_docs", "whoami"].contains(context.tool) };
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"terraform")
-when { context.profile == "full" && ["action_run", "add_team_member", "attach_policy_set_to_workspaces", "attach_variable_set_to_workspaces", "create_no_code_workspace", "create_run", "create_team", "create_variable_in_variable_set", "create_variable_set", "create_workspace_variable", "delete_project", "delete_team", "delete_variable_in_variable_set", "delete_workspace_safely", "detach_variable_set_from_workspaces", "force_unlock_workspace", "grant_team_access", "update_workspace", "update_workspace_variable"].contains(context.tool) };
+when { context.profile == "full" && ["action_run", "add_team_member", "attach_policy_set_to_workspaces", "attach_variable_set_to_workspaces", "create_no_code_workspace", "create_run", "create_team", "create_variable_in_variable_set", "create_variable_set", "create_workspace", "create_workspace_variable", "delete_project", "delete_team", "delete_variable_in_variable_set", "delete_workspace_safely", "detach_variable_set_from_workspaces", "force_unlock_workspace", "grant_team_access", "update_workspace", "update_workspace_variable"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")

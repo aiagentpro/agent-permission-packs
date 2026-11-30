@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "Mcp(terraform:create_project)",
-      "Mcp(terraform:create_workspace)",
       "Mcp(terraform:create_workspace_tags)",
       "Mcp(terraform:get_apply_details)",
       "Mcp(terraform:get_apply_logs)",

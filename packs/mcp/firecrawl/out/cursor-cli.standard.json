@@ -22,7 +22,6 @@
     ],
     "deny": [
       "Mcp(firecrawl:firecrawl_interact)",
-      "Mcp(firecrawl:firecrawl_interact_stop)",
       "Mcp(firecrawl:firecrawl_monitor_delete)",
       "Mcp(firecrawl:firecrawl_monitor_update)",
       "Mcp(firecrawl:firecrawl_save_skill)"

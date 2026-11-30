@@ -50,6 +50,7 @@
       "Mcp(terraform:create_team)",
       "Mcp(terraform:create_variable_in_variable_set)",
       "Mcp(terraform:create_variable_set)",
+      "Mcp(terraform:create_workspace)",
       "Mcp(terraform:create_workspace_variable)",
       "Mcp(terraform:delete_project)",
       "Mcp(terraform:delete_team)",

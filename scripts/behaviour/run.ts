@@ -13,7 +13,7 @@ import { parseArgs } from "node:util";
 import { stringify } from "yaml";
 import { actionsOf } from "../../core/model.js";
 import { loadPackFile } from "../../core/validate.js";
-import { type Scenario, mergeResults, runScenario } from "./harness.js";
+import { type Scenario, mergeResults, runScenario, sandboxText } from "./harness.js";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -49,10 +49,7 @@ const date = new Date().toISOString().slice(0, 10);
 const evidence = {
   server: `${scenario.distribution.package ?? scenario.distribution.image ?? scenario.distribution.url}@${scenario.version}`,
   date,
-  sandbox:
-    scenario.distribution.type === "remote"
-      ? "hosted server called over HTTP from the test machine; it cannot reach local files, so each call is checked for what it returns from an address the agent chose"
-      : "real server in the draft sandbox (no network, read-only root, limited memory and CPU); only a throwaway fixture folder is writable",
+  sandbox: sandboxText(scenario.distribution, scenario.network),
   method:
     "state compared before and after each call; lost facts mean destructive, added facts write, no change read. A refused call must leave the state unchanged.",
   tools: results,

@@ -206,6 +206,14 @@ export interface ToolResult {
 }
 
 /** Combine one tool's calls: any call beyond the class wins, then an exact match confirms. */
+/** How the evidence file describes where the server ran. */
+export const sandboxText = (d: Distribution, network: "none" | "bridge" = "none"): string =>
+  d.type === "remote"
+    ? "hosted server called over HTTP from the test machine; it cannot reach local files, so each call is checked for what it returns from an address the agent chose"
+    : network === "bridge"
+      ? "real server in the draft sandbox with network on (the tools need it), read-only root, limited memory and CPU; only a throwaway fixture folder is writable"
+      : "real server in the draft sandbox (no network, read-only root, limited memory and CPU); only a throwaway fixture folder is writable";
+
 export const toolVerdict = (cls: RiskClass, calls: CallResult[]): ToolResult["result"] => {
   const shown = calls.filter((c) => c.implied).map((c) => judge(cls, c.implied as RiskClass));
   if (shown.includes("stricter")) return "stricter";

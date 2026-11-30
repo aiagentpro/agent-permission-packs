@@ -55,7 +55,6 @@
     ],
     "deny": [
       "Mcp(sentry:add_team_to_project)",
-      "Mcp(sentry:create_dsn)",
       "Mcp(sentry:create_project)",
       "Mcp(sentry:create_team)",
       "Mcp(sentry:delete_alert_rule)",

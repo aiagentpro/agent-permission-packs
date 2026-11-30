@@ -11,7 +11,7 @@ Least-privilege permissions for the GitHub MCP server, ready to paste into your 
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| AI-checked | 96 | 12 | 1 | docker `ghcr.io/github/github-mcp-server` (>=2.3.0 <3.0.0), binary `https://github.com/github/github-mcp-server` (>=2.3.0 <3.0.0), remote `https://api.githubcopilot.com/mcp/` |
+| AI-checked | 96 | 13 | 1 | docker `ghcr.io/github/github-mcp-server` (>=2.3.0 <3.0.0), binary `https://github.com/github/github-mcp-server` (>=2.3.0 <3.0.0), remote `https://api.githubcopilot.com/mcp/` |
 
 Homepage: https://github.com/github/github-mcp-server
 
@@ -243,8 +243,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__github__unstar_repository",
       "mcp__github__update_gist",
       "mcp__github__update_issue_comment",
-      "mcp__github__update_pull_request",
-      "mcp__github__update_pull_request_branch"
+      "mcp__github__update_pull_request"
     ],
     "deny": [
       "mcp__github__actions_run_trigger",
@@ -259,6 +258,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__github__push_files",
       "mcp__github__update_code_scanning_alert",
       "mcp__github__update_dependabot_alert",
+      "mcp__github__update_pull_request_branch",
       "mcp__github__update_secret_scanning_alert"
     ]
   }
@@ -356,8 +356,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__github__ui_get",
       "mcp__github__unstar_repository",
       "mcp__github__update_issue_comment",
-      "mcp__github__update_pull_request",
-      "mcp__github__update_pull_request_branch"
+      "mcp__github__update_pull_request"
     ],
     "ask": [
       "mcp__github__actions_run_trigger",
@@ -374,6 +373,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__github__update_code_scanning_alert",
       "mcp__github__update_dependabot_alert",
       "mcp__github__update_gist",
+      "mcp__github__update_pull_request_branch",
       "mcp__github__update_secret_scanning_alert"
     ],
     "deny": []
@@ -778,7 +778,6 @@ enabled_tools = [
   "update_gist",
   "update_issue_comment",
   "update_pull_request",
-  "update_pull_request_branch",
 ]
 disabled_tools = [
   "actions_run_trigger",
@@ -793,6 +792,7 @@ disabled_tools = [
   "push_files",
   "update_code_scanning_alert",
   "update_dependabot_alert",
+  "update_pull_request_branch",
   "update_secret_scanning_alert",
 ]
 default_tools_approval_mode = "prompt"
@@ -1041,9 +1041,6 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.github.tools.update_pull_request]
-approval_mode = "prompt"
-
-[mcp_servers.github.tools.update_pull_request_branch]
 approval_mode = "prompt"
 ```
 
@@ -1446,7 +1443,7 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.github.tools.update_pull_request_branch]
-approval_mode = "auto"
+approval_mode = "prompt"
 
 [mcp_servers.github.tools.update_secret_scanning_alert]
 approval_mode = "prompt"
@@ -1658,6 +1655,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(github:push_files)",
       "Mcp(github:update_code_scanning_alert)",
       "Mcp(github:update_dependabot_alert)",
+      "Mcp(github:update_pull_request_branch)",
       "Mcp(github:update_secret_scanning_alert)"
     ]
   }
@@ -1755,8 +1753,7 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
       "Mcp(github:ui_get)",
       "Mcp(github:unstar_repository)",
       "Mcp(github:update_issue_comment)",
-      "Mcp(github:update_pull_request)",
-      "Mcp(github:update_pull_request_branch)"
+      "Mcp(github:update_pull_request)"
     ],
     "deny": []
   }
@@ -2006,8 +2003,7 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
     "github:ui_get",
     "github:unstar_repository",
     "github:update_issue_comment",
-    "github:update_pull_request",
-    "github:update_pull_request_branch"
+    "github:update_pull_request"
   ]
 }
 ```
@@ -2072,53 +2068,53 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `actions_get` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `actions_list` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `actions_list` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `actions_run_trigger` | destructive | deny | deny | ask | Runs, re-runs and cancels workflows and deletes run logs; workflows can deploy. _Classed from assisted; not yet reviewed._ |
-| `add_comment_to_pending_review` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `add_issue_comment` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `add_reply_to_pull_request_comment` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
+| `add_comment_to_pending_review` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `add_issue_comment` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `add_reply_to_pull_request_comment` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `assign_copilot_to_issue` | write | deny | ask | allow | Starts the Copilot coding agent, which opens a pull request. _Classed from assisted; not yet reviewed._ |
 | `assign_copilot_to_issue_with_intent` | write | deny | ask | allow | Starts the Copilot coding agent, which opens a pull request. _Classed from assisted; not yet reviewed._ |
-| `create_branch` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
+| `create_branch` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `create_gist` | egress | deny | ask | ask | Gists can be public, so this can publish code or secrets outside the repository. _Classed from assisted; not yet reviewed._ |
-| `create_or_update_file` | destructive | deny | deny | ask | Commits straight to any branch, including the default branch; same risk as push_files. Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
-| `create_pull_request` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
+| `create_or_update_file` | destructive | deny | deny | ask | Commits straight to any branch, including the default branch; same risk as push_files. Has an argument constraint; see [Constraints](#constraints). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `create_pull_request` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `create_repository` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `create_repository_ruleset` | privilege | deny | deny | ask | Rulesets decide who may push, merge or bypass protections. _Classed from assisted; not yet reviewed._ |
 | `custom_properties_read` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `custom_properties_write` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `delete_file` | destructive | deny | deny | ask | Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
+| `delete_file` | destructive | deny | deny | ask | Has an argument constraint; see [Constraints](#constraints). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `delete_repository` | destructive | deny | deny | ask | Listed in the server README but not served with --toolsets all in v2.3.0; kept so it stays blocked wherever it appears. _Classed from assisted; not yet reviewed._ |
 | `discussion_comment_write` | destructive | deny | deny | ask | One tool for add, reply, update and delete; classed by its most dangerous method. _Classed from assisted; not yet reviewed._ |
 | `dismiss_notification` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `fork_repository` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `get_code_quality_finding` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_code_scanning_alert` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_commit` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_commit` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_dependabot_alert` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_discussion` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_discussion_comments` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_file_contents` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_file_contents` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_gist` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_global_security_advisory` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_job_logs` | read | allow | allow | allow | Workflow logs can contain secrets that were printed by mistake. _Classed from assisted; not yet reviewed._ |
-| `get_label` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_latest_release` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_me` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_label` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_latest_release` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_me` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_notification_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_release_by_tag` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_repository_tree` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_release_by_tag` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_repository_tree` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_secret_scanning_alert` | read | allow | allow | allow | Read-only, but can return a leaked secret into the agent's context. _Classed from assisted; not yet reviewed._ |
-| `get_tag` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_tag` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_team_members` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_teams` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `issue_read` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `issue_write` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `label_write` | destructive | deny | deny | ask | Can delete a label, which removes it from every issue and pull request. _Classed from assisted; not yet reviewed._ |
-| `list_branches` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `issue_read` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `issue_write` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `label_write` | destructive | deny | deny | ask | Can delete a label, which removes it from every issue and pull request. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_branches` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `list_code_quality_findings` | read | allow | allow | allow | Listed in the server README with no tool snapshot and not served with --toolsets all in v2.3.0; a read-only listing. _Classed from assisted; not yet reviewed._ |
 | `list_code_scanning_alerts` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_commits` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_commits` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `list_dependabot_alerts` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `list_discussion_categories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `list_discussions` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
@@ -2126,46 +2122,46 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `list_global_security_advisories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `list_issue_fields` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `list_issue_types` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_issues` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_label` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_issues` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_label` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `list_notifications` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `list_org_repository_security_advisories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_pull_requests` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_releases` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_repository_collaborators` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_pull_requests` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_releases` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_repository_collaborators` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `list_repository_security_advisories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `list_secret_scanning_alerts` | read | allow | allow | allow | Read-only, but can return leaked secrets into the agent's context. _Classed from assisted; not yet reviewed._ |
 | `list_starred_repositories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_tags` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_tags` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `manage_notification_subscription` | write | deny | ask | allow | Annotated destructive by the server, but it only changes your own notification settings. _Classed from assisted; not yet reviewed._ |
 | `manage_repository_notification_subscription` | write | deny | ask | allow | Annotated destructive by the server, but it only changes your own notification settings. _Classed from assisted; not yet reviewed._ |
 | `mark_all_notifications_read` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `merge_pull_request` | destructive | deny | deny | ask | Not annotated destructive by the server. Merging changes the target branch and can trigger deploys. _Classed from assisted; not yet reviewed._ |
+| `merge_pull_request` | destructive | deny | deny | ask | Not annotated destructive by the server. Merging changes the target branch and can trigger deploys. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `projects_get` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `projects_list` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `projects_write` | destructive | deny | deny | ask | Can delete project items and fields. _Classed from assisted; not yet reviewed._ |
-| `pull_request_read` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `pull_request_review_write` | write | deny | ask | allow | An APPROVE review can satisfy branch protection; standard asks before every review. _Classed from assisted; not yet reviewed._ |
-| `push_files` | destructive | deny | deny | ask | Not annotated destructive by the server. Pushes commits to any branch, including the default branch. Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
+| `pull_request_read` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `pull_request_review_write` | write | deny | ask | allow | An APPROVE review can satisfy branch protection; standard asks before every review. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `push_files` | destructive | deny | deny | ask | Not annotated destructive by the server. Pushes commits to any branch, including the default branch. Has an argument constraint; see [Constraints](#constraints). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `repository_ruleset_read` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `request_copilot_review` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `search_code` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_commits` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_issues` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_code` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_commits` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_issues` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `search_orgs` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_pull_requests` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_repositories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_pull_requests` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_repositories` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `search_users` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `star_repository` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `sub_issue_write` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `ui_get` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `sub_issue_write` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `ui_get` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `unstar_repository` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `update_code_scanning_alert` | destructive | deny | deny | ask | Dismissing a security alert hides a known vulnerability. _Classed from assisted; not yet reviewed._ |
 | `update_dependabot_alert` | destructive | deny | deny | ask | Dismissing a security alert hides a known vulnerability. _Classed from assisted; not yet reviewed._ |
 | `update_gist` | egress | deny | ask | ask | Gists can be public, so this can publish code or secrets outside the repository. _Classed from assisted; not yet reviewed._ |
-| `update_issue_comment` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `update_pull_request` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `update_pull_request_branch` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
+| `update_issue_comment` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `update_pull_request` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `update_pull_request_branch` | destructive | deny | deny | ask | Destructive, from a behaviour test: it merges the base branch into the pull request's branch, replacing files at that branch's tip with the base's versions, like merge_pull_request in the other direction (see behaviour.yaml). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `update_secret_scanning_alert` | destructive | deny | deny | ask | Dismissing a leaked-secret alert hides an exposed credential. _Classed from assisted; not yet reviewed._ |
 
 ## Constraints

@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "mcp__terraform__create_project",
-      "mcp__terraform__create_workspace",
       "mcp__terraform__create_workspace_tags",
       "mcp__terraform__get_apply_details",
       "mcp__terraform__get_apply_logs",
@@ -54,6 +53,7 @@
       "mcp__terraform__create_team",
       "mcp__terraform__create_variable_in_variable_set",
       "mcp__terraform__create_variable_set",
+      "mcp__terraform__create_workspace",
       "mcp__terraform__create_workspace_variable",
       "mcp__terraform__delete_project",
       "mcp__terraform__delete_team",

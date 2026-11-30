@@ -11,7 +11,7 @@ Least-privilege permissions for the Sentry MCP MCP server, ready to paste into y
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| AI-checked | 76 | 9 | 6 | npm `@sentry/mcp-server` (>=0.51.0 <1.0.0), remote `https://mcp.sentry.dev/mcp` |
+| AI-checked | 76 | 9 | 5 | npm `@sentry/mcp-server` (>=0.51.0 <1.0.0), remote `https://mcp.sentry.dev/mcp` |
 
 ## Profiles
 
@@ -194,6 +194,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__sentry__add_issue_note",
       "mcp__sentry__analyze_issue_with_seer",
       "mcp__sentry__create_alert_rule",
+      "mcp__sentry__create_dsn",
       "mcp__sentry__create_metric_monitor",
       "mcp__sentry__create_monitor",
       "mcp__sentry__create_uptime_monitor",
@@ -204,7 +205,6 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     ],
     "deny": [
       "mcp__sentry__add_team_to_project",
-      "mcp__sentry__create_dsn",
       "mcp__sentry__create_project",
       "mcp__sentry__create_team",
       "mcp__sentry__delete_alert_rule",
@@ -236,6 +236,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
   "permissions": {
     "allow": [
       "mcp__sentry__add_issue_note",
+      "mcp__sentry__create_dsn",
       "mcp__sentry__create_metric_monitor",
       "mcp__sentry__create_monitor",
       "mcp__sentry__find_alert_rules",
@@ -297,7 +298,6 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__sentry__add_team_to_project",
       "mcp__sentry__analyze_issue_with_seer",
       "mcp__sentry__create_alert_rule",
-      "mcp__sentry__create_dsn",
       "mcp__sentry__create_project",
       "mcp__sentry__create_team",
       "mcp__sentry__create_uptime_monitor",
@@ -596,6 +596,7 @@ enabled_tools = [
   "add_issue_note",
   "analyze_issue_with_seer",
   "create_alert_rule",
+  "create_dsn",
   "create_metric_monitor",
   "create_monitor",
   "create_uptime_monitor",
@@ -657,7 +658,6 @@ enabled_tools = [
 ]
 disabled_tools = [
   "add_team_to_project",
-  "create_dsn",
   "create_project",
   "create_team",
   "delete_alert_rule",
@@ -681,6 +681,9 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_alert_rule]
+approval_mode = "prompt"
+
+[mcp_servers.sentry.tools.create_dsn]
 approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_metric_monitor]
@@ -967,7 +970,7 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_dsn]
-approval_mode = "prompt"
+approval_mode = "auto"
 
 [mcp_servers.sentry.tools.create_metric_monitor]
 approval_mode = "auto"
@@ -1351,7 +1354,6 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
     ],
     "deny": [
       "Mcp(sentry:add_team_to_project)",
-      "Mcp(sentry:create_dsn)",
       "Mcp(sentry:create_project)",
       "Mcp(sentry:create_team)",
       "Mcp(sentry:delete_alert_rule)",
@@ -1383,6 +1385,7 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
   "permissions": {
     "allow": [
       "Mcp(sentry:add_issue_note)",
+      "Mcp(sentry:create_dsn)",
       "Mcp(sentry:create_metric_monitor)",
       "Mcp(sentry:create_monitor)",
       "Mcp(sentry:find_alert_rules)",
@@ -1596,6 +1599,7 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
 {
   "mcpAllowlist": [
     "sentry:add_issue_note",
+    "sentry:create_dsn",
     "sentry:create_metric_monitor",
     "sentry:create_monitor",
     "sentry:find_alert_rules",
@@ -1719,7 +1723,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `add_team_to_project` | privilege | deny | deny | ask | Grants a team access to a project. _Classed from assisted; not yet reviewed._ |
 | `analyze_issue_with_seer` | egress | deny | ask | ask | Starts a Seer AI run (may be billed) that sends the issue, and linked repository code, to Sentry's AI. _Classed from assisted; not yet reviewed._ |
 | `create_alert_rule` | egress | deny | ask | ask | Creates an Alert that sends issue data to Slack, email, PagerDuty, webhooks or other integrations. _Classed from assisted; not yet reviewed._ |
-| `create_dsn` | privilege | deny | deny | ask | Creates a new client key (DSN) for a project. _Classed from assisted; not yet reviewed._ |
+| `create_dsn` | write | deny | ask | allow | Creates a new client key (DSN) for a project; a DSN only lets apps send events in and reads nothing. _Classed from assisted; not yet reviewed._ |
 | `create_metric_monitor` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `create_monitor` | write | deny | ask | allow | Creates a cron monitor; may use a paid cron seat. _Classed from assisted; not yet reviewed._ |
 | `create_project` | privilege | deny | deny | ask | Creates a project and provisions a client key (DSN) for it; can also link a repository. _Classed from assisted; not yet reviewed._ |
