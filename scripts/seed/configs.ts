@@ -13,7 +13,7 @@ import {
   readServers,
   urlKey,
 } from "../../cli/scan/match.js";
-import { type Fetcher, type SeedConfig, pool } from "./http.js";
+import { type Fetcher, type KeyRules, type SeedConfig, pool } from "./http.js";
 
 const RUNNERS_NPM = new Set(["npx", "bunx", "pnpx"]);
 const RUNNERS_PYPI = new Set(["uvx", "pipx"]);
@@ -21,12 +21,51 @@ const RUNNERS_PYPI = new Set(["uvx", "pipx"]);
 const base = (cmd: string) =>
   (cmd.split(/[\\/]/).pop() ?? cmd).replace(/\.(exe|cmd)$/i, "").toLowerCase();
 
-/** The identifier of a configured server: npm:pkg, pypi:pkg, oci:image or url:origin/path. */
-export const serverKey = (def: ServerDef): string | undefined => {
-  if (def.url) {
-    const u = urlKey(def.url);
-    return u ? `url:${u.replace(/^http:/, "https:")}` : undefined;
+/** True for hosts that only resolve on the user's machine or private network. */
+export const isPrivateHost = (host: string, rules: KeyRules): boolean => {
+  const h = host.toLowerCase().replace(/^\[|\]$/g, "");
+  if (rules.private_hosts.includes(h) || rules.private_suffixes.some((s) => h.endsWith(s)))
+    return true;
+  if (h === "::1" || /^(fc|fd)[0-9a-f]{2}:/.test(h)) return true;
+  const ip = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(h);
+  if (!ip) return false;
+  const [a, b] = [Number(ip[1]), Number(ip[2])];
+  return (
+    a === 127 ||
+    a === 10 ||
+    a === 0 ||
+    (a === 192 && b === 168) ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 169 && b === 254)
+  );
+};
+
+const remoteKey = (raw: string, rules?: KeyRules): string | undefined => {
+  const u = urlKey(raw);
+  if (!u) return undefined;
+  if (rules && isPrivateHost(new URL(u).hostname, rules)) return undefined;
+  return `url:${u.replace(/^http:/, "https:")}`;
+};
+
+/**
+ * The identifier of a configured server: npm:pkg, pypi:pkg, oci:image or url:origin/path.
+ * With rules: proxies count as the server they proxy, launchers and local URLs are skipped,
+ * and aliases fold a hosted URL into the package it runs.
+ */
+export const serverKey = (def: ServerDef, rules?: KeyRules): string | undefined => {
+  const k = rawKey(def, rules);
+  if (!k || !rules) return k;
+  if (rules.not_servers.includes(k)) return undefined;
+  if (rules.proxies.includes(k)) {
+    const target = def.args.find((a) => /^https?:\/\//i.test(a));
+    const r = target ? remoteKey(target, rules) : undefined;
+    return r ? (rules.aliases[r] ?? r) : undefined;
   }
+  return rules.aliases[k] ?? k;
+};
+
+const rawKey = (def: ServerDef, rules?: KeyRules): string | undefined => {
+  if (def.url) return remoteKey(def.url, rules);
   if (!def.command) return undefined;
   const cmd = base(def.command);
   const args = def.args.filter((a) => !a.startsWith("-"));
@@ -77,7 +116,7 @@ export const serverKey = (def: ServerDef): string | undefined => {
 };
 
 /** Server keys in one config file: Claude and Cursor (mcpServers), VS Code (servers or mcp.servers). */
-export const keysInConfig = (text: string): string[] => {
+export const keysInConfig = (text: string, rules?: KeyRules): string[] => {
   const errors: unknown[] = [];
   const doc = parseJsonc(text, errors as never, { allowTrailingComma: true });
   if (!doc || typeof doc !== "object") return [];
@@ -86,7 +125,7 @@ export const keysInConfig = (text: string): string[] => {
   const keys = new Set<string>();
   for (const m of maps)
     for (const { def } of readServers(m)) {
-      const k = serverKey(def);
+      const k = serverKey(def, rules);
       if (k) keys.add(k);
     }
   return [...keys];
@@ -134,7 +173,7 @@ export const sampleConfigs = async (
       if (!res.ok) return;
       const blob = (await res.json()) as { content?: string; encoding?: string };
       if (blob.encoding !== "base64" || !blob.content) return;
-      const keys = keysInConfig(Buffer.from(blob.content, "base64").toString("utf8"));
+      const keys = keysInConfig(Buffer.from(blob.content, "base64").toString("utf8"), s.key_rules);
       const set = byRepo.get(it.repository.full_name) ?? new Set<string>();
       for (const k of keys) set.add(k);
       byRepo.set(it.repository.full_name, set);

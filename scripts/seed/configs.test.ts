@@ -8,6 +8,68 @@ import { loadSeedConfig } from "./http.js";
 
 const config = loadSeedConfig();
 
+const rules = config.install_sample.key_rules;
+
+describe("key rules: proxies, launchers, local URLs and aliases", () => {
+  const npx = (...args: string[]) => ({ command: "npx", args, transport: "stdio" as const });
+
+  it("counts the remote server behind mcp-remote, not the proxy", () => {
+    expect(serverKey(npx("-y", "mcp-remote", "https://mcp.asana.com/v2/mcp"), rules)).toBe(
+      "url:https://mcp.asana.com/v2/mcp",
+    );
+    expect(
+      serverKey(npx("mcp-remote@0.1.29", "https://mcp.sentry.dev/mcp", "--header", "x"), rules),
+    ).toBe("url:https://mcp.sentry.dev/mcp");
+    expect(serverKey(npx("-y", "mcp-remote"), rules)).toBeUndefined();
+  });
+
+  it("skips launchers of local scripts", () => {
+    expect(serverKey(npx("tsx", "./src/server.ts"), rules)).toBeUndefined();
+    expect(serverKey(npx("-y", "ts-node", "server.ts"), rules)).toBeUndefined();
+  });
+
+  it("skips servers on local or private addresses", () => {
+    for (const url of [
+      "http://localhost:6006/mcp",
+      "https://127.0.0.1:3000/mcp",
+      "http://0.0.0.0:8080/sse",
+      "http://[::1]:9000/mcp",
+      "http://192.168.1.20/mcp",
+      "http://10.0.0.5/mcp",
+      "http://172.20.0.2/mcp",
+      "http://devbox.local/mcp",
+      "http://host.docker.internal:8000/mcp",
+    ])
+      expect(serverKey({ args: [], url, transport: "remote" }, rules), url).toBeUndefined();
+    expect(serverKey({ args: [], url: "http://172.40.0.2/mcp", transport: "remote" }, rules)).toBe(
+      "url:https://172.40.0.2/mcp",
+    );
+    expect(serverKey(npx("mcp-remote", "http://localhost:3000/mcp"), rules)).toBeUndefined();
+  });
+
+  it("counts a vendor's hosted URL and its package as one server", () => {
+    expect(
+      serverKey({ args: [], url: "https://mcp.context7.com/mcp", transport: "remote" }, rules),
+    ).toBe("npm:@upstash/context7-mcp");
+    expect(
+      serverKey(
+        { args: [], url: "https://api.githubcopilot.com/mcp/", transport: "remote" },
+        rules,
+      ),
+    ).toBe("oci:ghcr.io/github/github-mcp-server");
+  });
+
+  it("counts a repository once when it configures both forms of one server", () => {
+    const text = JSON.stringify({
+      mcpServers: {
+        a: { command: "npx", args: ["-y", "@upstash/context7-mcp"] },
+        b: { url: "https://mcp.context7.com/mcp" },
+      },
+    });
+    expect(keysInConfig(text, rules)).toEqual(["npm:@upstash/context7-mcp"]);
+  });
+});
+
 describe("server keys from configs", () => {
   it("recognises npx, uvx, docker and remote servers", () => {
     expect(

@@ -4,6 +4,15 @@
 import { readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 
+/** How a configured server becomes a key (config/seed.yaml install_sample.key_rules). */
+export interface KeyRules {
+  proxies: string[];
+  not_servers: string[];
+  private_hosts: string[];
+  private_suffixes: string[];
+  aliases: Record<string, string>;
+}
+
 export interface SeedConfig {
   user_agent: string;
   allowed_hosts: string[];
@@ -18,7 +27,12 @@ export interface SeedConfig {
   weights: { npm_downloads: number; github_stars: number; installs: number; in_directory: number };
   top_n: number;
   install_scan_requests_per_minute: number;
-  install_sample: { max_pages_per_query: number; max_files: number; queries: string[] };
+  install_sample: {
+    max_pages_per_query: number;
+    max_files: number;
+    queries: string[];
+    key_rules: KeyRules;
+  };
   shortlist: { owner_verified: number; author_verified: number };
 }
 

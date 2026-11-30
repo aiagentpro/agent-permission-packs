@@ -39,6 +39,20 @@ install_sample:
     - "mcpServers filename:mcp.json path:.cursor size:>=500"
     - "servers filename:mcp.json path:.vscode"
     - "mcpServers filename:claude_desktop_config.json"
+  # How a configured server becomes a key. Without these, launchers and proxies are counted as servers.
+  key_rules:
+    # Packages that proxy a remote server: count the first URL argument instead.
+    proxies: [npm:mcp-remote]
+    # Packages that run a local script rather than being a server.
+    not_servers: [npm:tsx, npm:ts-node, npm:node, npm:nodemon]
+    # Hosts that only resolve on the user's machine or network.
+    private_hosts: [localhost, 0.0.0.0, host.docker.internal]
+    private_suffixes: [.local, .localhost, .internal]
+    # One server published in two forms, where both run the same code: alias -> canonical key.
+    aliases:
+      "url:https://mcp.context7.com/mcp": "npm:@upstash/context7-mcp"
+      "url:https://mcp.supabase.com/mcp": "npm:@supabase/mcp-server-supabase"
+      "url:https://api.githubcopilot.com/mcp": "oci:ghcr.io/github/github-mcp-server"
 shortlist:
   owner_verified: 25
   author_verified: 15
