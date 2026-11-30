@@ -1,5 +1,5 @@
 name: validate
-# Every PR: lint, types, pack schemas and lints, every tool has a class, and committed outputs are fresh.
+# Every PR: lint, types, pack schemas and lints, every tool has a class, and committed outputs and READMEs are fresh.
 on:
   push:
     branches: [main, dev]
@@ -21,3 +21,7 @@ jobs:
         run: npx tsx cli/index.ts validate --all --packs-dir packs
       - name: Committed out/ files match a fresh compile
         run: make compile-check
+      - name: README matches the packs
+        run: make readme-check
+      - name: contributors.json matches its schema
+        run: make contributors-check

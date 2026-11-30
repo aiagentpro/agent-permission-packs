@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aiagentpro/awesome-agent-permissions/schema/contributors.schema.json",
+  "title": "awesome-agent-permissions contributors",
+  "description": "Leaderboard points per contributor, written by the points workflow after each merged PR. Public GitHub handles only; never emails or names.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["handle", "points", "packs_verified", "packs_drafted", "last_contribution"],
+    "properties": {
+      "handle": {
+        "description": "Public GitHub username, without the @.",
+        "type": "string",
+        "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$"
+      },
+      "points": { "type": "integer", "minimum": 0 },
+      "packs_verified": { "type": "integer", "minimum": 0 },
+      "packs_drafted": { "type": "integer", "minimum": 0 },
+      "last_contribution": {
+        "description": "Date of the latest merged contribution, YYYY-MM-DD.",
+        "type": "string",
+        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+      }
+    }
+  }
+}
