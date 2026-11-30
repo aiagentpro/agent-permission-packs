@@ -247,6 +247,19 @@ describe("sandbox plan", () => {
     ]);
   });
 
+  it("keeps the server off the network unless a test asks for bridge networking", () => {
+    const off = planSandbox({ type: "npm", package: "srv" }, "1.0.0", config).run.args;
+    expect(off[off.indexOf("--network") + 1]).toBe("none");
+    const on = planSandbox(
+      { type: "npm", package: "srv" },
+      "1.0.0",
+      config,
+      {},
+      { network: "bridge" },
+    ).run.args;
+    expect(on[on.indexOf("--network") + 1]).toBe("bridge");
+  });
+
   it("mounts a test fixture folder when asked, and refuses an unsafe one", () => {
     const p = planSandbox(
       { type: "npm", package: "srv", args: "/work" },

@@ -69,6 +69,8 @@ const safe = (label: string, v: string): string => {
 export interface SandboxOptions {
   /** Extra folders to bind into the container (behaviour tests mount their fixture). */
   mounts?: { host: string; container: string; readOnly?: boolean }[];
+  /** Docker network for the running server; "none" (the default) unless a test needs egress. */
+  network?: "none" | "bridge";
 }
 
 export const planSandbox = (
@@ -87,7 +89,7 @@ export const planSandbox = (
     "--name",
     name,
     "--network",
-    "none",
+    opts.network ?? "none",
     "--read-only",
     "--tmpfs",
     "/tmp",

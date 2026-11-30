@@ -20,6 +20,8 @@ export interface ToolCall {
   why: string;
   /** The server must refuse this call (evidence that a dangerous variant is blocked). */
   expectError?: boolean;
+  /** Read the tool's result for proof that it reached an address the test chose (egress). */
+  outbound?: (resultText: string) => string[];
 }
 
 export interface Scenario {
@@ -29,6 +31,8 @@ export interface Scenario {
   /** Where the fixture is mounted inside the sandbox. */
   mount: string;
   env?: Record<string, string>;
+  /** Only for tests that must show egress; every other scenario runs with no network. */
+  network?: "none" | "bridge";
   /** Fill an empty folder with the starting state. */
   fixture(dir: string): void;
   /** The state as facts (see core/behaviour/effect.ts). */
@@ -98,6 +102,7 @@ export const runScenario = async (
   resetDir(fixture, sc.fixture);
   const plan = planSandbox(sc.distribution, sc.version, config, sc.env ?? {}, {
     mounts: [{ host: fixture, container: sc.mount }],
+    network: sc.network ?? "none",
   });
   const results: Record<string, ToolResult> = {};
   try {
@@ -127,13 +132,15 @@ export const runScenario = async (
           resetDir(fixture, sc.fixture);
           const before = sc.snapshot(fixture);
           let refused: string | undefined;
+          let outbound: string[] = [];
           try {
             const r = await client.callTool({ name: tool, arguments: call.args });
             if (r.isError) refused = JSON.stringify(r.content).slice(0, 200);
+            else if (call.outbound) outbound = call.outbound(JSON.stringify(r.content));
           } catch (e) {
             refused = (e as Error).message.slice(0, 200);
           }
-          const effects = effectsOf({ before, after: sc.snapshot(fixture) });
+          const effects = effectsOf({ before, after: sc.snapshot(fixture), outbound });
           if (refused && !call.expectError) failure = `unexpected error: ${refused}`;
           if (!refused && call.expectError) failure = "the server accepted a call it should refuse";
           done.push(

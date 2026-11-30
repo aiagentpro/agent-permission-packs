@@ -66,6 +66,19 @@ if (values.apply) {
       n++;
     }
   }
+  // Promote only when nothing is left unconfirmed: every tool tested, or confirmed by a person.
+  const left = [...text.matchAll(/^ {2}(\S+): \{.*source: (\w[\w-]*)/gm)].filter(
+    (m) => m[2] !== "tested" && m[2] !== "human",
+  );
+  if (!left.length && /^status: (draft|checked)$/m.test(text)) {
+    text = text.replace(/^status: (draft|checked)$/m, "status: verified\nverified_by_tests: true");
+    text = text.replace(
+      /^# Classes were checked with AI assistance.*$/m,
+      `# Every class is verified by a behaviour test against the real server ${scenario.version} (source: tested; evidence in behaviour.yaml).`,
+    );
+  }
   writeFileSync(packFile, text);
-  console.log(`applied: ${n} tool(s) marked source: tested`);
+  console.log(
+    `applied: ${n} tool(s) marked source: tested${left.length ? `; ${left.length} still need a person, so the status is unchanged` : "; every tool is confirmed, so the pack is verified"}`,
+  );
 }
