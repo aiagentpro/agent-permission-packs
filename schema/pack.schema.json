@@ -27,6 +27,7 @@
     "checked_against": { "type": "string", "minLength": 10 },
     "verified_by": { "type": "array", "items": { "$ref": "#/$defs/handle" }, "uniqueItems": true },
     "verified_by_author": { "type": "boolean" },
+    "verified_by_tests": { "type": "boolean" },
     "tools": {
       "type": "object",
       "propertyNames": { "$ref": "#/$defs/toolName" },
@@ -69,8 +70,16 @@
     {
       "if": { "properties": { "status": { "const": "verified" } } },
       "then": {
-        "required": ["verified_by"],
-        "properties": { "verified_by": { "type": "array", "minItems": 1 } }
+        "anyOf": [
+          {
+            "required": ["verified_by"],
+            "properties": { "verified_by": { "type": "array", "minItems": 1 } }
+          },
+          {
+            "required": ["verified_by_tests"],
+            "properties": { "verified_by_tests": { "const": true } }
+          }
+        ]
       }
     }
   ],
@@ -95,7 +104,16 @@
         },
         "notes": { "type": "string" },
         "source": {
-          "enum": ["human", "assisted", "annotation", "heuristic", "default", "drift", "tools-json"]
+          "enum": [
+            "human",
+            "tested",
+            "assisted",
+            "annotation",
+            "heuristic",
+            "default",
+            "drift",
+            "tools-json"
+          ]
         }
       }
     },

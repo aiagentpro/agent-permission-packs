@@ -31,11 +31,13 @@ export const CANONICAL_PROFILES: Record<ProfileName, Required<Profile>> = {
 };
 
 /**
- * Where a class came from. Only "human" means a person checked the tool; the verification gate
- * requires it on every tool. "assisted" means classed with AI assistance and awaiting that check.
+ * Where a class came from. "human": a person confirmed it. "tested": a behaviour test against the
+ * real server showed exactly this class (evidence in the pack's behaviour.yaml). A verified pack
+ * needs every tool human or tested. "assisted": classed or checked with AI assistance only.
  */
 export type ActionSource =
   | "human"
+  | "tested"
   | "assisted"
   | "annotation"
   | "heuristic"
@@ -87,6 +89,8 @@ export interface Pack {
   checked_against?: string;
   verified_by?: string[];
   verified_by_author?: boolean;
+  /** Verified (fully or partly) by behaviour tests: the pack's tested tools have evidence. */
+  verified_by_tests?: boolean;
   tools?: Record<string, Action>;
   commands?: Record<string, Action>;
   profiles?: Record<ProfileName, Profile>;

@@ -133,6 +133,12 @@ export const renderPackReadme = (v: PackView, cfg: SiteConfig): string => {
     "",
   );
   if (pack.homepage) lines.push(`Homepage: ${pack.homepage}`, "");
+  if (pack.verified_by_tests) {
+    lines.push(
+      "",
+      "Verified by behaviour tests: each tool marked `tested` was called on the real server against a throwaway target, and the change it made (none, added, lost) showed exactly its class. Evidence: [`behaviour.yaml`](./behaviour.yaml).",
+    );
+  }
   if (pack.verified_by?.length) {
     lines.push(
       `Verified by ${pack.verified_by.map((h) => `[@${h}](https://github.com/${h})`).join(", ")}${pack.verified_by_author ? " (the server's authors)" : ""}.`,

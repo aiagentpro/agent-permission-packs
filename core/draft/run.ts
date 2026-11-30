@@ -21,7 +21,14 @@ import { planSandbox } from "./sandbox.js";
 
 export interface DraftFailure {
   id: string;
-  reason: "needs-credentials" | "crashed" | "timeout" | "login-required" | "unsupported" | "error";
+  reason:
+    | "needs-credentials"
+    | "crashed"
+    | "timeout"
+    | "login-required"
+    | "unsupported"
+    | "no-tools"
+    | "error";
   message: string;
 }
 
@@ -40,6 +47,7 @@ export const failureReason = (message: string): DraftFailure["reason"] => {
   if (/token|api[_ ]?key|credential|unauthori[sz]ed|required/i.test(message))
     return "needs-credentials";
   if (/exited with code/.test(message)) return "crashed";
+  if (/lists no tools/.test(message)) return "no-tools";
   return "error";
 };
 

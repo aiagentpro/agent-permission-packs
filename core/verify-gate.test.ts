@@ -78,10 +78,56 @@ describe("check gate (draft to checked)", () => {
     expect(gate({ before: checked(), after: checked() }).applies).toBe(false);
   });
 
-  it("still requires a person to move a checked pack to verified", () => {
+  it("still requires a person or a behaviour test to move a checked pack to verified", () => {
     const r = gate({ before: checked(), after: verified({ tools: checked().tools }) });
     expect(r.ok).toBe(false);
-    expect(r.problems.join()).toMatch(/reviewed by a person/);
+    expect(r.problems.join()).toMatch(/confirmed by a person .* or a behaviour test/);
+  });
+});
+
+describe("verify gate with behaviour tests", () => {
+  const tested = (extra: Partial<Pack> = {}): Pack => ({
+    ...draft,
+    status: "verified",
+    verified_by_tests: true,
+    tools: {
+      get_x: { class: "read", source: "tested" },
+      make_x: { class: "write", source: "tested" },
+      drop_x: { class: "destructive", source: "tested" },
+    },
+    ...extra,
+  });
+  const evidence = {
+    get_x: { class: "read" as const, result: "confirmed" },
+    make_x: { class: "write" as const, result: "confirmed" },
+    drop_x: { class: "destructive" as const, result: "confirmed" },
+  };
+
+  it("passes when every tested tool has confirmed evidence, with a maintainer approval", () => {
+    expect(gate({ after: tested(), evidence })).toEqual({ applies: true, ok: true, problems: [] });
+  });
+
+  it("refuses a tested tool without confirmed evidence for its class", () => {
+    const r = gate({
+      after: tested(),
+      evidence: { ...evidence, drop_x: { class: "destructive", result: "milder" } },
+    });
+    expect(r.problems.join()).toMatch(/drop_x: no confirmed behaviour test/);
+    expect(gate({ after: tested(), evidence: undefined }).problems.join()).toMatch(
+      /behaviour\.yaml/,
+    );
+  });
+
+  it("refuses evidence for a different class than the pack says", () => {
+    const r = gate({
+      after: tested(),
+      evidence: { ...evidence, make_x: { class: "read", result: "confirmed" } },
+    });
+    expect(r.problems.join()).toMatch(/make_x: no confirmed behaviour test for class write/);
+  });
+
+  it("still needs the maintainer approval", () => {
+    expect(gate({ after: tested(), evidence, approvals: [] }).ok).toBe(false);
   });
 });
 

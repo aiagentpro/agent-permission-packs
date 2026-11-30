@@ -19,7 +19,7 @@ export const renderCoverage = (c: Coverage | undefined): string => {
   if (!c) return GENERATED_NOTE;
   const when = c.date ? ` (install scan of ${c.date})` : "";
   if (c.checkedPercent > c.percent)
-    return `${GENERATED_NOTE}\n**Packs checked against the server's source cover ${c.checkedPercent}% of servers in public MCP configs**${when}; ${c.percent}% are also verified by a person.`;
+    return `${GENERATED_NOTE}\n**Packs checked against the server's source cover ${c.checkedPercent}% of servers in public MCP configs**${when}; ${c.percent}% are also verified.`;
   return `${GENERATED_NOTE}\n**Verified packs cover ${c.percent}% of servers in public MCP configs**${when}.`;
 };
 
@@ -107,7 +107,7 @@ export const renderPackTable = (entries: CatalogEntry[], cfg: SiteConfig): strin
   }
   lines.push(
     "",
-    "**Status:** _verified_ means a person checked every tool; _draft_ means automation classed it and nobody has checked yet; _needs review_ means the server added tools since, and they wait for a person.",
+    "**Status:** _verified_ means every tool was confirmed by a behaviour test on the real server or by a person; _AI-checked_ means every tool was checked against the server's source with AI assistance, not yet confirmed; _draft_ means automation classed it and nobody has checked yet; _needs review_ means the server added tools since, and they wait for a person.",
   );
   return lines.join("\n");
 };

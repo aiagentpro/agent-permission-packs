@@ -247,6 +247,32 @@ describe("sandbox plan", () => {
     ]);
   });
 
+  it("mounts a test fixture folder when asked, and refuses an unsafe one", () => {
+    const p = planSandbox(
+      { type: "npm", package: "srv", args: "/work" },
+      "1.0.0",
+      config,
+      {},
+      {
+        mounts: [{ host: "/tmp/fixture-1", container: "/work" }],
+      },
+    );
+    const a = p.run.args;
+    expect(a[a.indexOf("/tmp/fixture-1:/work") - 1]).toBe("-v");
+    expect(a.indexOf("/tmp/fixture-1:/work")).toBeLessThan(a.indexOf("node:24-slim"));
+    expect(() =>
+      planSandbox(
+        { type: "npm", package: "srv" },
+        "1.0.0",
+        config,
+        {},
+        {
+          mounts: [{ host: "/tmp/x y", container: "/work" }],
+        },
+      ),
+    ).toThrow(/unsafe mount/);
+  });
+
   it("removes the named container before its volume", () => {
     const p = planSandbox({ type: "npm", package: "srv" }, "1.0.0", config);
     const name = p.run.args[p.run.args.indexOf("--name") + 1];

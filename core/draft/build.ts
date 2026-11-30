@@ -143,6 +143,8 @@ export const packToYaml = (pack: Pack, comment: string[]): string => {
 
 /** Build a draft pack and starter tests from a server's tool list. */
 export const buildDraft = (input: DraftInput, config: DraftConfig = loadDraftConfig()): Draft => {
+  // A pack needs at least one tool; an empty list usually means the server hid its tools without a login.
+  if (!input.tools.length) throw new Error("server lists no tools");
   const tools: Record<string, Action> = {};
   for (const t of input.tools) {
     const c = classifyTool(t, config.heuristics);

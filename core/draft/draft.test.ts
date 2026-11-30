@@ -7,6 +7,7 @@ import type { RiskClass } from "../model.js";
 import { validatePack } from "../validate.js";
 import { buildDraft, loadDraftConfig, parseToolsJson, rangeFrom, slugify } from "./build.js";
 import { SEVERITY, classifyTool, fromAnnotations, words } from "./classify.js";
+import { failureReason } from "./run.js";
 
 const h = loadDraftConfig().heuristics;
 const cls = (name: string, annotations?: Record<string, boolean>) =>
@@ -131,6 +132,18 @@ describe("buildDraft", () => {
         annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
       },
     ],
+  });
+
+  it("refuses a server that lists no tools, rather than writing an invalid pack", () => {
+    expect(() =>
+      buildDraft({
+        id: "empty",
+        distributions: [{ type: "remote", url: "https://mcp.empty.example/mcp" }],
+        source: "sandbox",
+        tools: [],
+      }),
+    ).toThrow(/lists no tools/);
+    expect(failureReason("server lists no tools")).toBe("no-tools");
   });
 
   it("writes a valid draft pack labelled as a draft", () => {

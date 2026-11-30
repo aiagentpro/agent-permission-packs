@@ -66,11 +66,17 @@ const safe = (label: string, v: string): string => {
  * the server read-only, with no network, limited memory and CPU, and only placeholder environment.
  * Arguments are passed to docker as separate argv entries, never through a shell.
  */
+export interface SandboxOptions {
+  /** Extra folders to bind into the container (behaviour tests mount their fixture). */
+  mounts?: { host: string; container: string; readOnly?: boolean }[];
+}
+
 export const planSandbox = (
   d: Distribution,
   version: string,
   config: DraftConfig,
   env: Record<string, string> = {},
+  opts: SandboxOptions = {},
 ): SandboxPlan => {
   const s = config.sandbox;
   const vol = `${SANDBOX_PREFIX}${randomBytes(6).toString("hex")}`;
@@ -94,7 +100,13 @@ export const planSandbox = (
     "--security-opt",
     "no-new-privileges",
   ];
-  const envArgs = Object.entries(env).flatMap(([k, v]) => ["-e", `${safe("env name", k)}=${v}`]);
+  const envArgs = [
+    ...Object.entries(env).flatMap(([k, v]) => ["-e", `${safe("env name", k)}=${v}`]),
+    ...(opts.mounts ?? []).flatMap((m) => [
+      "-v",
+      `${safe("mount", m.host)}:${safe("mount", m.container)}${m.readOnly ? ":ro" : ""}`,
+    ]),
+  ];
   // Remove the container first: killing the docker client does not stop it at once.
   const cleanup = [
     ["docker", "rm", "-f", name],

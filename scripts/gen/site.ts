@@ -282,7 +282,8 @@ ${riskBar(e.counts, e.tools, true)}
 <div><dt>Pack id</dt><dd><code>${pack.id}</code></dd></div>
 <div><dt>Server</dt><dd>${pack.server.distributions.map((d, i) => html`${i ? raw("<br>") : ""}${d.type} <code>${d.package ?? d.image ?? d.url ?? d.repo ?? d.command ?? ""}</code>${d.versions ? ` ${d.versions}` : ""}`)}</dd></div>
 ${pack.homepage ? html`<div><dt>Homepage</dt><dd><a href="${pack.homepage}">${pack.homepage.replace(/^https:\/\//, "")}</a></dd></div>` : ""}
-${pack.verified_by?.length ? html`<div><dt>Verified by</dt><dd>${pack.verified_by.map((h, i) => html`${i ? ", " : ""}<a href="https://github.com/${h}">@${h}</a>`)}</dd></div>` : ""}
+${pack.verified_by_tests ? html`<div><dt>Verified by</dt><dd>behaviour tests on the real server (<a href="${cfg.repo_url}/blob/main/${e.dir}/behaviour.yaml">evidence</a>)</dd></div>` : ""}
+${pack.verified_by?.length ? html`<div><dt>${pack.verified_by_tests ? "Confirmed by" : "Verified by"}</dt><dd>${pack.verified_by.map((h, i) => html`${i ? ", " : ""}<a href="https://github.com/${h}">@${h}</a>`)}</dd></div>` : ""}
 </dl>
 </header>
 

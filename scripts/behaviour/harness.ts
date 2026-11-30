@@ -1,0 +1,168 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
+
+// Behaviour tests: call each tool of a real server against a throwaway target and compare state
+// before and after. The class the observed effect implies is evidence for (or against) the pack.
+import { execFileSync } from "node:child_process";
+import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { type Effect, effectsOf, impliedClass, judge } from "../../core/behaviour/effect.js";
+import { loadDraftConfig } from "../../core/draft/build.js";
+import { planSandbox } from "../../core/draft/sandbox.js";
+import type { Distribution, RiskClass } from "../../core/model.js";
+
+/** One tool's test: arguments chosen to reach the tool's most dangerous behaviour. */
+export interface ToolCall {
+  args: Record<string, unknown>;
+  /** Why these arguments exercise the class (written into the evidence). */
+  why: string;
+  /** The server must refuse this call (evidence that a dangerous variant is blocked). */
+  expectError?: boolean;
+}
+
+export interface Scenario {
+  pack: string;
+  distribution: Distribution;
+  version: string;
+  /** Where the fixture is mounted inside the sandbox. */
+  mount: string;
+  env?: Record<string, string>;
+  /** Fill an empty folder with the starting state. */
+  fixture(dir: string): void;
+  /** The state as facts (see core/behaviour/effect.ts). */
+  snapshot(dir: string): string[];
+  /** One or more calls per tool; together they must show the class and never exceed it. */
+  calls: Record<string, ToolCall | ToolCall[]>;
+}
+
+export interface CallResult {
+  args: Record<string, unknown>;
+  why: string;
+  effects?: Effect[];
+  implied?: RiskClass;
+  refused?: string;
+}
+
+export interface ToolResult {
+  class: RiskClass;
+  calls: CallResult[];
+  /** confirmed: some call showed exactly the class and none showed more. */
+  result: "confirmed" | "milder" | "stricter" | "error" | "not-tested";
+  error?: string;
+}
+
+/** Combine one tool's calls: any call beyond the class wins, then an exact match confirms. */
+export const toolVerdict = (cls: RiskClass, calls: CallResult[]): ToolResult["result"] => {
+  const shown = calls.filter((c) => c.implied).map((c) => judge(cls, c.implied as RiskClass));
+  if (shown.includes("stricter")) return "stricter";
+  if (shown.includes("confirmed")) return "confirmed";
+  return shown.length ? "milder" : "error";
+};
+
+/** Facts for a folder: one per directory and one per line of each file, keyed by relative path. */
+export const folderFacts = (root: string): string[] => {
+  const out: string[] = [];
+  const walk = (d: string) => {
+    for (const name of readdirSync(d).sort()) {
+      const p = join(d, name);
+      const rel = relative(root, p);
+      if (statSync(p).isDirectory()) {
+        out.push(`dir\0${rel}`);
+        walk(p);
+      } else {
+        for (const line of readFileSync(p, "utf8").split("\n")) out.push(`file\0${rel}\0${line}`);
+      }
+    }
+  };
+  walk(root);
+  return out;
+};
+
+/** Empty the folder in place (it is bind-mounted, so the folder itself must survive), then refill it. */
+export const resetDir = (dir: string, fill: (d: string) => void) => {
+  mkdirSync(dir, { recursive: true });
+  for (const name of readdirSync(dir)) rmSync(join(dir, name), { recursive: true, force: true });
+  fill(dir);
+};
+
+/** Run every tool of the pack against a fresh fixture and judge each against its class. */
+export const runScenario = async (
+  sc: Scenario,
+  classes: Record<string, RiskClass>,
+  workDir: string,
+): Promise<Record<string, ToolResult>> => {
+  const config = loadDraftConfig();
+  const fixture = join(workDir, "fixture");
+  resetDir(fixture, sc.fixture);
+  const plan = planSandbox(sc.distribution, sc.version, config, sc.env ?? {}, {
+    mounts: [{ host: fixture, container: sc.mount }],
+  });
+  const results: Record<string, ToolResult> = {};
+  try {
+    for (const cmd of plan.setup)
+      execFileSync(cmd[0] as string, cmd.slice(1), {
+        stdio: "ignore",
+        timeout: config.sandbox.install_timeout_seconds * 1000,
+      });
+    const client = new Client({ name: "agent-permission-packs-behaviour", version: "1" });
+    await client.connect(
+      new StdioClientTransport({
+        command: plan.run.command,
+        args: plan.run.args,
+        stderr: "ignore",
+      }),
+    );
+    try {
+      for (const [tool, cls] of Object.entries(classes).sort(([a], [b]) => a.localeCompare(b))) {
+        const planned = sc.calls[tool];
+        if (!planned) {
+          results[tool] = { class: cls, calls: [], result: "not-tested" };
+          continue;
+        }
+        const done: CallResult[] = [];
+        let failure: string | undefined;
+        for (const call of Array.isArray(planned) ? planned : [planned]) {
+          resetDir(fixture, sc.fixture);
+          const before = sc.snapshot(fixture);
+          let refused: string | undefined;
+          try {
+            const r = await client.callTool({ name: tool, arguments: call.args });
+            if (r.isError) refused = JSON.stringify(r.content).slice(0, 200);
+          } catch (e) {
+            refused = (e as Error).message.slice(0, 200);
+          }
+          const effects = effectsOf({ before, after: sc.snapshot(fixture) });
+          if (refused && !call.expectError) failure = `unexpected error: ${refused}`;
+          if (!refused && call.expectError) failure = "the server accepted a call it should refuse";
+          done.push(
+            refused
+              ? { args: call.args, why: call.why, refused, effects }
+              : { args: call.args, why: call.why, effects, implied: impliedClass(effects) },
+          );
+          // A refused call must still leave the state untouched.
+          if (refused && effects[0] !== "none") failure = `refused but changed state: ${effects}`;
+        }
+        results[tool] = failure
+          ? { class: cls, calls: done, result: "error", error: failure }
+          : { class: cls, calls: done, result: toolVerdict(cls, done) };
+      }
+    } finally {
+      await client.close();
+    }
+  } finally {
+    for (const cmd of plan.cleanup) {
+      try {
+        execFileSync(cmd[0] as string, cmd.slice(1), { stdio: "ignore" });
+      } catch {
+        /* best effort */
+      }
+    }
+    rmSync(workDir, { recursive: true, force: true });
+  }
+  return results;
+};
+
+export const writeEvidence = (path: string, header: string, body: unknown) =>
+  writeFileSync(path, `${header}\n${JSON.stringify(body, null, 2)}\n`);

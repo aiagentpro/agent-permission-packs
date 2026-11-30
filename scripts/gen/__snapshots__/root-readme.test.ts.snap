@@ -49,7 +49,7 @@ Shortened here: 3 more rules in the [full file](./packs/mcp/fixture/out/claude-c
 | [fixture](./packs/mcp/fixture/README.md) | verified | 8 | 2 | 1 | [out/](./packs/mcp/fixture/out/) |
 | [draft](./packs/mcp/draft/README.md) | draft | 2 | 0 | 0 | [out/](./packs/mcp/draft/out/) |
 
-**Status:** _verified_ means a person checked every tool; _draft_ means automation classed it and nobody has checked yet; _needs review_ means the server added tools since, and they wait for a person.
+**Status:** _verified_ means every tool was confirmed by a behaviour test on the real server or by a person; _AI-checked_ means every tool was checked against the server's source with AI assistance, not yet confirmed; _draft_ means automation classed it and nobody has checked yet; _needs review_ means the server added tools since, and they wait for a person.
 <!-- packs:end -->
 
 Hand-written footer.

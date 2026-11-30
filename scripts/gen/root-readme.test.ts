@@ -108,7 +108,7 @@ describe("coverage line", () => {
     );
   });
 
-  it("also counts AI-checked packs, and says how much of that a person verified", () => {
+  it("also counts AI-checked packs, and says how much of that is verified", () => {
     const seed = seedOf([
       { id: "v", rank: 1, installs: 20 },
       { id: "c", rank: 2, installs: 60 },
@@ -124,7 +124,7 @@ describe("coverage line", () => {
     );
     expect(cov).toEqual({ percent: 20, checkedPercent: 80, date: "2026-12-01" });
     expect(renderCoverage(cov)).toContain(
-      "**Packs checked against the server's source cover 80% of servers in public MCP configs** (install scan of 2026-12-01); 20% are also verified by a person.",
+      "**Packs checked against the server's source cover 80% of servers in public MCP configs** (install scan of 2026-12-01); 20% are also verified.",
     );
   });
 

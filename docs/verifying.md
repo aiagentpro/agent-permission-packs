@@ -2,6 +2,11 @@
 
 A verified pack is a promise to everyone who pastes it: a person checked every tool. Use this checklist for every verification and paste it, filled in, into the PR.
 
+## Two ways to confirm a tool
+
+- **Behaviour test** (`npx tsx scripts/behaviour/run.ts <pack> --apply`): for servers a sandbox can run with a throwaway target. Tools whose observed effect shows exactly their class become `source: tested`; set `verified_by_tests: true`. Any tool the test could not show (`milder`, `error` or `not-tested` in `behaviour.yaml`) still needs a person.
+- **A person**, with the checklist below, for the rest.
+
 ## Checklist
 
 1. **Pin the version.** Install the exact server version you are checking. Note it in the PR.
