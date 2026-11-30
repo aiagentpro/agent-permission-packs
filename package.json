@@ -49,9 +49,11 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "test": "vitest run",
-    "ci": "npm run lint && npm run typecheck && npm run test && npm run compile:check && npm run parity",
+    "ci": "npm run lint && npm run typecheck && npm run test && npm run compile:check && npm run readme:check && npm run parity",
     "compile": "tsx scripts/compile.ts",
     "compile:check": "tsx scripts/compile.ts --check",
+    "readme": "tsx scripts/readme.ts",
+    "readme:check": "tsx scripts/readme.ts --check",
     "golden:update": "UPDATE_GOLDEN=1 vitest run compilers",
     "parity": "tsx scripts/parity.ts",
     "prepack": "npm run build"

@@ -19,3 +19,4 @@ All notable changes to this project are documented here. The format follows [Kee
   - `validate` and `test`: check packs and run every test case against every compiled output.
 - Settings-file merge engine that keeps unrelated keys, comments and formatting in JSON, JSONC and TOML.
 - CI workflows: `validate.yml` and `test.yml`, with a parity summary on every PR.
+- Generated root README: the first-screen snippet, the pack table (verified packs first, then the most popular drafts) and the coverage line come from `packs/`; `make readme` regenerates them and CI fails when they are stale.

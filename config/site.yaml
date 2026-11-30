@@ -1,0 +1,36 @@
+# Settings for the generated READMEs (scripts/readme.ts) and the static site (scripts/site.ts).
+#
+# repo_url      the GitHub repository; used for profile, PR search and source links
+# site_url      where GitHub Pages serves the site (no trailing slash); used in badge URLs
+# seed_file     the ranked seed list from scripts/seed; optional, the build works without it
+site_title: awesome-agent-permissions
+site_description: Least-privilege permissions for AI agents, one ready-to-paste pack per tool.
+repo_url: https://github.com/aiagentpro/awesome-agent-permissions
+site_url: https://aiagentpro.github.io/awesome-agent-permissions
+seed_file: seed/servers.yaml
+
+# Root README (story 4.1).
+#   max_drafts   drafts shown in the README table; every verified pack is always shown
+#   quickstart   the pack, profile and target shown on the first screen
+#   snippet_items  array items kept in the abbreviated first-screen snippet
+readme:
+  max_drafts: 25
+  quickstart:
+    pack: github
+    profile: read-only
+    target: claude-code
+    snippet_items: 3
+
+# Badge endpoint (story 4.4), in shields.io endpoint format. Drafts get no badge.
+badges:
+  label: agent permissions
+  verified:
+    message: least-privilege ready
+    color: "2f7d4f"
+  needs_review:
+    message: needs review
+    color: "b26b00"
+
+# Contributor leaderboard (story 4.5). The PR link is a GitHub search, so no API is needed.
+leaderboard:
+  pr_query: "is:pr is:merged"
