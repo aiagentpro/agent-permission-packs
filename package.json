@@ -54,6 +54,7 @@
     "compile:check": "tsx scripts/compile.ts --check",
     "readme": "tsx scripts/readme.ts",
     "readme:check": "tsx scripts/readme.ts --check",
+    "site": "tsx scripts/site.ts",
     "golden:update": "UPDATE_GOLDEN=1 vitest run compilers",
     "parity": "tsx scripts/parity.ts",
     "prepack": "npm run build"
