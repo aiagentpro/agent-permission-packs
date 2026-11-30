@@ -32,7 +32,9 @@ const evidence = {
   server: `${scenario.distribution.package ?? scenario.distribution.image ?? scenario.distribution.url}@${scenario.version}`,
   date,
   sandbox:
-    "real server in the draft sandbox (no network, read-only root, limited memory and CPU); only a throwaway fixture folder is writable",
+    scenario.distribution.type === "remote"
+      ? "hosted server called over HTTP from the test machine; it cannot reach local files, so each call is checked for what it returns from an address the agent chose"
+      : "real server in the draft sandbox (no network, read-only root, limited memory and CPU); only a throwaway fixture folder is writable",
   method:
     "state compared before and after each call; lost facts mean destructive, added facts write, no change read. A refused call must leave the state unchanged.",
   tools: results,
@@ -74,7 +76,7 @@ if (values.apply) {
     text = text.replace(/^status: (draft|checked)$/m, "status: verified\nverified_by_tests: true");
     text = text.replace(
       /^# Classes were checked with AI assistance.*$/m,
-      `# Every class is verified by a behaviour test against the real server ${scenario.version} (source: tested; evidence in behaviour.yaml).`,
+      `# Every class is verified by a behaviour test against the ${scenario.distribution.type === "remote" ? `hosted server on ${date}` : `real server ${scenario.version}`} (source: tested; evidence in behaviour.yaml).`,
     );
   }
   writeFileSync(packFile, text);
