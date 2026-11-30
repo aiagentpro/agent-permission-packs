@@ -1,6 +1,6 @@
 {
   "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
-  "files": { "ignore": ["dist", "node_modules", "packs/**/out", "**/__golden__/**", "coverage"] },
+  "files": { "ignore": ["dist", "node_modules", "packs/**/out", "analysis/out", "**/__golden__/**", "coverage"] },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "javascript": { "formatter": { "quoteStyle": "double", "semicolons": "always" } },
   "linter": { "rules": { "recommended": true } },
