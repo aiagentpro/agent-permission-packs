@@ -1,0 +1,82 @@
+# Terraform MCP server (HashiCorp, hashicorp/terraform-mcp-server).
+# Drafted from 1.4.1; tool list and behaviour re-checked against the v1.4.1 source (pkg/toolsets/registry.go,
+# pkg/tools/tools.go, pkg/tools/dynamic_tool.go, pkg/tools/registry/*.go, pkg/tools/tfe/*.go, pkg/client/registry.go):
+# the same 9 public registry tools served with no HCP Terraform or TFE token, and every class below matches what the
+# code does, not only its annotations. The registry tools only send GET requests to registry.terraform.io.
+# Also included, tagged optional: the 52 HCP Terraform/TFE tools from v1.4.1 (private registry, workspaces, runs,
+# variables, teams, projects). The default --toolsets is "all", so they appear without any flag once a session has a
+# valid TFE_TOKEN; five of them (delete_project, delete_team, delete_workspace_safely, force_unlock_workspace,
+# action_run) also need ENABLE_TF_OPERATIONS=true, which also lets create_run auto-approve and destroy.
+# They act with the token's rights in the organization: runs can change or destroy real infrastructure, and team and
+# access tools change who can do that.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: terraform
+kind: mcp
+name: "terraform-mcp-server"
+server:
+  distributions:
+    - { type: "docker", image: "hashicorp/terraform-mcp-server", versions: ">=1.4.1 <2.0.0" }
+status: checked
+checked_against: "terraform-mcp-server v1.4.1 source (pkg/toolsets/registry.go, pkg/tools/tools.go, pkg/tools/dynamic_tool.go, pkg/tools/registry/*.go, pkg/client/registry.go; HCP Terraform/TFE tools that appear once a TFE_TOKEN is set: pkg/tools/tfe/*.go)"
+tools:
+  action_run: { class: destructive, tags: [optional], notes: "Applies, discards or cancels a run; apply changes real infrastructure. Needs ENABLE_TF_OPERATIONS=true.", source: assisted }
+  add_team_member: { class: privilege, tags: [optional], notes: "Adds a user to a team, giving them every permission the team holds.", source: assisted }
+  attach_policy_set_to_workspaces: { class: destructive, tags: [optional], notes: "Attaches a policy set to workspaces, which changes whether their runs pass or are blocked.", source: assisted }
+  attach_variable_set_to_workspaces: { class: destructive, tags: [optional], notes: "Applies a variable set to workspaces, changing the values their next runs use.", source: assisted }
+  create_no_code_workspace: { class: destructive, tags: [optional], notes: "Creates a workspace from a no-code module, which provisions its infrastructure (optionally auto-applied).", source: assisted }
+  create_project: { class: write, tags: [optional], source: assisted }
+  create_run: { class: destructive, tags: [optional], notes: "Queues a plan-and-apply or refresh run; with ENABLE_TF_OPERATIONS=true it can auto-approve or destroy everything.", source: assisted }
+  create_team: { class: privilege, tags: [optional], notes: "Creates a team in the organization; teams are how access to workspaces and projects is granted.", source: assisted }
+  create_variable_in_variable_set: { class: destructive, tags: [optional], notes: "Adds a variable to a variable set, changing every workspace that uses the set.", source: assisted }
+  create_variable_set: { class: destructive, tags: [optional], notes: "Creates a variable set; with global set it applies to every workspace in the organization.", source: assisted }
+  create_workspace: { class: write, tags: [optional], notes: "Creates a new workspace; with a VCS repo and auto_apply, later pushes apply without review.", source: assisted }
+  create_workspace_tags: { class: write, tags: [optional], notes: "Adds tags to a workspace; existing tags are kept.", source: assisted }
+  create_workspace_variable: { class: destructive, tags: [optional], notes: "Sets a variable the workspace's next runs use, which can change what they apply.", source: assisted }
+  delete_project: { class: destructive, tags: [optional], notes: "Deletes a project. Needs ENABLE_TF_OPERATIONS=true.", source: assisted }
+  delete_team: { class: destructive, tags: [optional], notes: "Deletes a team and the access it held. Needs ENABLE_TF_OPERATIONS=true.", source: assisted }
+  delete_variable_in_variable_set: { class: destructive, tags: [optional], notes: "Deletes a variable from a variable set used by other workspaces.", source: assisted }
+  delete_workspace_safely: { class: destructive, tags: [optional], notes: "Deletes a workspace if it manages no resources; its state and run history go with it. Needs ENABLE_TF_OPERATIONS=true.", source: assisted }
+  detach_variable_set_from_workspaces: { class: destructive, tags: [optional], notes: "Removes a variable set from workspaces, changing the values their next runs use.", source: assisted }
+  force_unlock_workspace: { class: destructive, tags: [optional], notes: "Force-unlocks a workspace, which can let two runs write state at once. Needs ENABLE_TF_OPERATIONS=true.", source: assisted }
+  get_apply_details: { class: read, tags: [optional], source: assisted }
+  get_apply_logs: { class: read, tags: [optional], source: assisted }
+  get_latest_module_version: { class: read, source: assisted }
+  get_latest_provider_version: { class: read, source: assisted }
+  get_module_details: { class: read, source: assisted }
+  get_plan_details: { class: read, tags: [optional], source: assisted }
+  get_plan_json_output: { class: read, tags: [optional], source: assisted }
+  get_plan_logs: { class: read, tags: [optional], source: assisted }
+  get_policy_details: { class: read, source: assisted }
+  get_private_module_details: { class: read, tags: [optional], source: assisted }
+  get_private_provider_details: { class: read, tags: [optional], source: assisted }
+  get_project: { class: read, tags: [optional], source: assisted }
+  get_provider_capabilities: { class: read, source: assisted }
+  get_provider_details: { class: read, source: assisted }
+  get_run_comments: { class: read, tags: [optional], source: assisted }
+  get_run_details: { class: read, tags: [optional], source: assisted }
+  get_sentinel_mock: { class: write, tags: [optional], notes: "Creates a plan export in HCP Terraform, then downloads the Sentinel mock data.", source: assisted }
+  get_stack_details: { class: read, tags: [optional], source: assisted }
+  get_state_version: { class: read, tags: [optional], source: assisted }
+  get_team: { class: read, tags: [optional], source: assisted }
+  get_token_permissions: { class: read, tags: [optional], source: assisted }
+  get_workspace_details: { class: read, tags: [optional], source: assisted }
+  grant_team_access: { class: privilege, tags: [optional], notes: "Grants a team read, plan, write, maintain or admin access to a workspace or project.", source: assisted }
+  list_runs: { class: read, tags: [optional], source: assisted }
+  list_stacks: { class: read, tags: [optional], source: assisted }
+  list_state_versions: { class: read, tags: [optional], source: assisted }
+  list_teams: { class: read, tags: [optional], source: assisted }
+  list_terraform_orgs: { class: read, tags: [optional], source: assisted }
+  list_terraform_projects: { class: read, tags: [optional], source: assisted }
+  list_variable_sets: { class: read, tags: [optional], source: assisted }
+  list_workspace_policy_sets: { class: read, tags: [optional], source: assisted }
+  list_workspace_variables: { class: read, tags: [optional], source: assisted }
+  list_workspaces: { class: read, tags: [optional], source: assisted }
+  read_workspace_tags: { class: read, tags: [optional], source: assisted }
+  search_modules: { class: read, source: assisted }
+  search_policies: { class: read, source: assisted }
+  search_private_modules: { class: read, tags: [optional], source: assisted }
+  search_private_providers: { class: read, tags: [optional], source: assisted }
+  search_provider_docs: { class: read, source: assisted }
+  update_workspace: { class: destructive, tags: [optional], notes: "Changes workspace settings such as auto-apply, execution mode, Terraform version and triggers.", source: assisted }
+  update_workspace_variable: { class: destructive, tags: [optional], notes: "Overwrites a workspace variable's value; the old value is not kept.", source: assisted }
+  whoami: { class: read, tags: [optional], source: assisted }
