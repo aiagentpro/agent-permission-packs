@@ -5,7 +5,13 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assignIds, existingPackFor, pickDistribution, writeDraftIfNew } from "./bulk.js";
+import {
+  assignIds,
+  existingPackFor,
+  forgetFailures,
+  pickDistribution,
+  writeDraftIfNew,
+} from "./bulk.js";
 
 describe("bulk drafting", () => {
   it("assigns short ids and resolves collisions with the owner", () => {
@@ -69,6 +75,19 @@ describe("bulk drafting", () => {
       { rank: 3, name: "npm:mcp", distributions: {} },
     ]);
     expect([...ids.values()]).toEqual(["example", "example-2", "mcp"]);
+  });
+
+  it("forgets failures with the given reasons so a resumed run retries them", () => {
+    const state = {
+      done: {
+        a: { id: "a", ok: true },
+        b: { id: "b", ok: false, reason: "unsupported" },
+        c: { id: "c", ok: false, reason: "timeout" },
+        d: { id: "d", ok: false, reason: "login-required" },
+      },
+    };
+    expect(forgetFailures(state, ["unsupported", "timeout"])).toEqual(["b", "c"]);
+    expect(Object.keys(state.done)).toEqual(["a", "d"]);
   });
 
   it("prefers npm, then PyPI, then Docker, then a remote URL", () => {

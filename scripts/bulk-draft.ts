@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Draft every server in seed/servers.yaml. Resumable; never overwrites an existing pack.
-// Usage: tsx scripts/bulk-draft.ts [--limit N] [--dry-run]
+// Usage: tsx scripts/bulk-draft.ts [--limit N] [--dry-run] [--retry reason,reason]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -16,6 +16,7 @@ import {
   type SeedServer,
   assignIds,
   existingPackFor,
+  forgetFailures,
   pickDistribution,
   writeDraftIfNew,
 } from "./seed/bulk.js";
@@ -31,7 +32,11 @@ interface BulkConfig {
 }
 const cfg = (parseYaml(readFileSync("config/seed.yaml", "utf8")) as BulkConfig).bulk_draft;
 const { values } = parseArgs({
-  options: { limit: { type: "string" }, "dry-run": { type: "boolean", default: false } },
+  options: {
+    limit: { type: "string" },
+    "dry-run": { type: "boolean", default: false },
+    retry: { type: "string" },
+  },
 });
 const servers = (
   parseYaml(readFileSync("seed/servers.yaml", "utf8")) as { servers: SeedServer[] }
@@ -41,6 +46,10 @@ const ids = assignIds(servers, existing);
 const state: DraftState = existsSync(cfg.state_file)
   ? JSON.parse(readFileSync(cfg.state_file, "utf8"))
   : { done: {} };
+if (values.retry) {
+  const again = forgetFailures(state, values.retry.split(","));
+  console.error(`[bulk] retrying ${again.length} earlier failure(s): ${values.retry}`);
+}
 const save = () => writeFileSync(cfg.state_file, `${JSON.stringify(state, null, 2)}\n`);
 const draftConfig = loadDraftConfig();
 

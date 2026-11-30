@@ -124,6 +124,15 @@ export interface DraftState {
   done: Record<string, { id: string; ok: boolean; reason?: string; message?: string }>;
 }
 
+/** Drop failures with these reasons from the state, so the next run drafts them again. Returns their names. */
+export const forgetFailures = (state: DraftState, reasons: string[]): string[] => {
+  const dropped = Object.entries(state.done)
+    .filter(([, v]) => !v.ok && reasons.includes(v.reason ?? "error"))
+    .map(([k]) => k);
+  for (const k of dropped) delete state.done[k];
+  return dropped;
+};
+
 /** Write a draft only into a folder that has no pack yet. Existing packs (verified or not) are never touched. */
 export const writeDraftIfNew = (dir: string, d: { yaml: string; testsYaml: string }): boolean => {
   if (existsSync(join(dir, "pack.yaml"))) return false;
