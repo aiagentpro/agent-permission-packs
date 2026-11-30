@@ -9,6 +9,7 @@ import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { loadDraftConfig } from "../core/draft/build.js";
 import { draftServer, failureReason } from "../core/draft/run.js";
+import { sweepSandboxes } from "../core/draft/sandbox.js";
 import type { Pack } from "../core/model.js";
 import { listPackDirs, loadPackDir } from "../core/packs.js";
 import {
@@ -67,6 +68,10 @@ for (const s of servers) {
 }
 const todo = servers.filter((s) => !state.done[s.name]);
 console.error(`[bulk] ${servers.length} servers, ${todo.length} to draft`);
+if (!values["dry-run"]) {
+  const swept = sweepSandboxes();
+  if (swept) console.error(`[bulk] removed ${swept} leftover sandbox container(s)`);
+}
 await pool(todo, cfg.concurrency, async (s) => {
   const id = ids.get(s.name) as string;
   const pick = pickDistribution(s);
@@ -103,6 +108,9 @@ await pool(todo, cfg.concurrency, async (s) => {
 });
 
 if (!values["dry-run"]) {
+  const swept = sweepSandboxes();
+  if (swept)
+    console.error(`[bulk] removed ${swept} sandbox container(s) that outlived their draft`);
   // Only servers in the current seed list: entries for servers that left the list stay in the state
   // (so a returning server is not drafted twice) but are not reported.
   const current = new Set(servers.map((x) => x.name));

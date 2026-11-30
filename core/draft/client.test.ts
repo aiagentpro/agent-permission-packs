@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { loadDraftConfig } from "./build.js";
 import { assertPublicUrl, listToolsHttp, listToolsStdio } from "./mcp-client.js";
 import { draftServer, failureReason } from "./run.js";
-import { planSandbox } from "./sandbox.js";
+import { planSandbox, sweepCommands } from "./sandbox.js";
 
 const fake = fileURLToPath(new URL("./__fixtures__/fake-server.mjs", import.meta.url));
 const opts = {
@@ -229,6 +229,21 @@ describe("sandbox plan", () => {
       "awslabs.aws-documentation-mcp-server",
       "awslabs.aws_documentation_mcp_server",
       "--verbose",
+    ]);
+  });
+
+  it("sweeps leftover sandbox containers and volumes by their name prefix", () => {
+    const [list, ...rest] = sweepCommands();
+    expect(list).toEqual(["docker", "ps", "-aq", "--filter", "name=^aap-draft-"]);
+    expect(rest).toEqual([["docker", "volume", "ls", "-q", "--filter", "name=^aap-draft-"]]);
+  });
+
+  it("removes a pulled server image after drafting, after its container", () => {
+    const p = planSandbox({ type: "docker", image: "ghcr.io/o/srv" }, "1.2.0", config);
+    const name = p.run.args[p.run.args.indexOf("--name") + 1];
+    expect(p.cleanup).toEqual([
+      ["docker", "rm", "-f", name],
+      ["docker", "rmi", "ghcr.io/o/srv:1.2.0"],
     ]);
   });
 

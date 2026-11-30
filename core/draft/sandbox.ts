@@ -22,6 +22,40 @@ const safeArg = (v: string): string => {
   if (!SAFE_ARG.test(v)) throw new Error(`refusing unsafe args: ${JSON.stringify(v)}`);
   return v;
 };
+/** Every sandbox volume and container name starts with this. */
+export const SANDBOX_PREFIX = "aap-draft-";
+
+/** Commands that list leftover sandbox containers, then volumes (see sweepSandboxes). */
+export const sweepCommands = (): string[][] => [
+  ["docker", "ps", "-aq", "--filter", `name=^${SANDBOX_PREFIX}`],
+  ["docker", "volume", "ls", "-q", "--filter", `name=^${SANDBOX_PREFIX}`],
+];
+
+/**
+ * Remove leftover sandbox containers and volumes. A server that times out while Docker is still
+ * creating its container can outlive the per-draft cleanup, so bulk runs sweep before and after.
+ */
+export const sweepSandboxes = (): number => {
+  const [containers, volumes] = sweepCommands() as [string[], string[]];
+  const list = (cmd: string[]) =>
+    execFileSync(cmd[0] as string, cmd.slice(1), { encoding: "utf8" })
+      .split("\n")
+      .filter(Boolean);
+  let removed = 0;
+  for (const id of list(containers)) {
+    execFileSync("docker", ["rm", "-f", id], { stdio: "ignore" });
+    removed++;
+  }
+  for (const v of list(volumes)) {
+    try {
+      execFileSync("docker", ["volume", "rm", v], { stdio: "ignore" });
+    } catch {
+      /* in use by a draft still running elsewhere */
+    }
+  }
+  return removed;
+};
+
 const safe = (label: string, v: string): string => {
   if (!SAFE.test(v)) throw new Error(`refusing unsafe ${label}: ${JSON.stringify(v)}`);
   return v;
@@ -39,7 +73,7 @@ export const planSandbox = (
   env: Record<string, string> = {},
 ): SandboxPlan => {
   const s = config.sandbox;
-  const vol = `aap-draft-${randomBytes(6).toString("hex")}`;
+  const vol = `${SANDBOX_PREFIX}${randomBytes(6).toString("hex")}`;
   const name = `${vol}-run`;
   const limits = [
     "--rm",
@@ -166,7 +200,8 @@ export const planSandbox = (
         command: "docker",
         args: ["run", ...limits, ...envArgs, image, ...extra, ...extraArgs],
       },
-      cleanup: [],
+      // Docker servers use no volume. Remove the pulled image too: hundreds of drafts fill the disk.
+      cleanup: [cleanup[0] as string[], ["docker", "rmi", image]],
     };
   }
   throw new Error(
