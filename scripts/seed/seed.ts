@@ -5,9 +5,18 @@
 // Usage: GITHUB_TOKEN=... npx tsx scripts/seed/seed.ts [--skip-installs]
 import { mkdirSync, writeFileSync } from "node:fs";
 import { stringify } from "yaml";
+import { plainDashes } from "../../core/draft/build.js";
 import { sampleConfigs } from "./configs.js";
 import { guardedFetch, loadSeedConfig } from "./http.js";
-import { type Ranked, dedupe, installVersion, rank, shortlist } from "./rank.js";
+import {
+  type Ranked,
+  SHORTLIST_NOTE,
+  dedupe,
+  installVersion,
+  loadDraftState,
+  rank,
+  shortlist,
+} from "./rank.js";
 import {
   type Candidate,
   candidateFromKey,
@@ -110,7 +119,7 @@ writeFileSync(
       servers: topN.map((r) => ({
         rank: r.rank,
         name: r.name,
-        ...(r.title ? { title: r.title } : {}),
+        ...(r.title ? { title: plainDashes(r.title) } : {}),
         ...(r.repo ? { repo: r.repo } : {}),
         distributions: {
           ...(r.npm ? { npm: r.npm } : {}),
@@ -128,6 +137,6 @@ writeFileSync(
 );
 writeFileSync(
   "seed/verified-shortlist.yaml",
-  `${header}# Owner-verified packs (stories 3.6 to 3.8) and author-verified invitations (story 3.11), by install share.\n${stringify({ generated: today, install_sample: sampleNote, ...shortlist(config, topN) })}`,
+  `${header}${SHORTLIST_NOTE}\n${stringify({ generated: today, install_sample: sampleNote, ...shortlist(config, topN, loadDraftState(config)) })}`,
 );
 log(`wrote seed/servers.yaml (${topN.length} servers) and seed/verified-shortlist.yaml`);

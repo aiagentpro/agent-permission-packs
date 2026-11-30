@@ -97,6 +97,9 @@ export const rangeFrom = (version: string, type?: string): string => {
   return m ? `>=${m[1]}.${m[2]}.${m[3]}${sep}<${Number(m[1]) + 1}.0.0` : `>=${version}`;
 };
 
+/** Plain hyphens for en and em dashes in names that come from servers or registries (repository style). */
+export const plainDashes = (s: string): string => s.replace(/\s*[\u2013\u2014]\s*/g, " - ");
+
 export const slugify = (s: string): string =>
   s
     .toLowerCase()
@@ -157,7 +160,7 @@ export const buildDraft = (input: DraftInput, config: DraftConfig = loadDraftCon
   const pack: Pack = {
     id: input.id,
     kind: "mcp",
-    ...(input.name ? { name: input.name } : {}),
+    ...(input.name ? { name: plainDashes(input.name) } : {}),
     server: { distributions: input.distributions },
     status: "draft",
     tools,

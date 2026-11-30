@@ -5,7 +5,14 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import type { RiskClass } from "../model.js";
 import { validatePack } from "../validate.js";
-import { buildDraft, loadDraftConfig, parseToolsJson, rangeFrom, slugify } from "./build.js";
+import {
+  buildDraft,
+  loadDraftConfig,
+  parseToolsJson,
+  plainDashes,
+  rangeFrom,
+  slugify,
+} from "./build.js";
 import { SEVERITY, classifyTool, fromAnnotations, words } from "./classify.js";
 import { failureReason } from "./run.js";
 
@@ -174,6 +181,14 @@ describe("buildDraft", () => {
       "__unknown_tool__",
     ]);
     expect(parse(draft.testsYaml).cases).toHaveLength(6);
+  });
+});
+
+describe("plainDashes", () => {
+  it("turns en and em dashes in server names into plain hyphens", () => {
+    expect(plainDashes("AgentTrust \u2014 Identity & Trust")).toBe("AgentTrust - Identity & Trust");
+    expect(plainDashes("2020\u20132026")).toBe("2020 - 2026");
+    expect(plainDashes("plain-name")).toBe("plain-name");
   });
 });
 
