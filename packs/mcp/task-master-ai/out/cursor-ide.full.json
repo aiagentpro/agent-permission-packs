@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "task-master-ai:get_task",
+    "task-master-ai:get_tasks",
+    "task-master-ai:next_task",
+    "task-master-ai:set_task_status"
+  ]
+}
