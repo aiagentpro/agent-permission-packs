@@ -30,6 +30,7 @@ let previous = "";
 try {
   previous = execFileSync("git", ["describe", "--tags", "--abbrev=0", `${tag}^`], {
     encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
   }).trim();
 } catch {
   previous = "";
