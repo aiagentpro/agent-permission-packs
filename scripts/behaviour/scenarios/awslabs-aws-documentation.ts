@@ -73,3 +73,17 @@ export const scenario: Scenario = {
     ],
   },
 };
+
+// The China partition: the server offers get_available_services only there.
+export const also: Scenario[] = [
+  {
+    ...scenario,
+    env: { AWS_DOCUMENTATION_PARTITION: "aws-cn" },
+    calls: {
+      get_available_services: {
+        args: {},
+        why: "lists the services documented for the China partition",
+      },
+    },
+  },
+];

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { afterEach, describe, expect, it } from "vitest";
-import { type Probe, factDiff, startProbe, toolVerdict } from "./harness.js";
+import { type Probe, factDiff, mergeResults, startProbe, toolVerdict } from "./harness.js";
 
 let probe: Probe | undefined;
 afterEach(() => probe?.close());
@@ -64,5 +64,21 @@ describe("one tool's verdict over its calls", () => {
     expect(toolVerdict("write", [call("write"), call("destructive")])).toBe("stricter");
     expect(toolVerdict("destructive", [call("read")])).toBe("milder");
     expect(toolVerdict("read", [call()])).toBe("error");
+  });
+});
+
+describe("results from a second setup of the server", () => {
+  it("fill in only the tools the first setup left untested", () => {
+    const r = (result: "confirmed" | "not-tested" | "stricter") => ({
+      class: "read" as const,
+      calls: [],
+      result,
+    });
+    expect(
+      mergeResults(
+        { a: r("confirmed"), b: r("not-tested") },
+        { a: r("stricter"), b: r("confirmed"), c: r("confirmed") },
+      ),
+    ).toEqual({ a: r("confirmed"), b: r("confirmed"), c: r("confirmed") });
   });
 });

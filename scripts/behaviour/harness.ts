@@ -177,6 +177,20 @@ export const toolVerdict = (cls: RiskClass, calls: CallResult[]): ToolResult["re
   return shown.length ? "milder" : "error";
 };
 
+/**
+ * Results from another setup of the same server (one that offers tools the first does not, say)
+ * fill in only tools the first left untested.
+ */
+export const mergeResults = (
+  first: Record<string, ToolResult>,
+  more: Record<string, ToolResult>,
+): Record<string, ToolResult> => {
+  const out = { ...first };
+  for (const [tool, r] of Object.entries(more))
+    if (!out[tool] || out[tool].result === "not-tested") out[tool] = r;
+  return out;
+};
+
 /** Facts for a folder: one per directory and one per line of each file, keyed by relative path. */
 export const folderFacts = (root: string): string[] => {
   const out: string[] = [];

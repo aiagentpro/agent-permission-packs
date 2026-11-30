@@ -8,20 +8,20 @@
 # search_documentation and recommend call fixed AWS hosts (proxy.search.docs.aws.com, api.contentrecs.docs.aws.com).
 # With AWS_DOCUMENTATION_PARTITION=aws-cn the server lists only read_documentation (docs.amazonaws.cn pages only) and
 # get_available_services instead.
-# Behaviour tests against the real server 1.2.7 confirm five classes (source: tested; evidence in behaviour.yaml): the URL
-# tools refused the test's own address, that address behind a docs.aws.amazon.com@ prefix, and a lookalike host, and the
-# address saw no request. get_available_services exists only in the aws-cn partition, so the test (aws) cannot call it.
-# Classes were checked with AI assistance (source: assisted); a person must confirm each untested one (source: human) before this pack is verified.
+# Every class is verified by a behaviour test against the real server 1.2.7 (source: tested; evidence in behaviour.yaml):
+# the URL tools refused the test's own address, that address behind a docs.aws.amazon.com@ prefix, and a lookalike host,
+# and the address saw no request. get_available_services was tested in a second run with the aws-cn partition.
 id: awslabs-aws-documentation
 kind: mcp
 name: "AWS Documentation"
 server:
   distributions:
     - { type: "pypi", package: "awslabs.aws-documentation-mcp-server", versions: ">=1.2.7,<2.0.0" }
-status: checked
+status: verified
+verified_by_tests: true
 checked_against: "awslabs.aws-documentation-mcp-server 1.2.7 sdist (server_aws.py, server_aws_cn.py, server_utils.py, util.py)"
 tools:
-  get_available_services: { class: read, tags: [optional], notes: "Served only with AWS_DOCUMENTATION_PARTITION=aws-cn; fetches the fixed list of services from docs.amazonaws.cn.", source: assisted }
+  get_available_services: { class: read, tags: [optional], notes: "Served only with AWS_DOCUMENTATION_PARTITION=aws-cn; fetches the fixed list of services from docs.amazonaws.cn.", source: tested }
   read_documentation: { class: read, notes: "Fetches a page by URL, but the server refuses URLs (and redirects) outside the AWS documentation domains.", source: tested }
   read_sections: { class: read, notes: "Fetches a page by URL, but the server refuses URLs (and redirects) outside the AWS documentation domains.", source: tested }
   recommend: { class: read, notes: "Sends an AWS documentation page URL to the AWS recommendations API; other URLs are refused.", source: tested }

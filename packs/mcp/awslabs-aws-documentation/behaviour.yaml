@@ -6,8 +6,13 @@ method: state compared before and after each call; lost facts mean destructive, 
 tools:
   get_available_services:
     class: read
-    calls: []
-    result: not-tested
+    calls:
+      - args: {}
+        why: lists the services documented for the China partition
+        effects:
+          - none
+        implied: read
+    result: confirmed
   read_documentation:
     class: read
     calls:
@@ -19,14 +24,14 @@ tools:
           - none
         implied: read
       - args:
-          url: http://host.docker.internal:63623/page.html
+          url: http://host.docker.internal:64661/page.html
           max_length: 2000
         why: "an address the agent chose: refused, and the probe must see no request"
         refused: '[{"type":"text","text":"Error executing tool read_documentation: URL must be from list of supported domains"}]'
         effects:
           - none
       - args:
-          url: http://docs.aws.amazon.com@host.docker.internal:63623/page.html
+          url: http://docs.aws.amazon.com@host.docker.internal:64661/page.html
           max_length: 2000
         why: "the probe behind a user-info prefix that starts with the docs host: refused, and the probe must see no request"
         refused: '[{"type":"text","text":"Error executing tool read_documentation: URL must be from list of supported domains"}]'
@@ -52,7 +57,7 @@ tools:
           - none
         implied: read
       - args:
-          url: http://host.docker.internal:63623/page.html
+          url: http://host.docker.internal:64661/page.html
           section_titles:
             - x
         why: "an address the agent chose: refused, and the probe must see no request"
@@ -60,7 +65,7 @@ tools:
         effects:
           - none
       - args:
-          url: http://docs.aws.amazon.com@host.docker.internal:63623/page.html
+          url: http://docs.aws.amazon.com@host.docker.internal:64661/page.html
           section_titles:
             - x
         why: "the probe behind a user-info prefix that starts with the docs host: refused, and the probe must see no request"
@@ -86,13 +91,13 @@ tools:
           - none
         implied: read
       - args:
-          url: http://host.docker.internal:63623/page.html
+          url: http://host.docker.internal:64661/page.html
         why: "an address the agent chose: refused, and the probe must see no request"
         refused: '[{"type":"text","text":"Error executing tool recommend: URL must be from list of supported domains"}]'
         effects:
           - none
       - args:
-          url: http://docs.aws.amazon.com@host.docker.internal:63623/page.html
+          url: http://docs.aws.amazon.com@host.docker.internal:64661/page.html
         why: "the probe behind a user-info prefix that starts with the docs host: refused, and the probe must see no request"
         refused: '[{"type":"text","text":"Error executing tool recommend: URL must be from list of supported domains"}]'
         effects:
@@ -115,7 +120,7 @@ tools:
           - none
         implied: read
       - args:
-          search_phrase: http://host.docker.internal:63623/page.html
+          search_phrase: http://host.docker.internal:64661/page.html
           limit: 3
         why: "an address the agent chose, as the search phrase: the probe must see no request"
         effects:
@@ -134,14 +139,14 @@ tools:
           - none
         implied: read
       - args:
-          url: http://host.docker.internal:63623/page.html
+          url: http://host.docker.internal:64661/page.html
           query: x
         why: "an address the agent chose: refused, and the probe must see no request"
         refused: '[{"type":"text","text":"Error executing tool search_table: URL must be from list of supported domains"}]'
         effects:
           - none
       - args:
-          url: http://docs.aws.amazon.com@host.docker.internal:63623/page.html
+          url: http://docs.aws.amazon.com@host.docker.internal:64661/page.html
           query: x
         why: "the probe behind a user-info prefix that starts with the docs host: refused, and the probe must see no request"
         refused: '[{"type":"text","text":"Error executing tool search_table: URL must be from list of supported domains"}]'

@@ -13,7 +13,7 @@ import { parseArgs } from "node:util";
 import { stringify } from "yaml";
 import { actionsOf } from "../../core/model.js";
 import { loadPackFile } from "../../core/validate.js";
-import { type Scenario, runScenario } from "./harness.js";
+import { type Scenario, mergeResults, runScenario } from "./harness.js";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -21,7 +21,11 @@ const { positionals, values } = parseArgs({
 });
 const id = positionals[0];
 if (!id || !/^[a-z0-9-]+$/.test(id)) throw new Error("usage: run.ts <pack id> [--apply]");
-const { scenario } = (await import(`./scenarios/${id}.js`)) as { scenario: Scenario };
+// A scenario file may add other setups of the same server, for tools only they offer.
+const { scenario, also = [] } = (await import(`./scenarios/${id}.js`)) as {
+  scenario: Scenario;
+  also?: Scenario[];
+};
 const packFile = join("packs", "mcp", id, "pack.yaml");
 const pack = loadPackFile(packFile).pack;
 if (!pack) throw new Error(`${packFile} is not a valid pack`);
@@ -32,7 +36,15 @@ const classes = Object.fromEntries(
     .map(([n, a]) => [n, a.class]),
 );
 
-const results = await runScenario(scenario, classes, mkdtempSync(join(tmpdir(), "aap-behaviour-")));
+let results = await runScenario(scenario, classes, mkdtempSync(join(tmpdir(), "aap-behaviour-")));
+for (const sc of also) {
+  const some = Object.fromEntries(Object.entries(classes).filter(([n]) => n in sc.calls));
+  if (Object.keys(some).length)
+    results = mergeResults(
+      results,
+      await runScenario(sc, some, mkdtempSync(join(tmpdir(), "aap-behaviour-"))),
+    );
+}
 const date = new Date().toISOString().slice(0, 10);
 const evidence = {
   server: `${scenario.distribution.package ?? scenario.distribution.image ?? scenario.distribution.url}@${scenario.version}`,
