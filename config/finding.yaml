@@ -1,0 +1,16 @@
+# Launch finding (analysis/finding.ts). Re-runnable by anyone from the committed seed list and drafts.
+sample_size: 50
+# Fixed seed so the hand-check sample is the same for everyone who reruns the analysis.
+sample_seed: 20270112
+out_dir: analysis/out
+# "No safe default" (story 4.6): a built-in read-only mode or opt-in flag for dangerous tools, found in
+# the server's own docs. Checked for this many of the highest-ranked dangerous servers; the rest are
+# assumed to have none, which the write-up states.
+safe_defaults_checked: 20
+# pack id: { how: the mode or flag, source: where the docs say so }
+# Only a mode or flag of the server itself counts; a read-only API key (anyforge offers one) does not.
+# Checked on 2026-11-30 in each server's README or docs.
+safe_defaults:
+  supabase: { how: "read_only=true (hosted URL) or the readOnly option", source: "https://github.com/supabase-community/supabase-mcp#readme" }
+  filesystem: { how: "--read-only flag (serves only the read tools)", source: "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem#read-only-mode" }
+  github: { how: "--read-only flag or GITHUB_READ_ONLY, X-MCP-Readonly header on the hosted server", source: "https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md" }
