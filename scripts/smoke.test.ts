@@ -4,9 +4,12 @@
 import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 
+// Run through Node itself: on Windows npx is a .cmd file, which execFile cannot start without a shell.
+const tsx = (...args: string[]) => [process.execPath, ["--import", "tsx", ...args]] as const;
+
 describe("smoke script", () => {
   it("prints the manual checks for the GitHub pack", () => {
-    const out = execFileSync("npx", ["tsx", "scripts/smoke.ts", "github", "--print-only"], {
+    const out = execFileSync(...tsx("scripts/smoke.ts", "github", "--print-only"), {
       encoding: "utf8",
     });
     expect(out).toMatch(/Smoke test for github/);
@@ -17,10 +20,10 @@ describe("smoke script", () => {
 
   it("rejects an unsafe pack id", () => {
     expect(() =>
-      execFileSync("npx", ["tsx", "scripts/smoke.ts", "../etc"], {
+      execFileSync(...tsx("scripts/smoke.ts", "../etc"), {
         encoding: "utf8",
         stdio: "pipe",
       }),
-    ).toThrow();
+    ).toThrow(/unsafe|pack id|invalid/i);
   });
 });

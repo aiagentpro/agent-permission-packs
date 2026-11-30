@@ -39,7 +39,8 @@ describe("stdio MCP client", () => {
         process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id, result: { protocolVersion: "2025-06-18", capabilities: {}, serverInfo: { name: "x", version: "1" } } }) + "\\n");
         process.stdin.pause();
         require("node:fs").closeSync(0);
-        setTimeout(() => {}, 3000);
+        // Exit soon on our own: on Windows closing fd 0 does not break the pipe, so no EPIPE comes.
+        setTimeout(() => process.exit(0), 1000);
       });`;
     // Usually our next write hits EPIPE; under load the server may exit first. Either way the draft
     // fails on its own, and an unhandled EPIPE (the bug) would fail this test as an unhandled error.
