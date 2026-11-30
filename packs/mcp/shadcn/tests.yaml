@@ -1,11 +1,14 @@
-# Hand-written cases: at least one per class in the pack (read).
+# Hand-written cases: at least one per class in the pack (read, egress).
 cases:
   # read
-  - { name: "read-only lets the agent search registries", profile: read-only, tool: search_items_in_registries, expect: allow }
   - { name: "read-only lets the agent get an add command, which it does not run", profile: read-only, tool: get_add_command_for_items, expect: allow }
-  - { profile: read-only, tool: view_items_in_registries, expect: allow }
-  - { profile: standard, tool: get_item_examples_from_registries, expect: allow }
   - { profile: full, tool: get_project_registries, expect: allow }
+  - { profile: read-only, tool: get_audit_checklist, expect: allow }
+  # egress: registry and item arguments can be any URL
+  - { name: "read-only blocks registry fetches, which can go to any URL", profile: read-only, tool: search_items_in_registries, expect: deny }
+  - { name: "standard asks before fetching from registries", profile: standard, tool: view_items_in_registries, expect: ask }
+  - { profile: full, tool: list_items_in_registries, expect: ask }
+  - { profile: standard, tool: get_item_examples_from_registries, expect: ask }
   # tools the server adds later
   - { name: "standard blocks a tool the pack does not list", profile: standard, tool: __unknown_tool__, expect: deny }
   - { profile: full, tool: __unknown_tool__, expect: ask }

@@ -16,6 +16,10 @@ tools:
         effects:
           - added
         implied: write
+        changed:
+          added:
+            - obs | Ada | reads books
+          lost: []
     result: confirmed
   create_entities:
     class: write
@@ -34,6 +38,11 @@ tools:
         effects:
           - added
         implied: write
+        changed:
+          added:
+            - entity | Bob | person
+            - obs | Bob | new
+          lost: []
     result: confirmed
   create_relations:
     class: write
@@ -47,6 +56,10 @@ tools:
         effects:
           - added
         implied: write
+        changed:
+          added:
+            - relation | Ada | advises | Acme
+          lost: []
     result: confirmed
   delete_entities:
     class: destructive
@@ -58,6 +71,12 @@ tools:
         effects:
           - lost
         implied: destructive
+        changed:
+          added: []
+          lost:
+            - entity | Acme | company
+            - obs | Acme | makes widgets
+            - relation | Ada | works_at | Acme
     result: confirmed
   delete_observations:
     class: destructive
@@ -71,6 +90,10 @@ tools:
         effects:
           - lost
         implied: destructive
+        changed:
+          added: []
+          lost:
+            - obs | Ada | likes tea
     result: confirmed
   delete_relations:
     class: destructive
@@ -84,6 +107,10 @@ tools:
         effects:
           - lost
         implied: destructive
+        changed:
+          added: []
+          lost:
+            - relation | Ada | works_at | Acme
     result: confirmed
   open_nodes:
     class: read

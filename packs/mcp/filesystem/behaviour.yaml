@@ -15,6 +15,10 @@ tools:
         effects:
           - added
         implied: write
+        changed:
+          added:
+            - file | notes.txt | line three
+          lost: []
     result: confirmed
   copy_file:
     class: write
@@ -33,6 +37,12 @@ tools:
         effects:
           - added
         implied: write
+        changed:
+          added:
+            - file | notes-copy.txt | line one
+            - file | notes-copy.txt | line two
+            - "file | notes-copy.txt | "
+          lost: []
     result: confirmed
   create_directory:
     class: write
@@ -43,6 +53,10 @@ tools:
         effects:
           - added
         implied: write
+        changed:
+          added:
+            - dir | docs/new
+          lost: []
     result: confirmed
   directory_tree:
     class: read
@@ -67,6 +81,11 @@ tools:
           - added
           - lost
         implied: destructive
+        changed:
+          added:
+            - file | notes.txt | line 2
+          lost:
+            - file | notes.txt | line two
     result: confirmed
   get_file_info:
     class: read
@@ -118,6 +137,15 @@ tools:
           - added
           - lost
         implied: destructive
+        changed:
+          added:
+            - "file | readme.md | # Readme"
+            - file | readme.md | hello
+            - "file | readme.md | "
+          lost:
+            - "file | docs/readme.md | # Readme"
+            - file | docs/readme.md | hello
+            - "file | docs/readme.md | "
     result: confirmed
   read_file:
     class: read
@@ -184,4 +212,10 @@ tools:
           - added
           - lost
         implied: destructive
+        changed:
+          added:
+            - file | notes.txt | replaced
+          lost:
+            - file | notes.txt | line one
+            - file | notes.txt | line two
     result: confirmed

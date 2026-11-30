@@ -2,10 +2,6 @@
   "mcpAllowlist": [
     "shadcn:get_add_command_for_items",
     "shadcn:get_audit_checklist",
-    "shadcn:get_item_examples_from_registries",
-    "shadcn:get_project_registries",
-    "shadcn:list_items_in_registries",
-    "shadcn:search_items_in_registries",
-    "shadcn:view_items_in_registries"
+    "shadcn:get_project_registries"
   ]
 }
