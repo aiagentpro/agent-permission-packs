@@ -2,7 +2,14 @@
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { afterEach, describe, expect, it } from "vitest";
-import { type Probe, factDiff, mergeResults, startProbe, toolVerdict } from "./harness.js";
+import {
+  type Probe,
+  factDiff,
+  mergeResults,
+  resolveArgs,
+  startProbe,
+  toolVerdict,
+} from "./harness.js";
 
 let probe: Probe | undefined;
 afterEach(() => probe?.close());
@@ -39,6 +46,21 @@ describe("probe site for browser tests", () => {
     expect(probe.take()).toEqual(["POST /v1/chat"]);
   });
 
+  it("shows a record replaced or changed by PUT or PATCH as lost, with its new content added", async () => {
+    probe = await startProbe(site, "127.0.0.1");
+    const before = probe.facts();
+    await fetch(`${probe.url}/records/a`, { method: "PUT", body: "new text" });
+    expect(factDiff(before, probe.facts())).toEqual({
+      added: ["site | a | new text"],
+      lost: ["site | a"],
+    });
+    await fetch(`${probe.url}/records/b`, { method: "PATCH", body: "{}" });
+    expect(probe.facts()).toEqual(["site\0a\0new text", "site\0b\0{}"]);
+    expect(probe.take()).toEqual([]);
+    probe.reset();
+    expect(probe.facts()).toEqual(before);
+  });
+
   it("does not count the browser's own icon request as something a tool did", async () => {
     probe = await startProbe(site, "127.0.0.1");
     await fetch(`${probe.url}/favicon.ico`);
@@ -50,6 +72,21 @@ describe("probe site for browser tests", () => {
     expect((await fetch(`${probe.url}/records/a`, { method: "DELETE" })).status).toBe(404);
     expect(probe.take()).toEqual(["DELETE /records/a"]);
     expect(probe.facts()).toEqual([]);
+  });
+});
+
+describe("a call's arguments", () => {
+  it("are given as is, or built from the probe's URL and the prelude's results", () => {
+    expect(resolveArgs({ a: 1 }, "http://p", ["x"])).toEqual({ a: 1 });
+    const fromPrelude = (probe: string, prior: string[]) => ({
+      url: `${probe}/`,
+      id: /"id":"(\w+)"/.exec(prior[0] ?? "")?.[1],
+    });
+    expect(resolveArgs(fromPrelude, "http://p", ['{"id":"s1"}'])).toEqual({
+      url: "http://p/",
+      id: "s1",
+    });
+    expect(resolveArgs(fromPrelude, "http://p", [])).toEqual({ url: "http://p/", id: undefined });
   });
 });
 

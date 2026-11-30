@@ -8,7 +8,8 @@ cases:
   # write
   - { name: "read-only blocks a screenshot, which can save a file", profile: read-only, tool: playwright_screenshot, expect: deny }
   - { name: "standard asks before starting a codegen session", profile: standard, tool: start_codegen_session, expect: ask }
-  - { profile: standard, tool: playwright_console_logs, expect: ask }
+  - { name: "standard asks before hovering, which a page can act on", profile: standard, tool: playwright_hover, expect: ask }
+  - { name: "full allows ending a codegen session, which only adds a test file", profile: full, tool: end_codegen_session, expect: allow }
   - { profile: full, tool: playwright_resize, expect: allow }
   # egress
   - { name: "read-only blocks an HTTP GET to any URL", profile: read-only, tool: playwright_get, expect: deny }
@@ -22,7 +23,7 @@ cases:
   - { name: "full asks before saving a PDF, which can overwrite a file", profile: full, tool: playwright_save_as_pdf, expect: ask }
   - { name: "full asks before uploading a local file", profile: full, tool: playwright_upload_file, expect: ask }
   - { profile: standard, tool: playwright_click, expect: deny }
-  - { profile: full, tool: end_codegen_session, expect: ask }
+  - { name: "standard blocks reading console logs, whose clear flag erases them", profile: standard, tool: playwright_console_logs, expect: deny }
   - { profile: read-only, tool: playwright_navigate, expect: deny }
   # constraints (gateways only)
   - { name: "full blocks opening a local file", profile: full, tool: playwright_navigate, args: { url: "file:///etc/passwd" }, expect: deny }

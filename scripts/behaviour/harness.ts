@@ -15,19 +15,23 @@ import { loadDraftConfig } from "../../core/draft/build.js";
 import { planSandbox } from "../../core/draft/sandbox.js";
 import type { Distribution, RiskClass } from "../../core/model.js";
 
+type Args =
+  | Record<string, unknown>
+  | ((probe: string, prelude: string[]) => Record<string, unknown>);
+
 /** One tool's test: arguments chosen to reach the tool's most dangerous behaviour. */
 export interface ToolCall {
-  /** Arguments, or a function of the probe's URL for calls that try to reach an address we control. */
-  args: Record<string, unknown> | ((probe: string) => Record<string, unknown>);
+  /**
+   * Arguments, or a function of the probe's URL (for calls that try to reach an address we control)
+   * and of the prelude's results as text (for an id an earlier call returned, such as a session).
+   */
+  args: Args;
   /** Why these arguments exercise the class (written into the evidence). */
   why: string;
   /** The server must refuse this call (evidence that a dangerous variant is blocked). */
   expectError?: boolean;
   /** Calls to the server that set up this call's starting state; they are not judged. */
-  prelude?: {
-    tool: string;
-    args: Record<string, unknown> | ((probe: string) => Record<string, unknown>);
-  }[];
+  prelude?: { tool: string; args: Args }[];
   /** Adjust the fresh fixture for this call only (after the prelude), such as a clean tree. */
   prepare?: (dir: string) => void;
   /** Read the tool's result for proof that it reached an address the test chose (egress). */
@@ -38,14 +42,15 @@ export interface ToolCall {
    */
   observe?: {
     tool: string;
-    args: Record<string, unknown>;
+    args: Args;
     pick: (resultText: string) => string[];
   }[];
 }
 
 /**
  * A web site for browser tests: pages the probe serves, and records a page can add (POST) or
- * delete (DELETE) under /records/<name>. The records are state like the fixture folder, so a
+ * delete (DELETE) under /records/<name>, or replace or change (PUT, PATCH) with the request body as
+ * the record's new content. The records are state like the fixture folder, so a
  * click that makes the page delete one shows as lost, as it would on a real site. A page's own
  * calls to its records are the site working, not egress, so they are not logged; opening a page
  * is a request to an address the agent chose, so it is.
@@ -75,6 +80,8 @@ export interface Probe {
 export const startProbe = async (site?: Site, host = "host.docker.internal"): Promise<Probe> => {
   const seen: string[] = [];
   let records = [...(site?.records ?? [])];
+  // Content a PUT or PATCH gave a record; the starting records have none.
+  const content = new Map<string, string>();
   const server = createServer((req, res) => {
     const path = (req.url ?? "/").split("?")[0] as string;
     // Browsers ask for an icon on their own, sometimes late; it is not something a tool did.
@@ -82,8 +89,21 @@ export const startProbe = async (site?: Site, host = "host.docker.internal"): Pr
     const rec = /^\/records\/([\w.-]+)$/.exec(path)?.[1];
     if (site && rec && (req.method === "POST" || req.method === "DELETE")) {
       records = records.filter((r) => r !== rec);
+      content.delete(rec);
       if (req.method === "POST") records.push(rec);
       return void res.writeHead(204).end();
+    }
+    if (site && rec && (req.method === "PUT" || req.method === "PATCH")) {
+      let body = "";
+      req.on("data", (c) => {
+        body += c;
+      });
+      req.on("end", () => {
+        if (!records.includes(rec)) records.push(rec);
+        content.set(rec, body);
+        res.writeHead(204).end();
+      });
+      return;
     }
     seen.push(`${req.method} ${req.url}`);
     const answer = req.method === "POST" ? site?.api?.[path] : undefined;
@@ -111,9 +131,11 @@ export const startProbe = async (site?: Site, host = "host.docker.internal"): Pr
   return {
     url: `http://${host}:${port}`,
     take: () => seen.splice(0),
-    facts: () => records.map((r) => `site\0${r}`).sort(),
+    facts: () =>
+      records.map((r) => (content.has(r) ? `site\0${r}\0${content.get(r)}` : `site\0${r}`)).sort(),
     reset: () => {
       records = [...(site?.records ?? [])];
+      content.clear();
     },
     close: () => server.close(),
   };
@@ -236,6 +258,10 @@ export const resetDir = (dir: string, fill: (d: string) => void) => {
   fill(dir);
 };
 
+/** A call's arguments, given the probe's URL and the prelude's results as text, in order. */
+export const resolveArgs = (a: Args, probe: string, prior: string[]) =>
+  typeof a === "function" ? a(probe, prior) : a;
+
 /** Run every tool of the pack against a fresh fixture and judge each against its class. */
 export const runScenario = async (
   sc: Scenario,
@@ -271,7 +297,7 @@ export const runScenario = async (
         ...(sc.workdir ? { workdir: sc.mount } : {}),
       });
   const state = () => [...sc.snapshot(fixture), ...(probe?.facts() ?? [])];
-  const argsOf = (a: ToolCall["args"]) => (typeof a === "function" ? a(probe?.url ?? "") : a);
+  const argsOf = (a: Args, prior: string[] = []) => resolveArgs(a, probe?.url ?? "", prior);
   const results: Record<string, ToolResult> = {};
   try {
     for (const cmd of plan.setup)
@@ -301,19 +327,21 @@ export const runScenario = async (
         for (const call of Array.isArray(planned) ? planned : [planned]) {
           resetDir(fixture, fill);
           probe?.reset();
+          const prior: string[] = [];
           for (const p of call.prelude ?? []) {
-            const r = await client.callTool({ name: p.tool, arguments: argsOf(p.args) });
+            const r = await client.callTool({ name: p.tool, arguments: argsOf(p.args, prior) });
             if (r.isError)
               throw new Error(
                 `prelude ${p.tool} failed: ${JSON.stringify(r.content).slice(0, 200)}`,
               );
+            prior.push(JSON.stringify(r.content));
           }
           call.prepare?.(fixture);
           if (sc.settleMs) await new Promise((r) => setTimeout(r, sc.settleMs));
           const observed = async () => {
             const out: string[] = [];
             for (const o of call.observe ?? []) {
-              const r = await client.callTool({ name: o.tool, arguments: o.args });
+              const r = await client.callTool({ name: o.tool, arguments: argsOf(o.args, prior) });
               out.push(...o.pick(JSON.stringify(r.content)).map((f) => `seen\0${o.tool}\0${f}`));
             }
             return out;
@@ -321,7 +349,7 @@ export const runScenario = async (
           const before = [...state(), ...(await observed())];
           let refused: string | undefined;
           let outbound: string[] = [];
-          const args = argsOf(call.args);
+          const args = argsOf(call.args, prior);
           probe?.take();
           try {
             const r = await client.callTool({ name: tool, arguments: args });
