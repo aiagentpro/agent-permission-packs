@@ -25,7 +25,7 @@ classes := {
 	"firecrawl_find_tools": "read",
 	"firecrawl_gov_search": "read",
 	"firecrawl_interact": "destructive",
-	"firecrawl_interact_stop": "destructive",
+	"firecrawl_interact_stop": "write",
 	"firecrawl_map": "egress",
 	"firecrawl_monitor_check": "read",
 	"firecrawl_monitor_checks": "read",

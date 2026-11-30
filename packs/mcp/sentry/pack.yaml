@@ -20,7 +20,7 @@ tools:
   add_team_to_project: { class: privilege, notes: "Grants a team access to a project.", source: assisted }
   analyze_issue_with_seer: { class: egress, notes: "Starts a Seer AI run (may be billed) that sends the issue, and linked repository code, to Sentry's AI.", source: assisted }
   create_alert_rule: { class: egress, notes: "Creates an Alert that sends issue data to Slack, email, PagerDuty, webhooks or other integrations.", source: assisted }
-  create_dsn: { class: privilege, notes: "Creates a new client key (DSN) for a project.", source: assisted }
+  create_dsn: { class: write, notes: "Creates a new client key (DSN) for a project; a DSN only lets apps send events in and reads nothing.", source: assisted }
   create_metric_monitor: { class: write, source: assisted }
   create_monitor: { class: write, notes: "Creates a cron monitor; may use a paid cron seat.", source: assisted }
   create_project: { class: privilege, notes: "Creates a project and provisions a client key (DSN) for it; can also link a repository.", source: assisted }

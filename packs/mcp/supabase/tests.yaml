@@ -11,7 +11,7 @@ cases:
   - { profile: standard, tool: restore_project, expect: ask }
   - { profile: full, tool: create_notebook, expect: allow }
   # destructive
-  - { name: "standard blocks running SQL", profile: standard, tool: execute_sql, expect: deny }
+  - { name: "standard blocks running SQL, which can grant roles", profile: standard, tool: execute_sql, expect: deny }
   - { name: "standard blocks applying a migration", profile: standard, tool: apply_migration, expect: deny }
   - { name: "full asks before merging a branch to production", profile: full, tool: merge_branch, expect: ask }
   - { name: "full asks before deploying an edge function", profile: full, tool: deploy_edge_function, expect: ask }

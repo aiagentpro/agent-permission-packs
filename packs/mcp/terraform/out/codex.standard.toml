@@ -6,7 +6,6 @@
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
   "create_project",
-  "create_workspace",
   "create_workspace_tags",
   "get_apply_details",
   "get_apply_logs",
@@ -58,6 +57,7 @@ disabled_tools = [
   "create_team",
   "create_variable_in_variable_set",
   "create_variable_set",
+  "create_workspace",
   "create_workspace_variable",
   "delete_project",
   "delete_team",
@@ -72,9 +72,6 @@ disabled_tools = [
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.terraform.tools.create_project]
-approval_mode = "prompt"
-
-[mcp_servers.terraform.tools.create_workspace]
 approval_mode = "prompt"
 
 [mcp_servers.terraform.tools.create_workspace_tags]

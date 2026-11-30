@@ -101,7 +101,7 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.terraform.tools.create_workspace]
-approval_mode = "auto"
+approval_mode = "prompt"
 
 [mcp_servers.terraform.tools.create_workspace_tags]
 approval_mode = "auto"

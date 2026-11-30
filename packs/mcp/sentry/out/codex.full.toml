@@ -98,7 +98,7 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_dsn]
-approval_mode = "prompt"
+approval_mode = "auto"
 
 [mcp_servers.sentry.tools.create_metric_monitor]
 approval_mode = "auto"

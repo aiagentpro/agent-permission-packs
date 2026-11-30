@@ -22,7 +22,7 @@ classes := {
 	"create_team": "privilege",
 	"create_variable_in_variable_set": "destructive",
 	"create_variable_set": "destructive",
-	"create_workspace": "write",
+	"create_workspace": "destructive",
 	"create_workspace_tags": "write",
 	"create_workspace_variable": "destructive",
 	"delete_project": "destructive",

@@ -16,7 +16,7 @@ classes := {
 	"add_team_to_project": "privilege",
 	"analyze_issue_with_seer": "egress",
 	"create_alert_rule": "egress",
-	"create_dsn": "privilege",
+	"create_dsn": "write",
 	"create_metric_monitor": "write",
 	"create_monitor": "write",
 	"create_project": "privilege",

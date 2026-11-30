@@ -12,7 +12,7 @@ default decision := "deny"
 default violated := false
 
 classes := {
-	"apply_migration": "destructive",
+	"apply_migration": "privilege",
 	"confirm_cost": "read",
 	"create_branch": "egress",
 	"create_edge_function_secret": "privilege",
@@ -22,7 +22,7 @@ classes := {
 	"delete_feedback": "destructive",
 	"delete_notebook": "destructive",
 	"deploy_edge_function": "destructive",
-	"execute_sql": "destructive",
+	"execute_sql": "privilege",
 	"generate_typescript_types": "read",
 	"get_advisors": "read",
 	"get_cost": "read",

@@ -105,15 +105,15 @@ Every pack compiles to each target's native format, and the same test cases run 
 | [DeepWiki](./packs/mcp/deepwiki/README.md) | verified | 3 | 0 | 0 | [out/](./packs/mcp/deepwiki/out/) |
 | [playwright-mcp](./packs/mcp/executeautomation-playwright/README.md) `executeautomation-playwright` | verified | 33 | 20 | 0 | [out/](./packs/mcp/executeautomation-playwright/out/) |
 | [AWS Documentation](./packs/mcp/awslabs-aws-documentation/README.md) `awslabs-aws-documentation` | verified | 6 | 0 | 0 | [out/](./packs/mcp/awslabs-aws-documentation/out/) |
-| [Supabase](./packs/mcp/supabase/README.md) | AI-checked | 39 | 11 | 1 | [out/](./packs/mcp/supabase/out/) |
+| [Supabase](./packs/mcp/supabase/README.md) | AI-checked | 39 | 9 | 3 | [out/](./packs/mcp/supabase/out/) |
 | [GitHub](./packs/mcp/github/README.md) | AI-checked | 96 | 12 | 1 | [out/](./packs/mcp/github/out/) |
 | [next-devtools-mcp](./packs/mcp/next-devtools/README.md) `next-devtools` | AI-checked | 4 | 1 | 0 | [out/](./packs/mcp/next-devtools/out/) |
-| [Sentry MCP](./packs/mcp/sentry/README.md) `sentry` | AI-checked | 76 | 9 | 6 | [out/](./packs/mcp/sentry/out/) |
-| [firecrawl-fastmcp](./packs/mcp/firecrawl/README.md) `firecrawl` | AI-checked | 37 | 5 | 0 | [out/](./packs/mcp/firecrawl/out/) |
+| [Sentry MCP](./packs/mcp/sentry/README.md) `sentry` | AI-checked | 76 | 9 | 5 | [out/](./packs/mcp/sentry/out/) |
+| [firecrawl-fastmcp](./packs/mcp/firecrawl/README.md) `firecrawl` | AI-checked | 37 | 4 | 0 | [out/](./packs/mcp/firecrawl/out/) |
 | [Notion](./packs/mcp/notion/README.md) | AI-checked | 24 | 6 | 0 | [out/](./packs/mcp/notion/out/) |
 | [Google Drive](./packs/mcp/googleapis-drivemcp/README.md) `googleapis-drivemcp` | AI-checked | 15 | 2 | 1 | [out/](./packs/mcp/googleapis-drivemcp/out/) |
 | [tavily-mcp](./packs/mcp/tavily/README.md) `tavily` | AI-checked | 5 | 0 | 0 | [out/](./packs/mcp/tavily/out/) |
-| [terraform-mcp-server](./packs/mcp/terraform/README.md) `terraform` | AI-checked | 61 | 16 | 3 | [out/](./packs/mcp/terraform/out/) |
+| [terraform-mcp-server](./packs/mcp/terraform/README.md) `terraform` | AI-checked | 61 | 17 | 3 | [out/](./packs/mcp/terraform/out/) |
 | [adeu-redlining-service](./packs/mcp/adeu/README.md) `adeu` | draft | 6 | 0 | 0 | [out/](./packs/mcp/adeu/out/) |
 | [Exa](./packs/mcp/exa/README.md) | draft | 2 | 0 | 0 | [out/](./packs/mcp/exa/out/) |
 | [Harness](./packs/mcp/harness/README.md) | draft | 1 | 0 | 0 | [out/](./packs/mcp/harness/out/) |

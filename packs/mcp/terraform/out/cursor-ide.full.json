@@ -1,7 +1,6 @@
 {
   "mcpAllowlist": [
     "terraform:create_project",
-    "terraform:create_workspace",
     "terraform:create_workspace_tags",
     "terraform:get_apply_details",
     "terraform:get_apply_logs",

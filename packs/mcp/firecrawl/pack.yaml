@@ -33,7 +33,7 @@ tools:
   firecrawl_find_tools: { class: read, tags: [optional], notes: "Never listed but callable; browses Firecrawl's free provider catalogue and runs no providers.", source: assisted }
   firecrawl_gov_search: { class: read, notes: "Searches Firecrawl's index of US government legal sources.", source: assisted }
   firecrawl_interact: { class: destructive, notes: "Clicks, fills and submits forms on a live site or runs Bash, Python or Node code in Firecrawl's browser, optionally with a saved team browser profile.", source: assisted }
-  firecrawl_interact_stop: { class: destructive, notes: "Ends a live browser session; it cannot be resumed.", source: assisted }
+  firecrawl_interact_stop: { class: write, notes: "Ends a remote browser session; it cannot be resumed, but nothing the user made is lost.", source: assisted }
   firecrawl_map: { class: egress, notes: "Makes Firecrawl fetch any site the agent picks to list its URLs, so the URL can carry data to any host (the server annotates it read-only).", source: assisted }
   firecrawl_monitor_check: { class: read, source: assisted }
   firecrawl_monitor_checks: { class: read, source: assisted }

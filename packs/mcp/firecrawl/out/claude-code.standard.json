@@ -25,6 +25,7 @@
       "mcp__firecrawl__firecrawl_agent",
       "mcp__firecrawl__firecrawl_crawl",
       "mcp__firecrawl__firecrawl_feedback",
+      "mcp__firecrawl__firecrawl_interact_stop",
       "mcp__firecrawl__firecrawl_map",
       "mcp__firecrawl__firecrawl_monitor_create",
       "mcp__firecrawl__firecrawl_monitor_run",
@@ -38,7 +39,6 @@
     ],
     "deny": [
       "mcp__firecrawl__firecrawl_interact",
-      "mcp__firecrawl__firecrawl_interact_stop",
       "mcp__firecrawl__firecrawl_monitor_delete",
       "mcp__firecrawl__firecrawl_monitor_update",
       "mcp__firecrawl__firecrawl_save_skill"

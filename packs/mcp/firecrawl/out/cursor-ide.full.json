@@ -9,6 +9,7 @@
     "firecrawl:firecrawl_feedback",
     "firecrawl:firecrawl_find_tools",
     "firecrawl:firecrawl_gov_search",
+    "firecrawl:firecrawl_interact_stop",
     "firecrawl:firecrawl_monitor_check",
     "firecrawl:firecrawl_monitor_checks",
     "firecrawl:firecrawl_monitor_get",

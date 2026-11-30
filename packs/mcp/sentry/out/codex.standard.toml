@@ -8,6 +8,7 @@ enabled_tools = [
   "add_issue_note",
   "analyze_issue_with_seer",
   "create_alert_rule",
+  "create_dsn",
   "create_metric_monitor",
   "create_monitor",
   "create_uptime_monitor",
@@ -69,7 +70,6 @@ enabled_tools = [
 ]
 disabled_tools = [
   "add_team_to_project",
-  "create_dsn",
   "create_project",
   "create_team",
   "delete_alert_rule",
@@ -93,6 +93,9 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_alert_rule]
+approval_mode = "prompt"
+
+[mcp_servers.sentry.tools.create_dsn]
 approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_metric_monitor]

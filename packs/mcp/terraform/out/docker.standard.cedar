@@ -7,4 +7,4 @@ when { resource in MCP::Server::"terraform" && ["get_apply_details", "get_apply_
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"terraform" && ["create_project", "create_workspace", "create_workspace_tags", "get_sentinel_mock"].contains(resource.name) };
+when { resource in MCP::Server::"terraform" && ["create_project", "create_workspace_tags", "get_sentinel_mock"].contains(resource.name) };
