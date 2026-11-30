@@ -2071,8 +2071,8 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `actions_get` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `actions_list` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `actions_get` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `actions_list` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `actions_run_trigger` | destructive | deny | deny | ask | Runs, re-runs and cancels workflows and deletes run logs; workflows can deploy. _Classed from assisted; not yet reviewed._ |
 | `add_comment_to_pending_review` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `add_issue_comment` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
@@ -2085,80 +2085,80 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `create_pull_request` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `create_repository` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `create_repository_ruleset` | privilege | deny | deny | ask | Rulesets decide who may push, merge or bypass protections. _Classed from assisted; not yet reviewed._ |
-| `custom_properties_read` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `custom_properties_read` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `custom_properties_write` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `delete_file` | destructive | deny | deny | ask | Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
 | `delete_repository` | destructive | deny | deny | ask | Listed in the server README but not served with --toolsets all in v2.3.0; kept so it stays blocked wherever it appears. _Classed from assisted; not yet reviewed._ |
 | `discussion_comment_write` | destructive | deny | deny | ask | One tool for add, reply, update and delete; classed by its most dangerous method. _Classed from assisted; not yet reviewed._ |
 | `dismiss_notification` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `fork_repository` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `get_code_quality_finding` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_code_scanning_alert` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_commit` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_dependabot_alert` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_discussion` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_discussion_comments` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_file_contents` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_gist` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_global_security_advisory` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_job_logs` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_label` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_latest_release` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_me` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_notification_details` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_release_by_tag` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_repository_tree` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_secret_scanning_alert` | read | allow | allow | allow | Read-only, but can return a leaked secret into the agent's context. _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_tag` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_team_members` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `get_teams` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `issue_read` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_code_quality_finding` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_code_scanning_alert` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_commit` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_dependabot_alert` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_discussion` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_discussion_comments` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_file_contents` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_gist` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_global_security_advisory` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_job_logs` | read | allow | allow | allow | Workflow logs can contain secrets that were printed by mistake. _Classed from assisted; not yet reviewed._ |
+| `get_label` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_latest_release` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_me` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_notification_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_release_by_tag` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_repository_tree` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_secret_scanning_alert` | read | allow | allow | allow | Read-only, but can return a leaked secret into the agent's context. _Classed from assisted; not yet reviewed._ |
+| `get_tag` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_team_members` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_teams` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `issue_read` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `issue_write` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `label_write` | destructive | deny | deny | ask | Can delete a label, which removes it from every issue and pull request. _Classed from assisted; not yet reviewed._ |
-| `list_branches` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `list_branches` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `list_code_quality_findings` | read | allow | allow | allow | Listed in the server README with no tool snapshot and not served with --toolsets all in v2.3.0; a read-only listing. _Classed from assisted; not yet reviewed._ |
-| `list_code_scanning_alerts` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_commits` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_dependabot_alerts` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_discussion_categories` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_discussions` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_gists` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_global_security_advisories` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_issue_fields` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_issue_types` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_issues` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_label` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_notifications` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_org_repository_security_advisories` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_pull_requests` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_releases` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_repository_collaborators` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_repository_security_advisories` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_secret_scanning_alerts` | read | allow | allow | allow | Read-only, but can return leaked secrets into the agent's context. _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_starred_repositories` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `list_tags` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `list_code_scanning_alerts` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_commits` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_dependabot_alerts` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_discussion_categories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_discussions` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_gists` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_global_security_advisories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_issue_fields` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_issue_types` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_issues` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_label` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_notifications` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_org_repository_security_advisories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_pull_requests` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_releases` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_repository_collaborators` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_repository_security_advisories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_secret_scanning_alerts` | read | allow | allow | allow | Read-only, but can return leaked secrets into the agent's context. _Classed from assisted; not yet reviewed._ |
+| `list_starred_repositories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `list_tags` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `manage_notification_subscription` | write | deny | ask | allow | Annotated destructive by the server, but it only changes your own notification settings. _Classed from assisted; not yet reviewed._ |
 | `manage_repository_notification_subscription` | write | deny | ask | allow | Annotated destructive by the server, but it only changes your own notification settings. _Classed from assisted; not yet reviewed._ |
 | `mark_all_notifications_read` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `merge_pull_request` | destructive | deny | deny | ask | Not annotated destructive by the server. Merging changes the target branch and can trigger deploys. _Classed from assisted; not yet reviewed._ |
-| `projects_get` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `projects_list` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `projects_get` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `projects_list` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `projects_write` | destructive | deny | deny | ask | Can delete project items and fields. _Classed from assisted; not yet reviewed._ |
-| `pull_request_read` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `pull_request_read` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `pull_request_review_write` | write | deny | ask | allow | An APPROVE review can satisfy branch protection; standard asks before every review. _Classed from assisted; not yet reviewed._ |
 | `push_files` | destructive | deny | deny | ask | Not annotated destructive by the server. Pushes commits to any branch, including the default branch. Has an argument constraint; see [Constraints](#constraints). _Classed from assisted; not yet reviewed._ |
-| `repository_ruleset_read` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `repository_ruleset_read` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `request_copilot_review` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `search_code` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `search_commits` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `search_issues` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `search_orgs` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `search_pull_requests` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `search_repositories` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `search_users` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `search_code` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_commits` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_issues` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_orgs` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_pull_requests` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_repositories` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_users` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `star_repository` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `sub_issue_write` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `ui_get` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `ui_get` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `unstar_repository` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `update_code_scanning_alert` | destructive | deny | deny | ask | Dismissing a security alert hides a known vulnerability. _Classed from assisted; not yet reviewed._ |
 | `update_dependabot_alert` | destructive | deny | deny | ask | Dismissing a security alert hides a known vulnerability. _Classed from assisted; not yet reviewed._ |
