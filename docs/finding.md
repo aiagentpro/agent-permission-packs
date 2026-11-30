@@ -2,7 +2,7 @@
 
 An AI agent connected to an MCP server gets every tool on it. We looked at what those tools can do.
 
-Of the 165 servers in the top 500 that start without an account, **37.6% ship at least one tool that deletes, overwrites or grants access**, and **35.8% do so with no built-in read-only mode or opt-in flag**. Our automatic classes, which those shares come from, miss destructive tools more often than they invent them, so the true shares are likely higher.
+Of the 166 servers in the top 500 that start without an account, **38.0% ship at least one tool that deletes, overwrites or grants access**, and **36.1% do so with no built-in read-only mode or opt-in flag**. Our automatic classes, which those shares come from, miss destructive tools more often than they invent them, so the true shares are likely higher.
 
 The data, the script and every pack are public: re-run `npx tsx analysis/finding.ts` on a clone and you get the same numbers.
 
@@ -19,9 +19,9 @@ Two incidents from the past year show the failure mode:
 
 | | Share | Of |
 | --- | --- | --- |
-| Servers with a destructive or access-granting tool | 37.6% | 165 servers |
-| ... with no built-in read-only mode or opt-in flag | 35.8% | 165 servers |
-| Servers with an access-granting tool (teams, keys, invites) | 6.7% | 165 servers |
+| Servers with a destructive or access-granting tool | 38.0% | 166 servers |
+| ... with no built-in read-only mode or opt-in flag | 36.1% | 166 servers |
+| Servers with an access-granting tool (teams, keys, invites) | 6.6% | 166 servers |
 | Tools in automatic drafts classed from the server's own annotations | 65.3% | 3,576 tools |
 | Tools in automatic drafts annotated `readOnlyHint` | 39.8% | 3,576 tools |
 
@@ -32,7 +32,7 @@ The most common access-granting tools were `create_team`, `add_team_member`, `ad
 ## How we measured it
 
 1. **Which servers.** We ranked MCP servers by MCP Registry entries, npm downloads, GitHub stars and how often they appear in a sample of up to 4,500 public MCP config files, and took the top 500 (`seed/servers.yaml`).
-2. **Their tools.** Each server was installed and started in a sandbox (no network after install, read-only root, limited memory) and asked for its tool list. 329 of the 500 did not start without credentials or a login. The rest are 165 distinct servers (a package and its hosted URL count once), and the shares above are of those.
+2. **Their tools.** Each server was installed and started in a sandbox (no network after install, read-only root, limited memory) and asked for its tool list. 329 of the 500 did not start without credentials or a login. The rest are 166 distinct servers (a package and its hosted URL count once), and the shares above are of those.
 3. **Classes.** Every tool got one of five classes: read, write, egress, destructive or privilege. A class comes from the server's MCP annotations (with the MCP spec defaults), then from name rules that can only raise it; a tool with no annotations counts as write.
 4. **Terms.** "Destructive or access-granting" means at least one tool classed destructive or privilege. "No safe default" means such a server has no built-in read-only mode or opt-in flag. We checked the docs of the 20 highest-ranked dangerous servers by hand and found one in three: Supabase (`read_only=true`), the reference Filesystem server (`--read-only`) and GitHub (`--read-only`). For the other servers we assumed none, so that share is an upper bound.
 
@@ -44,7 +44,7 @@ We checked them against the real servers. For 15 popular servers we wrote behavi
 - It was too lenient for 32 tools and too strict for 26.
 - **26 tools that can destroy data were drafted as read or write.**
 
-So the automatic shares above are, if anything, an undercount of the danger. A hand-check of a further random sample of 50 drafted servers is in `analysis/out/hand-check.csv`. Examples the tests turned up:
+So the automatic shares above are, if anything, an undercount of the danger. A random sample of 50 drafted servers is in `analysis/out/hand-check.csv` for anyone who wants to add a person's check. Examples the tests turned up:
 
 - Better-T-Stack's `create` with its overwrite option deleted an existing project's code.
 - The reference Git server's `git_checkout` silently overwrote a local, git-ignored `.env`.
@@ -63,7 +63,7 @@ npx agent-permission-packs add github --profile read-only --target claude-code
 
 ## Limits
 
-- Classes for the 141 automatically drafted packs are unreviewed; each is labelled draft. 15 packs are verified (by behaviour tests on the real server), and 9 more were checked against the server's source with AI assistance.
+- Classes for the 141 automatically drafted packs are unreviewed; each is labelled draft. 16 packs are verified (by behaviour tests on the real server), and 9 more were checked against the server's source with AI assistance.
 - Agent settings files match tool names, not arguments, so argument rules (such as "never touch `.git/`") only apply on gateways.
 - Cursor's IDE cannot deny a tool; there, "deny" becomes "ask".
 - Servers that need an account to start (329 of the top 500) are not in the shares above.
