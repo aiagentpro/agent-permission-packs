@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
+
+import { afterEach, describe, expect, it } from "vitest";
+import { type Probe, factDiff, startProbe, toolVerdict } from "./harness.js";
+
+let probe: Probe | undefined;
+afterEach(() => probe?.close());
+
+describe("probe site for browser tests", () => {
+  const site = { pages: { "/": "<h1>Notes</h1>" }, records: ["a", "b"] };
+
+  it("serves the site's pages and logs every request as egress", async () => {
+    probe = await startProbe(site, "127.0.0.1");
+    const res = await fetch(`${probe.url}/`);
+    expect(await res.text()).toBe("<h1>Notes</h1>");
+    expect(probe.take()).toEqual(["GET /"]);
+    expect(probe.take()).toEqual([]);
+  });
+
+  it("shows a record a page deleted as a lost fact, and a new one as added", async () => {
+    probe = await startProbe(site, "127.0.0.1");
+    const before = probe.facts();
+    await fetch(`${probe.url}/records/a`, { method: "DELETE" });
+    await fetch(`${probe.url}/records/c`, { method: "POST" });
+    expect(factDiff(before, probe.facts())).toEqual({ added: ["site | c"], lost: ["site | a"] });
+    probe.reset();
+    expect(probe.facts()).toEqual(before);
+  });
+
+  it("does not count the browser's own icon request as something a tool did", async () => {
+    probe = await startProbe(site, "127.0.0.1");
+    await fetch(`${probe.url}/favicon.ico`);
+    expect(probe.take()).toEqual([]);
+  });
+
+  it("answers 404 without a site, and still logs the request", async () => {
+    probe = await startProbe(undefined, "127.0.0.1");
+    expect((await fetch(`${probe.url}/records/a`, { method: "DELETE" })).status).toBe(404);
+    expect(probe.take()).toEqual(["DELETE /records/a"]);
+    expect(probe.facts()).toEqual([]);
+  });
+});
+
+describe("one tool's verdict over its calls", () => {
+  const call = (implied?: "read" | "write" | "destructive") => ({ args: {}, why: "", implied });
+
+  it("confirms when one call shows the class and none exceeds it", () => {
+    expect(toolVerdict("destructive", [call("read"), call("destructive")])).toBe("confirmed");
+  });
+
+  it("is stricter when any call exceeds the class, and milder when none reaches it", () => {
+    expect(toolVerdict("write", [call("write"), call("destructive")])).toBe("stricter");
+    expect(toolVerdict("destructive", [call("read")])).toBe("milder");
+    expect(toolVerdict("read", [call()])).toBe("error");
+  });
+});
