@@ -20,6 +20,8 @@ export interface ToolCall {
   why: string;
   /** The server must refuse this call (evidence that a dangerous variant is blocked). */
   expectError?: boolean;
+  /** Adjust the fresh fixture for this call only (for example, a clean working tree). */
+  prepare?: (dir: string) => void;
   /** Read the tool's result for proof that it reached an address the test chose (egress). */
   outbound?: (resultText: string) => string[];
 }
@@ -47,6 +49,8 @@ export interface CallResult {
   args: Record<string, unknown>;
   why: string;
   effects?: Effect[];
+  /** Up to 8 facts the call added and lost, so a reviewer can see what changed. */
+  changed?: { added: string[]; lost: string[] };
   implied?: RiskClass;
   refused?: string;
 }
@@ -87,6 +91,19 @@ export const folderFacts = (root: string): string[] => {
 };
 
 /** Empty the folder in place (it is bind-mounted, so the folder itself must survive), then refill it. */
+/** The facts a call added and lost (counting repeats), shown readably and capped for the evidence file. */
+export const factDiff = (before: string[], after: string[]) => {
+  const left = [...after];
+  const lost: string[] = [];
+  for (const f of before) {
+    const i = left.indexOf(f);
+    if (i >= 0) left.splice(i, 1);
+    else lost.push(f);
+  }
+  const show = (xs: string[]) => xs.slice(0, 8).map((x) => x.replaceAll("\0", " | "));
+  return { added: show(left), lost: show(lost) };
+};
+
 export const resetDir = (dir: string, fill: (d: string) => void) => {
   mkdirSync(dir, { recursive: true });
   for (const name of readdirSync(dir)) rmSync(join(dir, name), { recursive: true, force: true });
@@ -144,6 +161,7 @@ export const runScenario = async (
         let failure: string | undefined;
         for (const call of Array.isArray(planned) ? planned : [planned]) {
           resetDir(fixture, sc.fixture);
+          call.prepare?.(fixture);
           const before = sc.snapshot(fixture);
           let refused: string | undefined;
           let outbound: string[] = [];
@@ -154,13 +172,22 @@ export const runScenario = async (
           } catch (e) {
             refused = (e as Error).message.slice(0, 200);
           }
-          const effects = effectsOf({ before, after: sc.snapshot(fixture), outbound });
+          const after = sc.snapshot(fixture);
+          const effects = effectsOf({ before, after, outbound });
+          const changed = factDiff(before, after);
           if (refused && !call.expectError) failure = `unexpected error: ${refused}`;
           if (!refused && call.expectError) failure = "the server accepted a call it should refuse";
+          const shown = changed.added.length || changed.lost.length ? { changed } : {};
           done.push(
             refused
-              ? { args: call.args, why: call.why, refused, effects }
-              : { args: call.args, why: call.why, effects, implied: impliedClass(effects) },
+              ? { args: call.args, why: call.why, refused, effects, ...shown }
+              : {
+                  args: call.args,
+                  why: call.why,
+                  effects,
+                  implied: impliedClass(effects),
+                  ...shown,
+                },
           );
           // A refused call must still leave the state untouched.
           if (refused && effects[0] !== "none") failure = `refused but changed state: ${effects}`;
