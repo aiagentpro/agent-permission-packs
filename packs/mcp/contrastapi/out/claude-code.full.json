@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__contrastapi__asn_lookup",
+      "mcp__contrastapi__cert_search",
+      "mcp__contrastapi__cpe_search",
+      "mcp__contrastapi__cve_exploit",
+      "mcp__contrastapi__cve_leading",
+      "mcp__contrastapi__cve_lookup",
+      "mcp__contrastapi__cve_lookup_bulk",
+      "mcp__contrastapi__cve_products",
+      "mcp__contrastapi__cve_risk_score",
+      "mcp__contrastapi__cve_search",
+      "mcp__contrastapi__cve_triage",
+      "mcp__contrastapi__cve_triage_bulk",
+      "mcp__contrastapi__cvss_calculator",
+      "mcp__contrastapi__cwe_lookup",
+      "mcp__contrastapi__d3fend_for_attack",
+      "mcp__contrastapi__dns_lookup",
+      "mcp__contrastapi__dns_takeover_check",
+      "mcp__contrastapi__driver_lookup",
+      "mcp__contrastapi__driver_lookup_bulk",
+      "mcp__contrastapi__epss_risers",
+      "mcp__contrastapi__headers_check",
+      "mcp__contrastapi__health",
+      "mcp__contrastapi__ip_lookup",
+      "mcp__contrastapi__kev_lookup",
+      "mcp__contrastapi__package_check",
+      "mcp__contrastapi__package_check_bulk",
+      "mcp__contrastapi__password_check",
+      "mcp__contrastapi__privacy_my_data",
+      "mcp__contrastapi__product_exposure",
+      "mcp__contrastapi__redirect_chain",
+      "mcp__contrastapi__ssl_check",
+      "mcp__contrastapi__subdomain_enum",
+      "mcp__contrastapi__watchlist_events",
+      "mcp__contrastapi__wayback_lookup",
+      "mcp__contrastapi__well_known",
+      "mcp__contrastapi__whois_lookup"
+    ],
+    "ask": [
+      "mcp__contrastapi__email_address_check",
+      "mcp__contrastapi__email_auth_check",
+      "mcp__contrastapi__vendor_key_edit",
+      "mcp__contrastapi__watchlist_edit"
+    ],
+    "deny": []
+  }
+}

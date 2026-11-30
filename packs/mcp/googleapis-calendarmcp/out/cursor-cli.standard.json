@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(googleapis-calendarmcp:get_event)",
+      "Mcp(googleapis-calendarmcp:list_calendars)",
+      "Mcp(googleapis-calendarmcp:list_events)",
+      "Mcp(googleapis-calendarmcp:search_events)",
+      "Mcp(googleapis-calendarmcp:suggest_time)"
+    ],
+    "deny": [
+      "Mcp(googleapis-calendarmcp:delete_event)"
+    ]
+  }
+}

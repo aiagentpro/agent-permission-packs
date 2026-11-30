@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(nuxt:get-changelog)",
+      "Mcp(nuxt:get-deploy-provider)",
+      "Mcp(nuxt:get-documentation-page)",
+      "Mcp(nuxt:get-getting-started-guide)",
+      "Mcp(nuxt:get-module)",
+      "Mcp(nuxt:get-nuxter)",
+      "Mcp(nuxt:list-blog-posts)",
+      "Mcp(nuxt:list-deploy-providers)",
+      "Mcp(nuxt:list-documentation-pages)",
+      "Mcp(nuxt:list-modules)",
+      "Mcp(nuxt:list-nuxters)",
+      "Mcp(nuxt:search-documentation)"
+    ],
+    "deny": []
+  }
+}

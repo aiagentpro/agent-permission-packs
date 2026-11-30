@@ -5,8 +5,16 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import type { RiskClass } from "../model.js";
 import { validatePack } from "../validate.js";
-import { buildDraft, loadDraftConfig, parseToolsJson, rangeFrom, slugify } from "./build.js";
+import {
+  buildDraft,
+  loadDraftConfig,
+  parseToolsJson,
+  plainDashes,
+  rangeFrom,
+  slugify,
+} from "./build.js";
 import { SEVERITY, classifyTool, fromAnnotations, words } from "./classify.js";
+import { failureReason } from "./run.js";
 
 const h = loadDraftConfig().heuristics;
 const cls = (name: string, annotations?: Record<string, boolean>) =>
@@ -133,6 +141,18 @@ describe("buildDraft", () => {
     ],
   });
 
+  it("refuses a server that lists no tools, rather than writing an invalid pack", () => {
+    expect(() =>
+      buildDraft({
+        id: "empty",
+        distributions: [{ type: "remote", url: "https://mcp.empty.example/mcp" }],
+        source: "sandbox",
+        tools: [],
+      }),
+    ).toThrow(/lists no tools/);
+    expect(failureReason("server lists no tools")).toBe("no-tools");
+  });
+
   it("writes a valid draft pack labelled as a draft", () => {
     expect(draft.pack.id).toBe("acme-tracker-mcp");
     expect(draft.yaml).toMatch(
@@ -164,9 +184,23 @@ describe("buildDraft", () => {
   });
 });
 
+describe("plainDashes", () => {
+  it("turns en and em dashes in server names into plain hyphens", () => {
+    expect(plainDashes("AgentTrust \u2014 Identity & Trust")).toBe("AgentTrust - Identity & Trust");
+    expect(plainDashes("2020\u20132026")).toBe("2020 - 2026");
+    expect(plainDashes("plain-name")).toBe("plain-name");
+  });
+});
+
 describe("rangeFrom", () => {
   it("bounds a drafted version to its major release", () => {
     expect(rangeFrom("2.3.0")).toBe(">=2.3.0 <3.0.0");
     expect(rangeFrom("v0.9.1")).toBe(">=0.9.1 <1.0.0");
+  });
+
+  it("writes a PEP 440 specifier for PyPI servers", () => {
+    expect(rangeFrom("2026.11.27", "pypi")).toBe(">=2026.11.27,<2027.0.0");
+    expect(rangeFrom("1.2.0", "pypi")).toBe(">=1.2.0,<2.0.0");
+    expect(rangeFrom("1.2.0", "npm")).toBe(">=1.2.0 <2.0.0");
   });
 });

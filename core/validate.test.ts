@@ -23,6 +23,81 @@ const base = () => ({
 
 const messages = (data: unknown) => validatePack("pack.yaml", data).issues.map(formatIssue);
 
+describe("checked status (AI-checked against source, not yet confirmed by a person)", () => {
+  const checked = () => ({
+    ...base(),
+    status: "checked",
+    checked_against: "github-mcp-server v2.3.0 source (pkg/github/*.go)",
+    tools: {
+      get_file_contents: { class: "read", source: "assisted" },
+      create_issue: { class: "write", source: "human" },
+      push_files: { class: "destructive", source: "assisted" },
+    },
+  });
+
+  it("accepts a checked pack whose every tool was checked", () => {
+    expect(messages(checked())).toEqual([]);
+  });
+
+  it("accepts tools a behaviour test confirmed while others still wait for a person", () => {
+    const p = checked();
+    (p.tools as Record<string, unknown>).get_file_contents = { class: "read", source: "tested" };
+    expect(messages(p)).toEqual([]);
+  });
+
+  it("needs checked_against to say what the classes were checked against", () => {
+    const p: Record<string, unknown> = checked();
+    p.checked_against = undefined;
+    expect(messages(JSON.parse(JSON.stringify(p))).join("\n")).toMatch(/checked_against/);
+  });
+
+  it("refuses tools that were only classed by annotations or heuristics", () => {
+    const p = checked();
+    (p.tools as Record<string, unknown>).push_files = { class: "destructive", source: "heuristic" };
+    (p.tools as Record<string, unknown>).create_issue = { class: "write" };
+    expect(messages(p).join("\n")).toMatch(
+      /a checked pack needs every tool checked against the source: create_issue \(no source\), push_files \(heuristic\)/,
+    );
+  });
+});
+
+describe("verified status: by a person, by behaviour tests, or both", () => {
+  const verified = (tools: Record<string, unknown>, extra: Record<string, unknown> = {}) => ({
+    ...base(),
+    status: "verified",
+    tools,
+    ...extra,
+  });
+  const allTested = {
+    get_file_contents: { class: "read", source: "tested" },
+    create_issue: { class: "write", source: "tested" },
+    push_files: { class: "destructive", source: "tested" },
+  };
+
+  it("accepts a pack whose every tool is behaviour-tested, with verified_by_tests", () => {
+    expect(messages(verified(allTested, { verified_by_tests: true }))).toEqual([]);
+  });
+
+  it("needs verified_by_tests when tools were tested, and verified_by when a person confirmed some", () => {
+    expect(messages(verified(allTested)).join("\n")).toMatch(/verified_by_tests/);
+    const mixed = { ...allTested, push_files: { class: "destructive", source: "human" } };
+    expect(messages(verified(mixed, { verified_by_tests: true })).join("\n")).toMatch(
+      /verified_by/,
+    );
+    expect(
+      messages(verified(mixed, { verified_by_tests: true, verified_by: ["octocat"] })),
+    ).toEqual([]);
+  });
+
+  it("refuses a verified pack with a tool nobody tested or confirmed", () => {
+    const p = verified(
+      { ...allTested, push_files: { class: "destructive", source: "assisted" } },
+      { verified_by_tests: true },
+    );
+    expect(messages(p).join("\n")).toMatch(/push_files \(assisted\)/);
+  });
+});
+
 describe("pack schema", () => {
   it("accepts a minimal valid pack", () => {
     expect(validatePack("pack.yaml", base()).issues).toEqual([]);

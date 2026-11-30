@@ -17,6 +17,8 @@ export interface GateInput {
   prAuthor: string;
   /** GitHub handles that approved the PR's latest commit. */
   approvals: string[];
+  /** The pack's behaviour.yaml results, per tool, when it has one. */
+  evidence?: Record<string, { class: string; result: string }>;
   reviewers: Reviewers;
 }
 
@@ -29,12 +31,18 @@ export interface GateResult {
 const lower = (xs: string[]) => xs.map((x) => x.toLowerCase());
 
 /**
- * The rule for moving a pack from draft to verified:
- * a hand-written test for every class present, every tool reviewed by a person, the PR author in
- * verified_by, and at least one approval from reviewers.yaml (two when the author maintains the server).
+ * The rule for moving a pack to verified: a hand-written test for every class present; every tool
+ * confirmed by a person (source: human, with the PR author in verified_by) or by a behaviour test
+ * (source: tested, with a confirmed result for the same class in behaviour.yaml); and at least one
+ * approval from reviewers.yaml (two when the author maintains the server).
  */
 export const verifyGate = (g: GateInput): GateResult => {
   const becomesVerified = g.after.status === "verified" && g.before?.status !== "verified";
+  const becomesChecked =
+    g.after.status === "checked" &&
+    g.before?.status !== "checked" &&
+    g.before?.status !== "verified";
+  if (becomesChecked) return checkGate(g);
   if (!becomesVerified) return { applies: false, ok: true, problems: [] };
   const problems: string[] = [];
 
@@ -45,16 +53,31 @@ export const verifyGate = (g: GateInput): GateResult => {
   if (cov.missing.length)
     problems.push(`add a hand-written test case for each class: missing ${cov.missing.join(", ")}`);
 
-  const unreviewed = Object.entries(actionsOf(g.after))
-    .filter(([, a]) => a.source !== undefined && a.source !== "human")
+  const actions = Object.entries(actionsOf(g.after));
+  const unreviewed = actions
+    .filter(([, a]) => a.source !== undefined && a.source !== "human" && a.source !== "tested")
     .map(([n, a]) => `${n} (${a.source})`);
   if (unreviewed.length) {
     problems.push(
-      `every tool must be reviewed by a person: set source: human after checking ${unreviewed.length} tool(s): ${unreviewed.slice(0, 10).join(", ")}${unreviewed.length > 10 ? ", ..." : ""}`,
+      `every tool must be confirmed by a person (source: human) or a behaviour test (source: tested): ${unreviewed.length} tool(s): ${unreviewed.slice(0, 10).join(", ")}${unreviewed.length > 10 ? ", ..." : ""}`,
     );
   }
 
-  if (!lower(g.after.verified_by ?? []).includes(g.prAuthor.toLowerCase())) {
+  const tested = actions.filter(([, a]) => a.source === "tested");
+  if (tested.length && !g.evidence) {
+    problems.push(
+      "tools marked source: tested need the pack's behaviour.yaml (scripts/behaviour/run.ts)",
+    );
+  } else {
+    for (const [n, a] of tested) {
+      const e = g.evidence?.[n];
+      if (!e || e.result !== "confirmed" || e.class !== a.class)
+        problems.push(`${n}: no confirmed behaviour test for class ${a.class} in behaviour.yaml`);
+    }
+  }
+
+  const byPerson = actions.some(([, a]) => a.source === "human" || a.source === undefined);
+  if (byPerson && !lower(g.after.verified_by ?? []).includes(g.prAuthor.toLowerCase())) {
     problems.push(`add the PR author (${g.prAuthor}) to verified_by`);
   }
 
@@ -70,6 +93,28 @@ export const verifyGate = (g: GateInput): GateResult => {
         : `needs an approval from a maintainer or reviewer in reviewers.yaml (has ${independent.length})`,
     );
   }
+  return { applies: true, ok: problems.length === 0, problems };
+};
+
+/**
+ * The rule for moving a pack from draft to checked (AI-checked against the server's source, not yet
+ * confirmed by a person): a hand-written test for every class present and every tool checked
+ * (source assisted or human). No approval beyond the usual merge review: checked makes no claim
+ * that a person confirmed the classes.
+ */
+const checkGate = (g: GateInput): GateResult => {
+  const problems: string[] = [];
+  const cov = classCoverage(
+    g.after,
+    g.cases.filter((c) => c.tool !== "__unknown_tool__"),
+  );
+  if (cov.missing.length)
+    problems.push(`add a hand-written test case for each class: missing ${cov.missing.join(", ")}`);
+  const unchecked = Object.entries(actionsOf(g.after))
+    .filter(([, a]) => a.source !== "assisted" && a.source !== "human")
+    .map(([n, a]) => `${n} (${a.source ?? "no source"})`);
+  if (unchecked.length)
+    problems.push(`check every tool against the source first: ${unchecked.join(", ")}`);
   return { applies: true, ok: problems.length === 0, problems };
 };
 

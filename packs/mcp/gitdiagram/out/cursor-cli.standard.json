@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(gitdiagram:find_repository_diagrams)",
+      "Mcp(gitdiagram:get_explainer_video)",
+      "Mcp(gitdiagram:get_repository_diagram)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(arcangel:create_patent)",
+      "Mcp(arcangel:create_trademark)",
+      "Mcp(arcangel:get_me)",
+      "Mcp(arcangel:get_patent)",
+      "Mcp(arcangel:get_trademark)",
+      "Mcp(arcangel:list_patents)",
+      "Mcp(arcangel:list_trademarks)"
+    ],
+    "deny": []
+  }
+}

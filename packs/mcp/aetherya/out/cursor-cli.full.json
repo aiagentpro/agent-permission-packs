@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(aetherya:aetherya_estimate)",
+      "Mcp(aetherya:aetherya_get_audit_result)",
+      "Mcp(aetherya:aetherya_get_result)",
+      "Mcp(aetherya:aetherya_list_audiences)",
+      "Mcp(aetherya:aetherya_list_capabilities)",
+      "Mcp(aetherya:aetherya_list_intake_files)",
+      "Mcp(aetherya:aetherya_list_runs)",
+      "Mcp(aetherya:aetherya_verify_prediction)"
+    ],
+    "deny": []
+  }
+}

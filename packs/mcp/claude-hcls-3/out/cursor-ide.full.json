@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "claude-hcls-3:analyze_endpoints",
+    "claude-hcls-3:get_trial_details",
+    "claude-hcls-3:search_by_eligibility",
+    "claude-hcls-3:search_by_sponsor",
+    "claude-hcls-3:search_investigators",
+    "claude-hcls-3:search_trials"
+  ]
+}

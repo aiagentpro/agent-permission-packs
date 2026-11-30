@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__acquisition-gov__get_rfo_agency_deviation",
+      "mcp__acquisition-gov__get_rfo_guidance",
+      "mcp__acquisition-gov__get_rfo_part",
+      "mcp__acquisition-gov__list_rfo_agency_deviations",
+      "mcp__acquisition-gov__list_rfo_parts"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

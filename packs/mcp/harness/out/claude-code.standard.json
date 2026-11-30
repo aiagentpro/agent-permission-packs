@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__harness__harness_setup"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

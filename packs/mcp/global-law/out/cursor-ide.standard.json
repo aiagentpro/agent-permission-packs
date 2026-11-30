@@ -1,0 +1,22 @@
+{
+  "mcpAllowlist": [
+    "global-law:case_check",
+    "global-law:changes_between",
+    "global-law:compare_dates",
+    "global-law:find_provision",
+    "global-law:law_details",
+    "global-law:laws_between",
+    "global-law:list_jurisdictions",
+    "global-law:list_provisions",
+    "global-law:phrase_history",
+    "global-law:provision_history",
+    "global-law:read_law",
+    "global-law:resolve_citations",
+    "global-law:search_changes",
+    "global-law:search_law",
+    "global-law:upcoming_changes",
+    "global-law:what_else_changes",
+    "global-law:who_wrote",
+    "global-law:world_on_date"
+  ]
+}

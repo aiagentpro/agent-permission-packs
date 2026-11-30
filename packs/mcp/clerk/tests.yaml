@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: clerk_sdk_snippet, expect: allow }
+  - { profile: read-only, tool: check_domain_dns, expect: deny }
+  - { profile: read-only, tool: configure_mcp_server, expect: deny }
+  - { profile: read-only, tool: check_mcp_server, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

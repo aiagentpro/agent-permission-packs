@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(microsoft-learn:microsoft_code_sample_search)",
+      "Mcp(microsoft-learn:microsoft_docs_fetch)",
+      "Mcp(microsoft-learn:microsoft_docs_search)"
+    ],
+    "deny": []
+  }
+}

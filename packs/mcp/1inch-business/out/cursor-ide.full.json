@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "1inch-business:authenticate",
+    "1inch-business:debug",
+    "1inch-business:feedback",
+    "1inch-business:get_example",
+    "1inch-business:list_examples",
+    "1inch-business:search"
+  ]
+}

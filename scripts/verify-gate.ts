@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
-// Check every pack a PR moves to verified. Run from the BASE branch's checkout so a PR cannot change the rules.
+// Check every pack a PR moves to checked or verified. Run from the BASE branch's checkout so a PR cannot change the rules.
 // Usage: tsx scripts/verify-gate.ts --root <pr checkout> --base <base sha> --author <login> --approvals a,b
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
@@ -52,16 +52,26 @@ for (const file of changed) {
     before = undefined; // new pack
   }
   const cases = loadTestsFile(join(root, file.replace(/pack\.yaml$/, "tests.yaml"))).cases ?? [];
+  const evidencePath = join(root, file.replace(/pack\.yaml$/, "behaviour.yaml"));
+  const evidence = existsSync(evidencePath)
+    ? (
+        parseYaml(readFileSync(evidencePath, "utf8")) as {
+          tools: Record<string, { class: string; result: string }>;
+        }
+      ).tools
+    : undefined;
   const r = verifyGate({
     before,
     after: after.pack,
     cases,
     prAuthor: author,
+    evidence,
     approvals,
     reviewers,
   });
   if (!r.applies) continue;
-  console.log(`${file}: ${r.ok ? "verification OK" : "verification blocked"}`);
+  const what = after.pack.status === "checked" ? "check" : "verification";
+  console.log(`${file}: ${what} ${r.ok ? "OK" : "blocked"}`);
   for (const p of r.problems) console.log(`  - ${p}`);
   if (!r.ok) failed = true;
 }

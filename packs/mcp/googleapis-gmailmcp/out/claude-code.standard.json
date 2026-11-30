@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__googleapis-gmailmcp__get_draft",
+      "mcp__googleapis-gmailmcp__get_message",
+      "mcp__googleapis-gmailmcp__get_thread",
+      "mcp__googleapis-gmailmcp__list_drafts",
+      "mcp__googleapis-gmailmcp__list_filters",
+      "mcp__googleapis-gmailmcp__list_labels",
+      "mcp__googleapis-gmailmcp__search_threads"
+    ],
+    "ask": [
+      "mcp__googleapis-gmailmcp__create_draft",
+      "mcp__googleapis-gmailmcp__create_filter",
+      "mcp__googleapis-gmailmcp__create_label",
+      "mcp__googleapis-gmailmcp__forward",
+      "mcp__googleapis-gmailmcp__label_message",
+      "mcp__googleapis-gmailmcp__label_thread",
+      "mcp__googleapis-gmailmcp__reply",
+      "mcp__googleapis-gmailmcp__send_message",
+      "mcp__googleapis-gmailmcp__unmark_message_spam",
+      "mcp__googleapis-gmailmcp__unmark_thread_spam",
+      "mcp__googleapis-gmailmcp__untrash_message",
+      "mcp__googleapis-gmailmcp__untrash_thread",
+      "mcp__googleapis-gmailmcp__update_draft",
+      "mcp__googleapis-gmailmcp__update_label",
+      "mcp__googleapis-gmailmcp__update_message_labels"
+    ],
+    "deny": [
+      "mcp__googleapis-gmailmcp__apply_sensitive_message_label",
+      "mcp__googleapis-gmailmcp__apply_sensitive_thread_label",
+      "mcp__googleapis-gmailmcp__mark_message_spam",
+      "mcp__googleapis-gmailmcp__mark_thread_spam",
+      "mcp__googleapis-gmailmcp__trash_message",
+      "mcp__googleapis-gmailmcp__trash_thread",
+      "mcp__googleapis-gmailmcp__unlabel_message",
+      "mcp__googleapis-gmailmcp__unlabel_thread"
+    ]
+  }
+}

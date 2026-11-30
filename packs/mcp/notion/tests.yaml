@@ -1,12 +1,19 @@
-# Hand-written cases. The parity runner also checks every tool in every profile automatically.
+# Hand-written cases: at least one per class in the pack (read, write, destructive).
 cases:
-  # read, including the POST-based search the server marks as not read-only
-  - { profile: read-only, tool: API-retrieve-a-page, expect: allow }
-  - { profile: read-only, tool: API-post-search, expect: allow }
+  # read, including the POST-based search and query the server marks as not read-only
+  - { name: "read-only lets the agent read a page", profile: read-only, tool: API-retrieve-a-page, expect: allow }
+  - { name: "read-only allows search even though it is a POST", profile: read-only, tool: API-post-search, expect: allow }
+  - { profile: read-only, tool: API-query-data-source, expect: allow }
+  - { profile: standard, tool: API-retrieve-page-markdown, expect: allow }
   # write
-  - { profile: read-only, tool: API-post-page, expect: deny }
+  - { name: "read-only blocks creating a page", profile: read-only, tool: API-post-page, expect: deny }
   - { profile: standard, tool: API-create-a-comment, expect: ask }
+  - { profile: full, tool: API-patch-block-children, expect: allow }
   # destructive
-  - { profile: standard, tool: API-delete-a-block, expect: deny }
-  - { profile: full, tool: API-patch-page, expect: ask }
+  - { name: "standard blocks deleting a block", profile: standard, tool: API-delete-a-block, expect: deny }
+  - { name: "standard blocks overwriting a page's content", profile: standard, tool: API-update-page-markdown, expect: deny }
+  - { profile: read-only, tool: API-move-page, expect: deny }
+  - { name: "full asks before updating page properties (it can trash the page)", profile: full, tool: API-patch-page, expect: ask }
+  # tools the server adds later
   - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

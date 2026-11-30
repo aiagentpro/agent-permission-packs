@@ -152,6 +152,38 @@ export const lintPack = (file: string, pack: Pack): Issue[] => {
   }
 
   const actions = actionsOf(pack);
+  if (pack.status === "verified") {
+    // drift: added after verification and pending review (the pack shows "needs review");
+    // no source: packs from before sources were recorded.
+    const automated = new Set(["assisted", "annotation", "heuristic", "default", "tools-json"]);
+    const unverified = Object.entries(actions)
+      .filter(([, a]) => a.source !== undefined && automated.has(a.source))
+      .map(([n, a]) => `${n} (${a.source ?? "no source"})`);
+    if (unverified.length)
+      add(
+        "status",
+        `a verified pack needs every tool confirmed by a person (source: human) or by a behaviour test (source: tested): ${unverified.join(", ")}`,
+      );
+    const sources = Object.values(actions).map((a) => a.source);
+    if (sources.includes("tested") && !pack.verified_by_tests)
+      add(
+        "verified_by_tests",
+        "set verified_by_tests: true when tools are verified by behaviour tests",
+      );
+    if (sources.includes("human") && !pack.verified_by?.length)
+      add("verified_by", "name the person who confirmed the tools marked source: human");
+  }
+  if (pack.status === "checked") {
+    // A tool a behaviour test confirmed (tested) was checked more closely than against the source.
+    const unchecked = Object.entries(actions)
+      .filter(([, a]) => a.source !== "assisted" && a.source !== "human" && a.source !== "tested")
+      .map(([n, a]) => `${n} (${a.source ?? "no source"})`);
+    if (unchecked.length)
+      add(
+        "status",
+        `a checked pack needs every tool checked against the source: ${unchecked.join(", ")}; set source: assisted (or human) once checked`,
+      );
+  }
   for (const [tool, c] of Object.entries(pack.constraints ?? {})) {
     if (!(tool in actions)) add(`constraints.${tool}`, `no tool named '${tool}' in this pack`);
     for (const [arg, rule] of constraintArgs(c)) {

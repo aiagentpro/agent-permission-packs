@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cotal:cotal_list_my_posts)",
+      "Mcp(cotal:cotal_list_posts)",
+      "Mcp(cotal:cotal_overview)",
+      "Mcp(cotal:cotal_search)"
+    ],
+    "deny": []
+  }
+}

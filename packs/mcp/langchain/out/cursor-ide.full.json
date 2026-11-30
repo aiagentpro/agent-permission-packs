@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "langchain:query_docs_filesystem_docs_by_lang_chain",
+    "langchain:search_docs_by_lang_chain"
+  ]
+}

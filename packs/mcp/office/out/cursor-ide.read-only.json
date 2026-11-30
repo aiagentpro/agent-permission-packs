@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "office:export_document",
+    "office:get_document",
+    "office:list_documents",
+    "office:render_page",
+    "office:widget_load"
+  ]
+}

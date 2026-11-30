@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(killbottleneck:add_nodes)",
+      "Mcp(killbottleneck:create_calendar)",
+      "Mcp(killbottleneck:create_event)",
+      "Mcp(killbottleneck:create_events)",
+      "Mcp(killbottleneck:create_map)",
+      "Mcp(killbottleneck:create_page)",
+      "Mcp(killbottleneck:create_reminder)",
+      "Mcp(killbottleneck:create_rule)",
+      "Mcp(killbottleneck:delete_calendar)",
+      "Mcp(killbottleneck:delete_event)",
+      "Mcp(killbottleneck:delete_node)",
+      "Mcp(killbottleneck:delete_page)",
+      "Mcp(killbottleneck:delete_rule)",
+      "Mcp(killbottleneck:delete_rule_template)",
+      "Mcp(killbottleneck:generate_image)",
+      "Mcp(killbottleneck:get_map)",
+      "Mcp(killbottleneck:get_org_structure)",
+      "Mcp(killbottleneck:get_page)",
+      "Mcp(killbottleneck:get_portfolio)",
+      "Mcp(killbottleneck:list_calendars)",
+      "Mcp(killbottleneck:list_events)",
+      "Mcp(killbottleneck:list_maps)",
+      "Mcp(killbottleneck:list_pages)",
+      "Mcp(killbottleneck:list_people)",
+      "Mcp(killbottleneck:list_rule_runs)",
+      "Mcp(killbottleneck:list_rule_templates)",
+      "Mcp(killbottleneck:list_rules)",
+      "Mcp(killbottleneck:save_rule_template)",
+      "Mcp(killbottleneck:share_page)",
+      "Mcp(killbottleneck:update_event)",
+      "Mcp(killbottleneck:update_map)",
+      "Mcp(killbottleneck:update_node)",
+      "Mcp(killbottleneck:update_page)",
+      "Mcp(killbottleneck:update_rule)",
+      "Mcp(killbottleneck:who_is_away)"
+    ]
+  }
+}

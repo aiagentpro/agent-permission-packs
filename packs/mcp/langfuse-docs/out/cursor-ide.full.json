@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "langfuse-docs:getLangfuseDocsPage",
+    "langfuse-docs:getLangfuseOverview",
+    "langfuse-docs:searchLangfuseDocs",
+    "langfuse-docs:submitFeedback"
+  ]
+}

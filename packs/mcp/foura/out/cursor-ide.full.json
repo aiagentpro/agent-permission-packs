@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "foura:foura_auto",
+    "foura:foura_browser",
+    "foura:foura_proxy",
+    "foura:foura_serp",
+    "foura:foura_single"
+  ]
+}

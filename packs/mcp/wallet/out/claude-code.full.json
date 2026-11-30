@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__wallet__authorize_request",
+      "mcp__wallet__get_chain_info",
+      "mcp__wallet__mcp_status",
+      "mcp__wallet__process_action",
+      "mcp__wallet__wallet_balance",
+      "mcp__wallet__wallet_setup"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

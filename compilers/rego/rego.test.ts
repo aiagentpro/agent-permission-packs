@@ -27,6 +27,12 @@ describe("rego compiler", () => {
 describe.skipIf(!opaAvailable() && (!process.env.CI || process.platform === "win32"))(
   "rego compiler with OPA",
   () => {
+    it("names a valid package when the server name starts with a digit", () => {
+      const content = compileOne(regoTarget, "fixture", "read-only", "1inch-business").content;
+      expect(content).toContain("package agent_permissions.s_1inch_business");
+      expect(opaCheck(content)).toBe("");
+    });
+
     it("passes opa check --strict and is already opa fmt formatted", () => {
       for (const f of ["fixture", "draft"]) {
         const content = compileOne(regoTarget, f, "read-only").content;

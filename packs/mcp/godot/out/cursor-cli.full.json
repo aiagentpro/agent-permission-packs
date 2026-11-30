@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(godot:add_node)",
+      "Mcp(godot:create_scene)",
+      "Mcp(godot:export_mesh_library)",
+      "Mcp(godot:get_debug_output)",
+      "Mcp(godot:get_godot_version)",
+      "Mcp(godot:get_project_info)",
+      "Mcp(godot:get_uid)",
+      "Mcp(godot:launch_editor)",
+      "Mcp(godot:list_projects)",
+      "Mcp(godot:load_sprite)",
+      "Mcp(godot:run_project)",
+      "Mcp(godot:save_scene)",
+      "Mcp(godot:stop_project)",
+      "Mcp(godot:update_project_uids)"
+    ],
+    "deny": []
+  }
+}

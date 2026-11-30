@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "microsoft-learn:microsoft_code_sample_search",
+    "microsoft-learn:microsoft_docs_fetch",
+    "microsoft-learn:microsoft_docs_search"
+  ]
+}

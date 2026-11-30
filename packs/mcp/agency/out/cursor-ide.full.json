@@ -1,0 +1,27 @@
+{
+  "mcpAllowlist": [
+    "agency:agency_today",
+    "agency:agent_activity",
+    "agency:builder_guide",
+    "agency:check_build",
+    "agency:create_agent",
+    "agency:give_events",
+    "agency:give_task",
+    "agency:give_tools",
+    "agency:latest_report",
+    "agency:list_agencies",
+    "agency:list_agents",
+    "agency:list_approvals",
+    "agency:list_integrations",
+    "agency:list_models",
+    "agency:list_requests",
+    "agency:read_agent",
+    "agency:read_integration",
+    "agency:reply_to_request",
+    "agency:run_agent",
+    "agency:set_agent",
+    "agency:set_agent_models",
+    "agency:write_integration",
+    "agency:write_plugin"
+  ]
+}

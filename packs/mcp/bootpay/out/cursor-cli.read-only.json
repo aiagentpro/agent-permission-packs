@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(bootpay:detect_project_stack)",
+      "Mcp(bootpay:get_auth_status)",
+      "Mcp(bootpay:get_cs_guide)",
+      "Mcp(bootpay:get_csp_allowlist)",
+      "Mcp(bootpay:get_doc)",
+      "Mcp(bootpay:get_integration_context)",
+      "Mcp(bootpay:get_payment_settings)",
+      "Mcp(bootpay:get_sdk_versions)",
+      "Mcp(bootpay:get_seller)",
+      "Mcp(bootpay:get_setup_checklist)",
+      "Mcp(bootpay:get_troubleshooting)",
+      "Mcp(bootpay:get_widget)",
+      "Mcp(bootpay:get_widget_default_styles)",
+      "Mcp(bootpay:list_api_scopes)",
+      "Mcp(bootpay:list_docs)",
+      "Mcp(bootpay:list_keychains)",
+      "Mcp(bootpay:list_projects)",
+      "Mcp(bootpay:list_toolsets)",
+      "Mcp(bootpay:list_widgets)",
+      "Mcp(bootpay:search_docs)",
+      "Mcp(bootpay:search_sellers)"
+    ],
+    "deny": [
+      "Mcp(bootpay:activate_payment_method)",
+      "Mcp(bootpay:browser_login)",
+      "Mcp(bootpay:browser_select_project)",
+      "Mcp(bootpay:configure_widget)",
+      "Mcp(bootpay:create_keychain)",
+      "Mcp(bootpay:create_project)",
+      "Mcp(bootpay:create_seller)",
+      "Mcp(bootpay:create_widget)",
+      "Mcp(bootpay:delete_keychain)",
+      "Mcp(bootpay:delete_widget)",
+      "Mcp(bootpay:generate_payment_code)",
+      "Mcp(bootpay:login)",
+      "Mcp(bootpay:logout)",
+      "Mcp(bootpay:read_business_certificate)",
+      "Mcp(bootpay:set_payment_mode)",
+      "Mcp(bootpay:set_sandbox_mode)",
+      "Mcp(bootpay:set_token)",
+      "Mcp(bootpay:switch_project)",
+      "Mcp(bootpay:update_payment_resource)",
+      "Mcp(bootpay:update_seller)",
+      "Mcp(bootpay:update_widget)"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mcpAllowlist": [
+    "affiliate-networks:affiliate_awin-advertiser_propose_publisher_decision",
+    "affiliate-networks:affiliate_awin-advertiser_report_publisher_decision_result",
+    "affiliate-networks:affiliate_awin_propose_application",
+    "affiliate-networks:affiliate_awin_report_application_result",
+    "affiliate-networks:affiliate_impact-advertiser_get_contract",
+    "affiliate-networks:affiliate_impact-advertiser_list_contracts",
+    "affiliate-networks:affiliate_impact-advertiser_propose_contract",
+    "affiliate-networks:affiliate_list_actions",
+    "affiliate-networks:affiliate_query_brand_data"
+  ]
+}

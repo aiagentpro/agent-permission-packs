@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__memory__open_nodes",
+      "mcp__memory__read_graph",
+      "mcp__memory__search_nodes"
+    ],
+    "ask": [
+      "mcp__memory__add_observations",
+      "mcp__memory__create_entities",
+      "mcp__memory__create_relations"
+    ],
+    "deny": [
+      "mcp__memory__delete_entities",
+      "mcp__memory__delete_observations",
+      "mcp__memory__delete_relations"
+    ]
+  }
+}

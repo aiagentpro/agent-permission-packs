@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cyanheads-git__git_blame",
+      "mcp__cyanheads-git__git_changelog_analyze",
+      "mcp__cyanheads-git__git_diff",
+      "mcp__cyanheads-git__git_log",
+      "mcp__cyanheads-git__git_reflog",
+      "mcp__cyanheads-git__git_show",
+      "mcp__cyanheads-git__git_status",
+      "mcp__cyanheads-git__git_wrapup_instructions"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__cyanheads-git__git_add",
+      "mcp__cyanheads-git__git_branch",
+      "mcp__cyanheads-git__git_checkout",
+      "mcp__cyanheads-git__git_cherry_pick",
+      "mcp__cyanheads-git__git_clean",
+      "mcp__cyanheads-git__git_clear_working_dir",
+      "mcp__cyanheads-git__git_clone",
+      "mcp__cyanheads-git__git_commit",
+      "mcp__cyanheads-git__git_fetch",
+      "mcp__cyanheads-git__git_init",
+      "mcp__cyanheads-git__git_merge",
+      "mcp__cyanheads-git__git_pull",
+      "mcp__cyanheads-git__git_push",
+      "mcp__cyanheads-git__git_rebase",
+      "mcp__cyanheads-git__git_remote",
+      "mcp__cyanheads-git__git_reset",
+      "mcp__cyanheads-git__git_set_working_dir",
+      "mcp__cyanheads-git__git_stash",
+      "mcp__cyanheads-git__git_tag",
+      "mcp__cyanheads-git__git_worktree"
+    ]
+  }
+}

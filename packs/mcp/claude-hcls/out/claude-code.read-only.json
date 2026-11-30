@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-hcls__get_categories",
+      "mcp__claude-hcls__get_content_statistics",
+      "mcp__claude-hcls__get_preprint",
+      "mcp__claude-hcls__get_usage_statistics",
+      "mcp__claude-hcls__search_by_funder",
+      "mcp__claude-hcls__search_preprints",
+      "mcp__claude-hcls__search_published_preprints"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(deepwiki:ask_wiki_question)",
+      "Mcp(deepwiki:read_wiki_contents)",
+      "Mcp(deepwiki:read_wiki_structure)"
+    ],
+    "deny": []
+  }
+}

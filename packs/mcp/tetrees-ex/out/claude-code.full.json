@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__tetrees-ex__accept_ai_pack_growth",
+      "mcp__tetrees-ex__accept_ai_pack_terms",
+      "mcp__tetrees-ex__acquire_free_ai_pack",
+      "mcp__tetrees-ex__create_ai_pack_draft",
+      "mcp__tetrees-ex__download_ai_pack",
+      "mcp__tetrees-ex__get_ai_pack_private_report",
+      "mcp__tetrees-ex__get_ai_pack_report",
+      "mcp__tetrees-ex__get_ai_pack_runtime_profile",
+      "mcp__tetrees-ex__get_ai_pack_submission_readiness",
+      "mcp__tetrees-ex__list_agent_models",
+      "mcp__tetrees-ex__list_ai_pack_growth",
+      "mcp__tetrees-ex__list_owned_ai_packs",
+      "mcp__tetrees-ex__prepare_local_ai_pack_run",
+      "mcp__tetrees-ex__propose_ai_pack_growth",
+      "mcp__tetrees-ex__quote_agent_run",
+      "mcp__tetrees-ex__quote_ai_pack_audition",
+      "mcp__tetrees-ex__run_ai_pack_audition",
+      "mcp__tetrees-ex__search_ai_packs",
+      "mcp__tetrees-ex__select_ai_pack_growth_version",
+      "mcp__tetrees-ex__submit_ai_pack_for_audition",
+      "mcp__tetrees-ex__update_ai_pack_draft",
+      "mcp__tetrees-ex__upload_ai_pack",
+      "mcp__tetrees-ex__upload_ai_pack_image"
+    ],
+    "ask": [
+      "mcp__tetrees-ex__execute_client_extension",
+      "mcp__tetrees-ex__publish_ai_pack",
+      "mcp__tetrees-ex__run_ai_pack"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(killmyidea:get_stats)"
+    ],
+    "deny": [
+      "Mcp(killmyidea:judge_idea)"
+    ]
+  }
+}

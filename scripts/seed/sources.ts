@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
-import { type Fetcher, type SeedConfig, pool } from "./http.js";
+import { imageName, urlKey } from "../../cli/scan/match.js";
+import { type Fetcher, type KeyRules, type SeedConfig, pool } from "./http.js";
 
 export interface Candidate {
   name: string;
@@ -88,6 +89,77 @@ export const npmDownloads = async (
   return new Map(unique.map((p, i) => [p, counts[i] ?? 0]));
 };
 
+/**
+ * npm status of each package's latest version: its deprecation notice (archived servers carry one),
+ * and whether the package exists at all. Public configs name some packages that were never published.
+ * Only a 404 counts as missing; other failures leave the package unknown.
+ */
+export const npmStatus = async (
+  f: Fetcher,
+  c: SeedConfig,
+  pkgs: string[],
+): Promise<{
+  deprecated: Map<string, string>;
+  missing: Set<string>;
+  latest: Map<string, string>;
+}> => {
+  const unique = [...new Set(pkgs)];
+  const results = await pool(unique, c.concurrency, async (p) => {
+    try {
+      const res = await f(`${c.sources.npm_registry}/${p.replace("/", "%2F")}`, {
+        headers: { accept: "application/vnd.npm.install-v1+json" },
+      });
+      if (res.status === 404) return { missing: true };
+      if (!res.ok) return {};
+      const doc = (await res.json()) as {
+        "dist-tags"?: { latest?: string };
+        versions?: Record<string, { deprecated?: string }>;
+      };
+      const latest = doc["dist-tags"]?.latest;
+      return {
+        latest,
+        deprecated: latest ? doc.versions?.[latest]?.deprecated || undefined : undefined,
+      };
+    } catch {
+      return {};
+    }
+  });
+  const deprecated = new Map<string, string>();
+  const missing = new Set<string>();
+  const latest = new Map<string, string>();
+  unique.forEach((p, i) => {
+    const r = results[i] as { deprecated?: string; missing?: boolean; latest?: string };
+    if (r.deprecated) deprecated.set(p, r.deprecated);
+    if (r.missing) missing.add(p);
+    if (r.latest) latest.set(p, r.latest);
+  });
+  return { deprecated, missing, latest };
+};
+
+/** The latest release on PyPI, for servers known only by package name. */
+export const pypiLatest = async (
+  f: Fetcher,
+  c: SeedConfig,
+  pkgs: string[],
+): Promise<Map<string, string>> => {
+  const unique = [...new Set(pkgs)];
+  const versions = await pool(unique, c.concurrency, async (p) => {
+    try {
+      const res = await f(`${c.sources.pypi_json}/${encodeURIComponent(p)}/json`);
+      if (!res.ok) return undefined;
+      return ((await res.json()) as { info?: { version?: string } }).info?.version;
+    } catch {
+      return undefined;
+    }
+  });
+  const out = new Map<string, string>();
+  unique.forEach((p, i) => {
+    const v = versions[i];
+    if (v) out.set(p, v);
+  });
+  return out;
+};
+
 /** Star counts for GitHub repositories, 50 per GraphQL query. Needs a token. */
 export const githubStars = async (
   f: Fetcher,
@@ -131,40 +203,33 @@ export const directoryRepos = async (f: Fetcher, c: SeedConfig): Promise<Set<str
   return repos;
 };
 
-/** The term that identifies a server inside someone's MCP config file. */
-export const configTerm = (c: Candidate): string | undefined => {
-  if (c.npm) return c.npm;
-  if (c.pypi) return c.pypi;
-  if (c.oci) return c.oci.split(":")[0];
-  const r = c.remotes[0];
-  return r ? new URL(r).host : undefined;
+/** The keys this registry entry is known by in config files (same format as configs.ts serverKey). */
+export const candidateKeys = (c: Candidate, rules?: KeyRules): string[] => {
+  const keys: string[] = [];
+  if (c.npm) keys.push(`npm:${c.npm.toLowerCase()}`);
+  if (c.pypi) keys.push(`pypi:${c.pypi.toLowerCase().replace(/[-_.]+/g, "-")}`);
+  if (c.oci) keys.push(`oci:${imageName(c.oci)}`);
+  for (const r of c.remotes) {
+    const u = urlKey(r);
+    if (!u) continue;
+    const key = `url:${u.replace(/^http:/, "https:")}`;
+    keys.push(key);
+    const cut = key.lastIndexOf("/");
+    const to = rules?.transport_suffixes[key.slice(cut + 1)];
+    if (to) keys.push(`${key.slice(0, cut + 1)}${to}`);
+  }
+  return keys;
 };
 
-const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
-
-/**
- * Count public MCP config files that mention each candidate, using GitHub code search.
- * Only the total counts are kept; file contents are never fetched or stored.
- */
-export const installCounts = async (
-  f: Fetcher,
-  c: SeedConfig,
-  candidates: Candidate[],
-  wait: (ms: number) => Promise<void> = sleep,
-): Promise<Map<string, number>> => {
-  const out = new Map<string, number>();
-  const gap = Math.ceil(60_000 / c.install_scan_requests_per_minute);
-  for (const cand of candidates) {
-    const term = configTerm(cand);
-    if (!term) continue;
-    let total = 0;
-    for (const file of c.install_scan_files) {
-      const q = `${JSON.stringify(term)} filename:${file}`;
-      const res = await f(`${c.sources.github_code_search}?per_page=1&q=${encodeURIComponent(q)}`);
-      if (res.ok) total += ((await res.json()) as { total_count?: number }).total_count ?? 0;
-      await wait(gap);
-    }
-    out.set(cand.name, total);
-  }
-  return out;
+/** A candidate for a server seen in public configs but not listed in the registry. */
+export const candidateFromKey = (key: string): Candidate => {
+  const [kind, ...rest] = key.split(":");
+  const id = rest.join(":");
+  return {
+    name: key,
+    remotes: kind === "url" ? [id] : [],
+    ...(kind === "npm" ? { npm: id } : {}),
+    ...(kind === "pypi" ? { pypi: id } : {}),
+    ...(kind === "oci" ? { oci: id } : {}),
+  };
 };

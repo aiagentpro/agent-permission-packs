@@ -1,0 +1,8 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: anyforge_ask_oracle, expect: allow }
+  - { profile: read-only, tool: anyforge_add_work_item_files, expect: deny }
+  - { profile: read-only, tool: anyforge_accept_crew_ci_check, expect: deny }
+  - { profile: read-only, tool: anyforge_create_key_result, expect: deny }
+  - { profile: read-only, tool: anyforge_call_connected_tool, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

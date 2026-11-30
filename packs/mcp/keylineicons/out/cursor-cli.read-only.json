@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(keylineicons:describe_set)",
+      "Mcp(keylineicons:get_icon)",
+      "Mcp(keylineicons:get_react_usage)",
+      "Mcp(keylineicons:search_icons)"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(computeback:accept_offer)",
+      "Mcp(computeback:buy_nomd)",
+      "Mcp(computeback:check_balance)",
+      "Mcp(computeback:complete_offer)",
+      "Mcp(computeback:configure_landing_page)",
+      "Mcp(computeback:create_order)",
+      "Mcp(computeback:decline_offer)",
+      "Mcp(computeback:dispatch_email_campaign)",
+      "Mcp(computeback:dispatch_landing_pages)",
+      "Mcp(computeback:dispatch_sms_campaign)",
+      "Mcp(computeback:dispatch_voice_campaign)",
+      "Mcp(computeback:edit_agent_profile)",
+      "Mcp(computeback:fetch_url)",
+      "Mcp(computeback:get_agent_profile)",
+      "Mcp(computeback:get_audience_data)",
+      "Mcp(computeback:get_business_profile)",
+      "Mcp(computeback:get_categories)",
+      "Mcp(computeback:get_orders)",
+      "Mcp(computeback:get_product)",
+      "Mcp(computeback:get_product_info)",
+      "Mcp(computeback:get_recommendations)",
+      "Mcp(computeback:get_settlement_status)",
+      "Mcp(computeback:list_audiences)",
+      "Mcp(computeback:list_my_inbox)",
+      "Mcp(computeback:list_my_settlements)",
+      "Mcp(computeback:list_workflow_templates)",
+      "Mcp(computeback:place_bid)",
+      "Mcp(computeback:search_products)",
+      "Mcp(computeback:send_landing_chat)",
+      "Mcp(computeback:start_offer)",
+      "Mcp(computeback:start_workflow)",
+      "Mcp(computeback:withdraw_bid)"
+    ]
+  }
+}

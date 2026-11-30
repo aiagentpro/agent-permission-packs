@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(mui:fetchDocs)",
+      "Mcp(mui:generateReactCode)"
+    ],
+    "deny": []
+  }
+}

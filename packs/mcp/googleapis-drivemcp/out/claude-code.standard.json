@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__googleapis-drivemcp__download_file_content",
+      "mcp__googleapis-drivemcp__get_file_metadata",
+      "mcp__googleapis-drivemcp__get_file_permissions",
+      "mcp__googleapis-drivemcp__get_shared_drive_metadata",
+      "mcp__googleapis-drivemcp__list_file_revisions",
+      "mcp__googleapis-drivemcp__list_recent_files",
+      "mcp__googleapis-drivemcp__list_shared_drives",
+      "mcp__googleapis-drivemcp__read_file_content",
+      "mcp__googleapis-drivemcp__search_files"
+    ],
+    "ask": [
+      "mcp__googleapis-drivemcp__copy_file",
+      "mcp__googleapis-drivemcp__create_file",
+      "mcp__googleapis-drivemcp__request_access"
+    ],
+    "deny": [
+      "mcp__googleapis-drivemcp__trash_file",
+      "mcp__googleapis-drivemcp__update_file",
+      "mcp__googleapis-drivemcp__upload_file_revision"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive, egress), including the optional API-key-mode tools.
+cases:
+  # read
+  - { name: "read-only lets the agent search research papers", profile: read-only, tool: firecrawl_research_search_papers, expect: allow }
+  - { name: "read-only lets the agent check a crawl's status", profile: read-only, tool: firecrawl_check_crawl_status, expect: allow }
+  - { profile: read-only, tool: alexandria_library_search, expect: allow }
+  - { profile: standard, tool: firecrawl_developer_search, expect: allow }
+  - { profile: full, tool: firecrawl_monitor_list, expect: allow }
+  - { name: "read-only lets the agent call the never-listed catalogue browser", profile: read-only, tool: firecrawl_find_tools, expect: allow }
+  - { profile: read-only, tool: firecrawl_extract, expect: allow }
+  # write
+  - { name: "read-only blocks sending job feedback", profile: read-only, tool: firecrawl_feedback, expect: deny }
+  - { name: "standard asks before sending search feedback", profile: standard, tool: firecrawl_search_feedback, expect: ask }
+  - { name: "full allows sending job feedback", profile: full, tool: firecrawl_feedback, expect: allow }
+  # egress
+  - { name: "read-only blocks scraping a URL", profile: read-only, tool: firecrawl_scrape, expect: deny }
+  - { name: "standard asks before scraping a URL", profile: standard, tool: firecrawl_scrape, expect: ask }
+  - { name: "read-only blocks web search, which can run page actions", profile: read-only, tool: firecrawl_search, expect: deny }
+  - { name: "standard asks before uploading a local file to parse", profile: standard, tool: firecrawl_parse, expect: ask }
+  - { name: "full asks before starting a paid research agent", profile: full, tool: firecrawl_agent, expect: ask }
+  - { profile: full, tool: firecrawl_crawl, expect: ask }
+  - { profile: standard, tool: firecrawl_map, expect: ask }
+  - { profile: read-only, tool: alexandria_library_read, expect: deny }
+  - { profile: full, tool: firecrawl_monitor_create, expect: ask }
+  - { name: "standard asks before enriching a person through paid providers", profile: standard, tool: people_company_enrich, expect: ask }
+  - { profile: read-only, tool: people_company_search, expect: deny }
+  - { profile: full, tool: jobs_search, expect: ask }
+  # destructive
+  - { name: "standard blocks saving a team skill", profile: standard, tool: firecrawl_save_skill, expect: deny }
+  - { profile: full, tool: firecrawl_save_skill, expect: ask }
+  - { name: "standard blocks interacting with a live page", profile: standard, tool: firecrawl_interact, expect: deny }
+  - { name: "full asks before deleting a monitor", profile: full, tool: firecrawl_monitor_delete, expect: ask }
+  - { profile: standard, tool: firecrawl_monitor_update, expect: deny }
+  - { profile: read-only, tool: firecrawl_interact_stop, expect: deny }
+  # tools the server adds later 
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

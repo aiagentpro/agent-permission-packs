@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(fabric-verify:check_balance)",
+      "Mcp(fabric-verify:get_proof)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "reverie:create_connection",
+    "reverie:create_memory",
+    "reverie:dream",
+    "reverie:get_guidance",
+    "reverie:list_memory_labels",
+    "reverie:memory_stats",
+    "reverie:query_memories",
+    "reverie:search_memories",
+    "reverie:update_connection",
+    "reverie:update_memory"
+  ]
+}

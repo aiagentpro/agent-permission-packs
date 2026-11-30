@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__langfuse-docs__getLangfuseDocsPage",
+      "mcp__langfuse-docs__getLangfuseOverview",
+      "mcp__langfuse-docs__searchLangfuseDocs",
+      "mcp__langfuse-docs__submitFeedback"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

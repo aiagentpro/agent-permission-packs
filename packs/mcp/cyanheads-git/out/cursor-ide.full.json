@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "cyanheads-git:git_blame",
+    "cyanheads-git:git_changelog_analyze",
+    "cyanheads-git:git_diff",
+    "cyanheads-git:git_log",
+    "cyanheads-git:git_reflog",
+    "cyanheads-git:git_show",
+    "cyanheads-git:git_status",
+    "cyanheads-git:git_wrapup_instructions"
+  ]
+}

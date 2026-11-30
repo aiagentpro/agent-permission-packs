@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(wavespeed:get_balance)",
+      "Mcp(wavespeed:get_model_schema)",
+      "Mcp(wavespeed:get_prediction)",
+      "Mcp(wavespeed:get_usage)",
+      "Mcp(wavespeed:list_billings)",
+      "Mcp(wavespeed:list_models)",
+      "Mcp(wavespeed:list_predictions)"
+    ],
+    "deny": [
+      "Mcp(wavespeed:delete_predictions)"
+    ]
+  }
+}

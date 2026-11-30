@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(javadocs:get_javadoc_index)",
+      "Mcp(javadocs:get_javadoc_symbol)",
+      "Mcp(javadocs:get_latest_version)",
+      "Mcp(javadocs:get_source_file)",
+      "Mcp(javadocs:list_javadoc_symbols)",
+      "Mcp(javadocs:list_source_files)",
+      "Mcp(javadocs:search_artifacts)",
+      "Mcp(javadocs:symbol_to_artifact)"
+    ],
+    "deny": []
+  }
+}

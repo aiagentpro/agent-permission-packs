@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__fabric-verify__check_balance",
+      "mcp__fabric-verify__get_proof"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__fabric-verify__buy_credit_link",
+      "mcp__fabric-verify__export_events",
+      "mcp__fabric-verify__record_action",
+      "mcp__fabric-verify__record_event"
+    ]
+  }
+}

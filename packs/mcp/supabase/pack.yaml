@@ -1,0 +1,60 @@
+# Supabase MCP server (Supabase, @supabase/mcp-server-supabase; the hosted server at mcp.supabase.com runs the same code).
+# Drafted from 0.21.0 with --from-tools-json: the sandbox could not list tools without a Supabase account (tools/list
+# calls the Supabase API), so the tool list was read from the 0.21.0 source instead (dist/*.js.map sources:
+# src/server.ts, src/tools/*-tools.ts, src/platform/api-platform.ts). It holds the 37 tools served by default
+# (feature groups docs, account, database, debugging, development, functions, branching, notebooks, feedback; no
+# --project-ref, which drops the account tools; no --read-only), plus two marked optional (get_logs, create_edge_function_secret).
+# Every class below matches what the code does, not only its annotations. The storage group (--features storage) is
+# not listed; its tools are treated as unknown tools.
+# The server's own --read-only flag hides the write tools and runs execute_sql and run_notebook as a read-only
+# database user; it is a useful second layer, but this pack does not assume it.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: supabase
+kind: mcp
+name: "Supabase"
+server:
+  distributions:
+    - { type: "npm", package: "@supabase/mcp-server-supabase", versions: ">=0.21.0 <1.0.0" }
+    - { type: "remote", url: "https://mcp.supabase.com/mcp" }
+status: checked
+checked_against: "@supabase/mcp-server-supabase 0.21.0 source (src/server.ts, src/tools/*-tools.ts from source maps)"
+tools:
+  apply_migration: { class: destructive, notes: "Runs any SQL as a migration on the project database, including DROP, and records it in the migration history.", source: assisted }
+  confirm_cost: { class: read, notes: "Only hashes the quoted cost into the confirm_cost_id that create_project and create_branch ask for; the agent can call it without the user, so it is no spending gate.", source: assisted }
+  create_branch: { class: egress, tags: [moves-money], notes: "Creates a development branch with its own database, which is billed hourly to the organization.", source: assisted }
+  create_edge_function_secret: { class: privilege, tags: [optional], notes: "Creates or overwrites an Edge Function secret (the user types the value in the dashboard). Served only by hosted setups with secret collection (--http --secret-url-template) to clients that support URL elicitation.", source: assisted }
+  create_notebook: { class: write, notes: "Saves a notebook (markdown and SQL cells) that everyone with project access can see; it runs nothing.", source: assisted }
+  create_project: { class: egress, tags: [moves-money], notes: "Creates a new project, which can add a monthly charge to the organization's bill.", source: assisted }
+  delete_branch: { class: destructive, notes: "Deletes a development branch and its database.", source: assisted }
+  delete_feedback: { class: destructive, notes: "Deletes feedback sent with submit_feedback, given its delete token; it cannot be undone.", source: assisted }
+  delete_notebook: { class: destructive, notes: "Deletes a notebook for everyone with project access; it cannot be undone.", source: assisted }
+  deploy_edge_function: { class: destructive, notes: "Replaces a live function's code at its public URL right away. The code runs with the project's secrets (including the service role key) and can call any host; verify_jwt=false makes it public.", source: assisted }
+  execute_sql: { class: destructive, notes: "Runs any SQL as the database owner: it can delete data, GRANT roles or change RLS policies (privilege), and call out with extensions such as pg_net (egress).", source: assisted }
+  generate_typescript_types: { class: read, source: assisted }
+  get_advisors: { class: read, source: assisted }
+  get_cost: { class: read, source: assisted }
+  get_edge_function: { class: read, notes: "Returns the function's source files, which may contain hard-coded secrets.", source: assisted }
+  get_issues: { class: read, source: assisted }
+  get_logs: { class: read, tags: [optional], notes: "Hidden from tools/list wherever query_logs is served (the Supabase API platform), but still callable.", source: assisted }
+  get_notebook: { class: read, source: assisted }
+  get_organization: { class: read, source: assisted }
+  get_project: { class: read, source: assisted }
+  get_project_url: { class: read, source: assisted }
+  get_publishable_keys: { class: read, notes: "Returns only the anon and publishable keys (the code filters out secret and service-role keys). These are meant to ship in client apps and are limited by RLS; it creates or changes no key.", source: assisted }
+  list_branches: { class: read, source: assisted }
+  list_edge_functions: { class: read, source: assisted }
+  list_extensions: { class: read, notes: "Runs a fixed query with the read-only flag set.", source: assisted }
+  list_migrations: { class: read, source: assisted }
+  list_notebooks: { class: read, source: assisted }
+  list_organizations: { class: read, source: assisted }
+  list_projects: { class: read, source: assisted }
+  list_tables: { class: read, notes: "Runs a fixed query with the read-only flag set.", source: assisted }
+  merge_branch: { class: destructive, notes: "Applies a branch's migrations and edge functions to production.", source: assisted }
+  pause_project: { class: destructive, notes: "Takes the whole project offline (database, API, functions) until it is restored; every app using it stops working.", source: assisted }
+  query_logs: { class: read, notes: "Runs SQL against the project's log store (the analytics endpoint), not the database.", source: assisted }
+  rebase_branch: { class: destructive, notes: "Runs newer production migrations on a development branch.", source: assisted }
+  reset_branch: { class: destructive, notes: "Resets a branch's migrations; untracked data and schema changes on the branch are lost.", source: assisted }
+  restore_project: { class: write, notes: "Brings a paused project back online.", source: assisted }
+  run_notebook: { class: destructive, notes: "Runs the notebook's SQL cells, written by anyone with project access, as execute_sql does; cells can change or delete data.", source: assisted }
+  search_docs: { class: read, notes: "Sends a GraphQL query to the Supabase docs API; changes nothing.", source: assisted }
+  submit_feedback: { class: egress, tags: [sends-message], notes: "Sends free text to the Supabase team, which could carry project data out.", source: assisted }

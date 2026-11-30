@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__gondola__compare_rates",
+      "mcp__gondola__credit_card_coverage",
+      "mcp__gondola__diagnose_rates",
+      "mcp__gondola__get_booking",
+      "mcp__gondola__get_booking_link",
+      "mcp__gondola__get_favorite_hotels",
+      "mcp__gondola__get_flight_booking",
+      "mcp__gondola__get_flight_credits",
+      "mcp__gondola__get_flight_points",
+      "mcp__gondola__get_flight_seats",
+      "mcp__gondola__get_free_night_credits",
+      "mcp__gondola__get_hotel_details",
+      "mcp__gondola__get_hotel_rates",
+      "mcp__gondola__get_hotel_reviews",
+      "mcp__gondola__get_hotel_stats",
+      "mcp__gondola__get_loyalty_accounts",
+      "mcp__gondola__get_multi_night_rates",
+      "mcp__gondola__get_past_trips",
+      "mcp__gondola__get_payment_methods",
+      "mcp__gondola__get_promotions",
+      "mcp__gondola__get_rate_alerts",
+      "mcp__gondola__get_similar_hotels",
+      "mcp__gondola__get_suggested_searches",
+      "mcp__gondola__get_suite_upgrade_credits",
+      "mcp__gondola__get_travel_feed",
+      "mcp__gondola__get_travel_profiles",
+      "mcp__gondola__get_traveler_context",
+      "mcp__gondola__get_upcoming_trips",
+      "mcp__gondola__get_vehicle_booking",
+      "mcp__gondola__get_vehicle_booking_coverage",
+      "mcp__gondola__get_vehicle_booking_link",
+      "mcp__gondola__get_vehicle_details",
+      "mcp__gondola__optimize_loyalty_portfolio",
+      "mcp__gondola__predict_price",
+      "mcp__gondola__search_events",
+      "mcp__gondola__search_flights",
+      "mcp__gondola__search_hotels",
+      "mcp__gondola__search_vehicles"
+    ],
+    "ask": [
+      "mcp__gondola__create_rate_alert",
+      "mcp__gondola__prepare_flight_booking",
+      "mcp__gondola__select_flight_seats"
+    ],
+    "deny": [
+      "mcp__gondola__book_flight",
+      "mcp__gondola__book_hotel",
+      "mcp__gondola__book_vehicle",
+      "mcp__gondola__cancel_flight_booking",
+      "mcp__gondola__cancel_vehicle_booking",
+      "mcp__gondola__delete_rate_alert"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__astro__search_astro_docs"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

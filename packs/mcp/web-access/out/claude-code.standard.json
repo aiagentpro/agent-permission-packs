@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__web-access__web_access_fetch",
+      "mcp__web-access__web_access_product_help",
+      "mcp__web-access__web_access_search"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,8 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: detect_project_stack, expect: allow }
+  - { profile: read-only, tool: logout, expect: deny }
+  - { profile: read-only, tool: delete_keychain, expect: deny }
+  - { profile: read-only, tool: set_token, expect: deny }
+  - { profile: read-only, tool: activate_payment_method, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

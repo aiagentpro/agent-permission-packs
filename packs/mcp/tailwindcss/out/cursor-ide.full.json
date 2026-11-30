@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "tailwindcss:convert_css_to_tailwind",
+    "tailwindcss:generate_color_palette",
+    "tailwindcss:generate_component_template",
+    "tailwindcss:get_tailwind_colors",
+    "tailwindcss:get_tailwind_config_guide",
+    "tailwindcss:get_tailwind_utilities",
+    "tailwindcss:install_tailwind",
+    "tailwindcss:search_tailwind_docs"
+  ]
+}

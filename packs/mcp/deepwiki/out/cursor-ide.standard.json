@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "deepwiki:ask_wiki_question",
+    "deepwiki:read_wiki_contents",
+    "deepwiki:read_wiki_structure"
+  ]
+}

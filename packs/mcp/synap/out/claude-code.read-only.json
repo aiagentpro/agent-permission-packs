@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "mcp__synap__check_memory_status",
+      "mcp__synap__list_recent_memories",
+      "mcp__synap__log_exchange",
+      "mcp__synap__recall_context"
+    ]
+  }
+}

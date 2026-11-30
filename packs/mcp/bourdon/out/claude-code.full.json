@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__bourdon__capture_clip",
+      "mcp__bourdon__compile_codex_turn",
+      "mcp__bourdon__compile_turn",
+      "mcp__bourdon__describe_caller",
+      "mcp__bourdon__explain_memory_change",
+      "mcp__bourdon__export_agents",
+      "mcp__bourdon__find_entity",
+      "mcp__bourdon__get_cross_agent_summary",
+      "mcp__bourdon__get_deeper_context",
+      "mcp__bourdon__get_skill",
+      "mcp__bourdon__ingest_meeting",
+      "mcp__bourdon__list_agents",
+      "mcp__bourdon__list_memory_versions",
+      "mcp__bourdon__list_notes",
+      "mcp__bourdon__list_recent_work",
+      "mcp__bourdon__list_skills",
+      "mcp__bourdon__list_workstreams",
+      "mcp__bourdon__prepare_recognition_context",
+      "mcp__bourdon__propose_consensus",
+      "mcp__bourdon__propose_skill",
+      "mcp__bourdon__query_agent_memory",
+      "mcp__bourdon__search_federation",
+      "mcp__bourdon__trace_entity",
+      "mcp__bourdon__vote_consensus"
+    ],
+    "ask": [
+      "mcp__bourdon__commit_to_federation",
+      "mcp__bourdon__rollback_agent_memory"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__dpolens__get_clause",
+      "mcp__dpolens__get_document",
+      "mcp__dpolens__list_documents",
+      "mcp__dpolens__search_policies"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

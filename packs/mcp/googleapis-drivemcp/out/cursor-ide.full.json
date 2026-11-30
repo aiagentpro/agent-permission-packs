@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "googleapis-drivemcp:copy_file",
+    "googleapis-drivemcp:create_file",
+    "googleapis-drivemcp:download_file_content",
+    "googleapis-drivemcp:get_file_metadata",
+    "googleapis-drivemcp:get_file_permissions",
+    "googleapis-drivemcp:get_shared_drive_metadata",
+    "googleapis-drivemcp:list_file_revisions",
+    "googleapis-drivemcp:list_recent_files",
+    "googleapis-drivemcp:list_shared_drives",
+    "googleapis-drivemcp:read_file_content",
+    "googleapis-drivemcp:search_files"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__kernelcad__dfm_review",
+      "mcp__kernelcad__get_model_mesh",
+      "mcp__kernelcad__get_project",
+      "mcp__kernelcad__get_project_revision",
+      "mcp__kernelcad__hardware_pack",
+      "mcp__kernelcad__inspect",
+      "mcp__kernelcad__lookup_api",
+      "mcp__kernelcad__lookup_authoring_skill",
+      "mcp__kernelcad__lookup_cookbook",
+      "mcp__kernelcad__price_part",
+      "mcp__kernelcad__search_tools",
+      "mcp__kernelcad__verify"
+    ],
+    "ask": [
+      "mcp__kernelcad__design_loop",
+      "mcp__kernelcad__evaluate_script",
+      "mcp__kernelcad__export",
+      "mcp__kernelcad__import_step",
+      "mcp__kernelcad__open_in_studio",
+      "mcp__kernelcad__order_part",
+      "mcp__kernelcad__render_preview",
+      "mcp__kernelcad__request_upload",
+      "mcp__kernelcad__review_cad"
+    ],
+    "deny": [
+      "mcp__kernelcad__call_tool"
+    ]
+  }
+}

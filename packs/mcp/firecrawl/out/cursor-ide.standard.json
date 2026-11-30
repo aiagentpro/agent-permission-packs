@@ -1,0 +1,22 @@
+{
+  "mcpAllowlist": [
+    "firecrawl:alexandria_library_search",
+    "firecrawl:firecrawl_agent_status",
+    "firecrawl:firecrawl_check_crawl_status",
+    "firecrawl:firecrawl_credit_usage",
+    "firecrawl:firecrawl_developer_search",
+    "firecrawl:firecrawl_extract",
+    "firecrawl:firecrawl_find_tools",
+    "firecrawl:firecrawl_gov_search",
+    "firecrawl:firecrawl_monitor_check",
+    "firecrawl:firecrawl_monitor_checks",
+    "firecrawl:firecrawl_monitor_get",
+    "firecrawl:firecrawl_monitor_list",
+    "firecrawl:firecrawl_research_inspect_paper",
+    "firecrawl:firecrawl_research_lookup_protein",
+    "firecrawl:firecrawl_research_read_paper",
+    "firecrawl:firecrawl_research_related_papers",
+    "firecrawl:firecrawl_research_search_github",
+    "firecrawl:firecrawl_research_search_papers"
+  ]
+}

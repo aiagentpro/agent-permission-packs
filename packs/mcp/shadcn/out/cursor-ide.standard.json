@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "shadcn:get_add_command_for_items",
+    "shadcn:get_audit_checklist",
+    "shadcn:get_project_registries"
+  ]
+}

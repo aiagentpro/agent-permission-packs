@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(fabric-verify:check_balance)",
+      "Mcp(fabric-verify:get_proof)"
+    ],
+    "deny": [
+      "Mcp(fabric-verify:buy_credit_link)",
+      "Mcp(fabric-verify:export_events)",
+      "Mcp(fabric-verify:record_action)",
+      "Mcp(fabric-verify:record_event)"
+    ]
+  }
+}

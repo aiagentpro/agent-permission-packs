@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(dpolens:get_clause)",
+      "Mcp(dpolens:get_document)",
+      "Mcp(dpolens:list_documents)",
+      "Mcp(dpolens:search_policies)"
+    ],
+    "deny": []
+  }
+}

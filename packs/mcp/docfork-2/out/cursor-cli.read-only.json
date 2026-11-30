@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(docfork-2:fetch_doc)",
+      "Mcp(docfork-2:search_docs)"
+    ],
+    "deny": []
+  }
+}

@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { loadDraftConfig } from "./build.js";
 import { assertPublicUrl, listToolsHttp, listToolsStdio } from "./mcp-client.js";
 import { draftServer, failureReason } from "./run.js";
-import { planSandbox } from "./sandbox.js";
+import { planSandbox, sweepCommands } from "./sandbox.js";
 
 const fake = fileURLToPath(new URL("./__fixtures__/fake-server.mjs", import.meta.url));
 const opts = {
@@ -30,6 +30,22 @@ describe("stdio MCP client", () => {
       "add_member",
     ]);
     expect(r.serverVersion).toBe("9.9.9");
+  });
+
+  it("fails one draft, without crashing, when a server closes its input after initialize", async () => {
+    const script = `
+      process.stdin.once("data", (d) => {
+        const id = JSON.parse(String(d).split("\\n")[0]).id;
+        process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id, result: { protocolVersion: "2025-06-18", capabilities: {}, serverInfo: { name: "x", version: "1" } } }) + "\\n");
+        process.stdin.pause();
+        require("node:fs").closeSync(0);
+        setTimeout(() => {}, 3000);
+      });`;
+    // Usually our next write hits EPIPE; under load the server may exit first. Either way the draft
+    // fails on its own, and an unhandled EPIPE (the bug) would fail this test as an unhandled error.
+    await expect(listToolsStdio(process.execPath, ["-e", script], {}, opts)).rejects.toThrow(
+      /closed its input|exited with code/,
+    );
   });
 
   it("reports a server that needs credentials, and works with placeholders", async () => {
@@ -195,6 +211,119 @@ describe("sandbox plan", () => {
     expect(() =>
       planSandbox({ type: "npm", package: "x", args: "/tmp;rm" }, "1.0.0", config),
     ).toThrow(/unsafe args/);
+  });
+
+  it("starts a PyPI server by its console script, falling back to python -m, without shell interpolation", () => {
+    const p = planSandbox(
+      { type: "pypi", package: "awslabs.aws-documentation-mcp-server", args: "--verbose" },
+      "1.1.2",
+      config,
+    );
+    const a = p.run.args;
+    const i = a.indexOf("-c");
+    expect(a[i - 1]).toBe("sh");
+    // The script is fixed text; the names arrive as positional arguments ($1, $2), never inside it.
+    expect(a[i + 1]).not.toContain("awslabs");
+    expect(a.slice(i + 2)).toEqual([
+      "sh",
+      "awslabs.aws-documentation-mcp-server",
+      "awslabs.aws_documentation_mcp_server",
+      "--verbose",
+    ]);
+  });
+
+  it("sweeps leftover sandbox containers and volumes by their name prefix", () => {
+    const [list, ...rest] = sweepCommands();
+    expect(list).toEqual(["docker", "ps", "-aq", "--filter", "name=^aap-draft-"]);
+    expect(rest).toEqual([["docker", "volume", "ls", "-q", "--filter", "name=^aap-draft-"]]);
+  });
+
+  it("removes a pulled server image after drafting, after its container", () => {
+    const p = planSandbox({ type: "docker", image: "ghcr.io/o/srv" }, "1.2.0", config);
+    const name = p.run.args[p.run.args.indexOf("--name") + 1];
+    expect(p.cleanup).toEqual([
+      ["docker", "rm", "-f", name],
+      ["docker", "rmi", "ghcr.io/o/srv:1.2.0"],
+    ]);
+  });
+
+  it("runs an npm server in a project folder when asked, finding the package in /srv", () => {
+    const a = planSandbox(
+      { type: "npm", package: "shadcn", args: "mcp" },
+      "4.23.1",
+      config,
+      {},
+      {
+        workdir: "/work",
+      },
+    ).run.args;
+    expect(a[a.indexOf("-w") + 1]).toBe("/work");
+    expect(a.slice(a.indexOf("npx"))).toEqual([
+      "npx",
+      "--prefix",
+      "/srv",
+      "--offline",
+      "--no-install",
+      "shadcn",
+      "mcp",
+    ]);
+  });
+
+  it("starts a scoped npm package in a project folder by its program name", () => {
+    // npx --prefix finds a package's program only by the program's own name, not by a scoped package name.
+    const a = planSandbox(
+      { type: "npm", package: "@playwright/mcp", command: "playwright-mcp", args: "--headless" },
+      "0.0.86",
+      config,
+      {},
+      { workdir: "/work" },
+    ).run.args;
+    expect(a.slice(a.indexOf("--no-install") + 1)).toEqual(["playwright-mcp", "--headless"]);
+    const b = planSandbox(
+      { type: "npm", package: "@playwright/mcp", command: "playwright-mcp" },
+      "0.0.86",
+      config,
+    ).run.args;
+    expect(b.at(-1)).toBe("@playwright/mcp");
+  });
+
+  it("keeps the server off the network unless a test asks for bridge networking", () => {
+    const off = planSandbox({ type: "npm", package: "srv" }, "1.0.0", config).run.args;
+    expect(off[off.indexOf("--network") + 1]).toBe("none");
+    const on = planSandbox(
+      { type: "npm", package: "srv" },
+      "1.0.0",
+      config,
+      {},
+      { network: "bridge" },
+    ).run.args;
+    expect(on[on.indexOf("--network") + 1]).toBe("bridge");
+  });
+
+  it("mounts a test fixture folder when asked, and refuses an unsafe one", () => {
+    const p = planSandbox(
+      { type: "npm", package: "srv", args: "/work" },
+      "1.0.0",
+      config,
+      {},
+      {
+        mounts: [{ host: "/tmp/fixture-1", container: "/work" }],
+      },
+    );
+    const a = p.run.args;
+    expect(a[a.indexOf("/tmp/fixture-1:/work") - 1]).toBe("-v");
+    expect(a.indexOf("/tmp/fixture-1:/work")).toBeLessThan(a.indexOf("node:24-slim"));
+    expect(() =>
+      planSandbox(
+        { type: "npm", package: "srv" },
+        "1.0.0",
+        config,
+        {},
+        {
+          mounts: [{ host: "/tmp/x y", container: "/work" }],
+        },
+      ),
+    ).toThrow(/unsafe mount/);
   });
 
   it("removes the named container before its volume", () => {

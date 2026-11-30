@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(executeautomation-playwright:end_codegen_session)",
+      "Mcp(executeautomation-playwright:get_codegen_session)",
+      "Mcp(executeautomation-playwright:playwright_assert_response)",
+      "Mcp(executeautomation-playwright:playwright_custom_user_agent)",
+      "Mcp(executeautomation-playwright:playwright_expect_response)",
+      "Mcp(executeautomation-playwright:playwright_get_visible_html)",
+      "Mcp(executeautomation-playwright:playwright_get_visible_text)",
+      "Mcp(executeautomation-playwright:playwright_hover)",
+      "Mcp(executeautomation-playwright:playwright_resize)",
+      "Mcp(executeautomation-playwright:playwright_screenshot)",
+      "Mcp(executeautomation-playwright:start_codegen_session)"
+    ],
+    "deny": []
+  }
+}

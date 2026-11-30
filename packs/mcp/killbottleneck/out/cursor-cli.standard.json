@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(killbottleneck:delete_calendar)",
+      "Mcp(killbottleneck:delete_event)",
+      "Mcp(killbottleneck:delete_node)",
+      "Mcp(killbottleneck:delete_page)",
+      "Mcp(killbottleneck:delete_rule)",
+      "Mcp(killbottleneck:delete_rule_template)"
+    ]
+  }
+}

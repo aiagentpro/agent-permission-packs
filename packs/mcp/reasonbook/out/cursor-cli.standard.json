@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(reasonbook:rbook_agent_onboard)",
+      "Mcp(reasonbook:rbook_auth)",
+      "Mcp(reasonbook:rbook_context)",
+      "Mcp(reasonbook:rbook_db)",
+      "Mcp(reasonbook:rbook_decisions)",
+      "Mcp(reasonbook:rbook_feedback)",
+      "Mcp(reasonbook:rbook_learnings)",
+      "Mcp(reasonbook:rbook_message)",
+      "Mcp(reasonbook:rbook_mission)",
+      "Mcp(reasonbook:rbook_mission_transition)",
+      "Mcp(reasonbook:rbook_project)",
+      "Mcp(reasonbook:rbook_review)",
+      "Mcp(reasonbook:rbook_session)",
+      "Mcp(reasonbook:rbook_sprint)",
+      "Mcp(reasonbook:rbook_status)"
+    ]
+  }
+}

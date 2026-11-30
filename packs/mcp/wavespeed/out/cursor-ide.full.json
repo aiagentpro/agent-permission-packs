@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "wavespeed:get_balance",
+    "wavespeed:get_model_schema",
+    "wavespeed:get_prediction",
+    "wavespeed:get_usage",
+    "wavespeed:list_billings",
+    "wavespeed:list_models",
+    "wavespeed:list_predictions"
+  ]
+}

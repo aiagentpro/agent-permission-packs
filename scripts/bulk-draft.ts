@@ -2,19 +2,24 @@
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 // Draft every server in seed/servers.yaml. Resumable; never overwrites an existing pack.
-// Usage: tsx scripts/bulk-draft.ts [--limit N] [--dry-run]
+// Usage: tsx scripts/bulk-draft.ts [--limit N] [--dry-run] [--retry reason,reason]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { loadDraftConfig } from "../core/draft/build.js";
 import { draftServer, failureReason } from "../core/draft/run.js";
-import { listPackDirs } from "../core/packs.js";
+import { sweepSandboxes } from "../core/draft/sandbox.js";
+import type { Pack } from "../core/model.js";
+import { listPackDirs, loadPackDir } from "../core/packs.js";
 import {
   type DraftState,
   type SeedServer,
   assignIds,
+  existingPackFor,
+  forgetFailures,
   pickDistribution,
+  redactPaths,
   writeDraftIfNew,
 } from "./seed/bulk.js";
 import { pool } from "./seed/http.js";
@@ -29,7 +34,11 @@ interface BulkConfig {
 }
 const cfg = (parseYaml(readFileSync("config/seed.yaml", "utf8")) as BulkConfig).bulk_draft;
 const { values } = parseArgs({
-  options: { limit: { type: "string" }, "dry-run": { type: "boolean", default: false } },
+  options: {
+    limit: { type: "string" },
+    "dry-run": { type: "boolean", default: false },
+    retry: { type: "string" },
+  },
 });
 const servers = (
   parseYaml(readFileSync("seed/servers.yaml", "utf8")) as { servers: SeedServer[] }
@@ -39,11 +48,30 @@ const ids = assignIds(servers, existing);
 const state: DraftState = existsSync(cfg.state_file)
   ? JSON.parse(readFileSync(cfg.state_file, "utf8"))
   : { done: {} };
-const save = () => writeFileSync(cfg.state_file, `${JSON.stringify(state, null, 2)}\n`);
+if (values.retry) {
+  const again = forgetFailures(state, values.retry.split(","));
+  console.error(`[bulk] retrying ${again.length} earlier failure(s): ${values.retry}`);
+}
+const save = () => {
+  for (const v of Object.values(state.done)) if (v.message) v.message = redactPaths(v.message);
+  writeFileSync(cfg.state_file, `${JSON.stringify(state, null, 2)}\n`);
+};
 const draftConfig = loadDraftConfig();
 
+const packs = listPackDirs(".")
+  .map((d) => loadPackDir(d).pack)
+  .filter((p): p is Pack => !!p);
+// Servers that an existing pack already covers are recorded under that pack and not drafted again.
+for (const s of servers) {
+  const covered = existingPackFor(s, packs);
+  if (covered && !state.done[s.name]) state.done[s.name] = { id: covered, ok: true };
+}
 const todo = servers.filter((s) => !state.done[s.name]);
 console.error(`[bulk] ${servers.length} servers, ${todo.length} to draft`);
+if (!values["dry-run"]) {
+  const swept = sweepSandboxes();
+  if (swept) console.error(`[bulk] removed ${swept} leftover sandbox container(s)`);
+}
 await pool(todo, cfg.concurrency, async (s) => {
   const id = ids.get(s.name) as string;
   const pick = pickDistribution(s);
@@ -68,7 +96,9 @@ await pool(todo, cfg.concurrency, async (s) => {
     writeDraftIfNew(join("packs", "mcp", id), d);
     state.done[s.name] = { id, ok: true };
   } catch (e) {
-    const message = (e as Error).message.slice(0, 300);
+    // Keep the end of the message: install errors start with the command line and end with the cause.
+    const m = (e as Error).message;
+    const message = m.length > 400 ? `${m.slice(0, 120)} … ${m.slice(-280)}` : m;
     state.done[s.name] = { id, ok: false, reason: failureReason(message), message };
   }
   save();
@@ -78,7 +108,13 @@ await pool(todo, cfg.concurrency, async (s) => {
 });
 
 if (!values["dry-run"]) {
-  const entries = Object.entries(state.done);
+  const swept = sweepSandboxes();
+  if (swept)
+    console.error(`[bulk] removed ${swept} sandbox container(s) that outlived their draft`);
+  // Only servers in the current seed list: entries for servers that left the list stay in the state
+  // (so a returning server is not drafted twice) but are not reported.
+  const current = new Set(servers.map((x) => x.name));
+  const entries = Object.entries(state.done).filter(([name]) => current.has(name));
   const ok = entries.filter(([, v]) => v.ok).length;
   const failures = entries
     .filter(([, v]) => !v.ok)

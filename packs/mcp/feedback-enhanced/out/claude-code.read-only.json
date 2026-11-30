@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "mcp__feedback-enhanced__get_system_info",
+      "mcp__feedback-enhanced__interactive_feedback"
+    ]
+  }
+}

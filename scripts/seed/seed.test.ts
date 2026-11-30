@@ -3,14 +3,16 @@
 
 import { describe, expect, it } from "vitest";
 import { type Fetcher, checkUrl, guardedFetch, loadSeedConfig } from "./http.js";
-import { dedupe, rank, shortlist } from "./rank.js";
+import { dedupe, installVersion, rank, shortlist } from "./rank.js";
 import {
-  configTerm,
+  candidateFromKey,
+  candidateKeys,
   directoryRepos,
   fetchRegistry,
-  installCounts,
   normRepo,
   npmDownloads,
+  npmStatus,
+  pypiLatest,
 } from "./sources.js";
 
 const config = loadSeedConfig();
@@ -102,32 +104,6 @@ describe("sources", () => {
       "https://github.com/baz/qux",
     ]);
   });
-
-  it("sums code-search counts across config file names and keeps only counts", async () => {
-    const queries: string[] = [];
-    const f: Fetcher = async (url) => {
-      queries.push(new URL(url).searchParams.get("q") ?? "");
-      return json({
-        total_count: 10,
-        items: [{ path: ".mcp.json", text_matches: "TOKEN=secret" }],
-      });
-    };
-    const m = await installCounts(
-      f,
-      config,
-      [{ name: "a/one", npm: "one-mcp", remotes: [] }],
-      async () => {},
-    );
-    expect(m.get("a/one")).toBe(30);
-    expect(queries[0]).toBe('"one-mcp" filename:.mcp.json');
-    expect(JSON.stringify([...m])).not.toContain("secret");
-  });
-
-  it("matches remote servers by host", () => {
-    expect(configTerm({ name: "x", remotes: ["https://mcp.linear.app/mcp"] })).toBe(
-      "mcp.linear.app",
-    );
-  });
 });
 
 describe("ranking", () => {
@@ -156,7 +132,164 @@ describe("ranking", () => {
       [2, "a"],
       [3, "b"],
     ]);
-    const s = shortlist({ ...config, shortlist: { owner_verified: 2, author_verified: 1 } }, r);
+    const s = shortlist(
+      { ...config, shortlist: { owner_verified: 2, author_verified: 1, skip_deprecated: true } },
+      r,
+    );
     expect(s).toEqual({ owner_verified: ["c", "a"], author_verified: ["b"] });
+  });
+});
+
+describe("deprecated servers", () => {
+  it("reads npm's deprecation notice for the latest version, and finds unpublished packages", async () => {
+    const seen: string[] = [];
+    const f: Fetcher = async (url, init) => {
+      seen.push(`${url} ${(init?.headers as Record<string, string>)?.accept ?? ""}`);
+      if (url.endsWith("/@scope%2Fold"))
+        return json({
+          "dist-tags": { latest: "2.0.0" },
+          versions: { "1.0.0": {}, "2.0.0": { deprecated: "Archived and unmaintained" } },
+        });
+      if (url.endsWith("/fixed"))
+        return json({
+          "dist-tags": { latest: "2.0.0" },
+          versions: { "1.0.0": { deprecated: "use 2" }, "2.0.0": {} },
+        });
+      if (url.endsWith("/flaky")) return json({}, 503);
+      return json({ error: "Not found" }, 404);
+    };
+    const s = await npmStatus(f, config, ["@scope/old", "fixed", "@guess/server-x", "flaky"]);
+    expect([...s.deprecated]).toEqual([["@scope/old", "Archived and unmaintained"]]);
+    expect([...s.missing]).toEqual(["@guess/server-x"]);
+    expect([...s.latest]).toEqual([
+      ["@scope/old", "2.0.0"],
+      ["fixed", "2.0.0"],
+    ]);
+    expect(seen[0]).toContain("application/vnd.npm.install-v1+json");
+  });
+
+  it("reads the latest PyPI version, skipping packages it cannot find", async () => {
+    const f: Fetcher = async (url) =>
+      url.endsWith("/mcp-server-git/json")
+        ? json({ info: { version: "2025.9.25" } })
+        : json({}, 404);
+    const v = await pypiLatest(f, config, ["mcp-server-git", "nope"]);
+    expect([...v]).toEqual([["mcp-server-git", "2025.9.25"]]);
+  });
+
+  it("drafts the version the package registry publishes, not the MCP registry's", () => {
+    const npm = new Map([["a-mcp", "1.4.0"]]);
+    const pypi = new Map([["b-mcp", "2025.1.1"]]);
+    const v = (c: Partial<{ npm: string; pypi: string; version: string }>) =>
+      installVersion({ name: "x", remotes: [], ...c }, npm, pypi);
+    expect(v({ npm: "a-mcp", version: "2.0.2" })).toBe("1.4.0");
+    expect(v({ pypi: "b-mcp", version: "0.9" })).toBe("2025.1.1");
+    expect(v({ npm: "a-mcp", pypi: "b-mcp" })).toBe("1.4.0");
+    expect(v({ npm: "unknown", version: "3.0.0" })).toBe("3.0.0");
+    expect(v({ version: "1.0.0" })).toBe("1.0.0");
+    expect(v({})).toBeUndefined();
+  });
+
+  it("leaves excluded servers off the shortlist, and the next ones take their places", () => {
+    const sig = { npm_downloads: 1, github_stars: 1, installs: 1, in_directory: false };
+    const r = rank(
+      config,
+      ["login", "a", "b"].map((name) => ({ name, remotes: [] })),
+      (c) => ({ ...sig, installs: c.name === "login" ? 99 : 5 }),
+    );
+    const cfg = {
+      ...config,
+      shortlist: {
+        owner_verified: 1,
+        author_verified: 1,
+        skip_deprecated: true,
+        exclude: { login: "needs a login to list its tools" },
+      },
+    };
+    expect(shortlist(cfg, r)).toEqual({ owner_verified: ["a"], author_verified: ["b"] });
+  });
+
+  it("keeps servers whose draft needs a login out of the owner tier, but offers them to their authors", () => {
+    const sig = { npm_downloads: 1, github_stars: 1, installs: 1, in_directory: false };
+    const r = rank(
+      config,
+      ["hosted", "a", "b"].map((name) => ({ name, remotes: [] })),
+      (c) => ({ ...sig, installs: c.name === "hosted" ? 99 : 5 }),
+    );
+    const cfg = {
+      ...config,
+      shortlist: {
+        owner_verified: 1,
+        author_verified: 2,
+        skip_deprecated: true,
+        owner_skips_draft_failures: ["login-required"],
+      },
+    };
+    const drafts = {
+      done: {
+        hosted: { id: "h", ok: false, reason: "login-required" },
+        a: { id: "a", ok: true },
+      },
+    };
+    expect(shortlist(cfg, r, drafts)).toEqual({
+      owner_verified: ["a"],
+      author_verified: ["hosted", "b"],
+    });
+    expect(shortlist(cfg, r).owner_verified).toEqual(["hosted"]);
+  });
+
+  it("leaves deprecated servers off the shortlist when configured", () => {
+    const sig = { npm_downloads: 1, github_stars: 1, installs: 1, in_directory: false };
+    const r = rank(
+      config,
+      [
+        { name: "old", remotes: [] },
+        { name: "a", remotes: [] },
+        { name: "b", remotes: [] },
+      ],
+      (c) => ({ ...sig, installs: c.name === "old" ? 99 : 5 }),
+    ).map((x) => (x.name === "old" ? { ...x, deprecated: "Archived" } : x));
+    const cfg = (skip: boolean) => ({
+      ...config,
+      shortlist: { owner_verified: 1, author_verified: 1, skip_deprecated: skip },
+    });
+    expect(shortlist(cfg(true), r)).toEqual({ owner_verified: ["a"], author_verified: ["b"] });
+    expect(shortlist(cfg(false), r).owner_verified).toEqual(["old"]);
+  });
+});
+
+describe("candidate keys", () => {
+  it("also gives a registry entry's /sse endpoint the /mcp key configs are counted under", () => {
+    const keys = candidateKeys(
+      { name: "x", remotes: ["https://mcp.example.com/sse"] },
+      config.install_sample.key_rules,
+    );
+    expect(keys).toEqual(["url:https://mcp.example.com/sse", "url:https://mcp.example.com/mcp"]);
+  });
+
+  it("maps registry entries to the keys configs use", () => {
+    expect(
+      candidateKeys({
+        name: "x",
+        npm: "@Scope/Srv",
+        pypi: "mcp_server.git",
+        oci: "ghcr.io/o/i:1.0",
+        remotes: ["https://mcp.linear.app/mcp/"],
+      }),
+    ).toEqual([
+      "npm:@scope/srv",
+      "pypi:mcp-server-git",
+      "oci:ghcr.io/o/i",
+      "url:https://mcp.linear.app/mcp",
+    ]);
+  });
+  it("builds a candidate for a server seen only in configs", () => {
+    expect(candidateFromKey("npm:@modelcontextprotocol/server-github")).toMatchObject({
+      npm: "@modelcontextprotocol/server-github",
+      remotes: [],
+    });
+    expect(candidateFromKey("url:https://mcp.linear.app/mcp").remotes).toEqual([
+      "https://mcp.linear.app/mcp",
+    ]);
   });
 });

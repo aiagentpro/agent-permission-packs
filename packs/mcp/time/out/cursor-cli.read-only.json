@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(time:convert_time)",
+      "Mcp(time:get_current_time)",
+      "Mcp(time:get_time_ago)"
+    ],
+    "deny": []
+  }
+}

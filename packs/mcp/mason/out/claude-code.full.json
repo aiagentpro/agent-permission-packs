@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__mason__get_context",
+      "mcp__mason__get_impact",
+      "mcp__mason__get_snapshot",
+      "mcp__mason__mason_automation",
+      "mcp__mason__mason_check_drift",
+      "mcp__mason__mason_complete_init",
+      "mcp__mason__mason_init",
+      "mcp__mason__review_decision",
+      "mcp__mason__save_decision",
+      "mcp__mason__save_snapshot",
+      "mcp__mason__save_verification",
+      "mcp__mason__verify_snapshot"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

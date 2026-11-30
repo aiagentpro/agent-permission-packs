@@ -1,0 +1,6 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: answer_how_to, expect: allow }
+  - { profile: read-only, tool: invalidate_docs_cache, expect: deny }
+  - { profile: read-only, tool: compare_doc_page_refresh, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

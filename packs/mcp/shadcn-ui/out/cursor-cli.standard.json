@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(shadcn-ui:get_block)",
+      "Mcp(shadcn-ui:get_component)",
+      "Mcp(shadcn-ui:get_component_demo)",
+      "Mcp(shadcn-ui:get_component_metadata)",
+      "Mcp(shadcn-ui:get_directory_structure)",
+      "Mcp(shadcn-ui:get_theme)",
+      "Mcp(shadcn-ui:list_blocks)",
+      "Mcp(shadcn-ui:list_components)",
+      "Mcp(shadcn-ui:list_themes)"
+    ],
+    "deny": [
+      "Mcp(shadcn-ui:apply_theme)"
+    ]
+  }
+}

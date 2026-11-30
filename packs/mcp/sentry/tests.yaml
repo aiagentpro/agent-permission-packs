@@ -1,0 +1,31 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, destructive, privilege).
+cases:
+  # read
+  - { name: "read-only lets the agent search issues", profile: read-only, tool: search_issues, expect: allow }
+  - { profile: read-only, tool: get_issue_details, expect: allow }
+  - { name: "read-only lets the agent list DSNs", profile: read-only, tool: find_dsns, expect: allow }
+  - { profile: standard, tool: search_errors, expect: allow }
+  # write
+  - { name: "read-only blocks commenting on an issue", profile: read-only, tool: add_issue_note, expect: deny }
+  - { profile: standard, tool: link_issue, expect: ask }
+  - { name: "full allows creating a cron monitor", profile: full, tool: create_monitor, expect: allow }
+  - { profile: full, tool: unlink_issue, expect: allow }
+  # egress
+  - { name: "standard asks before running Seer", profile: standard, tool: analyze_issue_with_seer, expect: ask }
+  - { name: "full asks before creating an alert that notifies outside Sentry", profile: full, tool: create_alert_rule, expect: ask }
+  - { profile: standard, tool: create_uptime_monitor, expect: ask }
+  - { profile: read-only, tool: submit_feedback_to_sentry_team, expect: deny }
+  # destructive
+  - { name: "standard blocks resolving or ignoring an issue", profile: standard, tool: update_issue, expect: deny }
+  - { profile: standard, tool: delete_alert_rule, expect: deny }
+  - { name: "full asks before deleting a monitor environment", profile: full, tool: delete_monitor_environment, expect: ask }
+  - { profile: full, tool: update_project, expect: ask }
+  # privilege
+  - { name: "standard blocks creating a DSN", profile: standard, tool: create_dsn, expect: deny }
+  - { name: "standard blocks granting a team access to a project", profile: standard, tool: add_team_to_project, expect: deny }
+  - { name: "full asks before revoking a team's access", profile: full, tool: remove_team_from_project, expect: ask }
+  - { profile: full, tool: create_project, expect: ask }
+  - { profile: read-only, tool: update_dsn, expect: deny }
+  # tools the server adds later (for example the experimental search_attributes)
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }
