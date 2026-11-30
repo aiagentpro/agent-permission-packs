@@ -628,31 +628,31 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `browser_click` | destructive | deny | deny | ask | The page decides what a click does: it can submit a form, buy or delete while logged in. _Classed from tested; not yet reviewed._ |
-| `browser_close` | destructive | deny | deny | ask | Closes the browser and every tab; unsaved page state is lost. _Classed from tested; not yet reviewed._ |
-| `browser_console_messages` | destructive | deny | deny | ask | Reads console messages, but the optional filename overwrites any file in the workspace. _Classed from tested; not yet reviewed._ |
-| `browser_drag` | destructive | deny | deny | ask | Drag and drop inside the page; the page decides what it does. _Classed from tested; not yet reviewed._ |
-| `browser_drop` | destructive | deny | deny | ask | Drops local files (from the workspace or output folder) or data onto the page, which can upload them. _Classed from tested; not yet reviewed._ |
-| `browser_emulate_media` | write | deny | ask | allow | Only changes emulated CSS media features (color scheme, reduced motion, print) for the page. _Classed from tested; not yet reviewed._ |
-| `browser_evaluate` | destructive | deny | deny | ask | Runs arbitrary JavaScript in the page, with its logins; the optional filename overwrites a workspace file. _Classed from tested; not yet reviewed._ |
-| `browser_file_upload` | destructive | deny | deny | ask | Hands local files (from the workspace or output folder) to the page's file chooser, which can send them to the site. _Classed from tested; not yet reviewed._ |
-| `browser_fill_form` | destructive | deny | deny | ask | Types into form fields, including checkboxes and selects; the page may act on the input. _Classed from tested; not yet reviewed._ |
-| `browser_find` | destructive | deny | deny | ask | Searches the page snapshot, but the optional filename overwrites any file in the workspace. _Classed from tested; not yet reviewed._ |
-| `browser_handle_dialog` | destructive | deny | deny | ask | Accepts or dismisses alerts and confirms, such as 'Delete this?'. _Classed from tested; not yet reviewed._ |
-| `browser_hover` | write | deny | ask | allow | Sends mouse events to the page, which can act on them, such as marking a message read (behaviour test: write). Hovering does not press, submit or type. _Classed from tested; not yet reviewed._ |
-| `browser_navigate` | destructive | deny | deny | ask | Opens any URL with the browser's logins, which can send data to any site (egress); javascript: URLs run code in the page. Has an argument constraint; see [Constraints](#constraints). _Classed from tested; not yet reviewed._ |
-| `browser_navigate_back` | destructive | deny | deny | ask | Goes back in history, which reloads the previous page with the browser's logins. _Classed from tested; not yet reviewed._ |
-| `browser_network_request` | destructive | deny | deny | ask | Shows one request with headers and body (may include cookies and tokens); the optional filename overwrites a workspace file. _Classed from tested; not yet reviewed._ |
-| `browser_network_requests` | destructive | deny | deny | ask | Lists the page's requests; the optional filename overwrites any file in the workspace. _Classed from tested; not yet reviewed._ |
-| `browser_press_key` | destructive | deny | deny | ask | Presses a key in the page, such as Enter to submit a form. _Classed from tested; not yet reviewed._ |
-| `browser_resize` | write | deny | ask | allow | Only changes the page's viewport size. _Classed from tested; not yet reviewed._ |
-| `browser_run_code_unsafe` | destructive | deny | deny | ask | Runs arbitrary JavaScript in the Playwright server process (the server calls it RCE-equivalent), with fetch and full page control. _Classed from tested; not yet reviewed._ |
-| `browser_select_option` | destructive | deny | deny | ask | Changes a select box; the page may act on the change. _Classed from tested; not yet reviewed._ |
-| `browser_snapshot` | destructive | deny | deny | ask | Reads the page, but the optional filename overwrites any file in the workspace. _Classed from tested; not yet reviewed._ |
-| `browser_tabs` | destructive | deny | deny | ask | Lists, opens, closes or selects tabs; opening a tab with a URL navigates like browser_navigate. _Classed from tested; not yet reviewed._ |
-| `browser_take_screenshot` | destructive | deny | deny | ask | Takes a screenshot, but the optional filename overwrites any file in the workspace. _Classed from tested; not yet reviewed._ |
-| `browser_type` | destructive | deny | deny | ask | Types text into a field and can press Enter to submit it. _Classed from tested; not yet reviewed._ |
-| `browser_wait_for` | read | allow | allow | allow | Waits for text to appear or disappear, or up to 30 seconds. _Classed from tested; not yet reviewed._ |
+| `browser_click` | destructive | deny | deny | ask | The page decides what a click does: it can submit a form, buy or delete while logged in. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_close` | destructive | deny | deny | ask | Closes the browser and every tab; unsaved page state is lost. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_console_messages` | destructive | deny | deny | ask | Reads console messages, but the optional filename overwrites any file in the workspace. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_drag` | destructive | deny | deny | ask | Drag and drop inside the page; the page decides what it does. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_drop` | destructive | deny | deny | ask | Drops local files (from the workspace or output folder) or data onto the page, which can upload them. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_emulate_media` | write | deny | ask | allow | Only changes emulated CSS media features (color scheme, reduced motion, print) for the page. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_evaluate` | destructive | deny | deny | ask | Runs arbitrary JavaScript in the page, with its logins; the optional filename overwrites a workspace file. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_file_upload` | destructive | deny | deny | ask | Hands local files (from the workspace or output folder) to the page's file chooser, which can send them to the site. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_fill_form` | destructive | deny | deny | ask | Types into form fields, including checkboxes and selects; the page may act on the input. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_find` | destructive | deny | deny | ask | Searches the page snapshot, but the optional filename overwrites any file in the workspace. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_handle_dialog` | destructive | deny | deny | ask | Accepts or dismisses alerts and confirms, such as 'Delete this?'. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_hover` | write | deny | ask | allow | Sends mouse events to the page, which can act on them, such as marking a message read (behaviour test: write). Hovering does not press, submit or type. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_navigate` | destructive | deny | deny | ask | Opens any URL with the browser's logins, which can send data to any site (egress); javascript: URLs run code in the page. Has an argument constraint; see [Constraints](#constraints). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_navigate_back` | destructive | deny | deny | ask | Goes back in history, which reloads the previous page with the browser's logins. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_network_request` | destructive | deny | deny | ask | Shows one request with headers and body (may include cookies and tokens); the optional filename overwrites a workspace file. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_network_requests` | destructive | deny | deny | ask | Lists the page's requests; the optional filename overwrites any file in the workspace. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_press_key` | destructive | deny | deny | ask | Presses a key in the page, such as Enter to submit a form. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_resize` | write | deny | ask | allow | Only changes the page's viewport size. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_run_code_unsafe` | destructive | deny | deny | ask | Runs arbitrary JavaScript in the Playwright server process (the server calls it RCE-equivalent), with fetch and full page control. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_select_option` | destructive | deny | deny | ask | Changes a select box; the page may act on the change. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_snapshot` | destructive | deny | deny | ask | Reads the page, but the optional filename overwrites any file in the workspace. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_tabs` | destructive | deny | deny | ask | Lists, opens, closes or selects tabs; opening a tab with a URL navigates like browser_navigate. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_take_screenshot` | destructive | deny | deny | ask | Takes a screenshot, but the optional filename overwrites any file in the workspace. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_type` | destructive | deny | deny | ask | Types text into a field and can press Enter to submit it. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `browser_wait_for` | read | allow | allow | allow | Waits for text to appear or disappear, or up to 30 seconds. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Constraints
 
