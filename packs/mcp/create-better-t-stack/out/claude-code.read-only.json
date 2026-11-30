@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__create-better-t-stack__bts_get_schema",
+      "mcp__create-better-t-stack__bts_get_stack_guidance",
+      "mcp__create-better-t-stack__bts_plan_addons",
+      "mcp__create-better-t-stack__bts_plan_project"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__create-better-t-stack__bts_add_addons",
+      "mcp__create-better-t-stack__bts_create_project"
+    ]
+  }
+}

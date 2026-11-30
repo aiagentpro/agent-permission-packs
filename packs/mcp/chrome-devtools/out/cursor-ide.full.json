@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "chrome-devtools:emulate",
+    "chrome-devtools:get_console_message",
+    "chrome-devtools:get_css_styles",
+    "chrome-devtools:list_console_messages",
+    "chrome-devtools:list_network_requests",
+    "chrome-devtools:list_pages",
+    "chrome-devtools:performance_analyze_insight",
+    "chrome-devtools:resize_page",
+    "chrome-devtools:screencast_stop",
+    "chrome-devtools:select_page",
+    "chrome-devtools:wait_for"
+  ]
+}

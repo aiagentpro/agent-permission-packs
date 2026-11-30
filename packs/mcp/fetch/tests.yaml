@@ -1,0 +1,9 @@
+# Hand-written cases: at least one per class in the pack (egress).
+cases:
+  # egress
+  - { name: "read-only blocks fetching a URL", profile: read-only, tool: fetch, expect: deny }
+  - { name: "standard asks before fetching a URL", profile: standard, tool: fetch, expect: ask }
+  - { name: "full asks before fetching a URL", profile: full, tool: fetch, expect: ask }
+  # tools the server adds later
+  - { name: "standard blocks a tool the pack does not list", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

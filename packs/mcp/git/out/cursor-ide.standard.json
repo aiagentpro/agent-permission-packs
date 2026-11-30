@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "git:git_branch",
+    "git:git_diff",
+    "git:git_diff_staged",
+    "git:git_diff_unstaged",
+    "git:git_log",
+    "git:git_remote",
+    "git:git_show",
+    "git:git_status"
+  ]
+}

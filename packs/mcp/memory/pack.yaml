@@ -1,0 +1,22 @@
+# Memory MCP server (official reference server, modelcontextprotocol/servers, @modelcontextprotocol/server-memory).
+# Drafted from 2.2.2; tool list and behaviour re-checked against the 2.2.2 source (dist/index.js, dist/http.js):
+# the same 9 tools, and every class below matches what the code does, not only its annotations.
+# Every tool works only on the one knowledge-graph file (MEMORY_FILE_PATH); no tool takes a file path or touches the network.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: memory
+kind: mcp
+name: "memory-server"
+server:
+  distributions:
+    - { type: "npm", package: "@modelcontextprotocol/server-memory", versions: ">=2.2.2 <3.0.0" }
+status: draft
+tools:
+  add_observations: { class: write, notes: "Adds observations to existing entities; repeats are skipped and nothing is replaced.", source: assisted }
+  create_entities: { class: write, notes: "Adds new entities; a name that already exists is skipped, never overwritten.", source: assisted }
+  create_relations: { class: write, notes: "Adds relations between existing entities; duplicates are skipped.", source: assisted }
+  delete_entities: { class: destructive, notes: "Removes the entities with all their observations and every relation that touches them.", source: assisted }
+  delete_observations: { class: destructive, source: assisted }
+  delete_relations: { class: destructive, source: assisted }
+  open_nodes: { class: read, source: assisted }
+  read_graph: { class: read, notes: "Returns the whole knowledge graph, which may hold anything earlier sessions stored.", source: assisted }
+  search_nodes: { class: read, source: assisted }

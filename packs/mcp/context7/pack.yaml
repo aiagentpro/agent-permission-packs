@@ -1,0 +1,15 @@
+# Context7 MCP server (Upstash, @upstash/context7-mcp).
+# Drafted from 4.9.1; tool list and behaviour re-checked against the 4.9.1 source (dist/index.js, dist/lib/api.js):
+# the same 2 tools in the default mode, and every class below matches what the code does, not only its annotations.
+# Experimental tools (--experimental, CONTEXT7_EXPERIMENTAL=1 or the dashboard) are not listed; they are treated as unknown tools.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: context7
+kind: mcp
+name: "Context7"
+server:
+  distributions:
+    - { type: "npm", package: "@upstash/context7-mcp", versions: ">=4.9.1 <5.0.0" }
+status: draft
+tools:
+  query-docs: { class: read, notes: "Sends the query text to the Context7 API (context7.com) and returns documentation; changes nothing.", source: assisted }
+  resolve-library-id: { class: read, notes: "Sends the query and library name to the Context7 API (context7.com) and returns matching library IDs; changes nothing.", source: assisted }

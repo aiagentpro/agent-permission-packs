@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "playwright:browser_emulate_media",
+    "playwright:browser_resize",
+    "playwright:browser_wait_for"
+  ]
+}

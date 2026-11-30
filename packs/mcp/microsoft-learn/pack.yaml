@@ -1,0 +1,15 @@
+# Microsoft Learn MCP server (hosted at learn.microsoft.com/api/mcp; docs and CLI in MicrosoftDocs/mcp, server code is not public).
+# Drafted from 1.0.0; tool list re-checked against the MicrosoftDocs/mcp README, cli/src/mcp/tool-discovery.ts and a live
+# tools/list on 2026-11-30: the same 3 tools, all read-only searches or fetches of public Microsoft docs, no sign-in.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: microsoft-learn
+kind: mcp
+name: "Microsoft Learn MCP Server"
+server:
+  distributions:
+    - { type: "remote", url: "https://learn.microsoft.com/api/mcp" }
+status: draft
+tools:
+  microsoft_code_sample_search: { class: read, source: assisted }
+  microsoft_docs_fetch: { class: read, notes: "Fetches a page by URL, but the server refuses URLs that are not Microsoft documentation pages.", source: assisted }
+  microsoft_docs_search: { class: read, source: assisted }

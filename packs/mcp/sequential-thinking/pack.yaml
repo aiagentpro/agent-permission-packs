@@ -1,0 +1,13 @@
+# Sequential Thinking MCP server (official reference server, modelcontextprotocol/servers).
+# Drafted from 2.2.0; tool list and behaviour re-checked against the 2.2.0 source (dist/index.js, dist/lib.js):
+# the same single tool, and its class below matches what the code does, not only its annotations.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: sequential-thinking
+kind: mcp
+name: "sequential-thinking-server"
+server:
+  distributions:
+    - { type: "npm", package: "@modelcontextprotocol/server-sequential-thinking", versions: ">=2.2.0 <3.0.0" }
+status: draft
+tools:
+  sequentialthinking: { class: read, notes: "Classed read: it only appends the thought to the server's own in-memory history and logs it to stderr; no files, network or other systems.", source: assisted }

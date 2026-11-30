@@ -1,0 +1,17 @@
+# Fetch MCP server (official reference server, modelcontextprotocol/servers, PyPI mcp-server-fetch).
+# Drafted from 2026.11.27; tool list and behaviour re-checked against the 2026.11.27 sdist
+# (src/mcp_server_fetch/server.py, __init__.py, allowlist.py, pinning.py): the same single tool, and its class below
+# matches what the code does, not only its annotations (the server marks it readOnlyHint, openWorldHint).
+# The fetch prompt is a prompt, not a tool, so it is not listed.
+# By default the server refuses private, loopback, link-local and cloud-metadata addresses (checked on every redirect
+# and pinned against DNS rebinding); --allow-private-ips turns that off and --allowed-hosts limits the hosts.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: fetch
+kind: mcp
+name: "mcp-fetch"
+server:
+  distributions:
+    - { type: "pypi", package: "mcp-server-fetch", versions: ">=2026.11.27,<2027.0.0" }
+status: draft
+tools:
+  fetch: { class: egress, notes: "Sends a GET to any public URL the agent picks, so the URL's path and query string can carry data out to any host (the server annotates it read-only). With --allow-private-ips it also reaches internal addresses.", source: assisted }

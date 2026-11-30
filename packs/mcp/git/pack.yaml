@@ -1,0 +1,28 @@
+# Git MCP server (official reference server, modelcontextprotocol/servers, PyPI mcp-server-git).
+# Drafted from 2026.11.27; tool list and behaviour re-checked against the 2026.11.27 sdist (src/mcp_server_git/server.py):
+# the same 14 tools, and every class below matches what the code does, not only its annotations.
+# No tool talks to a remote: there is no push, pull, fetch or clone (lazy fetches are turned off too), so nothing is egress.
+# Without --repository, every tool takes a repo_path and can reach any repository the server's user can.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: git
+kind: mcp
+name: "mcp-git"
+server:
+  distributions:
+    - { type: "pypi", package: "mcp-server-git", versions: ">=2026.11.27,<2027.0.0" }
+status: draft
+tools:
+  git_add: { class: write, notes: "Stages files (or everything with '.'); the working tree is not changed.", source: assisted }
+  git_branch: { class: read, notes: "Lists local or remote-tracking branches already in the repository; it does not contact the remote.", source: assisted }
+  git_checkout: { class: destructive, notes: "Switches the working tree to any branch, tag or commit. Git refuses to overwrite tracked changes, but it silently overwrites ignored files (such as .env) that the target tracks; the server does not pass --no-overwrite-ignore, unlike git_merge.", source: assisted }
+  git_commit: { class: write, notes: "Records a new commit with hooks skipped; existing history is not changed. While a merge is in progress it concludes the merge.", source: assisted }
+  git_create_branch: { class: write, notes: "Fails if the branch exists, so it never moves an existing branch.", source: assisted }
+  git_diff: { class: read, source: assisted }
+  git_diff_staged: { class: read, source: assisted }
+  git_diff_unstaged: { class: read, source: assisted }
+  git_log: { class: read, source: assisted }
+  git_merge: { class: destructive, notes: "Moves the current branch (fast-forward, or a merge commit with fast_forward_only=false) and rewrites the working tree. It refuses a dirty tree and aborts on conflicts; the server annotates it non-destructive.", source: assisted }
+  git_remote: { class: read, notes: "Lists configured remotes with credentials redacted from the URLs; it does not contact them.", source: assisted }
+  git_reset: { class: destructive, notes: "Unstages everything (git reset --mixed); the working tree is kept, but staged content that differs from it (partly staged files) is lost.", source: assisted }
+  git_show: { class: read, source: assisted }
+  git_status: { class: read, source: assisted }

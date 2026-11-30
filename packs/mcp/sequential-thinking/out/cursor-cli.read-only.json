@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(sequential-thinking:sequentialthinking)"
+    ],
+    "deny": []
+  }
+}

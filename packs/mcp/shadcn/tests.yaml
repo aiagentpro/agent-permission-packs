@@ -1,0 +1,11 @@
+# Hand-written cases: at least one per class in the pack (read).
+cases:
+  # read
+  - { name: "read-only lets the agent search registries", profile: read-only, tool: search_items_in_registries, expect: allow }
+  - { name: "read-only lets the agent get an add command, which it does not run", profile: read-only, tool: get_add_command_for_items, expect: allow }
+  - { profile: read-only, tool: view_items_in_registries, expect: allow }
+  - { profile: standard, tool: get_item_examples_from_registries, expect: allow }
+  - { profile: full, tool: get_project_registries, expect: allow }
+  # tools the server adds later
+  - { name: "standard blocks a tool the pack does not list", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

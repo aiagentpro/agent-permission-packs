@@ -1,0 +1,30 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive, privilege, egress).
+cases:
+  # read
+  - { name: "read-only lets the agent list tables", profile: read-only, tool: list_tables, expect: allow }
+  - { name: "read-only lets the agent read the publishable keys", profile: read-only, tool: get_publishable_keys, expect: allow }
+  - { profile: read-only, tool: query_logs, expect: allow }
+  - { profile: standard, tool: search_docs, expect: allow }
+  - { profile: standard, tool: get_logs, expect: allow }
+  # write
+  - { name: "read-only blocks saving a notebook", profile: read-only, tool: create_notebook, expect: deny }
+  - { profile: standard, tool: restore_project, expect: ask }
+  - { profile: full, tool: create_notebook, expect: allow }
+  # destructive
+  - { name: "standard blocks running SQL", profile: standard, tool: execute_sql, expect: deny }
+  - { name: "standard blocks applying a migration", profile: standard, tool: apply_migration, expect: deny }
+  - { name: "full asks before merging a branch to production", profile: full, tool: merge_branch, expect: ask }
+  - { name: "full asks before deploying an edge function", profile: full, tool: deploy_edge_function, expect: ask }
+  - { name: "standard blocks pausing a project", profile: standard, tool: pause_project, expect: deny }
+  - { profile: read-only, tool: run_notebook, expect: deny }
+  - { profile: full, tool: delete_branch, expect: ask }
+  # privilege
+  - { name: "standard blocks setting an edge function secret", profile: standard, tool: create_edge_function_secret, expect: deny }
+  - { profile: full, tool: create_edge_function_secret, expect: ask }
+  # egress
+  - { name: "read-only blocks creating a billed project", profile: read-only, tool: create_project, expect: deny }
+  - { name: "full asks before creating a billed branch", profile: full, tool: create_branch, expect: ask }
+  - { name: "standard asks before sending feedback to Supabase", profile: standard, tool: submit_feedback, expect: ask }
+  # tools the server adds later (for example the --features storage tools)
+  - { name: "standard blocks a tool the pack does not list", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

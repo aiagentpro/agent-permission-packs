@@ -1,0 +1,19 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive).
+cases:
+  # read
+  - { name: "read-only lets the agent see the status", profile: read-only, tool: git_status, expect: allow }
+  - { profile: read-only, tool: git_log, expect: allow }
+  - { name: "read-only lets the agent list remotes", profile: read-only, tool: git_remote, expect: allow }
+  - { profile: standard, tool: git_diff, expect: allow }
+  # write
+  - { name: "read-only blocks staging files", profile: read-only, tool: git_add, expect: deny }
+  - { name: "standard asks before committing", profile: standard, tool: git_commit, expect: ask }
+  - { profile: full, tool: git_create_branch, expect: allow }
+  # destructive
+  - { name: "standard blocks a checkout, which can overwrite ignored files", profile: standard, tool: git_checkout, expect: deny }
+  - { name: "full asks before merging", profile: full, tool: git_merge, expect: ask }
+  - { profile: read-only, tool: git_reset, expect: deny }
+  - { profile: full, tool: git_reset, expect: ask }
+  # tools the server adds later (for example a push tool)
+  - { name: "standard blocks a tool the pack does not list", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

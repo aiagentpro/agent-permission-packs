@@ -1,0 +1,20 @@
+# shadcn MCP server (shadcn CLI, started as `shadcn mcp`).
+# Drafted from 4.23.1 (server name "shadcn", version 1.0.0); tool list and behaviour re-checked against the 4.23.1 source
+# (dist/chunk-I2VXPUS4.js, the server that dist/mcp/index.js exports): the same 7 tools, and every class below matches what the code does.
+# None of the tools writes files or runs commands: they read components.json and fetch items from the registries it configures.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: shadcn
+kind: mcp
+name: "shadcn"
+server:
+  distributions:
+    - { type: "npm", package: "shadcn", args: "mcp", versions: ">=4.23.1 <5.0.0" }
+status: draft
+tools:
+  get_add_command_for_items: { class: read, notes: "Only returns the text of a `shadcn add` command; it does not run it or install anything.", source: assisted }
+  get_audit_checklist: { class: read, notes: "Returns a fixed checklist; touches no files or network.", source: assisted }
+  get_item_examples_from_registries: { class: read, notes: "Fetches example code from the registries set in components.json.", source: assisted }
+  get_project_registries: { class: read, notes: "Reads the registry names from components.json in the working directory.", source: assisted }
+  list_items_in_registries: { class: read, notes: "Fetches item lists from the registries set in components.json.", source: assisted }
+  search_items_in_registries: { class: read, notes: "Searches the registries set in components.json over the network.", source: assisted }
+  view_items_in_registries: { class: read, notes: "Fetches item details and file contents from the registries set in components.json.", source: assisted }
