@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const tracked = (): string[] => {
@@ -10,7 +10,11 @@ const tracked = (): string[] => {
     const out = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], {
       encoding: "utf8",
     });
-    return out.split("\n").filter((f) => f.length > 0 && !f.startsWith("node_modules/"));
+    // A nested worktree or repository shows up as a folder, not a file; it is not part of this one.
+    return out
+      .split("\n")
+      .filter((f) => f.length > 0 && !f.startsWith("node_modules/"))
+      .filter((f) => !existsSync(f) || statSync(f).isFile());
   } catch {
     return [];
   }
