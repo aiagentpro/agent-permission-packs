@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
+
+import type { Pack, RiskClass } from "../core/model.js";
+import { actionsOf } from "../core/model.js";
+
+export interface ServerStats {
+  id: string;
+  rank: number;
+  tools: number;
+  classes: Record<RiskClass, number>;
+  /** Tools whose class came from the server's own annotations. */
+  annotated: number;
+  readOnlyHinted: number;
+  dangerous: boolean;
+  privilegeTools: string[];
+}
+
+const empty = (): Record<RiskClass, number> => ({
+  read: 0,
+  write: 0,
+  destructive: 0,
+  privilege: 0,
+  egress: 0,
+});
+
+export const statsFor = (pack: Pack, rank: number): ServerStats => {
+  const classes = empty();
+  let annotated = 0;
+  let readOnly = 0;
+  const privilegeTools: string[] = [];
+  for (const [name, a] of Object.entries(actionsOf(pack))) {
+    classes[a.class]++;
+    if (a.source === "annotation" || a.source === "tools-json") annotated++;
+    if (a.class === "read" && (a.source === "annotation" || a.source === "tools-json")) readOnly++;
+    if (a.class === "privilege") privilegeTools.push(name);
+  }
+  return {
+    id: pack.id,
+    rank,
+    tools: Object.keys(actionsOf(pack)).length,
+    classes,
+    annotated,
+    readOnlyHinted: readOnly,
+    dangerous: classes.destructive + classes.privilege > 0,
+    privilegeTools,
+  };
+};
+
+export interface Finding {
+  servers: number;
+  dangerousShare: number;
+  privilegeShare: number;
+  annotatedToolShare: number;
+  readOnlyHintShare: number;
+  tools: number;
+  failedToStart: number;
+  topPrivilegeTools: [string, number][];
+}
+
+const pct = (n: number, d: number) => (d ? Math.round((1000 * n) / d) / 10 : 0);
+
+export const summarise = (s: ServerStats[], failedToStart: number): Finding => {
+  const tools = s.reduce((n, x) => n + x.tools, 0);
+  const words = new Map<string, number>();
+  for (const x of s) for (const t of x.privilegeTools) words.set(t, (words.get(t) ?? 0) + 1);
+  return {
+    servers: s.length,
+    dangerousShare: pct(s.filter((x) => x.dangerous).length, s.length),
+    privilegeShare: pct(s.filter((x) => x.classes.privilege > 0).length, s.length),
+    annotatedToolShare: pct(
+      s.reduce((n, x) => n + x.annotated, 0),
+      tools,
+    ),
+    readOnlyHintShare: pct(
+      s.reduce((n, x) => n + x.readOnlyHinted, 0),
+      tools,
+    ),
+    tools,
+    failedToStart,
+    topPrivilegeTools: [...words]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 10),
+  };
+};
+
+/** A reproducible sample: a seeded shuffle, so everyone rerunning the analysis checks the same servers. */
+export const sample = <T>(items: T[], n: number, seed: number): T[] => {
+  let x = seed >>> 0;
+  const rnd = () => {
+    x = (x * 1664525 + 1013904223) >>> 0;
+    return x / 2 ** 32;
+  };
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j] as T, a[i] as T];
+  }
+  return a.slice(0, n);
+};
+
+export interface Review {
+  id: string;
+  tool: string;
+  auto: RiskClass;
+  human: RiskClass;
+}
+
+const SEV: Record<RiskClass, number> = {
+  read: 0,
+  write: 1,
+  egress: 2,
+  destructive: 3,
+  privilege: 4,
+};
+
+/** Agreement between automatic and hand-checked classes, and the direction of the mistakes. */
+export const agreement = (rows: Review[]) => {
+  const agree = rows.filter((r) => r.auto === r.human).length;
+  const tooStrict = rows.filter((r) => SEV[r.auto] > SEV[r.human]).length;
+  const tooLoose = rows.filter((r) => SEV[r.auto] < SEV[r.human]).length;
+  return { tools: rows.length, agreement: pct(agree, rows.length), tooStrict, tooLoose };
+};
+
+/** A plain horizontal bar chart as SVG, readable without a charting library. */
+export const barChart = (title: string, bars: [string, number][], unit = "%"): string => {
+  const w = 640;
+  const rowH = 28;
+  const h = 48 + bars.length * rowH;
+  const max = Math.max(1, ...bars.map(([, v]) => v));
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const rows = bars
+    .map(([label, v], i) => {
+      const y = 40 + i * rowH;
+      const bw = Math.round((v / max) * 360);
+      return `<text x="8" y="${y + 17}" font-size="13">${esc(label)}</text><rect x="240" y="${y + 4}" width="${bw}" height="18" fill="#3b5bdb"/><text x="${248 + bw}" y="${y + 17}" font-size="13">${v}${unit}</text>`;
+    })
+    .join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" font-family="system-ui, sans-serif"><rect width="100%" height="100%" fill="#fff"/><text x="8" y="24" font-size="16" font-weight="600">${esc(title)}</text>${rows}</svg>\n`;
+};

@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
+
+import { describe, expect, it } from "vitest";
+import type { Pack } from "../core/model.js";
+import { agreement, barChart, sample, statsFor, summarise } from "./lib.js";
+
+const pack = (id: string, tools: Pack["tools"]): Pack => ({
+  id,
+  kind: "mcp",
+  server: { distributions: [{ type: "remote", url: "https://x.example/mcp" }] },
+  status: "draft",
+  tools,
+});
+
+describe("finding", () => {
+  const a = statsFor(
+    pack("a", {
+      get: { class: "read", source: "annotation" },
+      rm: { class: "destructive", source: "annotation" },
+    }),
+    1,
+  );
+  const b = statsFor(
+    pack("b", {
+      list: { class: "read", source: "default" },
+      add_member: { class: "privilege", source: "heuristic" },
+    }),
+    2,
+  );
+  const c = statsFor(pack("c", { get: { class: "read", source: "annotation" } }), 3);
+
+  it("counts dangerous servers, privilege tools and annotation coverage", () => {
+    const f = summarise([a, b, c], 2);
+    expect(f.dangerousShare).toBe(66.7);
+    expect(f.privilegeShare).toBe(33.3);
+    expect(f.annotatedToolShare).toBe(60);
+    expect(f.failedToStart).toBe(2);
+    expect(f.topPrivilegeTools).toEqual([["add_member", 1]]);
+  });
+
+  it("draws the same sample every time", () => {
+    const xs = Array.from({ length: 100 }, (_, i) => i);
+    expect(sample(xs, 5, 42)).toEqual(sample(xs, 5, 42));
+    expect(new Set(sample(xs, 50, 7)).size).toBe(50);
+  });
+
+  it("measures agreement and which way the mistakes go", () => {
+    expect(
+      agreement([
+        { id: "a", tool: "x", auto: "destructive", human: "write" },
+        { id: "a", tool: "y", auto: "read", human: "read" },
+        { id: "a", tool: "z", auto: "write", human: "privilege" },
+        { id: "a", tool: "w", auto: "read", human: "read" },
+      ]),
+    ).toEqual({ tools: 4, agreement: 50, tooStrict: 1, tooLoose: 1 });
+  });
+
+  it("draws an escaped SVG bar chart", () => {
+    const svg = barChart("A <b>", [["x & y", 50]]);
+    expect(svg).toMatch(/^<svg/);
+    expect(svg).toContain("A &lt;b>");
+    expect(svg).toContain("x &amp; y");
+  });
+});

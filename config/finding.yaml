@@ -1,0 +1,5 @@
+# Launch finding (analysis/finding.ts). Re-runnable by anyone from the committed seed list and drafts.
+sample_size: 50
+# Fixed seed so the hand-check sample is the same for everyone who reruns the analysis.
+sample_seed: 20270112
+out_dir: analysis/out
