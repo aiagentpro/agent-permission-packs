@@ -71,13 +71,10 @@ shortlist:
   # Servers whose npm package is deprecated (archived, unmaintained) stay drafts and are not shortlisted.
   skip_deprecated: true
   # Servers that cannot be verified now, with the reason. The next servers by install share take their places.
-  exclude:
-    com.figma.mcp/mcp: hosted, needs a login to list its tools
-    app.linear/linear: hosted, needs a login to list its tools
-    com.atlassian/atlassian-mcp-server: hosted, needs a login to list its tools
-    "url:https://mcp.slack.com/mcp": hosted, needs a login to list its tools
-    "url:https://mcp.vercel.com": hosted, needs a login to list its tools
-    "url:https://mcp.notion.com/mcp": hosted, needs a login to list its tools
+  exclude: {}
+  # Draft failures that move a server from the owner tier to the author tier: the owner verifies
+  # against a sandboxed tool list, while a server's maintainers can list tools with their own login.
+  owner_skips_draft_failures: [login-required]
 # Pack ids for drafted servers (scripts/seed/bulk.ts assignIds). Generic words are dropped from ids.
 ids:
   # Dropped from package, image and server names: weather-mcp-server -> weather.

@@ -48,6 +48,8 @@ export interface SeedConfig {
     skip_deprecated: boolean;
     /** Seed name: why it cannot be verified now. */
     exclude?: Record<string, string>;
+    /** Draft failure reasons that move a server from the owner tier to the author tier. */
+    owner_skips_draft_failures?: string[];
   };
 }
 

@@ -209,6 +209,35 @@ describe("deprecated servers", () => {
     expect(shortlist(cfg, r)).toEqual({ owner_verified: ["a"], author_verified: ["b"] });
   });
 
+  it("keeps servers whose draft needs a login out of the owner tier, but offers them to their authors", () => {
+    const sig = { npm_downloads: 1, github_stars: 1, installs: 1, in_directory: false };
+    const r = rank(
+      config,
+      ["hosted", "a", "b"].map((name) => ({ name, remotes: [] })),
+      (c) => ({ ...sig, installs: c.name === "hosted" ? 99 : 5 }),
+    );
+    const cfg = {
+      ...config,
+      shortlist: {
+        owner_verified: 1,
+        author_verified: 2,
+        skip_deprecated: true,
+        owner_skips_draft_failures: ["login-required"],
+      },
+    };
+    const drafts = {
+      done: {
+        hosted: { id: "h", ok: false, reason: "login-required" },
+        a: { id: "a", ok: true },
+      },
+    };
+    expect(shortlist(cfg, r, drafts)).toEqual({
+      owner_verified: ["a"],
+      author_verified: ["hosted", "b"],
+    });
+    expect(shortlist(cfg, r).owner_verified).toEqual(["hosted"]);
+  });
+
   it("leaves deprecated servers off the shortlist when configured", () => {
     const sig = { npm_downloads: 1, github_stars: 1, installs: 1, in_directory: false };
     const r = rank(

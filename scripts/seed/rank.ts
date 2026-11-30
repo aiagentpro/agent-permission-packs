@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
+import { existsSync, readFileSync } from "node:fs";
 import type { SeedConfig } from "./http.js";
 import type { Candidate } from "./sources.js";
 
@@ -75,7 +76,22 @@ export const rank = (
     .map((r, i) => ({ ...r, rank: i + 1 }));
 
 /** Top candidates by install share split into owner-verified and author-verified tiers. */
-export const shortlist = (c: SeedConfig, ranked: Ranked[]) => {
+export const SHORTLIST_NOTE =
+  "# Owner-verified packs (stories 3.6 to 3.8) and author-verified invitations (story 3.11), by install share.\n# Servers whose sandboxed draft needs a login go to the author tier (shortlist.owner_skips_draft_failures).";
+
+/** The bulk drafter's state, when a draft run has happened (config bulk_draft.state_file). */
+export const loadDraftState = (
+  c: SeedConfig,
+): { done: Record<string, { ok: boolean; reason?: string }> } | undefined => {
+  const f = (c as SeedConfig & { bulk_draft?: { state_file: string } }).bulk_draft?.state_file;
+  return f && existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : undefined;
+};
+
+export const shortlist = (
+  c: SeedConfig,
+  ranked: Pick<Ranked, "name" | "rank" | "deprecated" | "signals">[],
+  drafts?: { done: Record<string, { ok: boolean; reason?: string }> },
+) => {
   const excluded = c.shortlist.exclude ?? {};
   const eligible = ranked.filter(
     (r) => !(c.shortlist.skip_deprecated && r.deprecated) && !(r.name in excluded),
@@ -83,11 +99,19 @@ export const shortlist = (c: SeedConfig, ranked: Ranked[]) => {
   const byInstalls = [...eligible].sort(
     (a, b) => (b.signals.installs ?? -1) - (a.signals.installs ?? -1) || a.rank - b.rank,
   );
-  const total = c.shortlist.owner_verified + c.shortlist.author_verified;
-  const top = byInstalls.slice(0, total);
+  // The owner verifies against a sandboxed tool list, so servers whose draft failed for one of these
+  // reasons (a login, say) go to the author tier instead: their maintainers can list the tools.
+  const skip = new Set(c.shortlist.owner_skips_draft_failures ?? []);
+  const ownerCan = (name: string) => {
+    const d = drafts?.done[name];
+    return !(d && !d.ok && skip.has(d.reason ?? ""));
+  };
+  const owner = byInstalls.filter((r) => ownerCan(r.name)).slice(0, c.shortlist.owner_verified);
+  const taken = new Set(owner.map((r) => r.name));
+  const author = byInstalls.filter((r) => !taken.has(r.name)).slice(0, c.shortlist.author_verified);
   return {
-    owner_verified: top.slice(0, c.shortlist.owner_verified).map((r) => r.name),
-    author_verified: top.slice(c.shortlist.owner_verified).map((r) => r.name),
+    owner_verified: owner.map((r) => r.name),
+    author_verified: author.map((r) => r.name),
   };
 };
 
