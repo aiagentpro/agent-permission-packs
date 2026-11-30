@@ -410,10 +410,10 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `browser_eval` | read | allow | allow | allow | Does not drive a browser: it only checks whether the agent-browser CLI is installed and returns instructions for using it. _Classed from assisted; not yet reviewed._ |
-| `nextjs_call` | destructive | deny | deny | ask | Calls any tool the running Next.js dev server exposes, with any arguments, including ones that change state such as clearing caches. _Classed from assisted; not yet reviewed._ |
-| `nextjs_docs` | read | allow | allow | allow | Only reads the project's package.json and returns where the installed Next.js docs are; it fetches nothing. _Classed from assisted; not yet reviewed._ |
-| `nextjs_index` | read | allow | allow | allow | Finds running Next.js dev servers and lists the tools they expose; it calls none of them. _Classed from assisted; not yet reviewed._ |
+| `browser_eval` | read | allow | allow | allow | Does not drive a browser: it only checks whether the agent-browser CLI is installed and returns instructions for using it. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `nextjs_call` | destructive | deny | deny | ask | Calls any tool the running Next.js dev server exposes, with any arguments, including any that change state; which tools exist depends on the Next.js version. _Classed from assisted; not yet reviewed._ |
+| `nextjs_docs` | read | allow | allow | allow | Only reads the project's package.json and returns where the installed Next.js docs are; it fetches nothing. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `nextjs_index` | read | allow | allow | allow | Finds running Next.js dev servers and lists the tools they expose; it calls none of them. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

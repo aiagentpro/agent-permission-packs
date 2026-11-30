@@ -8,13 +8,14 @@ cases:
   - { name: "read-only blocks resizing the page", profile: read-only, tool: resize_page, expect: deny }
   - { name: "standard asks before emulating a device", profile: standard, tool: emulate, expect: ask }
   - { profile: full, tool: screencast_stop, expect: allow }
+  - { name: "standard asks before reading a request, which can save its body to a new file", profile: standard, tool: get_network_request, expect: ask }
+  - { name: "read-only blocks hovering, which the page can act on", profile: read-only, tool: hover, expect: deny }
   # destructive
   - { name: "standard blocks clicking in the page", profile: standard, tool: click, expect: deny }
   - { name: "standard blocks evaluating JavaScript", profile: standard, tool: evaluate_script, expect: deny }
   - { name: "full asks before evaluating JavaScript", profile: full, tool: evaluate_script, expect: ask }
   - { name: "full asks before uploading a file", profile: full, tool: upload_file, expect: ask }
   - { name: "read-only blocks a snapshot, which can overwrite a file", profile: read-only, tool: take_snapshot, expect: deny }
-  - { name: "standard blocks reading a request, which can write files", profile: standard, tool: get_network_request, expect: deny }
   - { profile: full, tool: take_screenshot, expect: ask }
   - { profile: read-only, tool: navigate_page, expect: deny }
   - { profile: standard, tool: set_logpoints, expect: deny }

@@ -5,6 +5,7 @@
     ],
     "ask": [
       "mcp__playwright__browser_emulate_media",
+      "mcp__playwright__browser_hover",
       "mcp__playwright__browser_resize"
     ],
     "deny": [
@@ -18,7 +19,6 @@
       "mcp__playwright__browser_fill_form",
       "mcp__playwright__browser_find",
       "mcp__playwright__browser_handle_dialog",
-      "mcp__playwright__browser_hover",
       "mcp__playwright__browser_navigate",
       "mcp__playwright__browser_navigate_back",
       "mcp__playwright__browser_network_request",

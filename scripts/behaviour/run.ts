@@ -4,7 +4,8 @@
 // Behaviour-test one pack: start the real server in the sandbox with a throwaway fixture, call
 // every tool, and write packs/<kind>/<id>/behaviour.yaml. With --apply, tools whose observed
 // behaviour shows exactly their class get source: tested in pack.yaml; nothing else changes.
-// Usage: tsx scripts/behaviour/run.ts <pack id> [--apply]
+// Usage: tsx scripts/behaviour/run.ts <pack id> [--apply] [--only tool,tool]
+// --only runs some tools while writing a scenario; the evidence then marks the rest not-tested.
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -12,27 +13,46 @@ import { parseArgs } from "node:util";
 import { stringify } from "yaml";
 import { actionsOf } from "../../core/model.js";
 import { loadPackFile } from "../../core/validate.js";
-import { type Scenario, runScenario } from "./harness.js";
+import { type Scenario, mergeResults, runScenario } from "./harness.js";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
-  options: { apply: { type: "boolean", default: false } },
+  options: { apply: { type: "boolean", default: false }, only: { type: "string" } },
 });
 const id = positionals[0];
 if (!id || !/^[a-z0-9-]+$/.test(id)) throw new Error("usage: run.ts <pack id> [--apply]");
-const { scenario } = (await import(`./scenarios/${id}.js`)) as { scenario: Scenario };
+// A scenario file may add other setups of the same server, for tools only they offer.
+const { scenario, also = [] } = (await import(`./scenarios/${id}.js`)) as {
+  scenario: Scenario;
+  also?: Scenario[];
+};
 const packFile = join("packs", "mcp", id, "pack.yaml");
 const pack = loadPackFile(packFile).pack;
 if (!pack) throw new Error(`${packFile} is not a valid pack`);
-const classes = Object.fromEntries(Object.entries(actionsOf(pack)).map(([n, a]) => [n, a.class]));
+const only = values.only?.split(",");
+const classes = Object.fromEntries(
+  Object.entries(actionsOf(pack))
+    .filter(([n]) => !only || only.includes(n))
+    .map(([n, a]) => [n, a.class]),
+);
 
-const results = await runScenario(scenario, classes, mkdtempSync(join(tmpdir(), "aap-behaviour-")));
+let results = await runScenario(scenario, classes, mkdtempSync(join(tmpdir(), "aap-behaviour-")));
+for (const sc of also) {
+  const some = Object.fromEntries(Object.entries(classes).filter(([n]) => n in sc.calls));
+  if (Object.keys(some).length)
+    results = mergeResults(
+      results,
+      await runScenario(sc, some, mkdtempSync(join(tmpdir(), "aap-behaviour-"))),
+    );
+}
 const date = new Date().toISOString().slice(0, 10);
 const evidence = {
   server: `${scenario.distribution.package ?? scenario.distribution.image ?? scenario.distribution.url}@${scenario.version}`,
   date,
   sandbox:
-    "real server in the draft sandbox (no network, read-only root, limited memory and CPU); only a throwaway fixture folder is writable",
+    scenario.distribution.type === "remote"
+      ? "hosted server called over HTTP from the test machine; it cannot reach local files, so each call is checked for what it returns from an address the agent chose"
+      : "real server in the draft sandbox (no network, read-only root, limited memory and CPU); only a throwaway fixture folder is writable",
   method:
     "state compared before and after each call; lost facts mean destructive, added facts write, no change read. A refused call must leave the state unchanged.",
   tools: results,
@@ -74,7 +94,7 @@ if (values.apply) {
     text = text.replace(/^status: (draft|checked)$/m, "status: verified\nverified_by_tests: true");
     text = text.replace(
       /^# Classes were checked with AI assistance.*$/m,
-      `# Every class is verified by a behaviour test against the real server ${scenario.version} (source: tested; evidence in behaviour.yaml).`,
+      `# Every class is verified by a behaviour test against the ${scenario.distribution.type === "remote" ? `hosted server on ${date}` : `real server ${scenario.version}`} (source: tested; evidence in behaviour.yaml).`,
     );
   }
   writeFileSync(packFile, text);

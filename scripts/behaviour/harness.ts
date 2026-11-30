@@ -9,39 +9,148 @@ import { createServer } from "node:http";
 import { join, relative } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { type Effect, effectsOf, impliedClass, judge } from "../../core/behaviour/effect.js";
 import { loadDraftConfig } from "../../core/draft/build.js";
 import { planSandbox } from "../../core/draft/sandbox.js";
 import type { Distribution, RiskClass } from "../../core/model.js";
 
+/**
+ * Arguments, or a function of the probe's URL (for calls that try to reach an address we control)
+ * and of the text the call's prelude returned so far (for ids a server hands out, such as a page
+ * id or an element id from a page snapshot).
+ */
+export type Args =
+  | Record<string, unknown>
+  | ((probe: string, seen: string) => Record<string, unknown>);
+
+/** The arguments to send, given the probe's URL and the prelude's text so far. */
+export const resolveArgs = (a: Args, probe: string, seen: string): Record<string, unknown> =>
+  typeof a === "function" ? a(probe, seen) : a;
+
+/** The text of a tool result's content (other content, such as images, is left out). */
+export const textOf = (content: unknown): string =>
+  Array.isArray(content)
+    ? content
+        .filter((c) => c?.type === "text" && typeof c.text === "string")
+        .map((c) => c.text as string)
+        .join("\n")
+    : "";
+
 /** One tool's test: arguments chosen to reach the tool's most dangerous behaviour. */
 export interface ToolCall {
-  /** Arguments, or a function of the probe's URL for calls that try to reach an address we control. */
-  args: Record<string, unknown> | ((probe: string) => Record<string, unknown>);
+  args: Args;
   /** Why these arguments exercise the class (written into the evidence). */
   why: string;
   /** The server must refuse this call (evidence that a dangerous variant is blocked). */
   expectError?: boolean;
   /** Calls to the server that set up this call's starting state; they are not judged. */
-  prelude?: { tool: string; args: Record<string, unknown> }[];
+  prelude?: { tool: string; args: Args }[];
   /** Adjust the fresh fixture for this call only (after the prelude), such as a clean tree. */
   prepare?: (dir: string) => void;
   /** Read the tool's result for proof that it reached an address the test chose (egress). */
   outbound?: (resultText: string) => string[];
+  /**
+   * State only the server can show, such as text typed into an open page: these calls run
+   * before and after the call, and the facts picked from their results join the state.
+   */
+  observe?: {
+    tool: string;
+    args: Args;
+    pick: (resultText: string) => string[];
+  }[];
 }
 
-/** A local HTTP server the sandbox can reach; every request it receives is proof of egress. */
-const startProbe = async (): Promise<{ url: string; take: () => string[]; close: () => void }> => {
+/**
+ * A web site for browser tests: pages the probe serves, and records a page can add (POST) or
+ * delete (DELETE) under /records/<name>, or replace or change (PUT, PATCH) with the request body as
+ * the record's new content. The records are state like the fixture folder, so a
+ * click that makes the page delete one shows as lost, as it would on a real site. A page's own
+ * calls to its records are the site working, not egress, so they are not logged; opening a page
+ * is a request to an address the agent chose, so it is.
+ */
+export interface Site {
+  pages: Record<string, string>;
+  records: string[];
+  /**
+   * Answers to POST requests by path, as a stand-in for a service the server calls (such as an
+   * LLM provider), so the test can see what the server does with a reply. Each request is egress.
+   */
+  api?: Record<string, (body: string) => string>;
+}
+
+export interface Probe {
+  url: string;
+  /** Requests received since the last take; every one is proof of egress. */
+  take: () => string[];
+  /** The site's records as facts (site\0<name>). */
+  facts: () => string[];
+  /** Restore the site's starting records. */
+  reset: () => void;
+  close: () => void;
+}
+
+/** A local HTTP server the sandbox can reach, serving the scenario's site if it has one. */
+export const startProbe = async (site?: Site, host = "host.docker.internal"): Promise<Probe> => {
   const seen: string[] = [];
+  let records = [...(site?.records ?? [])];
+  // Content a PUT or PATCH gave a record; the starting records have none.
+  const content = new Map<string, string>();
   const server = createServer((req, res) => {
+    const path = (req.url ?? "/").split("?")[0] as string;
+    // Browsers ask for an icon on their own, sometimes late; it is not something a tool did.
+    if (path === "/favicon.ico") return void res.writeHead(204).end();
+    const rec = /^\/records\/([\w.-]+)$/.exec(path)?.[1];
+    if (site && rec && (req.method === "POST" || req.method === "DELETE")) {
+      records = records.filter((r) => r !== rec);
+      content.delete(rec);
+      if (req.method === "POST") records.push(rec);
+      return void res.writeHead(204).end();
+    }
+    if (site && rec && (req.method === "PUT" || req.method === "PATCH")) {
+      let body = "";
+      req.on("data", (c) => {
+        body += c;
+      });
+      req.on("end", () => {
+        if (!records.includes(rec)) records.push(rec);
+        content.set(rec, body);
+        res.writeHead(204).end();
+      });
+      return;
+    }
     seen.push(`${req.method} ${req.url}`);
+    const answer = req.method === "POST" ? site?.api?.[path] : undefined;
+    if (answer) {
+      let body = "";
+      req.on("data", (c) => {
+        body += c;
+      });
+      req.on("end", () =>
+        res.writeHead(200, { "content-type": "application/json" }).end(answer(body)),
+      );
+      return;
+    }
+    const page = site?.pages[path];
+    if (req.method === "GET" && page !== undefined)
+      return void res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page);
+    if (site && path === "/records")
+      return void res
+        .writeHead(200, { "content-type": "application/json" })
+        .end(JSON.stringify(records));
     res.writeHead(404).end();
   });
   await new Promise<void>((r) => server.listen(0, "0.0.0.0", r));
   const port = (server.address() as { port: number }).port;
   return {
-    url: `http://host.docker.internal:${port}`,
+    url: `http://${host}:${port}`,
     take: () => seen.splice(0),
+    facts: () =>
+      records.map((r) => (content.has(r) ? `site\0${r}\0${content.get(r)}` : `site\0${r}`)).sort(),
+    reset: () => {
+      records = [...(site?.records ?? [])];
+      content.clear();
+    },
     close: () => server.close(),
   };
 };
@@ -55,12 +164,21 @@ export interface Scenario {
   env?: Record<string, string>;
   /** A sandbox image built for this test, such as the Python image plus git. */
   image?: { tag: string; dockerfile: string };
+  /** Memory for the sandbox when the default is too small (a browser needs more). */
+  memory?: string;
+  /**
+   * Wait this long after each call before reading the state (a page's requests finish late), and
+   * after each reset before the call (a mounted folder can take a moment to show new files).
+   */
+  settleMs?: number;
   /** Only for tests that must show egress; every other scenario runs with no network. */
   network?: "none" | "bridge";
   /** Run the server in the fixture folder (for servers that work on the project they start in). */
   workdir?: boolean;
-  /** Fill an empty folder with the starting state. */
-  fixture(dir: string): void;
+  /** Pages and records the probe serves, for browser servers (needs network: "bridge"). */
+  site?: Site;
+  /** Fill an empty folder with the starting state (probe is the probe's URL, when there is one). */
+  fixture(dir: string, probe?: string): void;
   /** The state as facts (see core/behaviour/effect.ts). */
   snapshot(dir: string): string[];
   /** One or more calls per tool; together they must show the class and never exceed it. */
@@ -93,6 +211,20 @@ export const toolVerdict = (cls: RiskClass, calls: CallResult[]): ToolResult["re
   if (shown.includes("stricter")) return "stricter";
   if (shown.includes("confirmed")) return "confirmed";
   return shown.length ? "milder" : "error";
+};
+
+/**
+ * Results from another setup of the same server (one that offers tools the first does not, say)
+ * fill in only tools the first left untested.
+ */
+export const mergeResults = (
+  first: Record<string, ToolResult>,
+  more: Record<string, ToolResult>,
+): Record<string, ToolResult> => {
+  const out = { ...first };
+  for (const [tool, r] of Object.entries(more))
+    if (!out[tool] || out[tool].result === "not-tested") out[tool] = r;
+  return out;
 };
 
 /** Facts for a folder: one per directory and one per line of each file, keyed by relative path. */
@@ -153,20 +285,29 @@ export const runScenario = async (
       stdio: ["pipe", "ignore", "inherit"],
     });
   const type = sc.distribution.type as "npm" | "pypi";
-  const config = sc.image
-    ? {
-        ...base,
-        sandbox: { ...base.sandbox, images: { ...base.sandbox.images, [type]: sc.image.tag } },
-      }
-    : base;
+  const config = {
+    ...base,
+    sandbox: {
+      ...base.sandbox,
+      ...(sc.memory ? { memory: sc.memory } : {}),
+      images: { ...base.sandbox.images, ...(sc.image ? { [type]: sc.image.tag } : {}) },
+    },
+  };
   const fixture = join(workDir, "fixture");
-  resetDir(fixture, sc.fixture);
-  const plan = planSandbox(sc.distribution, sc.version, config, sc.env ?? {}, {
-    mounts: [{ host: fixture, container: sc.mount }],
-    network: sc.network ?? "none",
-    ...(sc.workdir ? { workdir: sc.mount } : {}),
-  });
-  const probe = sc.network === "bridge" ? await startProbe() : undefined;
+  const probe = sc.network === "bridge" ? await startProbe(sc.site) : undefined;
+  const fill = (d: string) => sc.fixture(d, probe?.url);
+  resetDir(fixture, fill);
+  // A hosted server runs elsewhere: nothing is installed, and it cannot reach a local probe.
+  const remote = sc.distribution.type === "remote";
+  const plan = remote
+    ? { setup: [], run: { command: "", args: [] }, cleanup: [] }
+    : planSandbox(sc.distribution, sc.version, config, sc.env ?? {}, {
+        mounts: [{ host: fixture, container: sc.mount }],
+        network: sc.network ?? "none",
+        ...(sc.workdir ? { workdir: sc.mount } : {}),
+      });
+  const state = () => [...sc.snapshot(fixture), ...(probe?.facts() ?? [])];
+  const argsOf = (a: Args, seen: string) => resolveArgs(a, probe?.url ?? "", seen);
   const results: Record<string, ToolResult> = {};
   try {
     for (const cmd of plan.setup)
@@ -176,11 +317,13 @@ export const runScenario = async (
       });
     const client = new Client({ name: "agent-permission-packs-behaviour", version: "1" });
     await client.connect(
-      new StdioClientTransport({
-        command: plan.run.command,
-        args: plan.run.args,
-        stderr: "ignore",
-      }),
+      remote
+        ? new StreamableHTTPClientTransport(new URL(sc.distribution.url as string))
+        : new StdioClientTransport({
+            command: plan.run.command,
+            args: plan.run.args,
+            stderr: "ignore",
+          }),
     );
     try {
       for (const [tool, cls] of Object.entries(classes).sort(([a], [b]) => a.localeCompare(b))) {
@@ -192,19 +335,31 @@ export const runScenario = async (
         const done: CallResult[] = [];
         let failure: string | undefined;
         for (const call of Array.isArray(planned) ? planned : [planned]) {
-          resetDir(fixture, sc.fixture);
+          resetDir(fixture, fill);
+          probe?.reset();
+          let seen = "";
           for (const p of call.prelude ?? []) {
-            const r = await client.callTool({ name: p.tool, arguments: p.args });
+            const r = await client.callTool({ name: p.tool, arguments: argsOf(p.args, seen) });
             if (r.isError)
               throw new Error(
                 `prelude ${p.tool} failed: ${JSON.stringify(r.content).slice(0, 200)}`,
               );
+            seen += `${textOf(r.content)}\n`;
           }
           call.prepare?.(fixture);
-          const before = sc.snapshot(fixture);
+          if (sc.settleMs) await new Promise((r) => setTimeout(r, sc.settleMs));
+          const observed = async () => {
+            const out: string[] = [];
+            for (const o of call.observe ?? []) {
+              const r = await client.callTool({ name: o.tool, arguments: argsOf(o.args, seen) });
+              out.push(...o.pick(JSON.stringify(r.content)).map((f) => `seen\0${o.tool}\0${f}`));
+            }
+            return out;
+          };
+          const before = [...state(), ...(await observed())];
           let refused: string | undefined;
           let outbound: string[] = [];
-          const args = typeof call.args === "function" ? call.args(probe?.url ?? "") : call.args;
+          const args = argsOf(call.args, seen);
           probe?.take();
           try {
             const r = await client.callTool({ name: tool, arguments: args });
@@ -213,9 +368,10 @@ export const runScenario = async (
           } catch (e) {
             refused = (e as Error).message.slice(0, 200);
           }
+          if (sc.settleMs) await new Promise((r) => setTimeout(r, sc.settleMs));
           // Requests the probe received during this call are egress, whatever the tool returned.
           outbound = [...outbound, ...(probe?.take() ?? [])];
-          const after = sc.snapshot(fixture);
+          const after = [...state(), ...(await observed())];
           const effects = effectsOf({ before, after, outbound });
           const changed = factDiff(before, after);
           // A request that reached the probe is egress even when the tool then reports an error.

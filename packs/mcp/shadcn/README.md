@@ -443,13 +443,13 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `get_add_command_for_items` | read | allow | allow | allow | Only returns the text of a `shadcn add` command; it does not run it or install anything. _Classed from tested; not yet reviewed._ |
-| `get_audit_checklist` | read | allow | allow | allow | Returns a fixed checklist; touches no files or network. _Classed from tested; not yet reviewed._ |
-| `get_item_examples_from_registries` | egress | deny | ask | ask | Egress, from behaviour tests: given a registry URL the agent chooses, it fetches that URL, with the query in it (see behaviour.yaml). _Classed from tested; not yet reviewed._ |
-| `get_project_registries` | read | allow | allow | allow | Reads the registry names from components.json in the working directory. _Classed from tested; not yet reviewed._ |
-| `list_items_in_registries` | egress | deny | ask | ask | Egress, from behaviour tests: given a registry URL the agent chooses, it fetches that URL (see behaviour.yaml). _Classed from tested; not yet reviewed._ |
-| `search_items_in_registries` | egress | deny | ask | ask | Egress, from behaviour tests: given a registry URL the agent chooses, it sends the search text there (see behaviour.yaml). _Classed from tested; not yet reviewed._ |
-| `view_items_in_registries` | egress | deny | ask | ask | Egress, from behaviour tests: given an item URL the agent chooses, it fetches that URL (see behaviour.yaml). _Classed from tested; not yet reviewed._ |
+| `get_add_command_for_items` | read | allow | allow | allow | Only returns the text of a `shadcn add` command; it does not run it or install anything. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_audit_checklist` | read | allow | allow | allow | Returns a fixed checklist; touches no files or network. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_item_examples_from_registries` | egress | deny | ask | ask | Egress, from behaviour tests: given a registry URL the agent chooses, it fetches that URL, with the query in it (see behaviour.yaml). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_project_registries` | read | allow | allow | allow | Reads the registry names from components.json in the working directory. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_items_in_registries` | egress | deny | ask | ask | Egress, from behaviour tests: given a registry URL the agent chooses, it fetches that URL (see behaviour.yaml). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_items_in_registries` | egress | deny | ask | ask | Egress, from behaviour tests: given a registry URL the agent chooses, it sends the search text there (see behaviour.yaml). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `view_items_in_registries` | egress | deny | ask | ask | Egress, from behaviour tests: given an item URL the agent chooses, it fetches that URL (see behaviour.yaml). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

@@ -581,20 +581,20 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `git_add` | write | deny | ask | allow | Stages files (or everything with '.'); the working tree is not changed. _Classed from tested; not yet reviewed._ |
-| `git_branch` | read | allow | allow | allow | Lists local or remote-tracking branches already in the repository; it does not contact the remote. _Classed from tested; not yet reviewed._ |
-| `git_checkout` | destructive | deny | deny | ask | Switches the working tree to any branch, tag or commit. Git refuses to overwrite tracked changes, but it silently overwrites ignored files (such as .env) that the target tracks; the server does not pass --no-overwrite-ignore, unlike git_merge. _Classed from tested; not yet reviewed._ |
-| `git_commit` | write | deny | ask | allow | Records a new commit with hooks skipped; existing history is not changed. While a merge is in progress it concludes the merge. _Classed from tested; not yet reviewed._ |
-| `git_create_branch` | write | deny | ask | allow | Fails if the branch exists, so it never moves an existing branch. _Classed from tested; not yet reviewed._ |
-| `git_diff` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `git_diff_staged` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `git_diff_unstaged` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `git_log` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `git_merge` | write | deny | ask | allow | Write, from behaviour tests: a fast-forward or merge commit only adds, and the server refuses a dirty tree and any merge that would overwrite an ignored file such as .env (see behaviour.yaml). _Classed from tested; not yet reviewed._ |
-| `git_remote` | read | allow | allow | allow | Lists configured remotes with credentials redacted from the URLs; it does not contact them. _Classed from tested; not yet reviewed._ |
-| `git_reset` | destructive | deny | deny | ask | Unstages everything (git reset --mixed); the working tree is kept, but staged content that differs from it (partly staged files) is lost. _Classed from tested; not yet reviewed._ |
-| `git_show` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `git_status` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
+| `git_add` | write | deny | ask | allow | Stages files (or everything with '.'); the working tree is not changed. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_branch` | read | allow | allow | allow | Lists local or remote-tracking branches already in the repository; it does not contact the remote. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_checkout` | destructive | deny | deny | ask | Switches the working tree to any branch, tag or commit. Git refuses to overwrite tracked changes, but it silently overwrites ignored files (such as .env) that the target tracks; the server does not pass --no-overwrite-ignore, unlike git_merge. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_commit` | write | deny | ask | allow | Records a new commit with hooks skipped; existing history is not changed. While a merge is in progress it concludes the merge. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_create_branch` | write | deny | ask | allow | Fails if the branch exists, so it never moves an existing branch. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_diff` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_diff_staged` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_diff_unstaged` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_log` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_merge` | write | deny | ask | allow | Write, from behaviour tests: a fast-forward or merge commit only adds, and the server refuses a dirty tree and any merge that would overwrite an ignored file such as .env (see behaviour.yaml). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_remote` | read | allow | allow | allow | Lists configured remotes with credentials redacted from the URLs; it does not contact them. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_reset` | destructive | deny | deny | ask | Unstages everything (git reset --mixed); the working tree is kept, but staged content that differs from it (partly staged files) is lost. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_show` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `git_status` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

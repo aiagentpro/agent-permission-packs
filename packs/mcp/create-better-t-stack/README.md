@@ -436,12 +436,12 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `bts_add_addons` | destructive | deny | deny | ask | Writes addon files into an existing project, overwriting files it manages, and can install dependencies (runs the package manager). _Classed from tested; not yet reviewed._ |
-| `bts_create_project` | destructive | deny | deny | ask | Scaffolds a project; directoryConflict overwrite empties the target folder first (projectName "." is the working directory). Can init git, provision a cloud database and send usage analytics. _Classed from tested; not yet reviewed._ |
-| `bts_get_schema` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `bts_get_stack_guidance` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `bts_plan_addons` | read | allow | allow | allow | Dry run: reads the project and previews changes without writing. _Classed from tested; not yet reviewed._ |
-| `bts_plan_project` | read | allow | allow | allow | Dry run: validates the config and previews the project without writing files. _Classed from tested; not yet reviewed._ |
+| `bts_add_addons` | destructive | deny | deny | ask | Writes addon files into an existing project, overwriting files it manages, and can install dependencies (runs the package manager). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `bts_create_project` | destructive | deny | deny | ask | Scaffolds a project; directoryConflict overwrite empties the target folder first (projectName "." is the working directory). Can init git, provision a cloud database and send usage analytics. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `bts_get_schema` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `bts_get_stack_guidance` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `bts_plan_addons` | read | allow | allow | allow | Dry run: reads the project and previews changes without writing. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `bts_plan_project` | read | allow | allow | allow | Dry run: validates the config and previews the project without writing files. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

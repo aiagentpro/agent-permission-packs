@@ -14,7 +14,6 @@
       "Mcp(playwright:browser_fill_form)",
       "Mcp(playwright:browser_find)",
       "Mcp(playwright:browser_handle_dialog)",
-      "Mcp(playwright:browser_hover)",
       "Mcp(playwright:browser_navigate)",
       "Mcp(playwright:browser_navigate_back)",
       "Mcp(playwright:browser_network_request)",

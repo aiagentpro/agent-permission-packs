@@ -39,6 +39,12 @@ describe("checked status (AI-checked against source, not yet confirmed by a pers
     expect(messages(checked())).toEqual([]);
   });
 
+  it("accepts tools a behaviour test confirmed while others still wait for a person", () => {
+    const p = checked();
+    (p.tools as Record<string, unknown>).get_file_contents = { class: "read", source: "tested" };
+    expect(messages(p)).toEqual([]);
+  });
+
   it("needs checked_against to say what the classes were checked against", () => {
     const p: Record<string, unknown> = checked();
     p.checked_against = undefined;

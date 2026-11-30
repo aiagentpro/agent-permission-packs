@@ -154,7 +154,8 @@ export const planSandbox = (
           ...(opts.workdir ? ["--prefix", "/srv"] : []),
           "--offline",
           "--no-install",
-          safe("package", d.package ?? ""),
+          // From a project folder npx finds a scoped package only by its program's name.
+          opts.workdir && d.command ? safe("command", d.command) : safe("package", d.package ?? ""),
           ...extraArgs,
         ],
       },
