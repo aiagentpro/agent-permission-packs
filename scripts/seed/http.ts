@@ -42,7 +42,13 @@ export interface SeedConfig {
     queries: string[];
     key_rules: KeyRules;
   };
-  shortlist: { owner_verified: number; author_verified: number; skip_deprecated: boolean };
+  shortlist: {
+    owner_verified: number;
+    author_verified: number;
+    skip_deprecated: boolean;
+    /** Seed name: why it cannot be verified now. */
+    exclude?: Record<string, string>;
+  };
 }
 
 export const loadSeedConfig = (path = "config/seed.yaml"): SeedConfig =>

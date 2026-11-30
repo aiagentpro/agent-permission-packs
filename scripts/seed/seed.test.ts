@@ -190,6 +190,25 @@ describe("deprecated servers", () => {
     expect(v({})).toBeUndefined();
   });
 
+  it("leaves excluded servers off the shortlist, and the next ones take their places", () => {
+    const sig = { npm_downloads: 1, github_stars: 1, installs: 1, in_directory: false };
+    const r = rank(
+      config,
+      ["login", "a", "b"].map((name) => ({ name, remotes: [] })),
+      (c) => ({ ...sig, installs: c.name === "login" ? 99 : 5 }),
+    );
+    const cfg = {
+      ...config,
+      shortlist: {
+        owner_verified: 1,
+        author_verified: 1,
+        skip_deprecated: true,
+        exclude: { login: "needs a login to list its tools" },
+      },
+    };
+    expect(shortlist(cfg, r)).toEqual({ owner_verified: ["a"], author_verified: ["b"] });
+  });
+
   it("leaves deprecated servers off the shortlist when configured", () => {
     const sig = { npm_downloads: 1, github_stars: 1, installs: 1, in_directory: false };
     const r = rank(

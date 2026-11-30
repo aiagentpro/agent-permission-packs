@@ -76,7 +76,10 @@ export const rank = (
 
 /** Top candidates by install share split into owner-verified and author-verified tiers. */
 export const shortlist = (c: SeedConfig, ranked: Ranked[]) => {
-  const eligible = c.shortlist.skip_deprecated ? ranked.filter((r) => !r.deprecated) : ranked;
+  const excluded = c.shortlist.exclude ?? {};
+  const eligible = ranked.filter(
+    (r) => !(c.shortlist.skip_deprecated && r.deprecated) && !(r.name in excluded),
+  );
   const byInstalls = [...eligible].sort(
     (a, b) => (b.signals.installs ?? -1) - (a.signals.installs ?? -1) || a.rank - b.rank,
   );
