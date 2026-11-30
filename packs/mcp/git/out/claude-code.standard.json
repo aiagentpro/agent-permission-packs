@@ -13,11 +13,11 @@
     "ask": [
       "mcp__git__git_add",
       "mcp__git__git_commit",
-      "mcp__git__git_create_branch"
+      "mcp__git__git_create_branch",
+      "mcp__git__git_merge"
     ],
     "deny": [
       "mcp__git__git_checkout",
-      "mcp__git__git_merge",
       "mcp__git__git_reset"
     ]
   }

@@ -8,6 +8,7 @@
     "git:git_diff_staged",
     "git:git_diff_unstaged",
     "git:git_log",
+    "git:git_merge",
     "git:git_remote",
     "git:git_show",
     "git:git_status"

@@ -12,7 +12,6 @@
     ],
     "deny": [
       "Mcp(git:git_checkout)",
-      "Mcp(git:git_merge)",
       "Mcp(git:git_reset)"
     ]
   }

@@ -11,7 +11,8 @@ cases:
   - { profile: full, tool: git_create_branch, expect: allow }
   # destructive
   - { name: "standard blocks a checkout, which can overwrite ignored files", profile: standard, tool: git_checkout, expect: deny }
-  - { name: "full asks before merging", profile: full, tool: git_merge, expect: ask }
+  - { name: "full allows merging (it only adds, and refuses to overwrite)", profile: full, tool: git_merge, expect: allow }
+  - { name: "standard asks before merging", profile: standard, tool: git_merge, expect: ask }
   - { profile: read-only, tool: git_reset, expect: deny }
   - { profile: full, tool: git_reset, expect: ask }
   # tools the server adds later (for example a push tool)

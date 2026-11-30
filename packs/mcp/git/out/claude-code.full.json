@@ -9,13 +9,13 @@
       "mcp__git__git_diff_staged",
       "mcp__git__git_diff_unstaged",
       "mcp__git__git_log",
+      "mcp__git__git_merge",
       "mcp__git__git_remote",
       "mcp__git__git_show",
       "mcp__git__git_status"
     ],
     "ask": [
       "mcp__git__git_checkout",
-      "mcp__git__git_merge",
       "mcp__git__git_reset"
     ],
     "deny": []

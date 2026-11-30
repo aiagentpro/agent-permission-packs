@@ -9,6 +9,7 @@
       "Mcp(git:git_diff_staged)",
       "Mcp(git:git_diff_unstaged)",
       "Mcp(git:git_log)",
+      "Mcp(git:git_merge)",
       "Mcp(git:git_remote)",
       "Mcp(git:git_show)",
       "Mcp(git:git_status)"
