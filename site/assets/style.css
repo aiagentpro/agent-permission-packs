@@ -67,6 +67,11 @@
   box-sizing: border-box;
 }
 
+/* Classes that set display must not win over the hidden attribute (filters, cards, copy buttons). */
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

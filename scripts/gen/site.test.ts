@@ -128,6 +128,8 @@ describe("static site", () => {
       expect(new Set(ids).size, f).toBe(ids.length);
     }
     const css = readFileSync(join(out, "assets", "style.css"), "utf8");
+    // Filtering hides cards with the hidden attribute, so it must beat display rules.
+    expect(css).toMatch(/\[hidden\]\s*\{\s*display: none !important;/);
     expect(css).toContain(":focus-visible");
     expect(css).toContain("prefers-color-scheme: dark");
   });
