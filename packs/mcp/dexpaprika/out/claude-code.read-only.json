@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__dexpaprika__filterNetworkTokens",
+      "mcp__dexpaprika__getCapabilities",
+      "mcp__dexpaprika__getDexPools",
+      "mcp__dexpaprika__getNetworkDexes",
+      "mcp__dexpaprika__getNetworkPools",
+      "mcp__dexpaprika__getNetworkPoolsFilter",
+      "mcp__dexpaprika__getNetworks",
+      "mcp__dexpaprika__getPoolDetails",
+      "mcp__dexpaprika__getPoolIndicator",
+      "mcp__dexpaprika__getPoolOHLCV",
+      "mcp__dexpaprika__getPoolTransactions",
+      "mcp__dexpaprika__getStats",
+      "mcp__dexpaprika__getTokenDetails",
+      "mcp__dexpaprika__getTokenIndicator",
+      "mcp__dexpaprika__getTokenMultiPrices",
+      "mcp__dexpaprika__getTokenOHLCV",
+      "mcp__dexpaprika__getTokenPools",
+      "mcp__dexpaprika__getTopTokens",
+      "mcp__dexpaprika__search"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__dexpaprika__submitFeedback"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mcpAllowlist": [
+    "casama:check_plugin",
+    "casama:gallery_search",
+    "casama:get_api_operation",
+    "casama:get_domain",
+    "casama:get_run",
+    "casama:list_approvals",
+    "casama:list_bots",
+    "casama:list_doc_pages",
+    "casama:list_domains",
+    "casama:list_packs",
+    "casama:list_routines",
+    "casama:list_sites",
+    "casama:list_workspaces",
+    "casama:preview_pack",
+    "casama:react_to_message",
+    "casama:read_doc",
+    "casama:search_docs",
+    "casama:search_domains",
+    "casama:what_needs_me"
+  ]
+}

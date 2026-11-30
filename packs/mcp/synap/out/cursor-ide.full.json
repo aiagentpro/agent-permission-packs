@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "synap:check_memory_status",
+    "synap:list_recent_memories",
+    "synap:log_exchange",
+    "synap:recall_context"
+  ]
+}

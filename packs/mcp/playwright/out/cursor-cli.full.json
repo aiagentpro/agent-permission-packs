@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(playwright:browser_emulate_media)",
+      "Mcp(playwright:browser_resize)",
+      "Mcp(playwright:browser_wait_for)"
+    ],
+    "deny": []
+  }
+}

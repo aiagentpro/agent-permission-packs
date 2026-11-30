@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "gitdiagram:find_repository_diagrams",
+    "gitdiagram:get_explainer_video",
+    "gitdiagram:get_repository_diagram"
+  ]
+}

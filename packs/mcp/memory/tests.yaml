@@ -1,0 +1,17 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive).
+cases:
+  # read
+  - { name: "read-only lets the agent read the graph", profile: read-only, tool: read_graph, expect: allow }
+  - { profile: read-only, tool: search_nodes, expect: allow }
+  - { profile: standard, tool: open_nodes, expect: allow }
+  # write
+  - { name: "read-only blocks adding an entity", profile: read-only, tool: create_entities, expect: deny }
+  - { name: "standard asks before adding observations", profile: standard, tool: add_observations, expect: ask }
+  - { profile: full, tool: create_relations, expect: allow }
+  # destructive
+  - { name: "standard blocks deleting an entity", profile: standard, tool: delete_entities, expect: deny }
+  - { profile: read-only, tool: delete_observations, expect: deny }
+  - { name: "full asks before deleting relations", profile: full, tool: delete_relations, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

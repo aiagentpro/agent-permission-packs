@@ -3,6 +3,7 @@
 
 // packs/mcp/<id>/README.md, generated from the pack view.
 import { badgeMarkdown } from "./badges.js";
+import { STATUS_LABEL } from "./catalog.js";
 import type { SiteConfig } from "./config.js";
 import { cell, code, fence, table } from "./markdown.js";
 import { type PackView, type TargetView, profileLine } from "./view.js";
@@ -26,6 +27,15 @@ const banner = (v: PackView): string[] => {
       "> **Draft: not verified by a person.** These classes come from automation (the server's tool annotations and naming heuristics). Review them before you rely on them. The CLI refuses drafts unless you pass `--allow-draft`.",
       ">",
       "> Know this server? [Verify this pack](../../../CONTRIBUTING.md): it is the most useful contribution you can make.",
+      "",
+    ];
+  }
+  if (e.pack.status === "checked") {
+    return [
+      "> [!NOTE]",
+      `> **AI-checked: not yet confirmed by a person.** Every class was checked against the server's source with AI assistance (${e.pack.checked_against ?? "see pack.yaml"}), and the tests cover every class. A maintainer has not confirmed each class yet; that is what _verified_ means.`,
+      ">",
+      "> Know this server? [Confirm the classes](../../../CONTRIBUTING.md) to make the pack verified.",
       "",
     ];
   }
@@ -112,7 +122,7 @@ export const renderPackReadme = (v: PackView, cfg: SiteConfig): string => {
       ["Status", "Tools", "Destructive", "Privilege", "Server"],
       [
         [
-          e.status === "needs-review" ? "needs review" : pack.status,
+          STATUS_LABEL[e.status],
           String(e.tools),
           String(e.counts.destructive),
           String(e.counts.privilege),
@@ -123,6 +133,12 @@ export const renderPackReadme = (v: PackView, cfg: SiteConfig): string => {
     "",
   );
   if (pack.homepage) lines.push(`Homepage: ${pack.homepage}`, "");
+  if (pack.verified_by_tests) {
+    lines.push(
+      "Verified by behaviour tests: each tool marked `tested` was called on the real server against a throwaway target, and the change it made (none, added, lost) showed exactly its class. Evidence: [`behaviour.yaml`](./behaviour.yaml).",
+      "",
+    );
+  }
   if (pack.verified_by?.length) {
     lines.push(
       `Verified by ${pack.verified_by.map((h) => `[@${h}](https://github.com/${h})`).join(", ")}${pack.verified_by_author ? " (the server's authors)" : ""}.`,

@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [
+      "mcp__mastra-docs__clearMastraCourseHistory",
+      "mcp__mastra-docs__getMastraCourseStatus",
+      "mcp__mastra-docs__getMastraExportDetails",
+      "mcp__mastra-docs__getMastraExports",
+      "mcp__mastra-docs__getMastraHelp",
+      "mcp__mastra-docs__listMastraPackages",
+      "mcp__mastra-docs__mastraDocs",
+      "mcp__mastra-docs__mastraMigration",
+      "mcp__mastra-docs__nextMastraCourseStep",
+      "mcp__mastra-docs__readMastraDocs",
+      "mcp__mastra-docs__searchMastraDocs",
+      "mcp__mastra-docs__startMastraCourse",
+      "mcp__mastra-docs__startMastraCourseLesson"
+    ],
+    "deny": []
+  }
+}

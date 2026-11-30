@@ -17,9 +17,13 @@ Read [docs/format.md](docs/format.md) for the pack format and [docs/drafting.md]
 2. Check that every tool the server exposes is listed, then run `make ci`.
 3. Open a PR with the **new pack** template. New packs land as `status: draft`.
 
+## Checking a pack against its source
+
+Between draft and verified there is `checked`: every tool's class was checked against the server's source (often with AI assistance, recorded as `source: assisted`), `checked_against` names the version and source files, and `tests.yaml` has a hand-written case for every class. The `verify-gate` check enforces this. Checked packs are labelled "AI-checked" everywhere and install without `--allow-draft`; they make no claim that a person confirmed them.
+
 ## Verifying a pack
 
-Verification is how a draft becomes trusted. Follow [docs/verifying.md](docs/verifying.md), then open a PR with the **verify pack** template. The `verify-gate` check blocks the PR until:
+Verification is how a draft or checked pack becomes trusted. Follow [docs/verifying.md](docs/verifying.md), then open a PR with the **verify pack** template. The `verify-gate` check blocks the PR until:
 
 - `tests.yaml` has at least one hand-written case for every class in the pack;
 - every tool has `source: human`, meaning a person checked it against the server's docs or source;

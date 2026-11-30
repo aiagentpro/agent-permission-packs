@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(foura:foura_auto)",
+      "Mcp(foura:foura_browser)",
+      "Mcp(foura:foura_proxy)",
+      "Mcp(foura:foura_serp)",
+      "Mcp(foura:foura_single)"
+    ],
+    "deny": []
+  }
+}

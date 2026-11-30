@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(everything:echo)",
+      "Mcp(everything:get-annotated-message)",
+      "Mcp(everything:get-env)",
+      "Mcp(everything:get-header-params)",
+      "Mcp(everything:get-resource-links)",
+      "Mcp(everything:get-resource-reference)",
+      "Mcp(everything:get-structured-content)",
+      "Mcp(everything:get-sum)",
+      "Mcp(everything:get-tiny-image)",
+      "Mcp(everything:toggle-simulated-logging)",
+      "Mcp(everything:toggle-subscriber-updates)",
+      "Mcp(everything:trigger-list-changed)",
+      "Mcp(everything:trigger-log-messages)",
+      "Mcp(everything:trigger-long-running-operation)",
+      "Mcp(everything:trigger-resource-update)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,13 @@
+# Hand-written cases: at least one per class in the pack (read only).
+cases:
+  # read
+  - { name: "read-only lets the agent search AWS docs", profile: read-only, tool: search_documentation, expect: allow }
+  - { name: "read-only lets the agent read an AWS docs page", profile: read-only, tool: read_documentation, expect: allow }
+  - { profile: read-only, tool: read_sections, expect: allow }
+  - { profile: standard, tool: search_table, expect: allow }
+  - { profile: standard, tool: recommend, expect: allow }
+  - { name: "the China partition's service list is read-only too", profile: read-only, tool: get_available_services, expect: allow }
+  - { profile: full, tool: read_documentation, expect: allow }
+  # tools the server adds later
+  - { name: "standard blocks a tool the pack does not list", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

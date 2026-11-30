@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(ac-tandem-docs:answer_how_to)",
+      "Mcp(ac-tandem-docs:get_doc)",
+      "Mcp(ac-tandem-docs:get_docs_cache_status)",
+      "Mcp(ac-tandem-docs:get_start_path)",
+      "Mcp(ac-tandem-docs:get_tandem_guide)",
+      "Mcp(ac-tandem-docs:recommend_next_docs)",
+      "Mcp(ac-tandem-docs:search_docs)"
+    ],
+    "deny": []
+  }
+}

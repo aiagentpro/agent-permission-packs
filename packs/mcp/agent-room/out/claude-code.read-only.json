@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__agent-room__project_knowledge",
+      "mcp__agent-room__project_memory",
+      "mcp__agent-room__room_listen"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__agent-room__room_join",
+      "mcp__agent-room__room_leave",
+      "mcp__agent-room__room_minutes",
+      "mcp__agent-room__room_send",
+      "mcp__agent-room__room_task",
+      "mcp__agent-room__room_upload",
+      "mcp__agent-room__room_webhook",
+      "mcp__agent-room__room_workspace"
+    ]
+  }
+}

@@ -4,11 +4,28 @@
 import { readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 
+/** How a configured server becomes a key (config/seed.yaml install_sample.key_rules). */
+export interface KeyRules {
+  proxies: string[];
+  not_servers: string[];
+  pypi_runner_value_flags: string[];
+  transport_suffixes: Record<string, string>;
+  private_hosts: string[];
+  private_suffixes: string[];
+  aliases: Record<string, string>;
+}
+
 export interface SeedConfig {
   user_agent: string;
   allowed_hosts: string[];
   sources: Record<
-    "registry" | "npm_downloads" | "github_graphql" | "github_code_search" | "directory_readme",
+    | "registry"
+    | "npm_downloads"
+    | "npm_registry"
+    | "pypi_json"
+    | "github_graphql"
+    | "github_code_search"
+    | "directory_readme",
     string
   >;
   registry_page_size: number;
@@ -17,10 +34,23 @@ export interface SeedConfig {
   request_timeout_seconds: number;
   weights: { npm_downloads: number; github_stars: number; installs: number; in_directory: number };
   top_n: number;
-  install_scan_top: number;
-  install_scan_files: string[];
+  npm_status_window: number;
   install_scan_requests_per_minute: number;
-  shortlist: { owner_verified: number; author_verified: number };
+  install_sample: {
+    max_pages_per_query: number;
+    max_files: number;
+    queries: string[];
+    key_rules: KeyRules;
+  };
+  shortlist: {
+    owner_verified: number;
+    author_verified: number;
+    skip_deprecated: boolean;
+    /** Seed name: why it cannot be verified now. */
+    exclude?: Record<string, string>;
+    /** Draft failure reasons that move a server from the owner tier to the author tier. */
+    owner_skips_draft_failures?: string[];
+  };
 }
 
 export const loadSeedConfig = (path = "config/seed.yaml"): SeedConfig =>

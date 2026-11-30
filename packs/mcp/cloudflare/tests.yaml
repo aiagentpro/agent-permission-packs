@@ -1,0 +1,10 @@
+# Hand-written cases: at least one per class in the pack (read only).
+cases:
+  # read
+  - { name: "read-only lets the agent search the Cloudflare docs", profile: read-only, tool: search_cloudflare_documentation, expect: allow }
+  - { profile: read-only, tool: migrate_pages_to_workers_guide, expect: allow }
+  - { profile: standard, tool: search_cloudflare_documentation, expect: allow }
+  - { profile: full, tool: migrate_pages_to_workers_guide, expect: allow }
+  # tools the server adds later (or tools from Cloudflare's other remotes)
+  - { name: "standard blocks a tool this pack does not know", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

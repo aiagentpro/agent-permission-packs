@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__docfork-2__fetch_doc",
+      "mcp__docfork-2__search_docs"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

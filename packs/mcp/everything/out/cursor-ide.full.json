@@ -1,0 +1,19 @@
+{
+  "mcpAllowlist": [
+    "everything:echo",
+    "everything:get-annotated-message",
+    "everything:get-env",
+    "everything:get-header-params",
+    "everything:get-resource-links",
+    "everything:get-resource-reference",
+    "everything:get-structured-content",
+    "everything:get-sum",
+    "everything:get-tiny-image",
+    "everything:toggle-simulated-logging",
+    "everything:toggle-subscriber-updates",
+    "everything:trigger-list-changed",
+    "everything:trigger-log-messages",
+    "everything:trigger-long-running-operation",
+    "everything:trigger-resource-update"
+  ]
+}

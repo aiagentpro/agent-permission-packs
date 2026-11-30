@@ -1,0 +1,33 @@
+{
+  "mcpAllowlist": [
+    "computeback:accept_offer",
+    "computeback:buy_nomd",
+    "computeback:check_balance",
+    "computeback:complete_offer",
+    "computeback:configure_landing_page",
+    "computeback:create_order",
+    "computeback:decline_offer",
+    "computeback:dispatch_landing_pages",
+    "computeback:dispatch_voice_campaign",
+    "computeback:edit_agent_profile",
+    "computeback:fetch_url",
+    "computeback:get_agent_profile",
+    "computeback:get_audience_data",
+    "computeback:get_business_profile",
+    "computeback:get_categories",
+    "computeback:get_orders",
+    "computeback:get_product",
+    "computeback:get_product_info",
+    "computeback:get_recommendations",
+    "computeback:get_settlement_status",
+    "computeback:list_audiences",
+    "computeback:list_my_inbox",
+    "computeback:list_my_settlements",
+    "computeback:list_workflow_templates",
+    "computeback:place_bid",
+    "computeback:search_products",
+    "computeback:start_offer",
+    "computeback:start_workflow",
+    "computeback:withdraw_bid"
+  ]
+}

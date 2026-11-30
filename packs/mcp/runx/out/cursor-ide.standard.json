@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "runx:get_skill",
+    "runx:search_skills"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "dpolens:get_clause",
+    "dpolens:get_document",
+    "dpolens:list_documents",
+    "dpolens:search_policies"
+  ]
+}

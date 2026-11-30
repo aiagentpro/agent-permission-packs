@@ -1,0 +1,16 @@
+# Hand-written cases: at least one per class in the pack (read, egress).
+cases:
+  # read
+  - { name: "read-only lets the agent search the web", profile: read-only, tool: tavily_search, expect: allow }
+  - { profile: standard, tool: tavily_search, expect: allow }
+  - { profile: full, tool: tavily_search, expect: allow }
+  # egress
+  - { name: "read-only blocks extracting a URL", profile: read-only, tool: tavily_extract, expect: deny }
+  - { name: "standard asks before extracting a URL", profile: standard, tool: tavily_extract, expect: ask }
+  - { name: "standard asks before crawling a site", profile: standard, tool: tavily_crawl, expect: ask }
+  - { name: "full asks before starting a research job", profile: full, tool: tavily_research, expect: ask }
+  - { profile: read-only, tool: tavily_map, expect: deny }
+  - { profile: full, tool: tavily_map, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

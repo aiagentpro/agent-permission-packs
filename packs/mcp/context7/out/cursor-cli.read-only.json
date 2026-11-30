@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(context7:query-docs)",
+      "Mcp(context7:resolve-library-id)"
+    ],
+    "deny": []
+  }
+}

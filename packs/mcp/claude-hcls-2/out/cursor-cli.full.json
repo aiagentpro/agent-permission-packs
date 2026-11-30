@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(claude-hcls-2:compound_search)",
+      "Mcp(claude-hcls-2:drug_search)",
+      "Mcp(claude-hcls-2:get_admet)",
+      "Mcp(claude-hcls-2:get_bioactivity)",
+      "Mcp(claude-hcls-2:get_mechanism)",
+      "Mcp(claude-hcls-2:target_search)"
+    ],
+    "deny": []
+  }
+}

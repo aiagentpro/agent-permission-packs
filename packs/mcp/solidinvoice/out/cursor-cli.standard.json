@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(solidinvoice:delete_product)",
+      "Mcp(solidinvoice:delete_resource)",
+      "Mcp(solidinvoice:remove_client_tax_identifier)"
+    ]
+  }
+}

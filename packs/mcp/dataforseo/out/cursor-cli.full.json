@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(dataforseo:docs_index)",
+      "Mcp(dataforseo:docs_list_sections)",
+      "Mcp(dataforseo:docs_search)"
+    ],
+    "deny": []
+  }
+}

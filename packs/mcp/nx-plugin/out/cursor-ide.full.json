@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "nx-plugin:add-to-existing-project",
+    "nx-plugin:best-practices",
+    "nx-plugin:create-workspace-command",
+    "nx-plugin:general-guidance",
+    "nx-plugin:generator-guide",
+    "nx-plugin:list-generators",
+    "nx-plugin:upgrade-workspace"
+  ]
+}

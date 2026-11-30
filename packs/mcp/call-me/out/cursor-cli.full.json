@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(call-me:poll_result)",
+      "Mcp(call-me:setup)",
+      "Mcp(call-me:wait_for_reply)"
+    ],
+    "deny": []
+  }
+}

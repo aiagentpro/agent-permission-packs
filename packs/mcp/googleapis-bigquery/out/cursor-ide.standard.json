@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "googleapis-bigquery:execute_sql_readonly",
+    "googleapis-bigquery:get_dataset_info",
+    "googleapis-bigquery:get_job",
+    "googleapis-bigquery:get_query_results",
+    "googleapis-bigquery:get_table_info",
+    "googleapis-bigquery:list_dataset_ids",
+    "googleapis-bigquery:list_table_ids"
+  ]
+}

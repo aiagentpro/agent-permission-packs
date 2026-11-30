@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(mobile:get_more_tools)",
+      "Mcp(mobile:mobile_clipboard)",
+      "Mcp(mobile:mobile_fold_device)",
+      "Mcp(mobile:mobile_get_crash)",
+      "Mcp(mobile:mobile_get_device_logs)",
+      "Mcp(mobile:mobile_get_foreground_app)",
+      "Mcp(mobile:mobile_get_orientation)",
+      "Mcp(mobile:mobile_get_screen_size)",
+      "Mcp(mobile:mobile_install_app)",
+      "Mcp(mobile:mobile_list_apps)",
+      "Mcp(mobile:mobile_list_available_devices)",
+      "Mcp(mobile:mobile_list_crashes)",
+      "Mcp(mobile:mobile_list_elements_on_screen)",
+      "Mcp(mobile:mobile_list_remote_devices)",
+      "Mcp(mobile:mobile_save_screenshot)",
+      "Mcp(mobile:mobile_set_location)",
+      "Mcp(mobile:mobile_set_orientation)",
+      "Mcp(mobile:mobile_start_screen_recording)",
+      "Mcp(mobile:mobile_stop_screen_recording)",
+      "Mcp(mobile:mobile_take_screenshot)"
+    ],
+    "deny": []
+  }
+}

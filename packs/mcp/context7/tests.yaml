@@ -1,0 +1,10 @@
+# Hand-written cases: at least one per class in the pack (read).
+cases:
+  # read
+  - { name: "read-only lets the agent look up a library", profile: read-only, tool: resolve-library-id, expect: allow }
+  - { name: "read-only lets the agent query documentation", profile: read-only, tool: query-docs, expect: allow }
+  - { profile: standard, tool: query-docs, expect: allow }
+  - { profile: full, tool: resolve-library-id, expect: allow }
+  # tools the server adds later (for example the experimental submit-docs-feedback)
+  - { name: "standard blocks a tool the pack does not list", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

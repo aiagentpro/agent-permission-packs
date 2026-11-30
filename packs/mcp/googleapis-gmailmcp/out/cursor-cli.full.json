@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(googleapis-gmailmcp:create_draft)",
+      "Mcp(googleapis-gmailmcp:create_filter)",
+      "Mcp(googleapis-gmailmcp:create_label)",
+      "Mcp(googleapis-gmailmcp:get_draft)",
+      "Mcp(googleapis-gmailmcp:get_message)",
+      "Mcp(googleapis-gmailmcp:get_thread)",
+      "Mcp(googleapis-gmailmcp:label_message)",
+      "Mcp(googleapis-gmailmcp:label_thread)",
+      "Mcp(googleapis-gmailmcp:list_drafts)",
+      "Mcp(googleapis-gmailmcp:list_filters)",
+      "Mcp(googleapis-gmailmcp:list_labels)",
+      "Mcp(googleapis-gmailmcp:search_threads)",
+      "Mcp(googleapis-gmailmcp:unmark_message_spam)",
+      "Mcp(googleapis-gmailmcp:unmark_thread_spam)",
+      "Mcp(googleapis-gmailmcp:untrash_message)",
+      "Mcp(googleapis-gmailmcp:untrash_thread)",
+      "Mcp(googleapis-gmailmcp:update_draft)",
+      "Mcp(googleapis-gmailmcp:update_label)",
+      "Mcp(googleapis-gmailmcp:update_message_labels)"
+    ],
+    "deny": []
+  }
+}

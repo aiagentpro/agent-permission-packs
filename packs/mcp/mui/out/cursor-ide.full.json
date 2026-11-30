@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "mui:fetchDocs",
+    "mui:generateReactCode"
+  ]
+}

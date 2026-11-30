@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(1inch-business:authenticate)",
+      "Mcp(1inch-business:debug)",
+      "Mcp(1inch-business:get_example)",
+      "Mcp(1inch-business:list_examples)",
+      "Mcp(1inch-business:search)"
+    ],
+    "deny": [
+      "Mcp(1inch-business:aqua)",
+      "Mcp(1inch-business:orderbook)",
+      "Mcp(1inch-business:product_api)",
+      "Mcp(1inch-business:swap)",
+      "Mcp(1inch-business:walletconnect)"
+    ]
+  }
+}

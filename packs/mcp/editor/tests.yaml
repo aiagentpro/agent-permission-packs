@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: analyze_floorplan_image, expect: allow }
+  - { profile: read-only, tool: add_corner_window, expect: deny }
+  - { profile: read-only, tool: add_column, expect: deny }
+  - { profile: read-only, tool: set_unit_members, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "bike4mind:get_comparison",
+    "bike4mind:get_open_core_facts",
+    "bike4mind:get_product",
+    "bike4mind:get_site_info",
+    "bike4mind:list_models",
+    "bike4mind:list_products",
+    "bike4mind:search_blog_posts",
+    "bike4mind:whats_new"
+  ]
+}

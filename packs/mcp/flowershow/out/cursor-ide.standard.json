@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "flowershow:list-files",
+    "flowershow:list-sites",
+    "flowershow:read-file"
+  ]
+}

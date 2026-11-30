@@ -1,7 +1,8 @@
 # GitHub MCP server (official, github/github-mcp-server).
 # Tool list and annotations taken from the v2.3.0 tool snapshots (pkg/github/__toolsnaps__).
 # The hosted server adds Copilot and Spaces tools that are not listed here; they are treated as destructive until classed.
-# Non-read tools were classed with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+# Tool list re-checked on 30 Nov 2026 against a live v2.3.0 server (--toolsets all): 94 tools served, all in this pack.
+# Every tool was classed or checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
 id: github
 kind: mcp
 name: GitHub
@@ -11,10 +12,11 @@ server:
     - { type: docker, image: ghcr.io/github/github-mcp-server, versions: ">=2.3.0 <3.0.0", command: "stdio --toolsets all" }
     - { type: binary, repo: "https://github.com/github/github-mcp-server", versions: ">=2.3.0 <3.0.0" }
     - { type: remote, url: "https://api.githubcopilot.com/mcp/" }
-status: draft
+status: checked
+checked_against: "github-mcp-server v2.3.0: live tools/list with --toolsets all, and pkg/github tool snapshots"
 tools:
-  actions_get: { class: read, source: annotation }
-  actions_list: { class: read, source: annotation }
+  actions_get: { class: read, source: assisted }
+  actions_list: { class: read, source: assisted }
   actions_run_trigger: { class: destructive, notes: "Runs, re-runs and cancels workflows and deletes run logs; workflows can deploy.", source: assisted }
   add_comment_to_pending_review: { class: write, source: assisted }
   add_issue_comment: { class: write, source: assisted }
@@ -27,80 +29,80 @@ tools:
   create_pull_request: { class: write, source: assisted }
   create_repository: { class: write, source: assisted }
   create_repository_ruleset: { class: privilege, notes: "Rulesets decide who may push, merge or bypass protections.", source: assisted }
-  custom_properties_read: { class: read, source: annotation }
+  custom_properties_read: { class: read, source: assisted }
   custom_properties_write: { class: write, source: assisted }
   delete_file: { class: destructive, source: assisted }
   delete_repository: { class: destructive, tags: [optional], notes: "Listed in the server README but not served with --toolsets all in v2.3.0; kept so it stays blocked wherever it appears.", source: assisted }
   discussion_comment_write: { class: destructive, notes: "One tool for add, reply, update and delete; classed by its most dangerous method.", source: assisted }
   dismiss_notification: { class: write, source: assisted }
   fork_repository: { class: write, source: assisted }
-  get_code_quality_finding: { class: read, source: annotation }
-  get_code_scanning_alert: { class: read, source: annotation }
-  get_commit: { class: read, source: annotation }
-  get_dependabot_alert: { class: read, source: annotation }
-  get_discussion: { class: read, source: annotation }
-  get_discussion_comments: { class: read, source: annotation }
-  get_file_contents: { class: read, source: annotation }
-  get_gist: { class: read, source: annotation }
-  get_global_security_advisory: { class: read, source: annotation }
-  get_job_logs: { class: read, source: annotation }
-  get_label: { class: read, source: annotation }
-  get_latest_release: { class: read, source: annotation }
-  get_me: { class: read, source: annotation }
-  get_notification_details: { class: read, source: annotation }
-  get_release_by_tag: { class: read, source: annotation }
-  get_repository_tree: { class: read, source: annotation }
-  get_secret_scanning_alert: { class: read, notes: "Read-only, but can return a leaked secret into the agent's context.", source: annotation }
-  get_tag: { class: read, source: annotation }
-  get_team_members: { class: read, source: annotation }
-  get_teams: { class: read, source: annotation }
-  issue_read: { class: read, source: annotation }
+  get_code_quality_finding: { class: read, source: assisted }
+  get_code_scanning_alert: { class: read, source: assisted }
+  get_commit: { class: read, source: assisted }
+  get_dependabot_alert: { class: read, source: assisted }
+  get_discussion: { class: read, source: assisted }
+  get_discussion_comments: { class: read, source: assisted }
+  get_file_contents: { class: read, source: assisted }
+  get_gist: { class: read, source: assisted }
+  get_global_security_advisory: { class: read, source: assisted }
+  get_job_logs: { class: read, notes: "Workflow logs can contain secrets that were printed by mistake.", source: assisted }
+  get_label: { class: read, source: assisted }
+  get_latest_release: { class: read, source: assisted }
+  get_me: { class: read, source: assisted }
+  get_notification_details: { class: read, source: assisted }
+  get_release_by_tag: { class: read, source: assisted }
+  get_repository_tree: { class: read, source: assisted }
+  get_secret_scanning_alert: { class: read, notes: "Read-only, but can return a leaked secret into the agent's context.", source: assisted }
+  get_tag: { class: read, source: assisted }
+  get_team_members: { class: read, source: assisted }
+  get_teams: { class: read, source: assisted }
+  issue_read: { class: read, source: assisted }
   issue_write: { class: write, source: assisted }
   label_write: { class: destructive, notes: "Can delete a label, which removes it from every issue and pull request.", source: assisted }
-  list_branches: { class: read, source: annotation }
+  list_branches: { class: read, source: assisted }
   list_code_quality_findings: { class: read, tags: [optional], notes: "Listed in the server README with no tool snapshot and not served with --toolsets all in v2.3.0; a read-only listing.", source: assisted }
-  list_code_scanning_alerts: { class: read, source: annotation }
-  list_commits: { class: read, source: annotation }
-  list_dependabot_alerts: { class: read, source: annotation }
-  list_discussion_categories: { class: read, source: annotation }
-  list_discussions: { class: read, source: annotation }
-  list_gists: { class: read, source: annotation }
-  list_global_security_advisories: { class: read, source: annotation }
-  list_issue_fields: { class: read, source: annotation }
-  list_issue_types: { class: read, source: annotation }
-  list_issues: { class: read, source: annotation }
-  list_label: { class: read, source: annotation }
-  list_notifications: { class: read, source: annotation }
-  list_org_repository_security_advisories: { class: read, source: annotation }
-  list_pull_requests: { class: read, source: annotation }
-  list_releases: { class: read, source: annotation }
-  list_repository_collaborators: { class: read, source: annotation }
-  list_repository_security_advisories: { class: read, source: annotation }
-  list_secret_scanning_alerts: { class: read, notes: "Read-only, but can return leaked secrets into the agent's context.", source: annotation }
-  list_starred_repositories: { class: read, source: annotation }
-  list_tags: { class: read, source: annotation }
+  list_code_scanning_alerts: { class: read, source: assisted }
+  list_commits: { class: read, source: assisted }
+  list_dependabot_alerts: { class: read, source: assisted }
+  list_discussion_categories: { class: read, source: assisted }
+  list_discussions: { class: read, source: assisted }
+  list_gists: { class: read, source: assisted }
+  list_global_security_advisories: { class: read, source: assisted }
+  list_issue_fields: { class: read, source: assisted }
+  list_issue_types: { class: read, source: assisted }
+  list_issues: { class: read, source: assisted }
+  list_label: { class: read, source: assisted }
+  list_notifications: { class: read, source: assisted }
+  list_org_repository_security_advisories: { class: read, source: assisted }
+  list_pull_requests: { class: read, source: assisted }
+  list_releases: { class: read, source: assisted }
+  list_repository_collaborators: { class: read, source: assisted }
+  list_repository_security_advisories: { class: read, source: assisted }
+  list_secret_scanning_alerts: { class: read, notes: "Read-only, but can return leaked secrets into the agent's context.", source: assisted }
+  list_starred_repositories: { class: read, source: assisted }
+  list_tags: { class: read, source: assisted }
   manage_notification_subscription: { class: write, notes: "Annotated destructive by the server, but it only changes your own notification settings.", source: assisted }
   manage_repository_notification_subscription: { class: write, notes: "Annotated destructive by the server, but it only changes your own notification settings.", source: assisted }
   mark_all_notifications_read: { class: write, source: assisted }
   merge_pull_request: { class: destructive, notes: "Not annotated destructive by the server. Merging changes the target branch and can trigger deploys.", source: assisted }
-  projects_get: { class: read, source: annotation }
-  projects_list: { class: read, source: annotation }
+  projects_get: { class: read, source: assisted }
+  projects_list: { class: read, source: assisted }
   projects_write: { class: destructive, notes: "Can delete project items and fields.", source: assisted }
-  pull_request_read: { class: read, source: annotation }
+  pull_request_read: { class: read, source: assisted }
   pull_request_review_write: { class: write, notes: "An APPROVE review can satisfy branch protection; standard asks before every review.", source: assisted }
   push_files: { class: destructive, notes: "Not annotated destructive by the server. Pushes commits to any branch, including the default branch.", source: assisted }
-  repository_ruleset_read: { class: read, source: annotation }
+  repository_ruleset_read: { class: read, source: assisted }
   request_copilot_review: { class: write, source: assisted }
-  search_code: { class: read, source: annotation }
-  search_commits: { class: read, source: annotation }
-  search_issues: { class: read, source: annotation }
-  search_orgs: { class: read, source: annotation }
-  search_pull_requests: { class: read, source: annotation }
-  search_repositories: { class: read, source: annotation }
-  search_users: { class: read, source: annotation }
+  search_code: { class: read, source: assisted }
+  search_commits: { class: read, source: assisted }
+  search_issues: { class: read, source: assisted }
+  search_orgs: { class: read, source: assisted }
+  search_pull_requests: { class: read, source: assisted }
+  search_repositories: { class: read, source: assisted }
+  search_users: { class: read, source: assisted }
   star_repository: { class: write, source: assisted }
   sub_issue_write: { class: write, source: assisted }
-  ui_get: { class: read, source: annotation }
+  ui_get: { class: read, source: assisted }
   unstar_repository: { class: write, source: assisted }
   update_code_scanning_alert: { class: destructive, notes: "Dismissing a security alert hides a known vulnerability.", source: assisted }
   update_dependabot_alert: { class: destructive, notes: "Dismissing a security alert hides a known vulnerability.", source: assisted }

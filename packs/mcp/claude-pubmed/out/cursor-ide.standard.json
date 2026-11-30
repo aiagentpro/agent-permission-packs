@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "claude-pubmed:convert_article_ids",
+    "claude-pubmed:find_related_articles",
+    "claude-pubmed:get_article_metadata",
+    "claude-pubmed:get_copyright_status",
+    "claude-pubmed:get_full_text_article",
+    "claude-pubmed:lookup_article_by_citation",
+    "claude-pubmed:search_articles"
+  ]
+}

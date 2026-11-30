@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "mcp__fojin__cite",
+      "mcp__fojin__commentaries",
+      "mcp__fojin__get_parallels",
+      "mcp__fojin__lookup_dictionary",
+      "mcp__fojin__lookup_entity",
+      "mcp__fojin__read_passage",
+      "mcp__fojin__resolve_urn",
+      "mcp__fojin__search_corpus",
+      "mcp__fojin__verify_quote"
+    ]
+  }
+}

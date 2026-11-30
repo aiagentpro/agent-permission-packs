@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__embedded-docs__get_context",
+      "mcp__embedded-docs__request_document",
+      "mcp__embedded-docs__search_docs"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

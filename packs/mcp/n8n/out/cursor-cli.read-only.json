@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(n8n:get_node)",
+      "Mcp(n8n:get_template)",
+      "Mcp(n8n:search_nodes)",
+      "Mcp(n8n:search_templates)",
+      "Mcp(n8n:tools_documentation)",
+      "Mcp(n8n:validate_node)",
+      "Mcp(n8n:validate_workflow)"
+    ],
+    "deny": []
+  }
+}

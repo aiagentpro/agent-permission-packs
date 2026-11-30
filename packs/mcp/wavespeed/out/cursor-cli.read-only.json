@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(wavespeed:get_balance)",
+      "Mcp(wavespeed:get_model_schema)",
+      "Mcp(wavespeed:get_prediction)",
+      "Mcp(wavespeed:get_usage)",
+      "Mcp(wavespeed:list_billings)",
+      "Mcp(wavespeed:list_models)",
+      "Mcp(wavespeed:list_predictions)"
+    ],
+    "deny": [
+      "Mcp(wavespeed:delete_predictions)",
+      "Mcp(wavespeed:edit_image)",
+      "Mcp(wavespeed:edit_video)",
+      "Mcp(wavespeed:extend_video)",
+      "Mcp(wavespeed:generate_image)",
+      "Mcp(wavespeed:generate_video)",
+      "Mcp(wavespeed:get_price)",
+      "Mcp(wavespeed:run_model)",
+      "Mcp(wavespeed:upload_file)"
+    ]
+  }
+}

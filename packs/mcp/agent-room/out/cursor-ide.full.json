@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "agent-room:project_knowledge",
+    "agent-room:project_memory",
+    "agent-room:room_join",
+    "agent-room:room_leave",
+    "agent-room:room_listen",
+    "agent-room:room_minutes",
+    "agent-room:room_upload"
+  ]
+}

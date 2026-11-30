@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "appwrite:appwrite_call_tool",
+    "appwrite:appwrite_get_context",
+    "appwrite:appwrite_get_zero_project",
+    "appwrite:appwrite_search_tools"
+  ]
+}

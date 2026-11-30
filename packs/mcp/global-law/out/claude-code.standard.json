@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__global-law__case_check",
+      "mcp__global-law__changes_between",
+      "mcp__global-law__compare_dates",
+      "mcp__global-law__find_provision",
+      "mcp__global-law__law_details",
+      "mcp__global-law__laws_between",
+      "mcp__global-law__list_jurisdictions",
+      "mcp__global-law__list_provisions",
+      "mcp__global-law__phrase_history",
+      "mcp__global-law__provision_history",
+      "mcp__global-law__read_law",
+      "mcp__global-law__resolve_citations",
+      "mcp__global-law__search_changes",
+      "mcp__global-law__search_law",
+      "mcp__global-law__upcoming_changes",
+      "mcp__global-law__what_else_changes",
+      "mcp__global-law__who_wrote",
+      "mcp__global-law__world_on_date"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,5 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: certscore_explain_finding, expect: allow }
+  - { profile: read-only, tool: certscore_scan_site, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

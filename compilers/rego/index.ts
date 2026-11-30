@@ -14,9 +14,9 @@ import { serverNameOf, sortedTools, withHeader } from "../common.js";
 import type { Compiler } from "../types.js";
 import { opaEval } from "./engine.js";
 
-/** Rego package segment for a server name. */
+/** Rego package segment for a server name. Rego names cannot start with a digit, so those get "s_". */
 export const regoPackage = (server: string): string =>
-  `agent_permissions.${server.replace(/[^A-Za-z0-9_]/g, "_")}`;
+  `agent_permissions.${server.replace(/[^A-Za-z0-9_]/g, "_").replace(/^(?=[0-9])/, "s_")}`;
 
 const q = (s: string): string => JSON.stringify(s);
 

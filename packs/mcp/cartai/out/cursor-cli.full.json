@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cartai:cancel_checkout)",
+      "Mcp(cartai:create_checkout)",
+      "Mcp(cartai:create_credential_session)",
+      "Mcp(cartai:create_payment_session)",
+      "Mcp(cartai:create_search_checkout)",
+      "Mcp(cartai:get_checkout)",
+      "Mcp(cartai:get_checkout_estimates)",
+      "Mcp(cartai:get_payment_credentials)",
+      "Mcp(cartai:get_product_details)",
+      "Mcp(cartai:get_status_history)",
+      "Mcp(cartai:search_products)"
+    ],
+    "deny": []
+  }
+}

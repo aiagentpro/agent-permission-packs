@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "fabric-verify:check_balance",
+    "fabric-verify:export_events",
+    "fabric-verify:get_proof"
+  ]
+}

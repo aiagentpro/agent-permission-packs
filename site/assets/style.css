@@ -733,6 +733,13 @@ tbody th {
   background: repeating-linear-gradient(-45deg, var(--draft-bg) 0 6px, transparent 6px 12px);
 }
 
+/* AI-checked: outlined in the verified colour, no tick, so it reads as close to but not verified. */
+.status-checked {
+  color: var(--accent);
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
 .status-needs-review {
   color: var(--deny);
   border: 1px solid currentColor;
@@ -757,6 +764,11 @@ tbody th {
       color-mix(in srgb, var(--draft) 9%, transparent) 0 10px,
       transparent 10px 20px
     ), var(--draft-bg);
+}
+
+.banner-checked {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }
 
 .banner-review {

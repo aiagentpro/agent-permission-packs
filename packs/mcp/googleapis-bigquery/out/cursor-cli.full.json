@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(googleapis-bigquery:execute_sql_readonly)",
+      "Mcp(googleapis-bigquery:get_dataset_info)",
+      "Mcp(googleapis-bigquery:get_job)",
+      "Mcp(googleapis-bigquery:get_query_results)",
+      "Mcp(googleapis-bigquery:get_table_info)",
+      "Mcp(googleapis-bigquery:list_dataset_ids)",
+      "Mcp(googleapis-bigquery:list_table_ids)"
+    ],
+    "deny": []
+  }
+}

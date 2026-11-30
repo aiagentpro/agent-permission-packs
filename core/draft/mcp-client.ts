@@ -108,6 +108,14 @@ export const listToolsStdio = (
       stderr = (stderr + d.toString("utf8")).slice(-2000);
     });
     child.on("error", (e) => finish(new Error(`could not start server: ${e.message}`)));
+    // A server that exits or closes stdin mid-handshake makes our next write fail with EPIPE.
+    child.stdin.on("error", (e) =>
+      finish(
+        new Error(
+          `server closed its input before listing tools (${(e as NodeJS.ErrnoException).code ?? e.message})${stderr ? `: ${stderr.slice(-300)}` : ""}`,
+        ),
+      ),
+    );
     child.on("exit", (code) =>
       finish(
         new Error(

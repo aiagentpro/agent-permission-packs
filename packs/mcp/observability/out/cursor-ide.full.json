@@ -1,0 +1,17 @@
+{
+  "mcpAllowlist": [
+    "observability:get_trace",
+    "observability:list_alert_policies",
+    "observability:list_alerts",
+    "observability:list_buckets",
+    "observability:list_group_stats",
+    "observability:list_log_entries",
+    "observability:list_log_names",
+    "observability:list_log_scopes",
+    "observability:list_metric_descriptors",
+    "observability:list_sinks",
+    "observability:list_time_series",
+    "observability:list_traces",
+    "observability:list_views"
+  ]
+}

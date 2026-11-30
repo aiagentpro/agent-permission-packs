@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(fojin:cite)",
+      "Mcp(fojin:commentaries)",
+      "Mcp(fojin:get_parallels)",
+      "Mcp(fojin:lookup_dictionary)",
+      "Mcp(fojin:lookup_entity)",
+      "Mcp(fojin:read_passage)",
+      "Mcp(fojin:resolve_urn)",
+      "Mcp(fojin:search_corpus)",
+      "Mcp(fojin:verify_quote)"
+    ],
+    "deny": []
+  }
+}

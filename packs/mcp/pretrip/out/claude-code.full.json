@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__pretrip__get_coverage",
+      "mcp__pretrip__scan_content"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

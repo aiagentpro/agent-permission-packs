@@ -44,6 +44,93 @@ const gate = (over: Partial<Parameters<typeof verifyGate>[0]>) =>
     ...over,
   });
 
+describe("check gate (draft to checked)", () => {
+  const checked = (tools?: Pack["tools"]): Pack => ({
+    ...draft,
+    status: "checked",
+    checked_against: "demo 1.0.0 source (src/tools.ts)",
+    tools: tools ?? {
+      get_x: { class: "read", source: "assisted" },
+      make_x: { class: "write", source: "assisted" },
+      drop_x: { class: "destructive", source: "assisted" },
+    },
+  });
+
+  it("applies when a pack becomes checked, and needs no human approval", () => {
+    const r = gate({ after: checked(), approvals: [] });
+    expect(r).toEqual({ applies: true, ok: true, problems: [] });
+  });
+
+  it("needs a hand-written case for every class present", () => {
+    const r = gate({ after: checked(), cases: cases.slice(0, 2), approvals: [] });
+    expect(r.problems.join()).toMatch(/missing destructive/);
+  });
+
+  it("needs every tool checked against the source", () => {
+    const r = gate({
+      after: checked({ ...checked().tools, drop_x: { class: "destructive", source: "heuristic" } }),
+      approvals: [],
+    });
+    expect(r.problems.join()).toMatch(/drop_x \(heuristic\)/);
+  });
+
+  it("does not apply to a checked pack that stays checked", () => {
+    expect(gate({ before: checked(), after: checked() }).applies).toBe(false);
+  });
+
+  it("still requires a person or a behaviour test to move a checked pack to verified", () => {
+    const r = gate({ before: checked(), after: verified({ tools: checked().tools }) });
+    expect(r.ok).toBe(false);
+    expect(r.problems.join()).toMatch(/confirmed by a person .* or a behaviour test/);
+  });
+});
+
+describe("verify gate with behaviour tests", () => {
+  const tested = (extra: Partial<Pack> = {}): Pack => ({
+    ...draft,
+    status: "verified",
+    verified_by_tests: true,
+    tools: {
+      get_x: { class: "read", source: "tested" },
+      make_x: { class: "write", source: "tested" },
+      drop_x: { class: "destructive", source: "tested" },
+    },
+    ...extra,
+  });
+  const evidence = {
+    get_x: { class: "read" as const, result: "confirmed" },
+    make_x: { class: "write" as const, result: "confirmed" },
+    drop_x: { class: "destructive" as const, result: "confirmed" },
+  };
+
+  it("passes when every tested tool has confirmed evidence, with a maintainer approval", () => {
+    expect(gate({ after: tested(), evidence })).toEqual({ applies: true, ok: true, problems: [] });
+  });
+
+  it("refuses a tested tool without confirmed evidence for its class", () => {
+    const r = gate({
+      after: tested(),
+      evidence: { ...evidence, drop_x: { class: "destructive", result: "milder" } },
+    });
+    expect(r.problems.join()).toMatch(/drop_x: no confirmed behaviour test/);
+    expect(gate({ after: tested(), evidence: undefined }).problems.join()).toMatch(
+      /behaviour\.yaml/,
+    );
+  });
+
+  it("refuses evidence for a different class than the pack says", () => {
+    const r = gate({
+      after: tested(),
+      evidence: { ...evidence, make_x: { class: "read", result: "confirmed" } },
+    });
+    expect(r.problems.join()).toMatch(/make_x: no confirmed behaviour test for class write/);
+  });
+
+  it("still needs the maintainer approval", () => {
+    expect(gate({ after: tested(), evidence, approvals: [] }).ok).toBe(false);
+  });
+});
+
 describe("verify gate", () => {
   it("does not apply unless a pack becomes verified", () => {
     expect(gate({ after: draft }).applies).toBe(false);

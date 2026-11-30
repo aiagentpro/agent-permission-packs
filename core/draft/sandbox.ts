@@ -22,6 +22,40 @@ const safeArg = (v: string): string => {
   if (!SAFE_ARG.test(v)) throw new Error(`refusing unsafe args: ${JSON.stringify(v)}`);
   return v;
 };
+/** Every sandbox volume and container name starts with this. */
+export const SANDBOX_PREFIX = "aap-draft-";
+
+/** Commands that list leftover sandbox containers, then volumes (see sweepSandboxes). */
+export const sweepCommands = (): string[][] => [
+  ["docker", "ps", "-aq", "--filter", `name=^${SANDBOX_PREFIX}`],
+  ["docker", "volume", "ls", "-q", "--filter", `name=^${SANDBOX_PREFIX}`],
+];
+
+/**
+ * Remove leftover sandbox containers and volumes. A server that times out while Docker is still
+ * creating its container can outlive the per-draft cleanup, so bulk runs sweep before and after.
+ */
+export const sweepSandboxes = (): number => {
+  const [containers, volumes] = sweepCommands() as [string[], string[]];
+  const list = (cmd: string[]) =>
+    execFileSync(cmd[0] as string, cmd.slice(1), { encoding: "utf8" })
+      .split("\n")
+      .filter(Boolean);
+  let removed = 0;
+  for (const id of list(containers)) {
+    execFileSync("docker", ["rm", "-f", id], { stdio: "ignore" });
+    removed++;
+  }
+  for (const v of list(volumes)) {
+    try {
+      execFileSync("docker", ["volume", "rm", v], { stdio: "ignore" });
+    } catch {
+      /* in use by a draft still running elsewhere */
+    }
+  }
+  return removed;
+};
+
 const safe = (label: string, v: string): string => {
   if (!SAFE.test(v)) throw new Error(`refusing unsafe ${label}: ${JSON.stringify(v)}`);
   return v;
@@ -32,14 +66,24 @@ const safe = (label: string, v: string): string => {
  * the server read-only, with no network, limited memory and CPU, and only placeholder environment.
  * Arguments are passed to docker as separate argv entries, never through a shell.
  */
+export interface SandboxOptions {
+  /** Extra folders to bind into the container (behaviour tests mount their fixture). */
+  mounts?: { host: string; container: string; readOnly?: boolean }[];
+  /** Working folder for an npm server (a project folder); the package stays installed in /srv. */
+  workdir?: string;
+  /** Docker network for the running server; "none" (the default) unless a test needs egress. */
+  network?: "none" | "bridge";
+}
+
 export const planSandbox = (
   d: Distribution,
   version: string,
   config: DraftConfig,
   env: Record<string, string> = {},
+  opts: SandboxOptions = {},
 ): SandboxPlan => {
   const s = config.sandbox;
-  const vol = `aap-draft-${randomBytes(6).toString("hex")}`;
+  const vol = `${SANDBOX_PREFIX}${randomBytes(6).toString("hex")}`;
   const name = `${vol}-run`;
   const limits = [
     "--rm",
@@ -47,7 +91,7 @@ export const planSandbox = (
     "--name",
     name,
     "--network",
-    "none",
+    opts.network ?? "none",
     "--read-only",
     "--tmpfs",
     "/tmp",
@@ -60,7 +104,13 @@ export const planSandbox = (
     "--security-opt",
     "no-new-privileges",
   ];
-  const envArgs = Object.entries(env).flatMap(([k, v]) => ["-e", `${safe("env name", k)}=${v}`]);
+  const envArgs = [
+    ...Object.entries(env).flatMap(([k, v]) => ["-e", `${safe("env name", k)}=${v}`]),
+    ...(opts.mounts ?? []).flatMap((m) => [
+      "-v",
+      `${safe("mount", m.host)}:${safe("mount", m.container)}${m.readOnly ? ":ro" : ""}`,
+    ]),
+  ];
   // Remove the container first: killing the docker client does not stop it at once.
   const cleanup = [
     ["docker", "rm", "-f", name],
@@ -98,9 +148,10 @@ export const planSandbox = (
           "-v",
           `${vol}:/srv:ro`,
           "-w",
-          "/srv",
+          opts.workdir ? safe("workdir", opts.workdir) : "/srv",
           image,
           "npx",
+          ...(opts.workdir ? ["--prefix", "/srv"] : []),
           "--offline",
           "--no-install",
           safe("package", d.package ?? ""),
@@ -142,8 +193,14 @@ export const planSandbox = (
           "-v",
           `${vol}:/srv:ro`,
           image,
-          "python",
-          "-m",
+          // pip --target puts console scripts in /srv/bin; they are the package's real entry point
+          // (namespace packages such as awslabs.* have no runnable top-level module). The names are
+          // positional arguments, never part of the script text.
+          "sh",
+          "-c",
+          'if [ -x "/srv/bin/$1" ]; then s="$1"; shift 2; exec "/srv/bin/$s" "$@"; else m="$2"; shift 2; exec python -m "$m" "$@"; fi',
+          "sh",
+          cmd,
           cmd.replace(/-/g, "_"),
           ...extraArgs,
         ],
@@ -160,7 +217,8 @@ export const planSandbox = (
         command: "docker",
         args: ["run", ...limits, ...envArgs, image, ...extra, ...extraArgs],
       },
-      cleanup: [],
+      // Docker servers use no volume. Remove the pulled image too: hundreds of drafts fill the disk.
+      cleanup: [cleanup[0] as string[], ["docker", "rmi", image]],
     };
   }
   throw new Error(

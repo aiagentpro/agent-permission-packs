@@ -1,0 +1,10 @@
+# Hand-written cases: at least one per class in the pack (read only).
+cases:
+  # read
+  - { name: "read-only lets the agent search Microsoft docs", profile: read-only, tool: microsoft_docs_search, expect: allow }
+  - { name: "read-only lets the agent fetch a Microsoft docs page", profile: read-only, tool: microsoft_docs_fetch, expect: allow }
+  - { profile: standard, tool: microsoft_code_sample_search, expect: allow }
+  - { profile: full, tool: microsoft_docs_fetch, expect: allow }
+  # tools the server adds later
+  - { name: "standard blocks a tool this pack does not know", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

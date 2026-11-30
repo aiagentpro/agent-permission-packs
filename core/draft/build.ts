@@ -87,11 +87,18 @@ export const parseToolsJson = (text: string): McpTool[] => {
   return tools;
 };
 
-/** A version range from the drafted version up to the next major: 2.3.0 gives ">=2.3.0 <3.0.0". */
-export const rangeFrom = (version: string): string => {
+/**
+ * A version range from the drafted version up to the next major: 2.3.0 gives ">=2.3.0 <3.0.0".
+ * PyPI ranges are PEP 440 specifiers, whose clauses are joined with a comma: ">=2.3.0,<3.0.0".
+ */
+export const rangeFrom = (version: string, type?: string): string => {
   const m = /^v?(\d+)\.(\d+)\.(\d+)/.exec(version);
-  return m ? `>=${m[1]}.${m[2]}.${m[3]} <${Number(m[1]) + 1}.0.0` : `>=${version}`;
+  const sep = type === "pypi" ? "," : " ";
+  return m ? `>=${m[1]}.${m[2]}.${m[3]}${sep}<${Number(m[1]) + 1}.0.0` : `>=${version}`;
 };
+
+/** Plain hyphens for en and em dashes in names that come from servers or registries (repository style). */
+export const plainDashes = (s: string): string => s.replace(/\s*[\u2013\u2014]\s*/g, " - ");
 
 export const slugify = (s: string): string =>
   s
@@ -139,6 +146,8 @@ export const packToYaml = (pack: Pack, comment: string[]): string => {
 
 /** Build a draft pack and starter tests from a server's tool list. */
 export const buildDraft = (input: DraftInput, config: DraftConfig = loadDraftConfig()): Draft => {
+  // A pack needs at least one tool; an empty list usually means the server hid its tools without a login.
+  if (!input.tools.length) throw new Error("server lists no tools");
   const tools: Record<string, Action> = {};
   for (const t of input.tools) {
     const c = classifyTool(t, config.heuristics);
@@ -151,7 +160,7 @@ export const buildDraft = (input: DraftInput, config: DraftConfig = loadDraftCon
   const pack: Pack = {
     id: input.id,
     kind: "mcp",
-    ...(input.name ? { name: input.name } : {}),
+    ...(input.name ? { name: plainDashes(input.name) } : {}),
     server: { distributions: input.distributions },
     status: "draft",
     tools,

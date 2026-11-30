@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "create-better-t-stack:bts_get_schema",
+    "create-better-t-stack:bts_get_stack_guidance",
+    "create-better-t-stack:bts_plan_addons",
+    "create-better-t-stack:bts_plan_project"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(agent-room:project_knowledge)",
+      "Mcp(agent-room:project_memory)",
+      "Mcp(agent-room:room_join)",
+      "Mcp(agent-room:room_leave)",
+      "Mcp(agent-room:room_listen)",
+      "Mcp(agent-room:room_minutes)",
+      "Mcp(agent-room:room_upload)"
+    ],
+    "deny": []
+  }
+}

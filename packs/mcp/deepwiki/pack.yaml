@@ -1,0 +1,18 @@
+# DeepWiki MCP server (Cognition, hosted at mcp.deepwiki.com; the server code is not public).
+# Drafted from server 4.0.2; tool list re-checked against the DeepWiki MCP docs (docs.devin.ai/work-with-devin/deepwiki-mcp)
+# and a live tools/list on 2026-11-30: the same 3 tools, all lookups of AI-generated wikis for public GitHub repositories,
+# no sign-in. The server sends no annotations. The old tool name ask_question is still accepted but no longer listed;
+# it is treated as an unknown tool.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: deepwiki
+kind: mcp
+name: "DeepWiki"
+server:
+  distributions:
+    - { type: "remote", url: "https://mcp.deepwiki.com/mcp" }
+status: checked
+checked_against: "2026-11-30 DeepWiki MCP docs (docs.devin.ai/work-with-devin/deepwiki-mcp) and a live tools/list"
+tools:
+  ask_wiki_question: { class: read, notes: "Sends the question and up to 10 public repository names to DeepWiki (Cognition) and returns an AI-written answer; changes nothing.", source: assisted }
+  read_wiki_contents: { class: read, source: assisted }
+  read_wiki_structure: { class: read, source: assisted }

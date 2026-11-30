@@ -102,9 +102,46 @@ describe("coverage line", () => {
       packs.map((p) => entry(p, seed)),
       seed,
     );
-    expect(cov).toEqual({ percent: 60, date: "2026-12-01" });
+    expect(cov).toEqual({ percent: 60, checkedPercent: 60, date: "2026-12-01" });
     expect(renderCoverage(cov)).toContain(
       "**Verified packs cover 60% of servers in public MCP configs** (install scan of 2026-12-01).",
+    );
+  });
+
+  it("also counts AI-checked packs, and says how much of that is verified", () => {
+    const seed = seedOf([
+      { id: "v", rank: 1, installs: 20 },
+      { id: "c", rank: 2, installs: 60 },
+      { id: "d", rank: 3, installs: 20 },
+    ]);
+    const cov = coverage(
+      [
+        makePack("v", "verified"),
+        makePack("c", "checked", undefined, { checked_against: "c 1.0.0 source" }),
+        makePack("d", "draft"),
+      ].map((p) => entry(p, seed)),
+      seed,
+    );
+    expect(cov).toEqual({ percent: 20, checkedPercent: 80, date: "2026-12-01" });
+    expect(renderCoverage(cov)).toContain(
+      "**Packs checked against the server's source cover 80% of servers in public MCP configs** (install scan of 2026-12-01); 20% are also verified.",
+    );
+  });
+
+  it("sorts verified, then AI-checked, then drafts, and counts each in the pack table", () => {
+    const entries = sortCatalog(
+      [
+        makePack("d", "draft"),
+        makePack("c", "checked", undefined, { checked_against: "c 1.0.0 source" }),
+        makePack("v", "verified"),
+      ].map((p) => entry(p)),
+    );
+    expect(entries.map((e) => e.pack.id)).toEqual(["v", "c", "d"]);
+    const t = renderPackTable(entries, loadSiteConfig(repoRoot));
+    expect(t).toContain("3 packs: 1 verified, 1 AI-checked, 1 draft.");
+    expect(t).toContain("| AI-checked |");
+    expect(addCommand(entries[1]?.pack as never, "read-only", "claude-code")).not.toContain(
+      "--allow-draft",
     );
   });
 

@@ -1,0 +1,59 @@
+# Firecrawl MCP server (Firecrawl, firecrawl-mcp).
+# Drafted from 3.42.0; tool list and behaviour re-checked against the 3.42.0 source (dist/index.js, dist/server.js):
+# the same 28 tools listed in the default local stdio mode with no API key, and every class below matches what the code
+# does, not only its annotations. Also included, tagged optional: the tools listed only with an API key (firecrawl_feedback,
+# firecrawl_search_feedback, firecrawl_save_skill, people_company_search, people_company_enrich, jobs_search), so users with
+# FIRECRAWL_API_KEY do not meet them as unknown tools, and three tools the server registers but never lists, which stay
+# callable (firecrawl_find_tools, and the deprecated stubs firecrawl_extract and firecrawl_research_search_github).
+# Every tool sends its arguments to the Firecrawl API (api.firecrawl.dev, or FIRECRAWL_API_URL). Searching Firecrawl's own
+# indexes is read, like any documentation lookup; a tool is egress when it makes Firecrawl fetch a URL the agent picks
+# (the URL can carry data to any host), runs browser actions on a page, pays third-party data providers, posts to a webhook,
+# or uploads a local file. In local mode scrapeOptions accepts click, write, press and executeJavascript actions and a saved
+# team browser profile, so firecrawl_scrape, firecrawl_crawl and firecrawl_search can act on live sites, not only read them.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: firecrawl
+kind: mcp
+name: "firecrawl-fastmcp"
+server:
+  distributions:
+    - { type: "npm", package: "firecrawl-mcp", versions: ">=3.42.0 <4.0.0" }
+status: checked
+checked_against: "firecrawl-mcp 3.42.0 source (local stdio mode, plus API-key-mode tools tagged optional)"
+tools:
+  alexandria_library_read: { class: egress, tags: [moves-money], notes: "Runs up to ten Alexandria data-provider calls, each billed, and passes the given options (for example names or emails) to those providers.", source: assisted }
+  alexandria_library_search: { class: read, notes: "Runs read-only shell commands over Firecrawl's provider catalogue on Firecrawl's side; free and calls no providers.", source: assisted }
+  firecrawl_agent: { class: egress, tags: [moves-money], notes: "Starts a research job that browses any sites it chooses and may call paid providers, spending up to 2500 credits by default (the server annotates it read-only).", source: assisted }
+  firecrawl_agent_status: { class: read, source: assisted }
+  firecrawl_check_crawl_status: { class: read, source: assisted }
+  firecrawl_crawl: { class: egress, notes: "Crawls any site the agent picks, can run scrape actions on every page, and the optional webhook posts the results to any URL.", source: assisted }
+  firecrawl_credit_usage: { class: read, source: assisted }
+  firecrawl_developer_search: { class: read, notes: "Searches Firecrawl's index of public repositories and code docs.", source: assisted }
+  firecrawl_extract: { class: read, tags: [optional], notes: "Deprecated stub that is never listed: every call returns an error pointing to firecrawl_scrape and does nothing else.", source: assisted }
+  firecrawl_feedback: { class: write, tags: [optional], notes: "Records a rating and notes about an earlier job with Firecrawl (may refund a credit); nothing goes to third parties.", source: assisted }
+  firecrawl_find_tools: { class: read, tags: [optional], notes: "Never listed but callable; browses Firecrawl's free provider catalogue and runs no providers.", source: assisted }
+  firecrawl_gov_search: { class: read, notes: "Searches Firecrawl's index of US government legal sources.", source: assisted }
+  firecrawl_interact: { class: destructive, notes: "Clicks, fills and submits forms on a live site or runs Bash, Python or Node code in Firecrawl's browser, optionally with a saved team browser profile.", source: assisted }
+  firecrawl_interact_stop: { class: destructive, notes: "Ends a live browser session; it cannot be resumed.", source: assisted }
+  firecrawl_map: { class: egress, notes: "Makes Firecrawl fetch any site the agent picks to list its URLs, so the URL can carry data to any host (the server annotates it read-only).", source: assisted }
+  firecrawl_monitor_check: { class: read, source: assisted }
+  firecrawl_monitor_checks: { class: read, source: assisted }
+  firecrawl_monitor_create: { class: egress, notes: "Schedules recurring, billed scrapes or searches that can send email or webhook notifications to any address.", source: assisted }
+  firecrawl_monitor_delete: { class: destructive, source: assisted }
+  firecrawl_monitor_get: { class: read, source: assisted }
+  firecrawl_monitor_list: { class: read, source: assisted }
+  firecrawl_monitor_run: { class: egress, notes: "Runs a monitor's checks now, which fetches its targets and can send its notifications.", source: assisted }
+  firecrawl_monitor_update: { class: destructive, notes: "Overwrites the targets, schedule, webhook or notifications it is given; the old values are not kept.", source: assisted }
+  firecrawl_parse: { class: egress, notes: "Reads any local file the agent names (no folder limit) and uploads it to the Firecrawl API; local mode needs FIRECRAWL_API_URL (the server annotates it read-only).", source: assisted }
+  firecrawl_research_inspect_paper: { class: read, source: assisted }
+  firecrawl_research_lookup_protein: { class: read, source: assisted }
+  firecrawl_research_read_paper: { class: read, source: assisted }
+  firecrawl_research_related_papers: { class: read, source: assisted }
+  firecrawl_research_search_github: { class: read, tags: [optional], notes: "Deprecated stub that is never listed: every call returns an error pointing to firecrawl_developer_search.", source: assisted }
+  firecrawl_research_search_papers: { class: read, source: assisted }
+  firecrawl_save_skill: { class: destructive, tags: [optional], notes: "Creates or overwrites a team skill, the instructions every agent on the team follows; an update can replace or turn off an existing skill.", source: assisted }
+  firecrawl_scrape: { class: egress, notes: "Makes Firecrawl fetch any URL the agent picks (with optional headers, click/write/executeJavascript actions and a team browser profile), or runs billed Alexandria provider calls.", source: assisted }
+  firecrawl_search: { class: egress, notes: "A plain query only goes to Firecrawl, but scrapeOptions fetches the result pages and can run click, write and executeJavascript actions on them (the server annotates it read-only).", source: assisted }
+  firecrawl_search_feedback: { class: write, tags: [optional], notes: "Records feedback on an earlier search with Firecrawl (may refund a credit); nothing goes to third parties.", source: assisted }
+  jobs_search: { class: egress, tags: [optional], notes: "Makes Firecrawl fetch job boards and any posting URLs the agent gives, so the URLs can carry data to any host.", source: assisted }
+  people_company_enrich: { class: egress, tags: [optional, moves-money], notes: "Sends names, emails, phone numbers or LinkedIn URLs to paid third-party data providers to get contact details; no credit cap unless max_credits is set.", source: assisted }
+  people_company_search: { class: egress, tags: [optional, moves-money], notes: "Sends search filters to paid third-party people and company data providers.", source: assisted }

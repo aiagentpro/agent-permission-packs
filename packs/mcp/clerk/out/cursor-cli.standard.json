@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(clerk:clerk_sdk_snippet)",
+      "Mcp(clerk:get_application)",
+      "Mcp(clerk:get_deploy_oauth_providers)",
+      "Mcp(clerk:get_domain_status)",
+      "Mcp(clerk:get_instance_config)",
+      "Mcp(clerk:get_instance_config_schema)",
+      "Mcp(clerk:get_organization)",
+      "Mcp(clerk:get_support_ticket)",
+      "Mcp(clerk:get_user)",
+      "Mcp(clerk:list_application_feedback)",
+      "Mcp(clerk:list_applications)",
+      "Mcp(clerk:list_clerk_sdk_snippets)",
+      "Mcp(clerk:list_domains)",
+      "Mcp(clerk:list_log_group_events)",
+      "Mcp(clerk:list_logs)",
+      "Mcp(clerk:list_native_applications)",
+      "Mcp(clerk:list_organization_memberships)",
+      "Mcp(clerk:list_organizations)",
+      "Mcp(clerk:list_redirect_urls)",
+      "Mcp(clerk:list_support_tickets)",
+      "Mcp(clerk:list_user_organization_memberships)",
+      "Mcp(clerk:list_users)",
+      "Mcp(clerk:whoami)"
+    ],
+    "deny": [
+      "Mcp(clerk:configure_mcp_server)",
+      "Mcp(clerk:create_production_instance)",
+      "Mcp(clerk:patch_instance_config)",
+      "Mcp(clerk:put_instance_config)",
+      "Mcp(clerk:update_user_metadata)"
+    ]
+  }
+}

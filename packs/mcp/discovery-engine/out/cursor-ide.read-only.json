@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "discovery-engine:discovery_account",
+    "discovery-engine:discovery_estimate",
+    "discovery-engine:discovery_get_results",
+    "discovery-engine:discovery_list_plans",
+    "discovery-engine:discovery_status"
+  ]
+}

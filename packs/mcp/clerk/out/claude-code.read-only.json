@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__clerk__clerk_sdk_snippet",
+      "mcp__clerk__get_application",
+      "mcp__clerk__get_deploy_oauth_providers",
+      "mcp__clerk__get_domain_status",
+      "mcp__clerk__get_instance_config",
+      "mcp__clerk__get_instance_config_schema",
+      "mcp__clerk__get_organization",
+      "mcp__clerk__get_support_ticket",
+      "mcp__clerk__get_user",
+      "mcp__clerk__list_application_feedback",
+      "mcp__clerk__list_applications",
+      "mcp__clerk__list_clerk_sdk_snippets",
+      "mcp__clerk__list_domains",
+      "mcp__clerk__list_log_group_events",
+      "mcp__clerk__list_logs",
+      "mcp__clerk__list_native_applications",
+      "mcp__clerk__list_organization_memberships",
+      "mcp__clerk__list_organizations",
+      "mcp__clerk__list_redirect_urls",
+      "mcp__clerk__list_support_tickets",
+      "mcp__clerk__list_user_organization_memberships",
+      "mcp__clerk__list_users",
+      "mcp__clerk__whoami"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__clerk__check_domain_dns",
+      "mcp__clerk__check_mcp_server",
+      "mcp__clerk__configure_mcp_server",
+      "mcp__clerk__create_android_application",
+      "mcp__clerk__create_application",
+      "mcp__clerk__create_browser_session",
+      "mcp__clerk__create_ios_application",
+      "mcp__clerk__create_production_instance",
+      "mcp__clerk__create_redirect_url",
+      "mcp__clerk__create_support_ticket",
+      "mcp__clerk__create_test_session",
+      "mcp__clerk__create_user",
+      "mcp__clerk__enable_native_api",
+      "mcp__clerk__patch_instance_config",
+      "mcp__clerk__put_instance_config",
+      "mcp__clerk__reply_to_support_ticket",
+      "mcp__clerk__submit_feedback",
+      "mcp__clerk__update_application",
+      "mcp__clerk__update_user",
+      "mcp__clerk__update_user_metadata"
+    ]
+  }
+}

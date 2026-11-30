@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(cartai:delete_payment_session)"
+    ]
+  }
+}

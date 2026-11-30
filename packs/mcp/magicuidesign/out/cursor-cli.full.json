@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(magicuidesign:getRegistryItem)",
+      "Mcp(magicuidesign:listRegistryItems)",
+      "Mcp(magicuidesign:searchRegistryItems)"
+    ],
+    "deny": []
+  }
+}

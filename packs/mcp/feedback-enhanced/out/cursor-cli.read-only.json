@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(feedback-enhanced:get_system_info)",
+      "Mcp(feedback-enhanced:interactive_feedback)"
+    ]
+  }
+}

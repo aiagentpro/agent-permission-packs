@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(adeu:accept_all_changes)",
+      "Mcp(adeu:apply_text_revision)",
+      "Mcp(adeu:diff_docx_files)",
+      "Mcp(adeu:finalize_document)",
+      "Mcp(adeu:process_document_batch)",
+      "Mcp(adeu:read_docx)"
+    ]
+  }
+}

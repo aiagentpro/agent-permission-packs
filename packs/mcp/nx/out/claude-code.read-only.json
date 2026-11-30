@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__nx__nx_docs"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "mcpAllowlist": [
+    "analytics:about",
+    "analytics:account_link",
+    "analytics:agent_advisor",
+    "analytics:ask_library",
+    "analytics:build_status",
+    "analytics:check_tool_fit",
+    "analytics:datasets_list",
+    "analytics:discover_tools",
+    "analytics:find_precedent",
+    "analytics:my_objects",
+    "analytics:package_status",
+    "analytics:path_answer",
+    "analytics:path_resolver",
+    "analytics:path_reuse",
+    "analytics:report_cards",
+    "analytics:reports_list",
+    "analytics:reports_view",
+    "analytics:review_estimate",
+    "analytics:tools_schema",
+    "analytics:warehouse"
+  ]
+}

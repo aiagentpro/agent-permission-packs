@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "awslabs-aws-documentation:get_available_services",
+    "awslabs-aws-documentation:read_documentation",
+    "awslabs-aws-documentation:read_sections",
+    "awslabs-aws-documentation:recommend",
+    "awslabs-aws-documentation:search_documentation",
+    "awslabs-aws-documentation:search_table"
+  ]
+}

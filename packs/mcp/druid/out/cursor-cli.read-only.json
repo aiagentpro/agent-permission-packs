@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(druid:getCompactionConfig)",
+      "Mcp(druid:getCompactionStatus)",
+      "Mcp(druid:getDatasources)",
+      "Mcp(druid:getLookups)",
+      "Mcp(druid:getRetentionRules)",
+      "Mcp(druid:getSegmentLoadQueue)",
+      "Mcp(druid:getSegments)",
+      "Mcp(druid:getSupervisors)",
+      "Mcp(druid:getTaskDetails)",
+      "Mcp(druid:getTasks)",
+      "Mcp(druid:queryDruidSql)"
+    ],
+    "deny": []
+  }
+}

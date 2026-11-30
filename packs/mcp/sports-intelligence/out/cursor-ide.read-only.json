@@ -1,0 +1,33 @@
+{
+  "mcpAllowlist": [
+    "sports-intelligence:batch_get_events",
+    "sports-intelligence:estimate_cost",
+    "sports-intelligence:get_event",
+    "sports-intelligence:get_injuries",
+    "sports-intelligence:get_intelligence",
+    "sports-intelligence:get_live_score",
+    "sports-intelligence:get_odds",
+    "sports-intelligence:get_odds_history",
+    "sports-intelligence:get_period_odds",
+    "sports-intelligence:get_player",
+    "sports-intelligence:get_player_events",
+    "sports-intelligence:get_player_props",
+    "sports-intelligence:get_splits",
+    "sports-intelligence:get_splits_history",
+    "sports-intelligence:get_stats",
+    "sports-intelligence:get_team",
+    "sports-intelligence:get_team_props",
+    "sports-intelligence:grade_slip",
+    "sports-intelligence:list_ev",
+    "sports-intelligence:list_events",
+    "sports-intelligence:list_forecasts",
+    "sports-intelligence:list_seasons",
+    "sports-intelligence:list_sports",
+    "sports-intelligence:list_teams",
+    "sports-intelligence:query_events",
+    "sports-intelligence:resolve_event",
+    "sports-intelligence:resolve_player",
+    "sports-intelligence:resolve_team",
+    "sports-intelligence:search_players"
+  ]
+}

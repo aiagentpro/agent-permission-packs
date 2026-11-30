@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(vaaya:logout)",
+      "Mcp(vaaya:reauthorize)"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+# Hand-written cases: at least one per class in the pack (read, destructive).
+cases:
+  # read
+  - { name: "read-only lets the agent list dev server tools", profile: read-only, tool: nextjs_index, expect: allow }
+  - { name: "read-only lets the agent find the bundled docs", profile: read-only, tool: nextjs_docs, expect: allow }
+  - { profile: read-only, tool: browser_eval, expect: allow }
+  - { profile: standard, tool: nextjs_index, expect: allow }
+  # destructive
+  - { name: "read-only blocks calling a dev server tool", profile: read-only, tool: nextjs_call, expect: deny }
+  - { name: "standard blocks calling a dev server tool", profile: standard, tool: nextjs_call, expect: deny }
+  - { name: "full asks before calling a dev server tool", profile: full, tool: nextjs_call, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

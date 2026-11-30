@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__executeautomation-playwright__get_codegen_session",
+      "mcp__executeautomation-playwright__playwright_assert_response",
+      "mcp__executeautomation-playwright__playwright_console_logs",
+      "mcp__executeautomation-playwright__playwright_custom_user_agent",
+      "mcp__executeautomation-playwright__playwright_expect_response",
+      "mcp__executeautomation-playwright__playwright_get_visible_html",
+      "mcp__executeautomation-playwright__playwright_get_visible_text",
+      "mcp__executeautomation-playwright__playwright_resize",
+      "mcp__executeautomation-playwright__playwright_screenshot",
+      "mcp__executeautomation-playwright__start_codegen_session"
+    ],
+    "ask": [
+      "mcp__executeautomation-playwright__clear_codegen_session",
+      "mcp__executeautomation-playwright__end_codegen_session",
+      "mcp__executeautomation-playwright__playwright_click",
+      "mcp__executeautomation-playwright__playwright_click_and_switch_tab",
+      "mcp__executeautomation-playwright__playwright_close",
+      "mcp__executeautomation-playwright__playwright_delete",
+      "mcp__executeautomation-playwright__playwright_drag",
+      "mcp__executeautomation-playwright__playwright_evaluate",
+      "mcp__executeautomation-playwright__playwright_fill",
+      "mcp__executeautomation-playwright__playwright_get",
+      "mcp__executeautomation-playwright__playwright_go_back",
+      "mcp__executeautomation-playwright__playwright_go_forward",
+      "mcp__executeautomation-playwright__playwright_hover",
+      "mcp__executeautomation-playwright__playwright_iframe_click",
+      "mcp__executeautomation-playwright__playwright_iframe_fill",
+      "mcp__executeautomation-playwright__playwright_navigate",
+      "mcp__executeautomation-playwright__playwright_patch",
+      "mcp__executeautomation-playwright__playwright_post",
+      "mcp__executeautomation-playwright__playwright_press_key",
+      "mcp__executeautomation-playwright__playwright_put",
+      "mcp__executeautomation-playwright__playwright_save_as_pdf",
+      "mcp__executeautomation-playwright__playwright_select",
+      "mcp__executeautomation-playwright__playwright_upload_file"
+    ],
+    "deny": []
+  }
+}

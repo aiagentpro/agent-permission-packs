@@ -1,0 +1,17 @@
+# Cloudflare documentation MCP server (docs.mcp.cloudflare.com, cloudflare/mcp-server-cloudflare apps/docs-ai-search).
+# This pack covers ONLY the docs server. Cloudflare's other hosted remotes (observability., bindings., builds., radar., ...)
+# are separate servers with their own tools and are not covered here.
+# Drafted from docs-ai-search 0.5.0; tool list and behaviour re-checked against the source
+# (packages/mcp-common/src/shared-tools/docs-ai-search.tools.ts): the same 2 tools, both read-only, no account access.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: cloudflare
+kind: mcp
+name: "Cloudflare Docs"
+server:
+  distributions:
+    - { type: "remote", url: "https://docs.mcp.cloudflare.com/mcp" }
+status: checked
+checked_against: "docs-ai-search 0.5.0 (cloudflare/mcp-server-cloudflare, apps/docs-ai-search) and a live tools/list"
+tools:
+  migrate_pages_to_workers_guide: { class: read, notes: "Takes no arguments; returns a fixed guide fetched from developers.cloudflare.com.", source: assisted }
+  search_cloudflare_documentation: { class: read, notes: "Searches Cloudflare's public docs index; it cannot reach your Cloudflare account.", source: assisted }

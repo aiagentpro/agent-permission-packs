@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__googleapis-calendarmcp__create_event",
+      "mcp__googleapis-calendarmcp__get_event",
+      "mcp__googleapis-calendarmcp__list_calendars",
+      "mcp__googleapis-calendarmcp__list_events",
+      "mcp__googleapis-calendarmcp__respond_to_event",
+      "mcp__googleapis-calendarmcp__search_events",
+      "mcp__googleapis-calendarmcp__suggest_time",
+      "mcp__googleapis-calendarmcp__update_event"
+    ],
+    "ask": [
+      "mcp__googleapis-calendarmcp__delete_event"
+    ],
+    "deny": []
+  }
+}

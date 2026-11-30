@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "decionis:decionis_demo",
+    "decionis:decionis_evaluate",
+    "decionis:decionis_list_policy_packs",
+    "decionis:decionis_read_policy",
+    "decionis:decionis_verdict_help",
+    "decionis:shield.get_decision",
+    "decionis:shield.get_permission"
+  ]
+}

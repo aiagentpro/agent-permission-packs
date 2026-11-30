@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(browser-tools:getBrowserStorage)",
+      "Mcp(browser-tools:getConnectionStatus)",
+      "Mcp(browser-tools:getConsoleErrors)",
+      "Mcp(browser-tools:getConsoleLogs)",
+      "Mcp(browser-tools:getNetworkErrors)",
+      "Mcp(browser-tools:getNetworkLogs)",
+      "Mcp(browser-tools:getPageInfo)",
+      "Mcp(browser-tools:getSelectedElement)",
+      "Mcp(browser-tools:listBrowserTabs)",
+      "Mcp(browser-tools:runAccessibilityAudit)",
+      "Mcp(browser-tools:runBestPracticesAudit)",
+      "Mcp(browser-tools:runPerformanceAudit)",
+      "Mcp(browser-tools:runSEOAudit)"
+    ],
+    "deny": [
+      "Mcp(browser-tools:refreshBrowser)",
+      "Mcp(browser-tools:takeScreenshot)",
+      "Mcp(browser-tools:wipeLogs)"
+    ]
+  }
+}

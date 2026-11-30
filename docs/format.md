@@ -25,6 +25,14 @@ Every action gets exactly one class. When a tool does several things (for exampl
 
 Each tool may record a `source`: `human` (a person checked it), `assisted` (classed with AI assistance, awaiting a person), `annotation` or `tools-json` (from the server's own MCP annotations), `heuristic` (raised by a name keyword), `default` (no annotations, defaulted to `write`) or `drift` (added by drift detection). A pack can only become verified when every tool is `human`.
 
+A pack's `status` is one of:
+
+- `draft`: classed by automation (annotations, heuristics). The CLI needs `--allow-draft`.
+- `checked`: every tool was checked against the server's source with AI assistance (`assisted` or `human`), with a hand-written test for every class. It must say what it was checked against in `checked_against` (the version and source files). Shown as "AI-checked"; a person has not confirmed it yet.
+- `verified`: every tool confirmed, by a behaviour test (`tested`, with `verified_by_tests: true` and a confirmed result for the same class in the pack's `behaviour.yaml`) or by a person (`human`, with that person in `verified_by`), plus a maintainer's approval.
+
+A behaviour test (`scripts/behaviour/run.ts`) starts the real server in the sandbox, calls each tool against a throwaway target with arguments chosen to reach its most dangerous use, and compares the state before and after: no change means `read`, only additions `write`, any loss `destructive`, a request out to an address the test controls `egress`, access granted `privilege`. A call the server must refuse is checked to leave the state unchanged. A tool is `tested` only when the result shows exactly its class.
+
 The `optional` tag marks a tool that the server exposes only in some modes (for example behind a feature flag or toolset). It keeps its class everywhere, but drift detection does not report it as removed when a run does not list it.
 
 ## Profiles

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(awslabs-aws-documentation:get_available_services)",
+      "Mcp(awslabs-aws-documentation:read_documentation)",
+      "Mcp(awslabs-aws-documentation:read_sections)",
+      "Mcp(awslabs-aws-documentation:recommend)",
+      "Mcp(awslabs-aws-documentation:search_documentation)",
+      "Mcp(awslabs-aws-documentation:search_table)"
+    ],
+    "deny": []
+  }
+}

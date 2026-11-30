@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(decionis:decionis_demo)",
+      "Mcp(decionis:decionis_evaluate)",
+      "Mcp(decionis:decionis_list_policy_packs)",
+      "Mcp(decionis:decionis_read_policy)",
+      "Mcp(decionis:decionis_verdict_help)",
+      "Mcp(decionis:shield.get_decision)",
+      "Mcp(decionis:shield.get_permission)"
+    ],
+    "deny": []
+  }
+}

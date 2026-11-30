@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(create-better-t-stack:bts_get_schema)",
+      "Mcp(create-better-t-stack:bts_get_stack_guidance)",
+      "Mcp(create-better-t-stack:bts_plan_addons)",
+      "Mcp(create-better-t-stack:bts_plan_project)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__auten__install_auten"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(coinpaprika:getCapabilities)",
+      "Mcp(coinpaprika:getChangelogIDs)",
+      "Mcp(coinpaprika:getCoinById)",
+      "Mcp(coinpaprika:getCoinEvents)",
+      "Mcp(coinpaprika:getCoinExchanges)",
+      "Mcp(coinpaprika:getCoinMarkets)",
+      "Mcp(coinpaprika:getCoinOHLCVHistorical)",
+      "Mcp(coinpaprika:getCoinOHLCVLatest)",
+      "Mcp(coinpaprika:getCoinOHLCVToday)",
+      "Mcp(coinpaprika:getCoins)",
+      "Mcp(coinpaprika:getContracts)",
+      "Mcp(coinpaprika:getExchangeByID)",
+      "Mcp(coinpaprika:getExchangeMarkets)",
+      "Mcp(coinpaprika:getExchanges)",
+      "Mcp(coinpaprika:getGlobal)",
+      "Mcp(coinpaprika:getHistoricalTickerByContract)",
+      "Mcp(coinpaprika:getMappings)",
+      "Mcp(coinpaprika:getPeopleById)",
+      "Mcp(coinpaprika:getPlatforms)",
+      "Mcp(coinpaprika:getTagById)",
+      "Mcp(coinpaprika:getTags)",
+      "Mcp(coinpaprika:getTickerByContract)",
+      "Mcp(coinpaprika:getTickers)",
+      "Mcp(coinpaprika:getTickersById)",
+      "Mcp(coinpaprika:getTickersHistoricalById)",
+      "Mcp(coinpaprika:keyInfo)",
+      "Mcp(coinpaprika:priceConverter)",
+      "Mcp(coinpaprika:resolveId)",
+      "Mcp(coinpaprika:search)",
+      "Mcp(coinpaprika:status)"
+    ],
+    "deny": [
+      "Mcp(coinpaprika:submitFeedback)"
+    ]
+  }
+}

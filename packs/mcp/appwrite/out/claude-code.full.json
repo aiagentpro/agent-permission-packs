@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__appwrite__appwrite_call_tool",
+      "mcp__appwrite__appwrite_get_context",
+      "mcp__appwrite__appwrite_get_zero_project",
+      "mcp__appwrite__appwrite_search_tools"
+    ],
+    "ask": [
+      "mcp__appwrite__appwrite_call_write_tool",
+      "mcp__appwrite__appwrite_create_zero_project"
+    ],
+    "deny": []
+  }
+}

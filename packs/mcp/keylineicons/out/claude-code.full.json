@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__keylineicons__describe_set",
+      "mcp__keylineicons__get_icon",
+      "mcp__keylineicons__get_react_usage",
+      "mcp__keylineicons__search_icons"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__flowershow__list-files",
+      "mcp__flowershow__list-sites",
+      "mcp__flowershow__read-file"
+    ],
+    "ask": [
+      "mcp__flowershow__claim-site"
+    ],
+    "deny": [
+      "mcp__flowershow__publish"
+    ]
+  }
+}
