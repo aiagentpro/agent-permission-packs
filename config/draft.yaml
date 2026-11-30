@@ -28,6 +28,10 @@ sandbox:
     API_KEY: placeholder
     ACCESS_TOKEN: placeholder
     DATABASE_URL: postgresql://placeholder:placeholder@127.0.0.1:5432/placeholder
+    SUPABASE_ACCESS_TOKEN: placeholder
+    STRIPE_SECRET_KEY: sk_test_placeholder
+    NOTION_TOKEN: placeholder
+    SLACK_BOT_TOKEN: placeholder
 
 mcp:
   protocol_version: "2025-06-18"

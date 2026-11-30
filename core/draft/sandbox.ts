@@ -16,6 +16,12 @@ export interface SandboxPlan {
 }
 
 const SAFE = /^[A-Za-z0-9@/._:+-]+$/;
+/** Start arguments may also hold = and , (for example --tools=all). They are argv entries, never shell text. */
+const SAFE_ARG = /^[A-Za-z0-9@/._:+=,-]+$/;
+const safeArg = (v: string): string => {
+  if (!SAFE_ARG.test(v)) throw new Error(`refusing unsafe args: ${JSON.stringify(v)}`);
+  return v;
+};
 const safe = (label: string, v: string): string => {
   if (!SAFE.test(v)) throw new Error(`refusing unsafe ${label}: ${JSON.stringify(v)}`);
   return v;
@@ -60,12 +66,7 @@ export const planSandbox = (
     ["docker", "rm", "-f", name],
     ["docker", "volume", "rm", "-f", vol],
   ];
-  const extraArgs = d.args
-    ? d.args
-        .split(" ")
-        .filter(Boolean)
-        .map((p) => safe("args", p))
-    : [];
+  const extraArgs = d.args ? d.args.split(" ").filter(Boolean).map(safeArg) : [];
   if (d.type === "npm") {
     const pkg = `${safe("package", d.package ?? "")}@${safe("version", version)}`;
     const image = safe("image", s.images.npm ?? "");
