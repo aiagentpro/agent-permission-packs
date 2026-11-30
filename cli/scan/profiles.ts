@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { COMPILERS } from "../../compilers/index.js";
 import { PROFILES, type Pack } from "../../core/model.js";
 import { type TargetSpec, loadTargets, requireTarget } from "../../core/targets.js";

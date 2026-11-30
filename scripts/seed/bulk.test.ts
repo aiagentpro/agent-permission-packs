@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { assignIds, pickDistribution, writeDraftIfNew } from "./bulk.js";
+
+describe("bulk drafting", () => {
+  it("assigns short ids and resolves collisions with the owner", () => {
+    const ids = assignIds(
+      [
+        { rank: 1, name: "io.github.acme/postgres", distributions: {} },
+        { rank: 2, name: "com.example/postgres", distributions: {} },
+        { rank: 3, name: "io.github.zed/github", distributions: {} },
+      ],
+      new Set(["github"]),
+    );
+    expect([...ids.values()]).toEqual(["postgres", "example-postgres", "zed-github"]);
+  });
+
+  it("prefers npm, then PyPI, then Docker, then a remote URL", () => {
+    expect(
+      pickDistribution({
+        rank: 1,
+        name: "a",
+        version: "1.2.3",
+        distributions: { npm: "a-mcp", pypi: "a" },
+      }),
+    ).toEqual({
+      distribution: { type: "npm", package: "a-mcp" },
+      version: "1.2.3",
+    });
+    expect(
+      pickDistribution({ rank: 1, name: "a", distributions: { docker: "ghcr.io/o/a:2.0.0" } }),
+    ).toEqual({
+      distribution: { type: "docker", image: "ghcr.io/o/a" },
+      version: "2.0.0",
+    });
+    expect(
+      pickDistribution({ rank: 1, name: "a", distributions: { remote: ["https://a.example/mcp"] } })
+        ?.distribution.type,
+    ).toBe("remote");
+    expect(
+      pickDistribution({ rank: 1, name: "a", distributions: { remote: ["http://a.example/mcp"] } }),
+    ).toBeUndefined();
+  });
+
+  it("needs a real version to install a package", () => {
+    expect(
+      pickDistribution({ rank: 1, name: "a", version: "latest", distributions: { npm: "a" } }),
+    ).toBeUndefined();
+  });
+
+  it("drafts a newly listed server but never touches an existing verified pack", () => {
+    const root = mkdtempSync(join(tmpdir(), "aap-bulk-"));
+    mkdirSync(join(root, "verified"));
+    writeFileSync(join(root, "verified", "pack.yaml"), "status: verified\n");
+    const d = { yaml: "status: draft\n", testsYaml: "cases: []\n" };
+    expect(writeDraftIfNew(join(root, "verified"), d)).toBe(false);
+    expect(readFileSync(join(root, "verified", "pack.yaml"), "utf8")).toBe("status: verified\n");
+    expect(writeDraftIfNew(join(root, "newcomer"), d)).toBe(true);
+    expect(readFileSync(join(root, "newcomer", "pack.yaml"), "utf8")).toBe("status: draft\n");
+  });
+});

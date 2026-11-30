@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import type { Decision } from "../../core/model.js";
 import { constraintArgs } from "../../core/model.js";
 import { serverNameOf, stableJson, toolsByDecision } from "../common.js";

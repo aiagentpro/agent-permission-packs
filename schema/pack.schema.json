@@ -89,7 +89,9 @@
           "uniqueItems": true
         },
         "notes": { "type": "string" },
-        "source": { "enum": ["human", "annotation", "heuristic", "default", "drift", "tools-json"] }
+        "source": {
+          "enum": ["human", "assisted", "annotation", "heuristic", "default", "drift", "tools-json"]
+        }
       }
     },
     "profile": {
@@ -130,6 +132,11 @@
         "url": { "type": "string", "pattern": "^https://" },
         "repo": { "type": "string", "pattern": "^https://" },
         "command": { "type": "string", "minLength": 1 },
+        "args": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extra arguments used when starting the server for drafting and drift checks, such as an allowed folder."
+        },
         "versions": { "type": "string", "minLength": 1 }
       },
       "allOf": [

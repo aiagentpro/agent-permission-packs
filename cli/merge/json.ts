@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Text-level JSON edits that keep key order, indentation and comments (JSONC).
 import * as jsonc from "jsonc-parser";
 import { type ListPlan, listChanged } from "./rules.js";

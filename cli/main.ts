@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { parseArgs } from "node:util";
 import type { Command, OptionSpec } from "./command.js";
 import { COMMANDS } from "./commands/index.js";

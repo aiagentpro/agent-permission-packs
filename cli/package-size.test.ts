@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Builds the npm package (prepack) and checks it against the size budget in config/cli.yaml.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";

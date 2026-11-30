@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Format-independent planning: which rules to keep, remove and add in each list.
 import { globMatch } from "../../core/decide.js";
 import { type Dialect, ruleFor } from "./dialects.js";

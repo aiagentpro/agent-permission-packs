@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import type { ParseArgsConfig } from "node:util";
 import type { Io } from "./context.js";
 import type { ExitCode } from "./exit-codes.js";

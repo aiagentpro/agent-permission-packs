@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import type { ArgSupport } from "../core/decide.js";
 import type { Decision, Pack, ProfileName } from "../core/model.js";
 import type { TargetSpec } from "../core/targets.js";

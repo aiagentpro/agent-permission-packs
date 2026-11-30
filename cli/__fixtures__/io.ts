@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Test helpers: run the CLI in-process with captured output and a fake environment.
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { describe, expect, it } from "vitest";
 import type { Distribution, Pack } from "../../core/model.js";
 import { imageName, matchPack, npmToken, pypiToken, toServerDef, urlKey } from "./match.js";

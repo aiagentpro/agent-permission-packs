@@ -1,38 +1,39 @@
 # GitHub MCP server (official, github/github-mcp-server).
 # Tool list and annotations taken from the v2.3.0 tool snapshots (pkg/github/__toolsnaps__).
 # The hosted server adds Copilot and Spaces tools that are not listed here; they are treated as destructive until classed.
+# Non-read tools were classed with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
 id: github
 kind: mcp
 name: GitHub
 homepage: https://github.com/github/github-mcp-server
 server:
   distributions:
-    - { type: docker, image: ghcr.io/github/github-mcp-server, versions: ">=2.3.0 <3.0.0" }
+    - { type: docker, image: ghcr.io/github/github-mcp-server, versions: ">=2.3.0 <3.0.0", command: "stdio --toolsets all" }
     - { type: binary, repo: "https://github.com/github/github-mcp-server", versions: ">=2.3.0 <3.0.0" }
     - { type: remote, url: "https://api.githubcopilot.com/mcp/" }
 status: draft
 tools:
   actions_get: { class: read, source: annotation }
   actions_list: { class: read, source: annotation }
-  actions_run_trigger: { class: destructive, notes: "Runs, re-runs and cancels workflows and deletes run logs; workflows can deploy.", source: human }
-  add_comment_to_pending_review: { class: write, source: human }
-  add_issue_comment: { class: write, source: human }
-  add_reply_to_pull_request_comment: { class: write, source: human }
-  assign_copilot_to_issue: { class: write, notes: "Starts the Copilot coding agent, which opens a pull request.", source: human }
-  assign_copilot_to_issue_with_intent: { class: write, notes: "Starts the Copilot coding agent, which opens a pull request.", source: human }
-  create_branch: { class: write, source: human }
-  create_gist: { class: egress, tags: [publishes], notes: "Gists can be public, so this can publish code or secrets outside the repository.", source: human }
-  create_or_update_file: { class: destructive, notes: "Commits straight to any branch, including the default branch; same risk as push_files.", source: human }
-  create_pull_request: { class: write, source: human }
-  create_repository: { class: write, source: human }
-  create_repository_ruleset: { class: privilege, notes: "Rulesets decide who may push, merge or bypass protections.", source: human }
+  actions_run_trigger: { class: destructive, notes: "Runs, re-runs and cancels workflows and deletes run logs; workflows can deploy.", source: assisted }
+  add_comment_to_pending_review: { class: write, source: assisted }
+  add_issue_comment: { class: write, source: assisted }
+  add_reply_to_pull_request_comment: { class: write, source: assisted }
+  assign_copilot_to_issue: { class: write, notes: "Starts the Copilot coding agent, which opens a pull request.", source: assisted }
+  assign_copilot_to_issue_with_intent: { class: write, notes: "Starts the Copilot coding agent, which opens a pull request.", source: assisted }
+  create_branch: { class: write, source: assisted }
+  create_gist: { class: egress, tags: [publishes], notes: "Gists can be public, so this can publish code or secrets outside the repository.", source: assisted }
+  create_or_update_file: { class: destructive, notes: "Commits straight to any branch, including the default branch; same risk as push_files.", source: assisted }
+  create_pull_request: { class: write, source: assisted }
+  create_repository: { class: write, source: assisted }
+  create_repository_ruleset: { class: privilege, notes: "Rulesets decide who may push, merge or bypass protections.", source: assisted }
   custom_properties_read: { class: read, source: annotation }
-  custom_properties_write: { class: write, source: human }
-  delete_file: { class: destructive, source: human }
-  delete_repository: { class: destructive, source: human }
-  discussion_comment_write: { class: destructive, notes: "One tool for add, reply, update and delete; classed by its most dangerous method.", source: human }
-  dismiss_notification: { class: write, source: human }
-  fork_repository: { class: write, source: human }
+  custom_properties_write: { class: write, source: assisted }
+  delete_file: { class: destructive, source: assisted }
+  delete_repository: { class: destructive, tags: [optional], notes: "Listed in the server README but not served with --toolsets all in v2.3.0; kept so it stays blocked wherever it appears.", source: assisted }
+  discussion_comment_write: { class: destructive, notes: "One tool for add, reply, update and delete; classed by its most dangerous method.", source: assisted }
+  dismiss_notification: { class: write, source: assisted }
+  fork_repository: { class: write, source: assisted }
   get_code_quality_finding: { class: read, source: annotation }
   get_code_scanning_alert: { class: read, source: annotation }
   get_commit: { class: read, source: annotation }
@@ -54,10 +55,10 @@ tools:
   get_team_members: { class: read, source: annotation }
   get_teams: { class: read, source: annotation }
   issue_read: { class: read, source: annotation }
-  issue_write: { class: write, source: human }
-  label_write: { class: destructive, notes: "Can delete a label, which removes it from every issue and pull request.", source: human }
+  issue_write: { class: write, source: assisted }
+  label_write: { class: destructive, notes: "Can delete a label, which removes it from every issue and pull request.", source: assisted }
   list_branches: { class: read, source: annotation }
-  list_code_quality_findings: { class: read, notes: "Listed in the server README with no tool snapshot; a read-only listing.", source: human }
+  list_code_quality_findings: { class: read, tags: [optional], notes: "Listed in the server README with no tool snapshot and not served with --toolsets all in v2.3.0; a read-only listing.", source: assisted }
   list_code_scanning_alerts: { class: read, source: annotation }
   list_commits: { class: read, source: annotation }
   list_dependabot_alerts: { class: read, source: annotation }
@@ -78,18 +79,18 @@ tools:
   list_secret_scanning_alerts: { class: read, notes: "Read-only, but can return leaked secrets into the agent's context.", source: annotation }
   list_starred_repositories: { class: read, source: annotation }
   list_tags: { class: read, source: annotation }
-  manage_notification_subscription: { class: write, notes: "Annotated destructive by the server, but it only changes your own notification settings.", source: human }
-  manage_repository_notification_subscription: { class: write, notes: "Annotated destructive by the server, but it only changes your own notification settings.", source: human }
-  mark_all_notifications_read: { class: write, source: human }
-  merge_pull_request: { class: destructive, notes: "Not annotated destructive by the server. Merging changes the target branch and can trigger deploys.", source: human }
+  manage_notification_subscription: { class: write, notes: "Annotated destructive by the server, but it only changes your own notification settings.", source: assisted }
+  manage_repository_notification_subscription: { class: write, notes: "Annotated destructive by the server, but it only changes your own notification settings.", source: assisted }
+  mark_all_notifications_read: { class: write, source: assisted }
+  merge_pull_request: { class: destructive, notes: "Not annotated destructive by the server. Merging changes the target branch and can trigger deploys.", source: assisted }
   projects_get: { class: read, source: annotation }
   projects_list: { class: read, source: annotation }
-  projects_write: { class: destructive, notes: "Can delete project items and fields.", source: human }
+  projects_write: { class: destructive, notes: "Can delete project items and fields.", source: assisted }
   pull_request_read: { class: read, source: annotation }
-  pull_request_review_write: { class: write, notes: "An APPROVE review can satisfy branch protection; standard asks before every review.", source: human }
-  push_files: { class: destructive, notes: "Not annotated destructive by the server. Pushes commits to any branch, including the default branch.", source: human }
+  pull_request_review_write: { class: write, notes: "An APPROVE review can satisfy branch protection; standard asks before every review.", source: assisted }
+  push_files: { class: destructive, notes: "Not annotated destructive by the server. Pushes commits to any branch, including the default branch.", source: assisted }
   repository_ruleset_read: { class: read, source: annotation }
-  request_copilot_review: { class: write, source: human }
+  request_copilot_review: { class: write, source: assisted }
   search_code: { class: read, source: annotation }
   search_commits: { class: read, source: annotation }
   search_issues: { class: read, source: annotation }
@@ -97,17 +98,17 @@ tools:
   search_pull_requests: { class: read, source: annotation }
   search_repositories: { class: read, source: annotation }
   search_users: { class: read, source: annotation }
-  star_repository: { class: write, source: human }
-  sub_issue_write: { class: write, source: human }
+  star_repository: { class: write, source: assisted }
+  sub_issue_write: { class: write, source: assisted }
   ui_get: { class: read, source: annotation }
-  unstar_repository: { class: write, source: human }
-  update_code_scanning_alert: { class: destructive, notes: "Dismissing a security alert hides a known vulnerability.", source: human }
-  update_dependabot_alert: { class: destructive, notes: "Dismissing a security alert hides a known vulnerability.", source: human }
-  update_gist: { class: egress, tags: [publishes], notes: "Gists can be public, so this can publish code or secrets outside the repository.", source: human }
-  update_issue_comment: { class: write, source: human }
-  update_pull_request: { class: write, source: human }
-  update_pull_request_branch: { class: write, source: human }
-  update_secret_scanning_alert: { class: destructive, notes: "Dismissing a leaked-secret alert hides an exposed credential.", source: human }
+  unstar_repository: { class: write, source: assisted }
+  update_code_scanning_alert: { class: destructive, notes: "Dismissing a security alert hides a known vulnerability.", source: assisted }
+  update_dependabot_alert: { class: destructive, notes: "Dismissing a security alert hides a known vulnerability.", source: assisted }
+  update_gist: { class: egress, tags: [publishes], notes: "Gists can be public, so this can publish code or secrets outside the repository.", source: assisted }
+  update_issue_comment: { class: write, source: assisted }
+  update_pull_request: { class: write, source: assisted }
+  update_pull_request_branch: { class: write, source: assisted }
+  update_secret_scanning_alert: { class: destructive, notes: "Dismissing a leaked-secret alert hides an exposed credential.", source: assisted }
 constraints:
   create_or_update_file:
     branch: { not_in: [main, master] }

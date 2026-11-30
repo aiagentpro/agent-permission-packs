@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { describe, expect, it } from "vitest";
 import { CLAUDE, CODEX, CURSOR_CLI, TOOLS, profilesOf } from "./__fixtures__/snippets.js";
 import { dialectFor } from "./dialects.js";

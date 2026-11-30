@@ -1,0 +1,178 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
+import { execFileSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import type { Distribution } from "../model.js";
+import type { DraftConfig } from "./build.js";
+
+export interface SandboxPlan {
+  /** Commands run before the server starts (installing with network access). */
+  setup: string[][];
+  /** The command that starts the server, with no network and no host credentials. */
+  run: { command: string; args: string[] };
+  /** Commands that clean up the sandbox. */
+  cleanup: string[][];
+}
+
+const SAFE = /^[A-Za-z0-9@/._:+-]+$/;
+/** Start arguments may also hold = and , (for example --tools=all). They are argv entries, never shell text. */
+const SAFE_ARG = /^[A-Za-z0-9@/._:+=,-]+$/;
+const safeArg = (v: string): string => {
+  if (!SAFE_ARG.test(v)) throw new Error(`refusing unsafe args: ${JSON.stringify(v)}`);
+  return v;
+};
+const safe = (label: string, v: string): string => {
+  if (!SAFE.test(v)) throw new Error(`refusing unsafe ${label}: ${JSON.stringify(v)}`);
+  return v;
+};
+
+/**
+ * Plan a two-step sandbox: install into a fresh Docker volume with network access, then start
+ * the server read-only, with no network, limited memory and CPU, and only placeholder environment.
+ * Arguments are passed to docker as separate argv entries, never through a shell.
+ */
+export const planSandbox = (
+  d: Distribution,
+  version: string,
+  config: DraftConfig,
+  env: Record<string, string> = {},
+): SandboxPlan => {
+  const s = config.sandbox;
+  const vol = `aap-draft-${randomBytes(6).toString("hex")}`;
+  const name = `${vol}-run`;
+  const limits = [
+    "--rm",
+    "-i",
+    "--name",
+    name,
+    "--network",
+    "none",
+    "--read-only",
+    "--tmpfs",
+    "/tmp",
+    "--memory",
+    s.memory,
+    "--cpus",
+    s.cpus,
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+  ];
+  const envArgs = Object.entries(env).flatMap(([k, v]) => ["-e", `${safe("env name", k)}=${v}`]);
+  // Remove the container first: killing the docker client does not stop it at once.
+  const cleanup = [
+    ["docker", "rm", "-f", name],
+    ["docker", "volume", "rm", "-f", vol],
+  ];
+  const extraArgs = d.args ? d.args.split(" ").filter(Boolean).map(safeArg) : [];
+  if (d.type === "npm") {
+    const pkg = `${safe("package", d.package ?? "")}@${safe("version", version)}`;
+    const image = safe("image", s.images.npm ?? "");
+    return {
+      setup: [
+        [
+          "docker",
+          "run",
+          "--rm",
+          "-v",
+          `${vol}:/srv`,
+          image,
+          "npm",
+          "install",
+          "--prefix",
+          "/srv",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          pkg,
+        ],
+      ],
+      run: {
+        command: "docker",
+        args: [
+          "run",
+          ...limits,
+          ...envArgs,
+          "-v",
+          `${vol}:/srv:ro`,
+          "-w",
+          "/srv",
+          image,
+          "npx",
+          "--offline",
+          "--no-install",
+          safe("package", d.package ?? ""),
+          ...extraArgs,
+        ],
+      },
+      cleanup,
+    };
+  }
+  if (d.type === "pypi") {
+    const image = safe("image", s.images.pypi ?? "");
+    const pkg = `${safe("package", d.package ?? "")}==${safe("version", version)}`;
+    const cmd = safe("command", d.command ?? d.package ?? "");
+    return {
+      setup: [
+        [
+          "docker",
+          "run",
+          "--rm",
+          "-v",
+          `${vol}:/srv`,
+          image,
+          "pip",
+          "install",
+          "--no-cache-dir",
+          "--target",
+          "/srv",
+          pkg,
+        ],
+      ],
+      run: {
+        command: "docker",
+        args: [
+          "run",
+          ...limits,
+          ...envArgs,
+          "-e",
+          "PYTHONPATH=/srv",
+          "-v",
+          `${vol}:/srv:ro`,
+          image,
+          "python",
+          "-m",
+          cmd.replace(/-/g, "_"),
+          ...extraArgs,
+        ],
+      },
+      cleanup,
+    };
+  }
+  if (d.type === "docker") {
+    const image = `${safe("image", d.image ?? "")}:${safe("version", version)}`;
+    const extra = d.command ? d.command.split(" ").map((p) => safe("command", p)) : [];
+    return {
+      setup: [["docker", "pull", image]],
+      run: {
+        command: "docker",
+        args: ["run", ...limits, ...envArgs, image, ...extra, ...extraArgs],
+      },
+      cleanup: [],
+    };
+  }
+  throw new Error(
+    `cannot sandbox a ${d.type} distribution; use --from-tools-json, or the remote URL`,
+  );
+};
+
+export const dockerAvailable = (): boolean => {
+  try {
+    execFileSync("docker", ["info"], { stdio: "ignore", timeout: 10_000 });
+    return true;
+  } catch {
+    return false;
+  }
+};

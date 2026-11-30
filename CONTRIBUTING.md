@@ -9,7 +9,33 @@ Thank you for helping make AI agents safer. Most contributions here are YAML pac
 3. **Verify your own server's pack** if you maintain the server. This needs one extra independent reviewer.
 4. **Improve a compiler** when an agent or gateway changes its settings format.
 
-The step-by-step guides for packs arrive with the pack tooling. Until then, open an issue to discuss what you want to add.
+Read [docs/format.md](docs/format.md) for the pack format and [docs/drafting.md](docs/drafting.md) to generate a draft from a real server, including hosted servers that need a login.
+
+## Drafting a pack
+
+1. Run `npx awesome-agent-permissions draft <server>` (see [docs/drafting.md](docs/drafting.md)), or write `pack.yaml` by hand.
+2. Check that every tool the server exposes is listed, then run `make ci`.
+3. Open a PR with the **new pack** template. New packs land as `status: draft`.
+
+## Verifying a pack
+
+Verification is how a draft becomes trusted. Follow [docs/verifying.md](docs/verifying.md), then open a PR with the **verify pack** template. The `verify-gate` check blocks the PR until:
+
+- `tests.yaml` has at least one hand-written case for every class in the pack;
+- every tool has `source: human`, meaning a person checked it against the server's docs or source;
+- you are listed in `verified_by`;
+- a maintainer or reviewer from [reviewers.yaml](reviewers.yaml) approves the latest commit.
+
+## Verifying your own server
+
+Server authors are welcome to verify their own pack. Set `verified_by_author: true` and use the **server author verification** template. Your PR needs two independent approvals from `reviewers.yaml` instead of one. Once merged, your server gets the "least-privilege ready" badge.
+
+## Review rules
+
+- Reviewers check the classes, not just the YAML: open the server's docs or source for anything not obviously read-only.
+- When in doubt, choose the stricter class and explain it in `notes`.
+- Nobody approves their own PR; self-approvals never count.
+- Merged PRs earn leaderboard points (see `config/points.yaml`), recorded in `contributors.json`.
 
 ## Development setup
 

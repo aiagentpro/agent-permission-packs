@@ -23,6 +23,10 @@ Every action gets exactly one class. When a tool does several things (for exampl
 
 `egress` is one class. Optional `tags` such as `sends-message`, `moves-money` or `publishes` add detail without changing the decision.
 
+Each tool may record a `source`: `human` (a person checked it), `assisted` (classed with AI assistance, awaiting a person), `annotation` or `tools-json` (from the server's own MCP annotations), `heuristic` (raised by a name keyword), `default` (no annotations, defaulted to `write`) or `drift` (added by drift detection). A pack can only become verified when every tool is `human`.
+
+The `optional` tag marks a tool that the server exposes only in some modes (for example behind a feature flag or toolset). It keeps its class everywhere, but drift detection does not report it as removed when a run does not list it.
+
 ## Profiles
 
 | Class | read-only | standard | full |

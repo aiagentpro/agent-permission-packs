@@ -1,0 +1,8 @@
+# Leaderboard points added to contributors.json when a PR merges.
+points:
+  new_pack: 5
+  verify_pack: 10
+  author_verification: 10
+  drift_fix: 3
+  test_case: 1
+  max_test_case_points_per_pr: 10

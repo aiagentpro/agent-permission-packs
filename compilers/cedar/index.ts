@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 import { decide } from "../../core/decide.js";
 import { type ArgRule, PROFILES, type Pack, constraintArgs } from "../../core/model.js";
 import { decisionTable } from "../../core/profiles.js";

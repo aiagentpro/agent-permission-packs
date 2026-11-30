@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Run every pack's tests against every compiled output.
 //   --json <file>     write a machine-readable report
 //   --only a,b        only these pack ids (CI uses this for the packs a PR changed)
 //   --summary <file>  append a Markdown table (CI passes $GITHUB_STEP_SUMMARY)
-import { appendFileSync, writeFileSync } from "node:fs";
+// A drift report in drift/<pack>.json (tools the server no longer lists) also fails the run.
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { COMPILERS } from "../compilers/index.js";
 import { type ParityReport, formatParity, runParity } from "../compilers/parity.js";
 import { listPackDirs, loadPackDir } from "../core/packs.js";
@@ -37,6 +39,15 @@ for (const dir of listPackDirs(process.cwd())) {
   }
   if (loaded.pack.kind === "cli") continue;
   if (only && !only.includes(loaded.pack.id)) continue;
+  const driftReport = `drift/${loaded.pack.id}.json`;
+  if (existsSync(driftReport)) {
+    const removed = (JSON.parse(readFileSync(driftReport, "utf8")) as { removed: string[] })
+      .removed;
+    console.error(
+      `${dir}: the server no longer lists ${removed.join(", ")} (${driftReport}); remove or rename them, then delete the report`,
+    );
+    failed = true;
+  }
   for (const c of unknownToolCases(loaded.pack, loaded.cases)) {
     console.error(`${dir}/tests.yaml: case for '${c.tool}', which is not in the pack`);
     failed = true;

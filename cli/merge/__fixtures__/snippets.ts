@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Hand-written compiled snippets in each target's shape, standing in for the compilers
 // (stories 1.5 to 1.8) until they land. Server "fixture", tools as in the fixture pack.
 

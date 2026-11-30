@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The awesome-agent-permissions Authors
+
 // Match a configured MCP server to a pack by what it runs (package, image, command or URL),
 // never by the name the user gave it.
 import semver from "semver";
