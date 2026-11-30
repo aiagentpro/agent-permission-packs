@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 import { decide } from "../../core/decide.js";
 import { CANONICAL_PROFILES, PROFILES, RISK_CLASSES, type RiskClass } from "../../core/model.js";
 import { loadTargets } from "../../core/targets.js";
+import { badgeFor, badgeJsonUrl, badgeMarkdown } from "./badges.js";
 import {
   type CatalogEntry,
   type Coverage,
@@ -320,6 +321,16 @@ ${
 <h2 id="downloads-h"><span class="num">${v.constraints.length ? "05" : "04"}</span>Downloads</h2>
 <ul class="files">${v.files.map((f) => html`<li><a href="out/${f.filename}" download>${f.filename}</a></li>`)}<li><a href="${cfg.repo_url}/blob/main/${e.dir}/pack.yaml">pack.yaml</a> <span class="fine">source, on GitHub</span></li></ul>
 </section>
+${
+  pack.status === "verified"
+    ? html`<section class="block" id="badge" aria-labelledby="badge-h">
+<h2 id="badge-h"><span class="num">${v.constraints.length ? "06" : "05"}</span>Badge for server authors</h2>
+<p class="section-lede">Show that this server has a verified least-privilege pack. The badge reads <em>${cfg.badges.verified.message}</em>, and turns to <em>${cfg.badges.needs_review.message}</em> while the server has tools nobody has classed yet. It is served from <a href="../../badges/${pack.id}.json">this site</a> in the shields.io endpoint format.</p>
+<div class="code"><div class="code-head"><span class="code-name">README.md</span><span class="code-actions">${copyButton("badge-md", "badge Markdown")}</span></div><pre tabindex="0"><code id="badge-md">${badgeMarkdown(pack.id, cfg)}</code></pre></div>
+<p class="fine">Endpoint: <code>${badgeJsonUrl(pack.id, cfg)}</code></p>
+</section>`
+    : ""
+}
 ${x.extra ?? ""}
 <section class="block closing" aria-label="Licence and enforcement">
 <p>This pack's data is dedicated to the public domain under <a href="${cfg.repo_url}/blob/main/packs/LICENSE">CC0 1.0</a>: copy it, embed it, ship it.</p>
@@ -363,6 +374,8 @@ export const buildSite = (root: string, outDir: string): SiteReport => {
     const v = buildPackView(e, targets);
     write(`packs/${e.pack.id}/index.html`, renderPackPage(v, cfg));
     for (const f of v.files) write(`packs/${e.pack.id}/out/${f.filename}`, f.content);
+    const badge = badgeFor(e, cfg);
+    if (badge) write(`badges/${e.pack.id}.json`, `${JSON.stringify(badge)}\n`);
   }
   return { files };
 };
