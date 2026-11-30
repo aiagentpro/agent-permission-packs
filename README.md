@@ -106,7 +106,7 @@ Every pack compiles to each target's native format, and the same test cases run 
 | [playwright-mcp](./packs/mcp/executeautomation-playwright/README.md) `executeautomation-playwright` | verified | 33 | 20 | 0 | [out/](./packs/mcp/executeautomation-playwright/out/) |
 | [AWS Documentation](./packs/mcp/awslabs-aws-documentation/README.md) `awslabs-aws-documentation` | verified | 6 | 0 | 0 | [out/](./packs/mcp/awslabs-aws-documentation/out/) |
 | [Supabase](./packs/mcp/supabase/README.md) | AI-checked | 39 | 9 | 3 | [out/](./packs/mcp/supabase/out/) |
-| [GitHub](./packs/mcp/github/README.md) | AI-checked | 96 | 12 | 1 | [out/](./packs/mcp/github/out/) |
+| [GitHub](./packs/mcp/github/README.md) | AI-checked | 96 | 13 | 1 | [out/](./packs/mcp/github/out/) |
 | [next-devtools-mcp](./packs/mcp/next-devtools/README.md) `next-devtools` | AI-checked | 4 | 1 | 0 | [out/](./packs/mcp/next-devtools/out/) |
 | [Sentry MCP](./packs/mcp/sentry/README.md) `sentry` | AI-checked | 76 | 9 | 5 | [out/](./packs/mcp/sentry/out/) |
 | [firecrawl-fastmcp](./packs/mcp/firecrawl/README.md) `firecrawl` | AI-checked | 37 | 4 | 0 | [out/](./packs/mcp/firecrawl/out/) |

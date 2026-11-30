@@ -106,7 +106,7 @@ classes := {
 	"update_gist": "egress",
 	"update_issue_comment": "write",
 	"update_pull_request": "write",
-	"update_pull_request_branch": "write",
+	"update_pull_request_branch": "destructive",
 	"update_secret_scanning_alert": "destructive",
 }
 

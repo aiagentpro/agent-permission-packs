@@ -80,8 +80,7 @@
       "Mcp(github:ui_get)",
       "Mcp(github:unstar_repository)",
       "Mcp(github:update_issue_comment)",
-      "Mcp(github:update_pull_request)",
-      "Mcp(github:update_pull_request_branch)"
+      "Mcp(github:update_pull_request)"
     ],
     "deny": []
   }

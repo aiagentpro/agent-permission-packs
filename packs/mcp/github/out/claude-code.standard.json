@@ -84,8 +84,7 @@
       "mcp__github__unstar_repository",
       "mcp__github__update_gist",
       "mcp__github__update_issue_comment",
-      "mcp__github__update_pull_request",
-      "mcp__github__update_pull_request_branch"
+      "mcp__github__update_pull_request"
     ],
     "deny": [
       "mcp__github__actions_run_trigger",
@@ -100,6 +99,7 @@
       "mcp__github__push_files",
       "mcp__github__update_code_scanning_alert",
       "mcp__github__update_dependabot_alert",
+      "mcp__github__update_pull_request_branch",
       "mcp__github__update_secret_scanning_alert"
     ]
   }

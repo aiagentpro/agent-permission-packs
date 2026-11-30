@@ -388,7 +388,7 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.github.tools.update_pull_request_branch]
-approval_mode = "auto"
+approval_mode = "prompt"
 
 [mcp_servers.github.tools.update_secret_scanning_alert]
 approval_mode = "prompt"
