@@ -87,3 +87,16 @@ export const shortlist = (c: SeedConfig, ranked: Ranked[]) => {
     author_verified: top.slice(c.shortlist.owner_verified).map((r) => r.name),
   };
 };
+
+/**
+ * The version the drafter installs: the latest on the package registry it installs from (npm first,
+ * then PyPI), because the MCP Registry's version often names a release the package never published.
+ */
+export const installVersion = (
+  c: Candidate,
+  npmLatest: Map<string, string>,
+  pypiLatest: Map<string, string>,
+): string | undefined =>
+  (c.npm ? npmLatest.get(c.npm) : undefined) ??
+  (c.pypi && !c.npm ? pypiLatest.get(c.pypi) : undefined) ??
+  c.version;

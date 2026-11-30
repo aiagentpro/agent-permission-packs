@@ -87,7 +87,9 @@ await pool(todo, cfg.concurrency, async (s) => {
     writeDraftIfNew(join("packs", "mcp", id), d);
     state.done[s.name] = { id, ok: true };
   } catch (e) {
-    const message = (e as Error).message.slice(0, 300);
+    // Keep the end of the message: install errors start with the command line and end with the cause.
+    const m = (e as Error).message;
+    const message = m.length > 400 ? `${m.slice(0, 120)} … ${m.slice(-280)}` : m;
     state.done[s.name] = { id, ok: false, reason: failureReason(message), message };
   }
   save();
@@ -97,7 +99,10 @@ await pool(todo, cfg.concurrency, async (s) => {
 });
 
 if (!values["dry-run"]) {
-  const entries = Object.entries(state.done);
+  // Only servers in the current seed list: entries for servers that left the list stay in the state
+  // (so a returning server is not drafted twice) but are not reported.
+  const current = new Set(servers.map((x) => x.name));
+  const entries = Object.entries(state.done).filter(([name]) => current.has(name));
   const ok = entries.filter(([, v]) => v.ok).length;
   const failures = entries
     .filter(([, v]) => !v.ok)

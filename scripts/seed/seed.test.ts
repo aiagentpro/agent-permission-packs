@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import { type Fetcher, checkUrl, guardedFetch, loadSeedConfig } from "./http.js";
-import { dedupe, rank, shortlist } from "./rank.js";
+import { dedupe, installVersion, rank, shortlist } from "./rank.js";
 import {
   candidateFromKey,
   candidateKeys,
@@ -175,6 +175,19 @@ describe("deprecated servers", () => {
         : json({}, 404);
     const v = await pypiLatest(f, config, ["mcp-server-git", "nope"]);
     expect([...v]).toEqual([["mcp-server-git", "2025.9.25"]]);
+  });
+
+  it("drafts the version the package registry publishes, not the MCP registry's", () => {
+    const npm = new Map([["a-mcp", "1.4.0"]]);
+    const pypi = new Map([["b-mcp", "2025.1.1"]]);
+    const v = (c: Partial<{ npm: string; pypi: string; version: string }>) =>
+      installVersion({ name: "x", remotes: [], ...c }, npm, pypi);
+    expect(v({ npm: "a-mcp", version: "2.0.2" })).toBe("1.4.0");
+    expect(v({ pypi: "b-mcp", version: "0.9" })).toBe("2025.1.1");
+    expect(v({ npm: "a-mcp", pypi: "b-mcp" })).toBe("1.4.0");
+    expect(v({ npm: "unknown", version: "3.0.0" })).toBe("3.0.0");
+    expect(v({ version: "1.0.0" })).toBe("1.0.0");
+    expect(v({})).toBeUndefined();
   });
 
   it("leaves deprecated servers off the shortlist when configured", () => {

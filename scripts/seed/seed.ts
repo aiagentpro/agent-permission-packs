@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { stringify } from "yaml";
 import { sampleConfigs } from "./configs.js";
 import { guardedFetch, loadSeedConfig } from "./http.js";
-import { type Ranked, dedupe, rank, shortlist } from "./rank.js";
+import { type Ranked, dedupe, installVersion, rank, shortlist } from "./rank.js";
 import {
   type Candidate,
   candidateFromKey,
@@ -83,19 +83,16 @@ const unpublished = ranked.filter(
 );
 const dropped = new Set(unpublished.map((r) => r.name));
 const kept = ranked.filter((r) => !dropped.has(r.name)).slice(0, config.top_n);
-// Servers seen only in configs have no registry version; the drafter needs one to install them.
+// The drafter installs from npm or PyPI, so it needs the version those registries publish.
 const pypi = await pypiLatest(
   f,
   config,
-  kept.flatMap((r) => (r.pypi && !r.version && !r.npm ? [r.pypi] : [])),
+  kept.flatMap((r) => (r.pypi && !r.npm ? [r.pypi] : [])),
 );
 const topN: Ranked[] = kept.map((r, i) => ({
   ...r,
   rank: i + 1,
-  version:
-    r.version ??
-    (r.npm ? npm.latest.get(r.npm) : undefined) ??
-    (r.pypi ? pypi.get(r.pypi) : undefined),
+  version: installVersion(r, npm.latest, pypi),
   ...(r.npm && npm.deprecated.has(r.npm) ? { deprecated: npm.deprecated.get(r.npm) } : {}),
 }));
 log(
