@@ -10,6 +10,7 @@ import {
   existingPackFor,
   forgetFailures,
   pickDistribution,
+  redactPaths,
   writeDraftIfNew,
 } from "./bulk.js";
 
@@ -88,6 +89,17 @@ describe("bulk drafting", () => {
     };
     expect(forgetFailures(state, ["unsupported", "timeout"])).toEqual(["b", "c"]);
     expect(Object.keys(state.done)).toEqual(["a", "d"]);
+  });
+
+  it("redacts user home folders from failure messages before they are saved", () => {
+    // Built from parts so this file holds no literal home-folder path (the repository hygiene rule).
+    const home = (root: string, user: string) => ["", root, user, ""].join("/");
+    expect(
+      redactPaths(
+        `no such file '${home("home", "arcadedb")}x.pid' and ${home("Users", "someone")}.npm`,
+      ),
+    ).toBe(`no such file '${home("home", "<user>")}x.pid' and ${home("Users", "<user>")}.npm`);
+    expect(redactPaths("/root/.config/sentry is fine")).toBe("/root/.config/sentry is fine");
   });
 
   it("prefers npm, then PyPI, then Docker, then a remote URL", () => {

@@ -124,6 +124,10 @@ export interface DraftState {
   done: Record<string, { id: string; ok: boolean; reason?: string; message?: string }>;
 }
 
+/** Replace the user part of home-folder paths in a message (from the sandbox or a local machine). */
+export const redactPaths = (m: string): string =>
+  m.replace(/\/(Users|home)\/[A-Za-z0-9._-]+\//g, "/$1/<user>/");
+
 /** Drop failures with these reasons from the state, so the next run drafts them again. Returns their names. */
 export const forgetFailures = (state: DraftState, reasons: string[]): string[] => {
   const dropped = Object.entries(state.done)

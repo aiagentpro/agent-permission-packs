@@ -18,6 +18,7 @@ import {
   existingPackFor,
   forgetFailures,
   pickDistribution,
+  redactPaths,
   writeDraftIfNew,
 } from "./seed/bulk.js";
 import { pool } from "./seed/http.js";
@@ -50,7 +51,10 @@ if (values.retry) {
   const again = forgetFailures(state, values.retry.split(","));
   console.error(`[bulk] retrying ${again.length} earlier failure(s): ${values.retry}`);
 }
-const save = () => writeFileSync(cfg.state_file, `${JSON.stringify(state, null, 2)}\n`);
+const save = () => {
+  for (const v of Object.values(state.done)) if (v.message) v.message = redactPaths(v.message);
+  writeFileSync(cfg.state_file, `${JSON.stringify(state, null, 2)}\n`);
+};
 const draftConfig = loadDraftConfig();
 
 const packs = listPackDirs(".")
