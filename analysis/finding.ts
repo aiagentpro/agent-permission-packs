@@ -84,6 +84,30 @@ const reviewed: Review[] = readFileSync(samplePath, "utf8")
   }));
 const check = reviewed.length ? agreement(reviewed) : undefined;
 
+// Drafts against behaviour tests on the real servers (analysis/draft-accuracy.ts writes the file).
+const testedPath = join(cfg.out_dir, "draft-vs-tested.csv");
+const tested: Review[] = existsSync(testedPath)
+  ? readFileSync(testedPath, "utf8")
+      .split("\n")
+      .slice(1)
+      .map((l) => l.split(","))
+      .filter((c) => c.length === 4)
+      .map(([id, tool, auto, human]) => ({
+        id: id as string,
+        tool: tool as string,
+        auto: auto as RiskClass,
+        human: human as RiskClass,
+      }))
+  : [];
+const testedCheck = tested.length
+  ? {
+      ...agreement(tested),
+      servers: new Set(tested.map((r) => r.id)).size,
+      missedDestructive: tested.filter((r) => r.human === "destructive" && r.auto !== "destructive")
+        .length,
+    }
+  : undefined;
+
 const out = {
   generated_from: { seed: servers.generated, servers_in_seed: servers.servers.length },
   definitions: {
@@ -92,12 +116,15 @@ const out = {
     classes:
       "from the server's MCP annotations (MCP spec defaults), then name heuristics that only raise a class; tools without annotations default to write",
     caveat:
-      "Drafts are automatic. The hand-check sample measures how often they agree with a person; see hand_check.",
+      "Drafts are automatic. draft_vs_behaviour_tests measures them against classes confirmed on the real servers (tooLoose: the draft was milder than the truth); the hand-check sample measures them against a person.",
   },
   ...finding,
   safe_defaults: safeDefaults,
   hand_check:
     check ?? "not done yet: fill the human column in analysis/out/hand-check.csv and rerun",
+  draft_vs_behaviour_tests:
+    testedCheck ??
+    "not measured: run analysis/draft-accuracy.ts (it drafts each behaviour-verified server again)",
 };
 writeFileSync(join(cfg.out_dir, "finding.json"), `${JSON.stringify(out, null, 2)}\n`);
 writeFileSync(

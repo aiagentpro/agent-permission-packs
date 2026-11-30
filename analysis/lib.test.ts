@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import type { Pack } from "../core/model.js";
-import { agreement, barChart, sample, statsFor, summarise } from "./lib.js";
+import { agreement, barChart, draftVsTested, sample, statsFor, summarise } from "./lib.js";
 
 const pack = (id: string, tools: Pack["tools"]): Pack => ({
   id,
@@ -77,5 +77,24 @@ describe("finding", () => {
     expect(svg).toMatch(/^<svg/);
     expect(svg).toContain("A &lt;b>");
     expect(svg).toContain("x &amp; y");
+  });
+});
+
+describe("first drafts against behaviour-tested classes", () => {
+  it("compares only tools the tests confirmed and the draft had", () => {
+    const tested = {
+      ...pack("p", {
+        a: { class: "write", source: "tested" },
+        b: { class: "destructive", source: "tested" },
+        c: { class: "read", source: "human" },
+        d: { class: "egress", source: "tested" },
+      }),
+      status: "verified" as const,
+    };
+    const draft = { a: "write", b: "write", c: "write" } as const;
+    expect(draftVsTested("p", draft, tested)).toEqual([
+      { id: "p", tool: "a", auto: "write", human: "write" },
+      { id: "p", tool: "b", auto: "write", human: "destructive" },
+    ]);
   });
 });

@@ -137,6 +137,20 @@ const SEV: Record<RiskClass, number> = {
 };
 
 /** Agreement between automatic and hand-checked classes, and the direction of the mistakes. */
+/**
+ * A pack's first automatic draft against the classes behaviour tests confirmed on the real server:
+ * one row per tool that is source: tested now and was in the draft. The test result plays the part
+ * of the person in the hand check.
+ */
+export const draftVsTested = (
+  id: string,
+  draft: Record<string, RiskClass>,
+  verified: Pack,
+): Review[] =>
+  Object.entries(actionsOf(verified))
+    .filter(([tool, a]) => a.source === "tested" && draft[tool])
+    .map(([tool, a]) => ({ id, tool, auto: draft[tool] as RiskClass, human: a.class }));
+
 export const agreement = (rows: Review[]) => {
   const agree = rows.filter((r) => r.auto === r.human).length;
   const tooStrict = rows.filter((r) => SEV[r.auto] > SEV[r.human]).length;
