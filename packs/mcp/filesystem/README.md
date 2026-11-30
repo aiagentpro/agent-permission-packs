@@ -9,6 +9,7 @@ Least-privilege permissions for the Filesystem MCP server, ready to paste into y
 | verified | 16 | 3 | 0 | npm `@modelcontextprotocol/server-filesystem` (>=2.3.0 <3.0.0) |
 
 Verified by behaviour tests: each tool marked `tested` was called on the real server against a throwaway target, and the change it made (none, added, lost) showed exactly its class. Evidence: [`behaviour.yaml`](./behaviour.yaml).
+
 ## Profiles
 
 | Profile | What the agent may do |
