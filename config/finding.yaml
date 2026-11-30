@@ -3,3 +3,9 @@ sample_size: 50
 # Fixed seed so the hand-check sample is the same for everyone who reruns the analysis.
 sample_seed: 20270112
 out_dir: analysis/out
+# "No safe default" (story 4.6): a built-in read-only mode or opt-in flag for dangerous tools, found in
+# the server's own docs. Checked for this many of the highest-ranked dangerous servers; the rest are
+# assumed to have none, which the write-up states.
+safe_defaults_checked: 0
+# pack id: { how: the mode or flag, source: where the docs say so }
+safe_defaults: {}

@@ -14,6 +14,9 @@ export interface ServerStats {
   readOnlyHinted: number;
   dangerous: boolean;
   privilegeTools: string[];
+  /** Repositories in the install sample that configure this server. */
+  installs: number;
+  verified: boolean;
 }
 
 const empty = (): Record<RiskClass, number> => ({
@@ -24,7 +27,7 @@ const empty = (): Record<RiskClass, number> => ({
   egress: 0,
 });
 
-export const statsFor = (pack: Pack, rank: number): ServerStats => {
+export const statsFor = (pack: Pack, rank: number, installs = 0): ServerStats => {
   const classes = empty();
   let annotated = 0;
   let readOnly = 0;
@@ -44,12 +47,19 @@ export const statsFor = (pack: Pack, rank: number): ServerStats => {
     readOnlyHinted: readOnly,
     dangerous: classes.destructive + classes.privilege > 0,
     privilegeTools,
+    installs,
+    verified: pack.status === "verified",
   };
 };
 
 export interface Finding {
   servers: number;
   dangerousShare: number;
+  /** Dangerous, and no built-in read-only mode or opt-in flag found in the server's docs. */
+  noSafeDefaultShare: number;
+  safeDefaultServers: number;
+  /** Share of installs in the config sample that verified packs cover. */
+  verifiedInstallCoverage: number;
   privilegeShare: number;
   annotatedToolShare: number;
   readOnlyHintShare: number;
@@ -60,13 +70,25 @@ export interface Finding {
 
 const pct = (n: number, d: number) => (d ? Math.round((1000 * n) / d) / 10 : 0);
 
-export const summarise = (s: ServerStats[], failedToStart: number): Finding => {
+export const summarise = (
+  s: ServerStats[],
+  failedToStart: number,
+  opts: { safeDefaults?: Set<string> } = {},
+): Finding => {
+  const safe = opts.safeDefaults ?? new Set<string>();
+  const allInstalls = s.reduce((n, x) => n + x.installs, 0);
   const tools = s.reduce((n, x) => n + x.tools, 0);
   const words = new Map<string, number>();
   for (const x of s) for (const t of x.privilegeTools) words.set(t, (words.get(t) ?? 0) + 1);
   return {
     servers: s.length,
     dangerousShare: pct(s.filter((x) => x.dangerous).length, s.length),
+    noSafeDefaultShare: pct(s.filter((x) => x.dangerous && !safe.has(x.id)).length, s.length),
+    safeDefaultServers: s.filter((x) => x.dangerous && safe.has(x.id)).length,
+    verifiedInstallCoverage: pct(
+      s.filter((x) => x.verified).reduce((n, x) => n + x.installs, 0),
+      allInstalls,
+    ),
     privilegeShare: pct(s.filter((x) => x.classes.privilege > 0).length, s.length),
     annotatedToolShare: pct(
       s.reduce((n, x) => n + x.annotated, 0),

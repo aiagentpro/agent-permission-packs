@@ -23,6 +23,8 @@ const cfg = parseYaml(readFileSync("config/finding.yaml", "utf8")) as {
   sample_size: number;
   sample_seed: number;
   out_dir: string;
+  safe_defaults_checked: number;
+  safe_defaults: Record<string, { how: string; source: string }>;
 };
 const seedCfg = parseYaml(readFileSync("config/seed.yaml", "utf8")) as {
   bulk_draft: { state_file: string; report_file: string };
@@ -52,9 +54,11 @@ for (const s of servers.servers) {
     continue;
   }
   const p = packs.get(d.id);
-  if (p) stats.push(statsFor(p, s.rank));
+  const installs = (s as SeedServer & { signals?: { installs?: number } }).signals?.installs ?? 0;
+  if (p) stats.push(statsFor(p, s.rank, installs));
 }
-const finding = summarise(stats, failed);
+const safeDefaults = cfg.safe_defaults ?? {};
+const finding = summarise(stats, failed, { safeDefaults: new Set(Object.keys(safeDefaults)) });
 mkdirSync(cfg.out_dir, { recursive: true });
 
 // Hand-check sample: written once; reviewers fill the "human" column, then rerun for the agreement rate.
@@ -84,12 +88,14 @@ const out = {
   generated_from: { seed: servers.generated, servers_in_seed: servers.servers.length },
   definitions: {
     dangerous: "at least one tool classed destructive or privilege",
+    no_safe_default: `dangerous, and the server has no built-in read-only mode or opt-in flag. Checked by hand in the docs of the ${cfg.safe_defaults_checked} highest-ranked dangerous servers (config/finding.yaml lists what was found, with sources); assumed absent for the rest, so the share is an upper bound`,
     classes:
       "from the server's MCP annotations (MCP spec defaults), then name heuristics that only raise a class; tools without annotations default to write",
     caveat:
       "Drafts are automatic. The hand-check sample measures how often they agree with a person; see hand_check.",
   },
   ...finding,
+  safe_defaults: safeDefaults,
   hand_check:
     check ?? "not done yet: fill the human column in analysis/out/hand-check.csv and rerun",
 };
@@ -117,6 +123,7 @@ writeFileSync(
   join(cfg.out_dir, "headline.svg"),
   barChart(`Top ${finding.servers} MCP servers`, [
     ["Ship destructive or privilege tools", finding.dangerousShare],
+    ["... with no safe default", finding.noSafeDefaultShare],
     ["Ship privilege tools", finding.privilegeShare],
     ["Tools with any MCP annotation", finding.annotatedToolShare],
   ]),

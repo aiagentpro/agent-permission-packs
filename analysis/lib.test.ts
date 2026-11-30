@@ -39,6 +39,22 @@ describe("finding", () => {
     expect(f.topPrivilegeTools).toEqual([["add_member", 1]]);
   });
 
+  it("counts a dangerous server as having a safe default only when its docs show one", () => {
+    const f = summarise([a, b, c], 0, { safeDefaults: new Set(["a"]) });
+    expect(f.dangerousShare).toBe(66.7);
+    expect(f.noSafeDefaultShare).toBe(33.3);
+    expect(f.safeDefaultServers).toBe(1);
+    expect(summarise([a, b, c], 0).noSafeDefaultShare).toBe(66.7);
+  });
+
+  it("measures how many installs in the sample verified packs cover", () => {
+    const v = statsFor({ ...pack("v", { get: { class: "read" } }), status: "verified" }, 4, 30);
+    const d = statsFor(pack("d", { get: { class: "read" } }), 5, 70);
+    expect(v.verified).toBe(true);
+    expect(summarise([v, d], 0).verifiedInstallCoverage).toBe(30);
+    expect(summarise([a], 0).verifiedInstallCoverage).toBe(0);
+  });
+
   it("draws the same sample every time", () => {
     const xs = Array.from({ length: 100 }, (_, i) => i);
     expect(sample(xs, 5, 42)).toEqual(sample(xs, 5, 42));
