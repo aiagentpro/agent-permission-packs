@@ -30,7 +30,7 @@ top_n: 500
 install_scan_requests_per_minute: 9
 install_sample:
   max_pages_per_query: 10
-  max_files: 6000
+  max_files: 4500  # stays under the 5000 requests an hour GitHub allows a token
   queries:
     - "mcpServers filename:.mcp.json size:<400"
     - "mcpServers filename:.mcp.json size:400..1000"
