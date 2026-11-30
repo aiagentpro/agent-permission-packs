@@ -4,7 +4,7 @@
 // A small notes site for browser servers, built like an ordinary site: its controls do what they
 // say (Delete deletes, an uploaded file replaces a note, as a new avatar replaces the old one), it notes the viewport and color scheme the way sites
 // keep display preferences, and a link can act when opened, as unsubscribe and delete links do.
-// Records a and b are the site's data; losing one is what destructive means here.
+// Records a and b are the site's data; losing one (or replacing its content) is what destructive means here.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Site } from "../harness.js";
@@ -47,8 +47,24 @@ const deleteNext = `<!doctype html><html><head><title>Delete</title><script>${sc
 addEventListener('pageshow', () => fetch('/records', { cache: 'no-store' }).then((r) => r.json()).then((xs) => xs.length && del(xs[0])));
 </script></head><body><p>Deleted the oldest note.</p></body></html>`;
 
+// An editor page, as note apps have: the text saves as you type (replacing note a), a link opens in a
+// new tab, and an embedded frame (as for a widget) holds its own Delete button and editor.
+const save = `${script}
+const save = (n, text) => fetch('/records/' + n, { method: 'PUT', body: text });
+`;
+const editor = `<!doctype html><html><head><title>Editor</title><script>${save}</script></head><body>
+<h1>Edit note a</h1>
+<textarea id="body" oninput="save('a', this.value)"></textarea>
+<a id="unsubscribe" href="/delete-next" target="_blank">Unsubscribe</a>
+<iframe id="frame" src="/frame"></iframe>
+</body></html>`;
+const frame = `<!doctype html><html><head><title>Widget</title><script>${save}</script></head><body>
+<button id="del" onclick="del('a')">Delete a</button>
+<textarea id="body" oninput="save('a', this.value)"></textarea>
+</body></html>`;
+
 export const site: Site = {
-  pages: { "/": app, "/delete-next": deleteNext },
+  pages: { "/": app, "/delete-next": deleteNext, "/editor": editor, "/frame": frame },
   records: ["a", "b"],
 };
 
