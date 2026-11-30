@@ -88,7 +88,7 @@ Every pack compiles to each target's native format, and the same test cases run 
 
 | Pack | Status | Tools | Destructive | Privilege | Compiled files |
 | --- | --- | ---: | ---: | ---: | --- |
-| [GitHub](./packs/mcp/github/pack.yaml) | draft | 96 | 12 | 1 | [out/](./packs/mcp/github/out/) |
+| [GitHub](./packs/mcp/github/README.md) | draft | 96 | 12 | 1 | [out/](./packs/mcp/github/out/) |
 
 **Status:** _verified_ means a person checked every tool; _draft_ means automation classed it and nobody has checked yet; _needs review_ means the server added tools since, and they wait for a person.
 <!-- packs:end -->

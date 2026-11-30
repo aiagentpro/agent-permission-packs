@@ -63,7 +63,7 @@ export const renderQuickstart = (
 };
 
 const link = (e: CatalogEntry) =>
-  `[${cell(e.name)}](./${e.dir}/pack.yaml)${e.name.toLowerCase() === e.pack.id ? "" : ` \`${e.pack.id}\``}`;
+  `[${cell(e.name)}](./${e.dir}/README.md)${e.name.toLowerCase() === e.pack.id ? "" : ` \`${e.pack.id}\``}`;
 
 /** The pack table: every verified pack, then the top drafts up to readme.max_drafts. */
 export const renderPackTable = (entries: CatalogEntry[], cfg: SiteConfig): string => {

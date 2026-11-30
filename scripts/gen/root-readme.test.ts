@@ -64,7 +64,7 @@ describe("pack table", () => {
     });
     const md = renderPackTable([entry(p)], cfg);
     expect(md).toContain(
-      "| [Svc](./packs/mcp/svc/pack.yaml) | needs review | 4 | 2 | 1 | [out/](./packs/mcp/svc/out/) |",
+      "| [Svc](./packs/mcp/svc/README.md) | needs review | 4 | 2 | 1 | [out/](./packs/mcp/svc/out/) |",
     );
   });
 

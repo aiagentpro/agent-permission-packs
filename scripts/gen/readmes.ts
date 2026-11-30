@@ -7,7 +7,9 @@ import { join } from "node:path";
 import { loadTargets } from "../../core/targets.js";
 import { coverage, loadCatalog, loadSeed } from "./catalog.js";
 import { loadSiteConfig } from "./config.js";
+import { renderPackReadme } from "./pack-readme.js";
 import { renderRootReadme } from "./root-readme.js";
+import { buildPackView } from "./view.js";
 
 export interface ReadmeReport {
   written: string[];
@@ -39,5 +41,18 @@ export const buildRootReadme = (root: string, check = false): ReadmeReport => {
     coverage(entries, seed),
   );
   sync(path, next, check, report);
+  return report;
+};
+
+/** Write packs/mcp/<id>/README.md for every pack, next to pack.yaml (out/ holds compiler outputs only). */
+export const buildPackReadmes = (root: string, check = false): ReadmeReport => {
+  const report: ReadmeReport = { written: [], stale: [] };
+  const cfg = loadSiteConfig(root);
+  const seed = loadSeed(join(root, cfg.seed_file));
+  const targets = loadTargets(join(root, "targets.yaml"));
+  for (const e of loadCatalog(root, seed)) {
+    const md = renderPackReadme(buildPackView(e, targets), cfg);
+    sync(join(root, e.dir, "README.md"), md, check, report);
+  }
   return report;
 };
