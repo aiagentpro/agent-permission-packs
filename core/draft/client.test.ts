@@ -32,6 +32,20 @@ describe("stdio MCP client", () => {
     expect(r.serverVersion).toBe("9.9.9");
   });
 
+  it("fails one draft, without crashing, when a server closes its input after initialize", async () => {
+    const script = `
+      process.stdin.once("data", (d) => {
+        const id = JSON.parse(String(d).split("\\n")[0]).id;
+        process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id, result: { protocolVersion: "2025-06-18", capabilities: {}, serverInfo: { name: "x", version: "1" } } }) + "\\n");
+        process.stdin.pause();
+        require("node:fs").closeSync(0);
+        setTimeout(() => {}, 3000);
+      });`;
+    await expect(listToolsStdio(process.execPath, ["-e", script], {}, opts)).rejects.toThrow(
+      /closed its input/,
+    );
+  });
+
   it("reports a server that needs credentials, and works with placeholders", async () => {
     const e = await listToolsStdio(
       process.execPath,
