@@ -14,6 +14,7 @@ import {
   type ServerStats,
   agreement,
   barChart,
+  onePerPack,
   sample,
   statsFor,
   summarise,
@@ -57,6 +58,10 @@ for (const s of servers.servers) {
   const installs = (s as SeedServer & { signals?: { installs?: number } }).signals?.installs ?? 0;
   if (p) stats.push(statsFor(p, s.rank, installs));
 }
+// Several seed entries can resolve to one pack; count each pack once.
+const perPack = onePerPack(stats);
+stats.length = 0;
+stats.push(...perPack);
 const safeDefaults = cfg.safe_defaults ?? {};
 const finding = summarise(stats, failed, { safeDefaults: new Set(Object.keys(safeDefaults)) });
 mkdirSync(cfg.out_dir, { recursive: true });
@@ -65,7 +70,9 @@ mkdirSync(cfg.out_dir, { recursive: true });
 const samplePath = join(cfg.out_dir, "hand-check.csv");
 if (!existsSync(samplePath)) {
   const rows = ["id,tool,auto,human"];
-  for (const s of sample(stats, cfg.sample_size, cfg.sample_seed)) {
+  // Only automatic drafts: checked and verified packs no longer show the drafter's classes.
+  const drafts = stats.filter((s) => s.draft);
+  for (const s of sample(drafts, cfg.sample_size, cfg.sample_seed)) {
     for (const [tool, a] of Object.entries(actionsOf(packs.get(s.id) as Pack)))
       rows.push(`${s.id},${tool},${a.class},`);
   }
@@ -114,7 +121,13 @@ const out = {
     dangerous: "at least one tool classed destructive or privilege",
     no_safe_default: `dangerous, and the server has no built-in read-only mode or opt-in flag. Checked by hand in the docs of the ${cfg.safe_defaults_checked} highest-ranked dangerous servers (config/finding.yaml lists what was found, with sources); assumed absent for the rest, so the share is an upper bound`,
     classes:
-      "from the server's MCP annotations (MCP spec defaults), then name heuristics that only raise a class; tools without annotations default to write",
+      "for automatic drafts, from the server's MCP annotations (MCP spec defaults), then name heuristics that only raise a class; tools without annotations default to write. Checked and verified packs use their reviewed classes",
+    servers:
+      "one per pack: seed entries that resolve to the same pack (a package and its hosted URL) count once",
+    annotatedToolShare:
+      "share of tools in automatic drafts whose class came from the server's own annotations (checked and verified packs no longer record this)",
+    readOnlyHintShare: "share of tools in automatic drafts that the server annotates readOnlyHint",
+    hand_check: "a random sample of automatic drafts only",
     caveat:
       "Drafts are automatic. draft_vs_behaviour_tests measures them against classes confirmed on the real servers (tooLoose: the draft was milder than the truth); the hand-check sample measures them against a person.",
   },
@@ -152,7 +165,7 @@ writeFileSync(
     ["Ship destructive or privilege tools", finding.dangerousShare],
     ["... with no safe default", finding.noSafeDefaultShare],
     ["Ship privilege tools", finding.privilegeShare],
-    ["Tools with any MCP annotation", finding.annotatedToolShare],
+    ["Draft tools classed by the server's annotations", finding.annotatedToolShare],
   ]),
 );
 console.log(JSON.stringify(out, null, 2));
