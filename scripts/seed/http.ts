@@ -8,6 +8,8 @@ import { parse as parseYaml } from "yaml";
 export interface KeyRules {
   proxies: string[];
   not_servers: string[];
+  pypi_runner_value_flags: string[];
+  transport_suffixes: Record<string, string>;
   private_hosts: string[];
   private_suffixes: string[];
   aliases: Record<string, string>;

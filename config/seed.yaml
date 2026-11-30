@@ -49,6 +49,10 @@ install_sample:
     proxies: [npm:mcp-remote]
     # Packages that run a local script rather than being a server.
     not_servers: [npm:tsx, npm:ts-node, npm:node, npm:nodemon]
+    # uvx and pipx flags that take a value; --from names the package itself.
+    pypi_runner_value_flags: [--python, -p, --with, --with-requirements, --index-url, --extra-index-url, --index, --from, --spec, --python-preference]
+    # A final path segment that is a legacy transport endpoint of the same server.
+    transport_suffixes: { sse: mcp }
     # Hosts that only resolve on the user's machine or network.
     private_hosts: [localhost, 0.0.0.0, host.docker.internal]
     private_suffixes: [.local, .localhost, .internal]
@@ -57,11 +61,19 @@ install_sample:
       "url:https://mcp.context7.com/mcp": "npm:@upstash/context7-mcp"
       "url:https://mcp.supabase.com/mcp": "npm:@supabase/mcp-server-supabase"
       "url:https://api.githubcopilot.com/mcp": "oci:ghcr.io/github/github-mcp-server"
+      "url:https://mcp.sentry.dev/mcp": "npm:@sentry/mcp-server"
+      "url:https://mcp.atlassian.com/v1/mcp": "url:https://mcp.atlassian.com/v2/mcp"
 shortlist:
   owner_verified: 25
   author_verified: 15
   # Servers whose npm package is deprecated (archived, unmaintained) stay drafts and are not shortlisted.
   skip_deprecated: true
+# Pack ids for drafted servers (scripts/seed/bulk.ts assignIds). Generic words are dropped from ids.
+ids:
+  # Dropped from package, image and server names: weather-mcp-server -> weather.
+  generic_name_words: [mcp, server, servers, official, remote, sse, stdio, http, v0, v1, v2, v3]
+  # Dropped from host names and reverse-DNS owners, as well as the name words: mcp.slack.com -> slack.
+  generic_domain_words: [www, api, com, io, app, dev, ai, org, net, co, so, sh, github, gitlab, cloud, docs]
 # Bulk drafting (scripts/bulk-draft.ts).
 bulk_draft:
   concurrency: 4

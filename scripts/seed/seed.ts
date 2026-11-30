@@ -42,7 +42,7 @@ if (!skipInstalls) {
   sampleNote = `${s.files} public config files from ${s.repos} repositories`;
   log(`install sample: ${sampleNote}, ${counts.size} distinct servers`);
 }
-const known = new Set(registry.flatMap(candidateKeys));
+const known = new Set(registry.flatMap((c) => candidateKeys(c, config.install_sample.key_rules)));
 const extra: Candidate[] = [...counts.keys()].filter((k) => !known.has(k)).map(candidateFromKey);
 const cands = [...registry, ...extra];
 log(`candidates: ${registry.length} from the registry, ${extra.length} seen only in configs`);
@@ -60,7 +60,8 @@ const stars = await githubStars(
 const dir = await directoryRepos(f, config);
 
 const installsOf = (c: Candidate) => {
-  const keys = c.name.includes(":") && !c.repo ? [c.name] : candidateKeys(c);
+  const keys =
+    c.name.includes(":") && !c.repo ? [c.name] : candidateKeys(c, config.install_sample.key_rules);
   return Math.max(0, ...keys.map((k) => counts.get(k) ?? 0));
 };
 const ranked = rank(config, cands, (c): Ranked["signals"] => ({

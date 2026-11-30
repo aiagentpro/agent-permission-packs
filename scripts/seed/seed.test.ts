@@ -184,6 +184,14 @@ describe("deprecated servers", () => {
 });
 
 describe("candidate keys", () => {
+  it("also gives a registry entry's /sse endpoint the /mcp key configs are counted under", () => {
+    const keys = candidateKeys(
+      { name: "x", remotes: ["https://mcp.example.com/sse"] },
+      config.install_sample.key_rules,
+    );
+    expect(keys).toEqual(["url:https://mcp.example.com/sse", "url:https://mcp.example.com/mcp"]);
+  });
+
   it("maps registry entries to the keys configs use", () => {
     expect(
       candidateKeys({

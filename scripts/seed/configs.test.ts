@@ -19,7 +19,7 @@ describe("key rules: proxies, launchers, local URLs and aliases", () => {
     );
     expect(
       serverKey(npx("mcp-remote@0.1.29", "https://mcp.sentry.dev/mcp", "--header", "x"), rules),
-    ).toBe("url:https://mcp.sentry.dev/mcp");
+    ).toBe("npm:@sentry/mcp-server");
     expect(serverKey(npx("-y", "mcp-remote"), rules)).toBeUndefined();
   });
 
@@ -45,6 +45,29 @@ describe("key rules: proxies, launchers, local URLs and aliases", () => {
       "url:https://172.40.0.2/mcp",
     );
     expect(serverKey(npx("mcp-remote", "http://localhost:3000/mcp"), rules)).toBeUndefined();
+  });
+
+  it("reads the package, not a flag's value, from uvx and pipx", () => {
+    const uvx = (...args: string[]) => ({ command: "uvx", args, transport: "stdio" as const });
+    expect(serverKey(uvx("--python", "3.13", "mcp-server-git"), rules)).toBe("pypi:mcp-server-git");
+    expect(serverKey(uvx("--python=3.12", "mcp-server-fetch"), rules)).toBe(
+      "pypi:mcp-server-fetch",
+    );
+    expect(serverKey(uvx("--from", "awslabs.aws-api-mcp-server@latest", "aws-api"), rules)).toBe(
+      "pypi:awslabs-aws-api-mcp-server",
+    );
+    expect(serverKey(uvx("-p", "3.11", "--with", "httpx", "mcp-atlassian"), rules)).toBe(
+      "pypi:mcp-atlassian",
+    );
+  });
+
+  it("counts a server's legacy /sse endpoint as its /mcp endpoint", () => {
+    const remote = (url: string) => serverKey({ args: [], url, transport: "remote" }, rules);
+    expect(remote("https://mcp.linear.app/sse")).toBe("url:https://mcp.linear.app/mcp");
+    expect(remote("https://mcp.deepwiki.com/sse")).toBe("url:https://mcp.deepwiki.com/mcp");
+    expect(remote("https://example.com/events/sse/stream")).toBe(
+      "url:https://example.com/events/sse/stream",
+    );
   });
 
   it("counts a vendor's hosted URL and its package as one server", () => {

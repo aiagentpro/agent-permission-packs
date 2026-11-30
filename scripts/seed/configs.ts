@@ -44,7 +44,10 @@ const remoteKey = (raw: string, rules?: KeyRules): string | undefined => {
   const u = urlKey(raw);
   if (!u) return undefined;
   if (rules && isPrivateHost(new URL(u).hostname, rules)) return undefined;
-  return `url:${u.replace(/^http:/, "https:")}`;
+  const key = `url:${u.replace(/^http:/, "https:")}`;
+  const last = key.slice(key.lastIndexOf("/") + 1);
+  const to = rules?.transport_suffixes[last];
+  return to ? `${key.slice(0, key.lastIndexOf("/") + 1)}${to}` : key;
 };
 
 /**
@@ -64,6 +67,23 @@ export const serverKey = (def: ServerDef, rules?: KeyRules): string | undefined 
   return rules.aliases[k] ?? k;
 };
 
+/** The package uvx or pipx runs: the --from value, else the first argument that is not a flag or a flag's value. */
+const pypiTarget = (cmd: string, raw: string[], rules: KeyRules): string | undefined => {
+  const valueFlags = new Set(rules.pypi_runner_value_flags);
+  const positional: string[] = [];
+  for (let i = 0; i < raw.length; i++) {
+    const a = raw[i] as string;
+    const [flag, inline] = a.split(/=(.*)/s, 2) as [string, string | undefined];
+    if (flag === "--from" || flag === "--spec") return inline ?? raw[i + 1];
+    if (a.startsWith("-")) {
+      if (valueFlags.has(flag) && inline === undefined) i++;
+      continue;
+    }
+    positional.push(a);
+  }
+  return cmd === "pipx" ? positional[1] : positional[0];
+};
+
 const rawKey = (def: ServerDef, rules?: KeyRules): string | undefined => {
   if (def.url) return remoteKey(def.url, rules);
   if (!def.command) return undefined;
@@ -78,7 +98,7 @@ const rawKey = (def: ServerDef, rules?: KeyRules): string | undefined => {
     return n ? `npm:${n.name.toLowerCase()}` : undefined;
   }
   if (RUNNERS_PYPI.has(cmd)) {
-    const t = cmd === "pipx" ? args[1] : args[0];
+    const t = rules ? pypiTarget(cmd, def.args, rules) : cmd === "pipx" ? args[1] : args[0];
     const p = t ? pypiToken(t) : undefined;
     return p ? `pypi:${p}` : undefined;
   }

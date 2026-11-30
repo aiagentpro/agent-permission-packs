@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { imageName, urlKey } from "../../cli/scan/match.js";
-import { type Fetcher, type SeedConfig, pool } from "./http.js";
+import { type Fetcher, type KeyRules, type SeedConfig, pool } from "./http.js";
 
 export interface Candidate {
   name: string;
@@ -171,14 +171,19 @@ export const directoryRepos = async (f: Fetcher, c: SeedConfig): Promise<Set<str
 };
 
 /** The keys this registry entry is known by in config files (same format as configs.ts serverKey). */
-export const candidateKeys = (c: Candidate): string[] => {
+export const candidateKeys = (c: Candidate, rules?: KeyRules): string[] => {
   const keys: string[] = [];
   if (c.npm) keys.push(`npm:${c.npm.toLowerCase()}`);
   if (c.pypi) keys.push(`pypi:${c.pypi.toLowerCase().replace(/[-_.]+/g, "-")}`);
   if (c.oci) keys.push(`oci:${imageName(c.oci)}`);
   for (const r of c.remotes) {
     const u = urlKey(r);
-    if (u) keys.push(`url:${u.replace(/^http:/, "https:")}`);
+    if (!u) continue;
+    const key = `url:${u.replace(/^http:/, "https:")}`;
+    keys.push(key);
+    const cut = key.lastIndexOf("/");
+    const to = rules?.transport_suffixes[key.slice(cut + 1)];
+    if (to) keys.push(`${key.slice(0, cut + 1)}${to}`);
   }
   return keys;
 };
