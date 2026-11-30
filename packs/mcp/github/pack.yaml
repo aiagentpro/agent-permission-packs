@@ -12,7 +12,8 @@ server:
     - { type: docker, image: ghcr.io/github/github-mcp-server, versions: ">=2.3.0 <3.0.0", command: "stdio --toolsets all" }
     - { type: binary, repo: "https://github.com/github/github-mcp-server", versions: ">=2.3.0 <3.0.0" }
     - { type: remote, url: "https://api.githubcopilot.com/mcp/" }
-status: draft
+status: checked
+checked_against: "github-mcp-server v2.3.0: live tools/list with --toolsets all, and pkg/github tool snapshots"
 tools:
   actions_get: { class: read, source: assisted }
   actions_list: { class: read, source: assisted }

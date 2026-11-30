@@ -10,7 +10,8 @@ name: "next-devtools-mcp"
 server:
   distributions:
     - { type: "npm", package: "next-devtools-mcp", versions: ">=0.4.2 <1.0.0" }
-status: draft
+status: checked
+checked_against: "next-devtools-mcp 0.4.2 source (dist/index.js, dist/tools/*.js)"
 tools:
   browser_eval: { class: read, notes: "Does not drive a browser: it only checks whether the agent-browser CLI is installed and returns instructions for using it.", source: assisted }
   nextjs_call: { class: destructive, notes: "Calls any tool the running Next.js dev server exposes, with any arguments, including ones that change state such as clearing caches.", source: assisted }

@@ -9,7 +9,8 @@ name: "Context7"
 server:
   distributions:
     - { type: "npm", package: "@upstash/context7-mcp", versions: ">=4.9.1 <5.0.0" }
-status: draft
+status: checked
+checked_against: "@upstash/context7-mcp 4.9.1 source (dist/index.js)"
 tools:
   query-docs: { class: read, notes: "Sends the query text to the Context7 API (context7.com) and returns documentation; changes nothing.", source: assisted }
   resolve-library-id: { class: read, notes: "Sends the query and library name to the Context7 API (context7.com) and returns matching library IDs; changes nothing.", source: assisted }

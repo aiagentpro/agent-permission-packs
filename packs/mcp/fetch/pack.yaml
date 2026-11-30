@@ -12,6 +12,7 @@ name: "mcp-fetch"
 server:
   distributions:
     - { type: "pypi", package: "mcp-server-fetch", versions: ">=2026.11.27,<2027.0.0" }
-status: draft
+status: checked
+checked_against: "mcp-server-fetch 2026.11.27 sdist (server.py, allowlist.py, pinning.py)"
 tools:
   fetch: { class: egress, notes: "Sends a GET to any public URL the agent picks, so the URL's path and query string can carry data out to any host (the server annotates it read-only). With --allow-private-ips it also reaches internal addresses.", source: assisted }

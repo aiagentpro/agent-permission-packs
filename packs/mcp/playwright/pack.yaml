@@ -13,7 +13,8 @@ name: "Playwright"
 server:
   distributions:
     - { type: "npm", package: "@playwright/mcp", versions: ">=0.0.86 <1.0.0" }
-status: draft
+status: checked
+checked_against: "@playwright/mcp 0.0.86 with playwright-core 1.66.0-alpha-2026-11-18 (lib/coreBundle.js)"
 tools:
   browser_click: { class: destructive, notes: "The page decides what a click does: it can submit a form, buy or delete while logged in.", source: assisted }
   browser_close: { class: destructive, notes: "Closes the browser and every tab; unsaved page state is lost.", source: assisted }

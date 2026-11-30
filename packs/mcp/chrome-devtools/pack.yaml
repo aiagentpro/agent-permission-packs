@@ -17,7 +17,8 @@ name: "chrome_devtools"
 server:
   distributions:
     - { type: "npm", package: "chrome-devtools-mcp", versions: ">=1.14.0 <2.0.0" }
-status: draft
+status: checked
+checked_against: "chrome-devtools-mcp 1.14.0 source (tool definitions, ToolHandler.js, config/category-options.js)"
 tools:
   click: { class: destructive, notes: "The page decides what a click does: it can submit a form, buy or delete while logged in.", source: assisted }
   close_page: { class: destructive, notes: "Closes a tab (never the last one); unsaved page state is lost.", source: assisted }

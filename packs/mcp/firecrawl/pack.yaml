@@ -17,7 +17,8 @@ name: "firecrawl-fastmcp"
 server:
   distributions:
     - { type: "npm", package: "firecrawl-mcp", versions: ">=3.42.0 <4.0.0" }
-status: draft
+status: checked
+checked_against: "firecrawl-mcp 3.42.0 source (local stdio mode, plus API-key-mode tools tagged optional)"
 tools:
   alexandria_library_read: { class: egress, tags: [moves-money], notes: "Runs up to ten Alexandria data-provider calls, each billed, and passes the given options (for example names or emails) to those providers.", source: assisted }
   alexandria_library_search: { class: read, notes: "Runs read-only shell commands over Firecrawl's provider catalogue on Firecrawl's side; free and calls no providers.", source: assisted }

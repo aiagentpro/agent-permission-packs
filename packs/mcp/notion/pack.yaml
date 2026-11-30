@@ -9,7 +9,8 @@ name: "Notion"
 server:
   distributions:
     - { type: "npm", package: "@notionhq/notion-mcp-server", versions: ">=2.6.1 <3.0.0" }
-status: draft
+status: checked
+checked_against: "@notionhq/notion-mcp-server 2.6.1 source (scripts/notion-openapi.json, src/openapi-mcp-server/mcp/proxy.ts)"
 tools:
   API-create-a-comment: { class: write, notes: "Adds a comment; mentioned people are notified inside the workspace.", source: assisted }
   API-create-a-data-source: { class: write, notes: "Creates a new database under a page.", source: assisted }

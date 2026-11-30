@@ -8,6 +8,7 @@ name: "sequential-thinking-server"
 server:
   distributions:
     - { type: "npm", package: "@modelcontextprotocol/server-sequential-thinking", versions: ">=2.2.0 <3.0.0" }
-status: draft
+status: checked
+checked_against: "@modelcontextprotocol/server-sequential-thinking 2.2.0 source (dist/index.js)"
 tools:
   sequentialthinking: { class: read, notes: "Classed read: it only appends the thought to the server's own in-memory history and logs it to stderr; no files, network or other systems.", source: assisted }

@@ -8,7 +8,8 @@ name: "Filesystem"
 server:
   distributions:
     - { type: "npm", package: "@modelcontextprotocol/server-filesystem", args: "/tmp", versions: ">=2.3.0 <3.0.0" }
-status: draft
+status: checked
+checked_against: "@modelcontextprotocol/server-filesystem 2.4.1 source (dist/server.js, dist/lib.js)"
 tools:
   append_file: { class: write, notes: "Adds to the end of a file (or creates it); existing content is never changed.", source: assisted }
   copy_file: { class: write, notes: "Fails if the destination exists; it never overwrites.", source: assisted }

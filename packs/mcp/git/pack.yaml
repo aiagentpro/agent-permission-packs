@@ -10,7 +10,8 @@ name: "mcp-git"
 server:
   distributions:
     - { type: "pypi", package: "mcp-server-git", versions: ">=2026.11.27,<2027.0.0" }
-status: draft
+status: checked
+checked_against: "mcp-server-git 2026.11.27 sdist (src/mcp_server_git/server.py)"
 tools:
   git_add: { class: write, notes: "Stages files (or everything with '.'); the working tree is not changed.", source: assisted }
   git_branch: { class: read, notes: "Lists local or remote-tracking branches already in the repository; it does not contact the remote.", source: assisted }

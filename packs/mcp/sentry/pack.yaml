@@ -13,7 +13,8 @@ server:
   distributions:
     - { type: "npm", package: "@sentry/mcp-server", versions: ">=0.51.0 <1.0.0" }
     - { type: "remote", url: "https://mcp.sentry.dev/mcp" }
-status: draft
+status: checked
+checked_against: "@sentry/mcp-server 0.51.0 source (dist/sentry-mcp.cjs, default skills)"
 tools:
   add_issue_note: { class: write, notes: "Posts a comment on the issue inside your Sentry organization, visible to the whole team.", source: assisted }
   add_team_to_project: { class: privilege, notes: "Grants a team access to a project.", source: assisted }

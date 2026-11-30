@@ -9,7 +9,8 @@ name: "create-better-t-stack"
 server:
   distributions:
     - { type: "npm", package: "create-better-t-stack", args: "mcp", versions: ">=3.49.2 <4.0.0" }
-status: draft
+status: checked
+checked_against: "create-better-t-stack 3.49.2 source (dist/cli.mjs, dist/src-DswDqMzo.mjs)"
 tools:
   bts_add_addons: { class: destructive, notes: "Writes addon files into an existing project, overwriting files it manages, and can install dependencies (runs the package manager).", source: assisted }
   bts_create_project: { class: destructive, notes: "Scaffolds a project; directoryConflict overwrite empties the target folder first (projectName \".\" is the working directory). Can init git, provision a cloud database and send usage analytics.", source: assisted }
