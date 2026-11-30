@@ -87,6 +87,12 @@ export const parseToolsJson = (text: string): McpTool[] => {
   return tools;
 };
 
+/** A version range from the drafted version up to the next major: 2.3.0 gives ">=2.3.0 <3.0.0". */
+export const rangeFrom = (version: string): string => {
+  const m = /^v?(\d+)\.(\d+)\.(\d+)/.exec(version);
+  return m ? `>=${m[1]}.${m[2]}.${m[3]} <${Number(m[1]) + 1}.0.0` : `>=${version}`;
+};
+
 export const slugify = (s: string): string =>
   s
     .toLowerCase()

@@ -3,7 +3,13 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildDraft, loadDraftConfig, parseToolsJson, slugify } from "../../core/draft/build.js";
+import {
+  buildDraft,
+  loadDraftConfig,
+  parseToolsJson,
+  rangeFrom,
+  slugify,
+} from "../../core/draft/build.js";
 import { draftServer } from "../../core/draft/run.js";
 import type { Distribution } from "../../core/model.js";
 import { type Command, emit } from "../command.js";
@@ -83,7 +89,7 @@ export const draftCommand: Command = {
           distributions: [
             {
               ...distribution,
-              ...(distribution.type !== "remote" ? { versions: `>=${version}` } : {}),
+              ...(distribution.type !== "remote" ? { versions: rangeFrom(version as string) } : {}),
             },
           ],
           tools,

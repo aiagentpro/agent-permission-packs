@@ -76,7 +76,7 @@ describe("draft command", () => {
       ],
       p.io,
     );
-    expect(ok.stdout).toMatch(/versions: ">=1\.2\.0"/);
+    expect(ok.stdout).toMatch(/versions: ">=1\.2\.0 <2\.0\.0"/);
     expect(existsSync(join(p.dir, "packs"))).toBe(false);
   });
 

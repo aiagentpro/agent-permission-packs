@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import type { RiskClass } from "../model.js";
 import { validatePack } from "../validate.js";
-import { buildDraft, loadDraftConfig, parseToolsJson, slugify } from "./build.js";
+import { buildDraft, loadDraftConfig, parseToolsJson, rangeFrom, slugify } from "./build.js";
 import { SEVERITY, classifyTool, fromAnnotations, words } from "./classify.js";
 
 const h = loadDraftConfig().heuristics;
@@ -161,5 +161,12 @@ describe("buildDraft", () => {
       "__unknown_tool__",
     ]);
     expect(parse(draft.testsYaml).cases).toHaveLength(6);
+  });
+});
+
+describe("rangeFrom", () => {
+  it("bounds a drafted version to its major release", () => {
+    expect(rangeFrom("2.3.0")).toBe(">=2.3.0 <3.0.0");
+    expect(rangeFrom("v0.9.1")).toBe(">=0.9.1 <1.0.0");
   });
 });

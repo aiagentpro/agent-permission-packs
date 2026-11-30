@@ -3,7 +3,14 @@
 
 import { execFileSync } from "node:child_process";
 import type { Distribution } from "../model.js";
-import { type Draft, type DraftConfig, buildDraft, loadDraftConfig, slugify } from "./build.js";
+import {
+  type Draft,
+  type DraftConfig,
+  buildDraft,
+  loadDraftConfig,
+  rangeFrom,
+  slugify,
+} from "./build.js";
 import {
   type ClientOptions,
   type ListResult,
@@ -108,7 +115,7 @@ export const draftServer = async (
       );
     listed = await listInSandbox(d, req.version, config);
   }
-  const versions = d.type === "remote" ? undefined : `>=${req.version}`;
+  const versions = d.type === "remote" || !req.version ? undefined : rangeFrom(req.version);
   return buildDraft(
     {
       id,
