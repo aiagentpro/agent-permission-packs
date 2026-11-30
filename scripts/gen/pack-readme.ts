@@ -106,9 +106,11 @@ const SOURCE_TEXT: Record<string, string> = {
 };
 
 export const sourceNote = (source?: string): string =>
-  source && source !== "human"
-    ? `_Classed from ${SOURCE_TEXT[source] ?? source}; not yet reviewed._`
-    : "";
+  source === "tested"
+    ? "_Confirmed by a behaviour test on the real server (see behaviour.yaml)._"
+    : source && source !== "human"
+      ? `_Classed from ${SOURCE_TEXT[source] ?? source}; not yet reviewed._`
+      : "";
 
 export const renderPackReadme = (v: PackView, cfg: SiteConfig): string => {
   const e = v.entry;

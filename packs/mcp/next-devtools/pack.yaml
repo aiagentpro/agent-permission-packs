@@ -3,7 +3,10 @@
 # dist/_internal/nextjs-runtime-manager.js): the same 4 tools, and every class below matches what the code does
 # (the server sets no annotations, so the draft defaulted every tool to write).
 # nextjs_index and nextjs_call talk to the Next.js dev server's own MCP endpoint (/_next/mcp on localhost, or NEXT_DEVTOOLS_HOST).
-# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+# Behaviour tests against the real server 0.4.2, with a Next.js 16.4.6 dev server in the sandbox, confirm three classes
+# (source: tested; evidence in behaviour.yaml). nextjs_call is not tested: it forwards any call to the dev server, so its
+# effect is that server's tool, and Next.js 16.4.6 exposes only read tools plus compile_route (which writes build output).
+# Classes were checked with AI assistance (source: assisted); a person must confirm each untested one (source: human) before this pack is verified.
 id: next-devtools
 kind: mcp
 name: "next-devtools-mcp"
@@ -13,7 +16,7 @@ server:
 status: checked
 checked_against: "next-devtools-mcp 0.4.2 source (dist/index.js, dist/tools/*.js)"
 tools:
-  browser_eval: { class: read, notes: "Does not drive a browser: it only checks whether the agent-browser CLI is installed and returns instructions for using it.", source: assisted }
-  nextjs_call: { class: destructive, notes: "Calls any tool the running Next.js dev server exposes, with any arguments, including ones that change state such as clearing caches.", source: assisted }
-  nextjs_docs: { class: read, notes: "Only reads the project's package.json and returns where the installed Next.js docs are; it fetches nothing.", source: assisted }
-  nextjs_index: { class: read, notes: "Finds running Next.js dev servers and lists the tools they expose; it calls none of them.", source: assisted }
+  browser_eval: { class: read, notes: "Does not drive a browser: it only checks whether the agent-browser CLI is installed and returns instructions for using it.", source: tested }
+  nextjs_call: { class: destructive, notes: "Calls any tool the running Next.js dev server exposes, with any arguments, including any that change state; which tools exist depends on the Next.js version.", source: assisted }
+  nextjs_docs: { class: read, notes: "Only reads the project's package.json and returns where the installed Next.js docs are; it fetches nothing.", source: tested }
+  nextjs_index: { class: read, notes: "Finds running Next.js dev servers and lists the tools they expose; it calls none of them.", source: tested }

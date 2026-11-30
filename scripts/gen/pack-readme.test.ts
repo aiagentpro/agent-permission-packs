@@ -11,7 +11,7 @@ import { loadTargets } from "../../core/targets.js";
 import { loadPackFile } from "../../core/validate.js";
 import { entry, fixtureRepo, makePack, repoRoot } from "./__fixtures__/packs.js";
 import { loadSiteConfig } from "./config.js";
-import { renderPackReadme } from "./pack-readme.js";
+import { renderPackReadme, sourceNote } from "./pack-readme.js";
 import { buildPackReadmes } from "./readmes.js";
 import { buildPackView } from "./view.js";
 
@@ -84,6 +84,13 @@ describe("pack README", () => {
       "| `push_changes` | `branch` | not in main, master, release/* | needs a gateway | Cedar, OPA / Rego, Docker AI Governance, ToolHive |",
     );
     expect(draft).toContain("_Classed from the server's tool annotations; not yet reviewed._");
+  });
+
+  it("says a tool was confirmed by a behaviour test, not that it waits for review", () => {
+    expect(sourceNote("tested")).toBe(
+      "_Confirmed by a behaviour test on the real server (see behaviour.yaml)._",
+    );
+    expect(sourceNote("human")).toBe("");
   });
 
   it("lists each target's known limits from targets.yaml", () => {

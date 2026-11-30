@@ -386,9 +386,9 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `ask_wiki_question` | read | allow | allow | allow | Sends the question and up to 10 public repository names to DeepWiki (Cognition) and returns an AI-written answer; changes nothing. _Classed from tested; not yet reviewed._ |
-| `read_wiki_contents` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `read_wiki_structure` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
+| `ask_wiki_question` | read | allow | allow | allow | Sends the question and up to 10 public repository names to DeepWiki (Cognition) and returns an AI-written answer; changes nothing. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `read_wiki_contents` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `read_wiki_structure` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

@@ -365,8 +365,8 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `migrate_pages_to_workers_guide` | read | allow | allow | allow | Takes no arguments; returns a fixed guide fetched from developers.cloudflare.com. _Classed from tested; not yet reviewed._ |
-| `search_cloudflare_documentation` | read | allow | allow | allow | Searches Cloudflare's public docs index; it cannot reach your Cloudflare account. _Classed from tested; not yet reviewed._ |
+| `migrate_pages_to_workers_guide` | read | allow | allow | allow | Takes no arguments; returns a fixed guide fetched from developers.cloudflare.com. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_cloudflare_documentation` | read | allow | allow | allow | Searches Cloudflare's public docs index; it cannot reach your Cloudflare account. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

@@ -472,15 +472,15 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `add_observations` | write | deny | ask | allow | Adds observations to existing entities; repeats are skipped and nothing is replaced. _Classed from tested; not yet reviewed._ |
-| `create_entities` | write | deny | ask | allow | Adds new entities; a name that already exists is skipped, never overwritten. _Classed from tested; not yet reviewed._ |
-| `create_relations` | write | deny | ask | allow | Adds relations between existing entities; duplicates are skipped. _Classed from tested; not yet reviewed._ |
-| `delete_entities` | destructive | deny | deny | ask | Removes the entities with all their observations and every relation that touches them. _Classed from tested; not yet reviewed._ |
-| `delete_observations` | destructive | deny | deny | ask | _Classed from tested; not yet reviewed._ |
-| `delete_relations` | destructive | deny | deny | ask | _Classed from tested; not yet reviewed._ |
-| `open_nodes` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `read_graph` | read | allow | allow | allow | Returns the whole knowledge graph, which may hold anything earlier sessions stored. _Classed from tested; not yet reviewed._ |
-| `search_nodes` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
+| `add_observations` | write | deny | ask | allow | Adds observations to existing entities; repeats are skipped and nothing is replaced. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `create_entities` | write | deny | ask | allow | Adds new entities; a name that already exists is skipped, never overwritten. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `create_relations` | write | deny | ask | allow | Adds relations between existing entities; duplicates are skipped. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `delete_entities` | destructive | deny | deny | ask | Removes the entities with all their observations and every relation that touches them. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `delete_observations` | destructive | deny | deny | ask | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `delete_relations` | destructive | deny | deny | ask | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `open_nodes` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `read_graph` | read | allow | allow | allow | Returns the whole knowledge graph, which may hold anything earlier sessions stored. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_nodes` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 
