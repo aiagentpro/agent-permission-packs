@@ -78,7 +78,13 @@ export interface Pack {
   name?: string;
   homepage?: string;
   server: { distributions: Distribution[] };
-  status: "draft" | "verified";
+  /**
+   * draft: classed by automation. checked: every class checked against the server's source with AI
+   * assistance, not yet confirmed by a person. verified: a person confirmed every class.
+   */
+  status: "draft" | "checked" | "verified";
+  /** For checked packs: the version and source files the classes were checked against. */
+  checked_against?: string;
   verified_by?: string[];
   verified_by_author?: boolean;
   tools?: Record<string, Action>;

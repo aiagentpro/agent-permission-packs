@@ -15,10 +15,13 @@ export const GENERATED_NOTE =
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** "Verified packs cover N% of servers in public MCP configs", or nothing without install data. */
-export const renderCoverage = (c: Coverage | undefined): string =>
-  c
-    ? `${GENERATED_NOTE}\n**Verified packs cover ${c.percent}% of servers in public MCP configs**${c.date ? ` (install scan of ${c.date})` : ""}.`
-    : GENERATED_NOTE;
+export const renderCoverage = (c: Coverage | undefined): string => {
+  if (!c) return GENERATED_NOTE;
+  const when = c.date ? ` (install scan of ${c.date})` : "";
+  if (c.checkedPercent > c.percent)
+    return `${GENERATED_NOTE}\n**Packs checked against the server's source cover ${c.checkedPercent}% of servers in public MCP configs**${when}; ${c.percent}% are also verified by a person.`;
+  return `${GENERATED_NOTE}\n**Verified packs cover ${c.percent}% of servers in public MCP configs**${when}.`;
+};
 
 /** The first-screen command and the snippet it writes, shortened to a few rules per list. */
 export const renderQuickstart = (
@@ -53,7 +56,7 @@ export const renderQuickstart = (
       `Shortened here: ${plural(snippet.omitted, "more rule")} in the [full file](./${entry.dir}/out/${out.file.filename}).`,
     );
   }
-  if (entry.pack.status !== "verified") {
+  if (entry.pack.status === "draft") {
     lines.push(
       "",
       `> The ${entry.name} pack is still a draft until a person verifies it, so today the command also needs \`--allow-draft\`.`,
@@ -68,9 +71,10 @@ const link = (e: CatalogEntry) =>
 /** The pack table: every verified pack, then the top drafts up to readme.max_drafts. */
 export const renderPackTable = (entries: CatalogEntry[], cfg: SiteConfig): string => {
   const verified = entries.filter((e) => e.pack.status === "verified");
-  const drafts = entries.filter((e) => e.pack.status !== "verified");
+  const checked = entries.filter((e) => e.pack.status === "checked");
+  const drafts = entries.filter((e) => e.pack.status === "draft");
   const shownDrafts = drafts.slice(0, Math.max(0, cfg.readme.max_drafts));
-  const rows = [...verified, ...shownDrafts].map((e) => [
+  const rows = [...verified, ...checked, ...shownDrafts].map((e) => [
     link(e),
     STATUS_LABEL[e.status],
     String(e.tools),
@@ -80,7 +84,7 @@ export const renderPackTable = (entries: CatalogEntry[], cfg: SiteConfig): strin
   ]);
   const lines = [
     GENERATED_NOTE,
-    `${plural(entries.length, "pack")}: ${verified.length} verified, ${plural(drafts.length, "draft")}.`,
+    `${plural(entries.length, "pack")}: ${verified.length} verified, ${checked.length} AI-checked, ${plural(drafts.length, "draft")}.`,
     "",
   ];
   if (rows.length) {

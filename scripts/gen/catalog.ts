@@ -9,11 +9,15 @@ import { type Pack, RISK_CLASSES, type RiskClass, actionsOf } from "../../core/m
 import { listPackDirs, loadPackDir } from "../../core/packs.js";
 import { formatIssue } from "../../core/validate.js";
 
-/** verified and draft come from pack.yaml; needs-review means a tool came in through drift. */
-export type PackStatus = "verified" | "draft" | "needs-review";
+/**
+ * verified, checked and draft come from pack.yaml; needs-review means a tool came in through drift.
+ * checked: every class checked against the server's source with AI assistance, not yet confirmed by a person.
+ */
+export type PackStatus = "verified" | "checked" | "draft" | "needs-review";
 
 export const STATUS_LABEL: Record<PackStatus, string> = {
   verified: "verified",
+  checked: "AI-checked",
   draft: "draft",
   "needs-review": "needs review",
 };
@@ -105,11 +109,13 @@ export const matchSeed = (pack: Pack, seed: SeedList): SeedServer | undefined =>
 const byName = (a: CatalogEntry, b: CatalogEntry) =>
   a.name.localeCompare(b.name, "en") || a.pack.id.localeCompare(b.pack.id);
 
-/** Verified packs first, then drafts; each group by seed rank, unranked packs after, by name. */
+const GROUP: Record<CatalogEntry["pack"]["status"], number> = { verified: 0, checked: 1, draft: 2 };
+
+/** Verified packs first, then AI-checked, then drafts; each group by seed rank, unranked after, by name. */
 export const sortCatalog = (entries: CatalogEntry[]): CatalogEntry[] =>
   [...entries].sort((a, b) => {
-    const ga = a.pack.status === "verified" ? 0 : 1;
-    const gb = b.pack.status === "verified" ? 0 : 1;
+    const ga = GROUP[a.pack.status];
+    const gb = GROUP[b.pack.status];
     if (ga !== gb) return ga - gb;
     const ra = a.rank ?? Number.POSITIVE_INFINITY;
     const rb = b.rank ?? Number.POSITIVE_INFINITY;
@@ -152,7 +158,10 @@ export const loadCatalog = (root: string, seed?: SeedList): CatalogEntry[] => {
 };
 
 export interface Coverage {
+  /** Share of installs covered by packs a person verified. */
   percent: number;
+  /** Share covered by packs that are verified or AI-checked. */
+  checkedPercent: number;
   date?: string;
 }
 
@@ -167,14 +176,21 @@ export const coverage = (entries: CatalogEntry[], seed?: SeedList): Coverage | u
   );
   const total = withInstalls.reduce((n, s) => n + (s.signals?.installs ?? 0), 0);
   if (total <= 0) return undefined;
-  const verified = new Set<string>();
-  for (const e of entries) {
-    if (e.pack.status !== "verified") continue;
-    const s = matchSeed(e.pack, seed);
-    if (s) verified.add(s.name);
-  }
-  const covered = withInstalls
-    .filter((s) => verified.has(s.name))
-    .reduce((n, s) => n + (s.signals?.installs ?? 0), 0);
-  return { percent: Math.round((covered / total) * 100), date: seed.generated };
+  const share = (statuses: string[]) => {
+    const names = new Set<string>();
+    for (const e of entries) {
+      if (!statuses.includes(e.pack.status)) continue;
+      const s = matchSeed(e.pack, seed);
+      if (s) names.add(s.name);
+    }
+    const covered = withInstalls
+      .filter((s) => names.has(s.name))
+      .reduce((n, s) => n + (s.signals?.installs ?? 0), 0);
+    return Math.round((covered / total) * 100);
+  };
+  return {
+    percent: share(["verified"]),
+    checkedPercent: share(["verified", "checked"]),
+    date: seed.generated,
+  };
 };

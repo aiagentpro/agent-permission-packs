@@ -25,6 +25,12 @@ Every action gets exactly one class. When a tool does several things (for exampl
 
 Each tool may record a `source`: `human` (a person checked it), `assisted` (classed with AI assistance, awaiting a person), `annotation` or `tools-json` (from the server's own MCP annotations), `heuristic` (raised by a name keyword), `default` (no annotations, defaulted to `write`) or `drift` (added by drift detection). A pack can only become verified when every tool is `human`.
 
+A pack's `status` is one of:
+
+- `draft`: classed by automation (annotations, heuristics). The CLI needs `--allow-draft`.
+- `checked`: every tool was checked against the server's source with AI assistance (`assisted` or `human`), with a hand-written test for every class. It must say what it was checked against in `checked_against` (the version and source files). Shown as "AI-checked"; a person has not confirmed it yet.
+- `verified`: a person confirmed every tool (`human`), listed in `verified_by`, with a maintainer's approval.
+
 The `optional` tag marks a tool that the server exposes only in some modes (for example behind a feature flag or toolset). It keeps its class everywhere, but drift detection does not report it as removed when a run does not list it.
 
 ## Profiles

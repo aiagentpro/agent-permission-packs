@@ -27,7 +27,7 @@ export const addCommand = (
   target: string,
   pkg = "agent-permission-packs",
 ): string =>
-  `npx ${pkg} add ${pack.id} --profile ${profile} --target ${target}${pack.status === "verified" ? "" : " --allow-draft"}`;
+  `npx ${pkg} add ${pack.id} --profile ${profile} --target ${target}${pack.status === "draft" ? " --allow-draft" : ""}`;
 
 /**
  * A JSON snippet shortened for a first screen: arrays keep their first `keep` items and a

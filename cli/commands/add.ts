@@ -174,6 +174,11 @@ export const addCommand: Command = {
     const header = [
       `${pack.id} (${pack.status}) -> profile ${profile}, server name '${alias}'`,
       ...(pack.status === "draft" ? ["DRAFT: not human-verified. Review the diff carefully."] : []),
+      ...(pack.status === "checked"
+        ? [
+            "AI-checked: classes checked against the server's source, not yet confirmed by a person.",
+          ]
+        : []),
     ];
     const body: string[] = [...header];
     for (const p of plans) {

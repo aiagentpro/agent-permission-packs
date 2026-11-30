@@ -23,6 +23,38 @@ const base = () => ({
 
 const messages = (data: unknown) => validatePack("pack.yaml", data).issues.map(formatIssue);
 
+describe("checked status (AI-checked against source, not yet confirmed by a person)", () => {
+  const checked = () => ({
+    ...base(),
+    status: "checked",
+    checked_against: "github-mcp-server v2.3.0 source (pkg/github/*.go)",
+    tools: {
+      get_file_contents: { class: "read", source: "assisted" },
+      create_issue: { class: "write", source: "human" },
+      push_files: { class: "destructive", source: "assisted" },
+    },
+  });
+
+  it("accepts a checked pack whose every tool was checked", () => {
+    expect(messages(checked())).toEqual([]);
+  });
+
+  it("needs checked_against to say what the classes were checked against", () => {
+    const p: Record<string, unknown> = checked();
+    p.checked_against = undefined;
+    expect(messages(JSON.parse(JSON.stringify(p))).join("\n")).toMatch(/checked_against/);
+  });
+
+  it("refuses tools that were only classed by annotations or heuristics", () => {
+    const p = checked();
+    (p.tools as Record<string, unknown>).push_files = { class: "destructive", source: "heuristic" };
+    (p.tools as Record<string, unknown>).create_issue = { class: "write" };
+    expect(messages(p).join("\n")).toMatch(
+      /a checked pack needs every tool checked against the source: create_issue \(no source\), push_files \(heuristic\)/,
+    );
+  });
+});
+
 describe("pack schema", () => {
   it("accepts a minimal valid pack", () => {
     expect(validatePack("pack.yaml", base()).issues).toEqual([]);

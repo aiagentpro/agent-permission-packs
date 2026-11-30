@@ -35,6 +35,11 @@ const lower = (xs: string[]) => xs.map((x) => x.toLowerCase());
  */
 export const verifyGate = (g: GateInput): GateResult => {
   const becomesVerified = g.after.status === "verified" && g.before?.status !== "verified";
+  const becomesChecked =
+    g.after.status === "checked" &&
+    g.before?.status !== "checked" &&
+    g.before?.status !== "verified";
+  if (becomesChecked) return checkGate(g);
   if (!becomesVerified) return { applies: false, ok: true, problems: [] };
   const problems: string[] = [];
 
@@ -70,6 +75,28 @@ export const verifyGate = (g: GateInput): GateResult => {
         : `needs an approval from a maintainer or reviewer in reviewers.yaml (has ${independent.length})`,
     );
   }
+  return { applies: true, ok: problems.length === 0, problems };
+};
+
+/**
+ * The rule for moving a pack from draft to checked (AI-checked against the server's source, not yet
+ * confirmed by a person): a hand-written test for every class present and every tool checked
+ * (source assisted or human). No approval beyond the usual merge review: checked makes no claim
+ * that a person confirmed the classes.
+ */
+const checkGate = (g: GateInput): GateResult => {
+  const problems: string[] = [];
+  const cov = classCoverage(
+    g.after,
+    g.cases.filter((c) => c.tool !== "__unknown_tool__"),
+  );
+  if (cov.missing.length)
+    problems.push(`add a hand-written test case for each class: missing ${cov.missing.join(", ")}`);
+  const unchecked = Object.entries(actionsOf(g.after))
+    .filter(([, a]) => a.source !== "assisted" && a.source !== "human")
+    .map(([n, a]) => `${n} (${a.source ?? "no source"})`);
+  if (unchecked.length)
+    problems.push(`check every tool against the source first: ${unchecked.join(", ")}`);
   return { applies: true, ok: problems.length === 0, problems };
 };
 

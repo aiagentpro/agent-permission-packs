@@ -23,7 +23,8 @@
         }
       }
     },
-    "status": { "enum": ["draft", "verified"] },
+    "status": { "enum": ["draft", "checked", "verified"] },
+    "checked_against": { "type": "string", "minLength": 10 },
     "verified_by": { "type": "array", "items": { "$ref": "#/$defs/handle" }, "uniqueItems": true },
     "verified_by_author": { "type": "boolean" },
     "tools": {
@@ -60,6 +61,10 @@
     {
       "if": { "properties": { "kind": { "const": "cli" } } },
       "then": { "required": ["commands"], "not": { "required": ["tools"] } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "checked" } } },
+      "then": { "required": ["checked_against"] }
     },
     {
       "if": { "properties": { "status": { "const": "verified" } } },

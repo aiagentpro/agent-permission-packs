@@ -44,6 +44,47 @@ const gate = (over: Partial<Parameters<typeof verifyGate>[0]>) =>
     ...over,
   });
 
+describe("check gate (draft to checked)", () => {
+  const checked = (tools?: Pack["tools"]): Pack => ({
+    ...draft,
+    status: "checked",
+    checked_against: "demo 1.0.0 source (src/tools.ts)",
+    tools: tools ?? {
+      get_x: { class: "read", source: "assisted" },
+      make_x: { class: "write", source: "assisted" },
+      drop_x: { class: "destructive", source: "assisted" },
+    },
+  });
+
+  it("applies when a pack becomes checked, and needs no human approval", () => {
+    const r = gate({ after: checked(), approvals: [] });
+    expect(r).toEqual({ applies: true, ok: true, problems: [] });
+  });
+
+  it("needs a hand-written case for every class present", () => {
+    const r = gate({ after: checked(), cases: cases.slice(0, 2), approvals: [] });
+    expect(r.problems.join()).toMatch(/missing destructive/);
+  });
+
+  it("needs every tool checked against the source", () => {
+    const r = gate({
+      after: checked({ ...checked().tools, drop_x: { class: "destructive", source: "heuristic" } }),
+      approvals: [],
+    });
+    expect(r.problems.join()).toMatch(/drop_x \(heuristic\)/);
+  });
+
+  it("does not apply to a checked pack that stays checked", () => {
+    expect(gate({ before: checked(), after: checked() }).applies).toBe(false);
+  });
+
+  it("still requires a person to move a checked pack to verified", () => {
+    const r = gate({ before: checked(), after: verified({ tools: checked().tools }) });
+    expect(r.ok).toBe(false);
+    expect(r.problems.join()).toMatch(/reviewed by a person/);
+  });
+});
+
 describe("verify gate", () => {
   it("does not apply unless a pack becomes verified", () => {
     expect(gate({ after: draft }).applies).toBe(false);

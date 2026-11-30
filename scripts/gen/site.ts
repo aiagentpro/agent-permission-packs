@@ -139,6 +139,7 @@ export const renderIndex = (
   cov: Coverage | undefined,
 ): string => {
   const verified = entries.filter((e) => e.pack.status === "verified").length;
+  const checked = entries.filter((e) => e.pack.status === "checked").length;
   const tools = entries.reduce((n, e) => n + e.tools, 0);
   const q = cfg.readme.quickstart;
   const command = `npx agent-permission-packs add ${q.pack} --profile ${q.profile} --target ${q.target}`;
@@ -152,6 +153,7 @@ export const renderIndex = (
 <dl class="stats">
 <div><dt>Packs</dt><dd>${entries.length}</dd></div>
 <div><dt>Verified</dt><dd>${verified}</dd></div>
+<div><dt>AI-checked</dt><dd>${checked}</dd></div>
 <div><dt>Tools classed</dt><dd>${tools}</dd></div>
 ${cov ? html`<div><dt>Install coverage</dt><dd>${cov.percent}%</dd></div>` : ""}
 </dl>
@@ -174,6 +176,7 @@ ${matrix()}
 ${[
   ["all", "All"],
   ["verified", "Verified"],
+  ["checked", "AI-checked"],
   ["needs-review", "Needs review"],
   ["draft", "Draft"],
 ].map(
@@ -263,9 +266,11 @@ export const renderPackPage = (v: PackView, cfg: SiteConfig, x: PackPageExtras =
   const banner =
     pack.status === "draft"
       ? html`<div class="banner banner-draft" role="note"><p><strong>Draft: not verified by a person.</strong> These classes come from automation (the server's tool annotations and naming heuristics). Review them before you rely on them; the CLI refuses drafts unless you pass <code>--allow-draft</code>.</p><p><a href="${cfg.repo_url}/blob/main/CONTRIBUTING.md">Verify this pack</a>: it is the most useful contribution you can make.</p></div>`
-      : e.status === "needs-review"
-        ? html`<div class="banner banner-review" role="note"><p><strong>Needs review.</strong> The server added ${e.drift.length} tool(s) since this pack was verified: ${e.drift.map((d, i) => html`${i ? ", " : ""}<code>${d}</code>`)}. Until a person classes them they are treated as destructive.</p></div>`
-        : html``;
+      : pack.status === "checked" && e.status !== "needs-review"
+        ? html`<div class="banner banner-checked" role="note"><p><strong>AI-checked: not yet confirmed by a person.</strong> Every class was checked against the server's source with AI assistance (${pack.checked_against ?? ""}), and the tests cover every class. A maintainer has not confirmed each class yet; that is what <em>verified</em> means.</p><p><a href="${cfg.repo_url}/blob/main/CONTRIBUTING.md">Confirm the classes</a> to make this pack verified.</p></div>`
+        : e.status === "needs-review"
+          ? html`<div class="banner banner-review" role="note"><p><strong>Needs review.</strong> The server added ${e.drift.length} tool(s) since this pack was verified: ${e.drift.map((d, i) => html`${i ? ", " : ""}<code>${d}</code>`)}. Until a person classes them they are treated as destructive.</p></div>`
+          : html``;
   const body = html`<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Packs</a><span aria-hidden="true">/</span><span aria-current="page">${e.name}</span></nav>
 <header class="pack-head">
 <p class="kicker">MCP server pack</p>

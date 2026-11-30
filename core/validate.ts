@@ -152,6 +152,16 @@ export const lintPack = (file: string, pack: Pack): Issue[] => {
   }
 
   const actions = actionsOf(pack);
+  if (pack.status === "checked") {
+    const unchecked = Object.entries(actions)
+      .filter(([, a]) => a.source !== "assisted" && a.source !== "human")
+      .map(([n, a]) => `${n} (${a.source ?? "no source"})`);
+    if (unchecked.length)
+      add(
+        "status",
+        `a checked pack needs every tool checked against the source: ${unchecked.join(", ")}; set source: assisted (or human) once checked`,
+      );
+  }
   for (const [tool, c] of Object.entries(pack.constraints ?? {})) {
     if (!(tool in actions)) add(`constraints.${tool}`, `no tool named '${tool}' in this pack`);
     for (const [arg, rule] of constraintArgs(c)) {

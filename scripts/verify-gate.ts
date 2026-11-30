@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
-// Check every pack a PR moves to verified. Run from the BASE branch's checkout so a PR cannot change the rules.
+// Check every pack a PR moves to checked or verified. Run from the BASE branch's checkout so a PR cannot change the rules.
 // Usage: tsx scripts/verify-gate.ts --root <pr checkout> --base <base sha> --author <login> --approvals a,b
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -61,7 +61,8 @@ for (const file of changed) {
     reviewers,
   });
   if (!r.applies) continue;
-  console.log(`${file}: ${r.ok ? "verification OK" : "verification blocked"}`);
+  const what = after.pack.status === "checked" ? "check" : "verification";
+  console.log(`${file}: ${what} ${r.ok ? "OK" : "blocked"}`);
   for (const p of r.problems) console.log(`  - ${p}`);
   if (!r.ok) failed = true;
 }
