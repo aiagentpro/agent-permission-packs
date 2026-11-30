@@ -22,7 +22,9 @@ export interface ToolCall {
   why: string;
   /** The server must refuse this call (evidence that a dangerous variant is blocked). */
   expectError?: boolean;
-  /** Adjust the fresh fixture for this call only (for example, a clean working tree). */
+  /** Calls to the server that set up this call's starting state; they are not judged. */
+  prelude?: { tool: string; args: Record<string, unknown> }[];
+  /** Adjust the fresh fixture for this call only (after the prelude), such as a clean tree. */
   prepare?: (dir: string) => void;
   /** Read the tool's result for proof that it reached an address the test chose (egress). */
   outbound?: (resultText: string) => string[];
@@ -122,7 +124,15 @@ export const factDiff = (before: string[], after: string[]) => {
     if (i >= 0) left.splice(i, 1);
     else lost.push(f);
   }
-  const show = (xs: string[]) => xs.slice(0, 8).map((x) => x.replaceAll("\0", " | "));
+  // Control characters (tabs in source lines, say) are shown escaped so any YAML reader accepts the file.
+  const readable = (x: string) =>
+    x
+      .replaceAll("\0", " | ")
+      .replace(
+        /[\u0001-\u001f\u007f]/g,
+        (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
+      );
+  const show = (xs: string[]) => xs.slice(0, 8).map(readable);
   return { added: show(left), lost: show(lost) };
 };
 
@@ -185,6 +195,13 @@ export const runScenario = async (
         let failure: string | undefined;
         for (const call of Array.isArray(planned) ? planned : [planned]) {
           resetDir(fixture, sc.fixture);
+          for (const p of call.prelude ?? []) {
+            const r = await client.callTool({ name: p.tool, arguments: p.args });
+            if (r.isError)
+              throw new Error(
+                `prelude ${p.tool} failed: ${JSON.stringify(r.content).slice(0, 200)}`,
+              );
+          }
           call.prepare?.(fixture);
           const before = sc.snapshot(fixture);
           let refused: string | undefined;

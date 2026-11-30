@@ -4,7 +4,8 @@
 // Print each tool's arguments as the real server declares them, to write a behaviour scenario.
 // Usage: tsx scripts/behaviour/schemas.ts <npm|pypi|docker> <package or image> <version> [ENV=value ...]
 // For an image that needs a start command, set SERVER_COMMAND (for example "stdio --toolsets all");
-// for a package that needs start arguments, set SERVER_ARGS (for example "mcp").
+// for a package that needs start arguments, set SERVER_ARGS (for example "mcp"). TOOL=<name>
+// prints that tool's full input schema instead.
 import { execFileSync } from "node:child_process";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -34,7 +35,12 @@ try {
   await client.connect(
     new StdioClientTransport({ command: plan.run.command, args: plan.run.args, stderr: "ignore" }),
   );
+  const only = process.env.TOOL;
   for (const t of (await client.listTools()).tools) {
+    if (only) {
+      if (t.name === only) console.log(JSON.stringify(t.inputSchema, null, 1));
+      continue;
+    }
     const s = t.inputSchema as { properties?: Record<string, Prop>; required?: string[] };
     const props = Object.entries(s.properties ?? {}).map(
       ([k, v]) =>
