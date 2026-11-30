@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(executeautomation-playwright:get_codegen_session)",
+      "Mcp(executeautomation-playwright:playwright_assert_response)",
+      "Mcp(executeautomation-playwright:playwright_expect_response)",
+      "Mcp(executeautomation-playwright:playwright_get_visible_html)",
+      "Mcp(executeautomation-playwright:playwright_get_visible_text)"
+    ],
+    "deny": [
+      "Mcp(executeautomation-playwright:clear_codegen_session)",
+      "Mcp(executeautomation-playwright:end_codegen_session)",
+      "Mcp(executeautomation-playwright:playwright_click)",
+      "Mcp(executeautomation-playwright:playwright_click_and_switch_tab)",
+      "Mcp(executeautomation-playwright:playwright_close)",
+      "Mcp(executeautomation-playwright:playwright_console_logs)",
+      "Mcp(executeautomation-playwright:playwright_custom_user_agent)",
+      "Mcp(executeautomation-playwright:playwright_delete)",
+      "Mcp(executeautomation-playwright:playwright_drag)",
+      "Mcp(executeautomation-playwright:playwright_evaluate)",
+      "Mcp(executeautomation-playwright:playwright_fill)",
+      "Mcp(executeautomation-playwright:playwright_get)",
+      "Mcp(executeautomation-playwright:playwright_go_back)",
+      "Mcp(executeautomation-playwright:playwright_go_forward)",
+      "Mcp(executeautomation-playwright:playwright_hover)",
+      "Mcp(executeautomation-playwright:playwright_iframe_click)",
+      "Mcp(executeautomation-playwright:playwright_iframe_fill)",
+      "Mcp(executeautomation-playwright:playwright_navigate)",
+      "Mcp(executeautomation-playwright:playwright_patch)",
+      "Mcp(executeautomation-playwright:playwright_post)",
+      "Mcp(executeautomation-playwright:playwright_press_key)",
+      "Mcp(executeautomation-playwright:playwright_put)",
+      "Mcp(executeautomation-playwright:playwright_resize)",
+      "Mcp(executeautomation-playwright:playwright_save_as_pdf)",
+      "Mcp(executeautomation-playwright:playwright_screenshot)",
+      "Mcp(executeautomation-playwright:playwright_select)",
+      "Mcp(executeautomation-playwright:playwright_upload_file)",
+      "Mcp(executeautomation-playwright:start_codegen_session)"
+    ]
+  }
+}

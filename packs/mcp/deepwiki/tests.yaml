@@ -1,0 +1,10 @@
+# Hand-written cases: at least one per class in the pack (read only).
+cases:
+  # read
+  - { name: "read-only lets the agent ask a question about a public repository", profile: read-only, tool: ask_wiki_question, expect: allow }
+  - { name: "read-only lets the agent read a repository wiki", profile: read-only, tool: read_wiki_contents, expect: allow }
+  - { profile: standard, tool: read_wiki_structure, expect: allow }
+  - { profile: full, tool: ask_wiki_question, expect: allow }
+  # tools the server adds later (the old name ask_question is one)
+  - { name: "standard blocks a tool the pack does not list", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

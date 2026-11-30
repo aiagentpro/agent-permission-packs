@@ -1,0 +1,22 @@
+# Tavily MCP server (Tavily, tavily-mcp).
+# Drafted from 0.2.22; tool list and behaviour re-checked against the 0.2.22 source (build/index.js): the same 5 tools,
+# all listed by default (without TAVILY_API_KEY the server runs keyless and crawl, map and research return an error),
+# and every class below matches what the code does (the server sets no annotations).
+# Every tool sends its arguments to the Tavily API (api.tavily.com). Searching Tavily's index is read, like any
+# documentation lookup; a tool is egress when it makes Tavily fetch a URL the agent picks (the URL can carry data to any
+# host) or starts a research job that browses sites on its own.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: tavily
+kind: mcp
+name: "tavily-mcp"
+server:
+  distributions:
+    - { type: "npm", package: "tavily-mcp", versions: ">=0.2.22 <1.0.0" }
+status: checked
+checked_against: "tavily-mcp 0.2.22 source (build/index.js)"
+tools:
+  tavily_crawl: { class: egress, notes: "Makes Tavily crawl any site the agent picks (optionally following external links), so the URL can carry data to any host.", source: assisted }
+  tavily_extract: { class: egress, notes: "Makes Tavily fetch any URLs the agent picks, so the URLs can carry data to any host.", source: assisted }
+  tavily_map: { class: egress, notes: "Makes Tavily fetch any site the agent picks to list its URLs, so the URL can carry data to any host.", source: assisted }
+  tavily_research: { class: egress, notes: "Starts a billed Tavily research job that browses any sites it chooses for up to 15 minutes.", source: assisted }
+  tavily_search: { class: read, notes: "Sends the query to Tavily's search API and returns results; it fetches no URL the agent picks and changes nothing.", source: assisted }

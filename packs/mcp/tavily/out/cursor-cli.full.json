@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(tavily:tavily_search)"
+    ],
+    "deny": []
+  }
+}
