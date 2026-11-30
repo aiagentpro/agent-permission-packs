@@ -386,9 +386,9 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `microsoft_code_sample_search` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
-| `microsoft_docs_fetch` | read | allow | allow | allow | Fetches a page by URL, but the server refuses URLs that are not Microsoft documentation pages. _Classed from tested; not yet reviewed._ |
-| `microsoft_docs_search` | read | allow | allow | allow | _Classed from tested; not yet reviewed._ |
+| `microsoft_code_sample_search` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `microsoft_docs_fetch` | read | allow | allow | allow | Fetches a page by URL, but the server refuses URLs that are not Microsoft documentation pages. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `microsoft_docs_search` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

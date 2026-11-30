@@ -330,7 +330,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `fetch` | egress | deny | ask | ask | Sends a GET to any public URL the agent picks, so the URL's path and query string can carry data out to any host (the server annotates it read-only). With --allow-private-ips it also reaches internal addresses. _Classed from tested; not yet reviewed._ |
+| `fetch` | egress | deny | ask | ask | Sends a GET to any public URL the agent picks, so the URL's path and query string can carry data out to any host (the server annotates it read-only). With --allow-private-ips it also reaches internal addresses. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

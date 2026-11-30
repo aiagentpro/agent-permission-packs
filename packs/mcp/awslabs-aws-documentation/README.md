@@ -456,11 +456,11 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `get_available_services` | read | allow | allow | allow | Served only with AWS_DOCUMENTATION_PARTITION=aws-cn; fetches the fixed list of services from docs.amazonaws.cn. _Classed from assisted; not yet reviewed._ |
-| `read_documentation` | read | allow | allow | allow | Fetches a page by URL, but the server refuses URLs (and redirects) outside the AWS documentation domains. _Classed from assisted; not yet reviewed._ |
-| `read_sections` | read | allow | allow | allow | Fetches a page by URL, but the server refuses URLs (and redirects) outside the AWS documentation domains. _Classed from assisted; not yet reviewed._ |
-| `recommend` | read | allow | allow | allow | Sends an AWS documentation page URL to the AWS recommendations API; other URLs are refused. _Classed from assisted; not yet reviewed._ |
-| `search_documentation` | read | allow | allow | allow | Sends the search phrase and intent to the AWS docs search API; changes nothing. _Classed from assisted; not yet reviewed._ |
-| `search_table` | read | allow | allow | allow | Fetches a page by URL, but the server refuses URLs (and redirects) outside the AWS documentation domains. _Classed from assisted; not yet reviewed._ |
+| `read_documentation` | read | allow | allow | allow | Fetches a page by URL, but the server refuses URLs (and redirects) outside the AWS documentation domains. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `read_sections` | read | allow | allow | allow | Fetches a page by URL, but the server refuses URLs (and redirects) outside the AWS documentation domains. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `recommend` | read | allow | allow | allow | Sends an AWS documentation page URL to the AWS recommendations API; other URLs are refused. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_documentation` | read | allow | allow | allow | Sends the search phrase and intent to the AWS docs search API; changes nothing. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_table` | read | allow | allow | allow | Fetches a page by URL, but the server refuses URLs (and redirects) outside the AWS documentation domains. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

@@ -365,8 +365,8 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `query-docs` | read | allow | allow | allow | Sends the query text to the Context7 API (context7.com) and returns documentation; changes nothing. _Classed from tested; not yet reviewed._ |
-| `resolve-library-id` | read | allow | allow | allow | Sends the query and library name to the Context7 API (context7.com) and returns matching library IDs; changes nothing. _Classed from tested; not yet reviewed._ |
+| `query-docs` | read | allow | allow | allow | Sends the query text to the Context7 API (context7.com) and returns documentation; changes nothing. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `resolve-library-id` | read | allow | allow | allow | Sends the query and library name to the Context7 API (context7.com) and returns matching library IDs; changes nothing. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

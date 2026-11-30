@@ -174,8 +174,9 @@ export const lintPack = (file: string, pack: Pack): Issue[] => {
       add("verified_by", "name the person who confirmed the tools marked source: human");
   }
   if (pack.status === "checked") {
+    // A tool a behaviour test confirmed (tested) was checked more closely than against the source.
     const unchecked = Object.entries(actions)
-      .filter(([, a]) => a.source !== "assisted" && a.source !== "human")
+      .filter(([, a]) => a.source !== "assisted" && a.source !== "human" && a.source !== "tested")
       .map(([n, a]) => `${n} (${a.source ?? "no source"})`);
     if (unchecked.length)
       add(

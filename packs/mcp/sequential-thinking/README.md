@@ -344,7 +344,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `sequentialthinking` | read | allow | allow | allow | Classed read: it only appends the thought to the server's own in-memory history and logs it to stderr; no files, network or other systems. _Classed from tested; not yet reviewed._ |
+| `sequentialthinking` | read | allow | allow | allow | Classed read: it only appends the thought to the server's own in-memory history and logs it to stderr; no files, network or other systems. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 
