@@ -10,6 +10,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- `add` prints how many of a server's tools the chosen profile allows, asks about and denies (also in `--json` as `tools`). When `standard` blocks most of a server, such as a browser where nearly every action can change things, it suggests `--profile full`, which asks before each of those tools instead.
+- README section "Lock down every MCP server you use": scan, add per server, picking a profile, CI with `scan --strict`, and what happens to tools a pack does not list.
+- Behaviour tests for 41 GitHub tools on a throwaway repository; `update_pull_request_branch` is now destructive.
 - Repository scaffold, licences (MIT for code, CC0 for packs) and contribution guidelines.
 - Pack format: JSON Schema for `pack.yaml` and `tests.yaml`, five risk classes, three profiles and semantic lints that reject profiles looser than the canonical matrix.
 - Reference decision engine: the single answer every compiled output is tested against. Tools missing from a pack are treated as destructive.
@@ -28,3 +31,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Static site (`make site`, deployed to GitHub Pages by `pages.yml` on pushes to `main`): search over packs and tool names, filters by status and by destructive or privilege tools, and a page per pack with copy buttons and downloads for every compiled file. Plain HTML, CSS and a little JavaScript, with no analytics, cookies or third-party scripts.
 - Badge endpoint: the site publishes `/badges/<id>.json` in shields.io endpoint format, "least-privilege ready" for verified packs and "needs review" while drift is pending; drafts get none. Verified pack READMEs and pages carry the badge Markdown for server authors.
 - Contributor leaderboard: `schema/contributors.schema.json` (public GitHub handles only, validated in CI by `make contributors-check`) and a leaderboard page that ranks contributors by points, then packs verified, then packs drafted, with links to each profile and a search for their merged PRs.
+
+### Fixed
+
+- Behaviour evidence for scenarios that need the network no longer says the server ran with no network.
