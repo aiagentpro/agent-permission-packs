@@ -758,29 +758,29 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `API-create-a-comment` | write | deny | ask | allow | Adds a comment; mentioned people are notified inside the workspace. _Classed from assisted; not yet reviewed._ |
-| `API-create-a-data-source` | write | deny | ask | allow | Creates a new database under a page. _Classed from assisted; not yet reviewed._ |
-| `API-delete-a-block` | destructive | deny | deny | ask | Deletes a block, or a whole page when given a page id. _Classed from assisted; not yet reviewed._ |
-| `API-get-block-children` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-get-self` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-get-user` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-get-users` | read | allow | allow | allow | Lists every member of the workspace, with emails if the integration may read them. _Classed from assisted; not yet reviewed._ |
-| `API-list-data-source-templates` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-move-page` | destructive | deny | deny | ask | Moves a page to a new parent, which can change who can see it. _Classed from assisted; not yet reviewed._ |
-| `API-patch-block-children` | write | deny | ask | allow | Appends blocks to a page; existing content is not changed. _Classed from assisted; not yet reviewed._ |
-| `API-patch-page` | destructive | deny | deny | ask | Updates page properties, and can trash or archive the page (in_trash, archived). _Classed from assisted; not yet reviewed._ |
-| `API-post-page` | write | deny | ask | allow | Creates a page. _Classed from assisted; not yet reviewed._ |
-| `API-post-search` | read | allow | allow | allow | Searches pages and data sources; uses HTTP POST, which is why the server does not mark it read-only. _Classed from assisted; not yet reviewed._ |
-| `API-query-data-source` | read | allow | allow | allow | Queries rows of a data source; uses HTTP POST, which is why the server does not mark it read-only. _Classed from assisted; not yet reviewed._ |
-| `API-retrieve-a-block` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `API-create-a-data-source` | write | deny | ask | allow | Adds a data source (a new table) to an existing database. With a page as the parent, as the tool's schema describes, Notion refuses the call for API version 2025-09-03 and later. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-delete-a-block` | destructive | deny | deny | ask | Deletes a block, or a whole page when given a page id. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-get-block-children` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-get-self` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-get-user` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-get-users` | read | allow | allow | allow | Lists every member of the workspace, with emails if the integration may read them. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-list-data-source-templates` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-move-page` | destructive | deny | deny | ask | Moves a page to a new parent, which can change who can see it. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-patch-block-children` | write | deny | ask | allow | Appends blocks to a page; existing content is not changed. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-patch-page` | destructive | deny | deny | ask | Updates page properties, and can trash or archive the page (in_trash, archived). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-post-page` | write | deny | ask | allow | Creates a page. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-post-search` | read | allow | allow | allow | Searches pages and data sources; uses HTTP POST, which is why the server does not mark it read-only. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-query-data-source` | read | allow | allow | allow | Queries rows of a data source; uses HTTP POST, which is why the server does not mark it read-only. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-retrieve-a-block` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `API-retrieve-a-comment` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-retrieve-a-data-source` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-retrieve-a-database` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-retrieve-a-page` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-retrieve-a-page-property` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-retrieve-page-markdown` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `API-update-a-block` | destructive | deny | deny | ask | Can archive (delete) a block as well as edit it. _Classed from assisted; not yet reviewed._ |
-| `API-update-a-data-source` | destructive | deny | deny | ask | Schema changes can drop properties and their values. _Classed from assisted; not yet reviewed._ |
-| `API-update-page-markdown` | destructive | deny | deny | ask | replace_content overwrites the whole page and can delete child pages and databases. _Classed from assisted; not yet reviewed._ |
+| `API-retrieve-a-data-source` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-retrieve-a-database` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-retrieve-a-page` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-retrieve-a-page-property` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-retrieve-page-markdown` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-update-a-block` | destructive | deny | deny | ask | Overwrites a block's content or archives (deletes) it. Notion refuses page blocks here (use patch-page). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-update-a-data-source` | destructive | deny | deny | ask | Schema changes can drop properties and their values. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `API-update-page-markdown` | destructive | deny | deny | ask | replace_content overwrites the whole page and can delete child pages and databases. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 
