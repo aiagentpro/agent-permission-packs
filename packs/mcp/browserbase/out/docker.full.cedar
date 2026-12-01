@@ -3,11 +3,11 @@
 // Target: Docker AI Governance (format cedar_v1 mcp/v0). Profile: full. Status: checked.
 
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"browserbase" && ["extract", "observe", "start"].contains(resource.name) };
+when { resource in MCP::Server::"browserbase" && ["extract", "observe"].contains(resource.name) };
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"browserbase" && ["act", "end", "navigate"].contains(resource.name) };
+when { resource in MCP::Server::"browserbase" && ["act", "end", "navigate", "start"].contains(resource.name) };
 
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")

@@ -30,12 +30,12 @@ tools:
   count_projects: { class: read, source: assisted }
   create_auth_oauth_client: { class: privilege, notes: "Registers an OAuth client, which can then obtain tokens, and returns its secret.", source: assisted }
   create_auth_user: { class: privilege, notes: "Creates an app user who can sign in right away.", source: assisted }
-  create_branch: { class: write, notes: "Creates a branch from its parent's data, with a compute unless no_compute.", source: assisted }
+  create_branch: { class: egress, tags: [moves-money], notes: "Creates a branch from its parent's data, with a compute unless no_compute; computes are billed.", source: assisted }
   create_credential: { class: privilege, notes: "Issues a scoped credential and returns its token.", source: assisted }
   create_postgres_database: { class: write, source: assisted }
   create_postgres_endpoint: { class: write, notes: "Creates a compute endpoint, which can be billed.", source: assisted }
   create_postgres_role: { class: privilege, notes: "Creates a Postgres role and returns its password; the default access joins neon_superuser.", source: assisted }
-  create_project: { class: write, notes: "Creates a project with a default branch and a compute, which can be billed.", source: assisted }
+  create_project: { class: egress, tags: [moves-money], notes: "Creates a project with a default branch and a compute, which can be billed.", source: assisted }
   create_snapshot: { class: write, source: assisted }
   create_storage_bucket: { class: egress, tags: [publishes], notes: "Creates an object storage bucket; with access_level public_read anyone can read its objects.", source: assisted }
   create_trigger: { class: destructive, notes: "Creates a trigger that runs a function on a cron schedule or after uploads, with nobody watching each run.", source: assisted }

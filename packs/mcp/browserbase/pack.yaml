@@ -22,4 +22,4 @@ tools:
   extract: { class: read, notes: "Extracts data from the current page with Stagehand's model; it does not act on the page.", source: assisted }
   navigate: { class: destructive, notes: "Opens any URL in the cloud browser with its saved logins, which can send data to any site (egress) or trigger a logged-in GET action.", source: assisted }
   observe: { class: read, notes: "Lists actionable elements on the current page; it does not act on them.", source: assisted }
-  start: { class: write, notes: "Creates (or reuses) a billed Browserbase cloud browser session.", source: assisted }
+  start: { class: egress, tags: [moves-money], notes: "Creates (or reuses) a billed Browserbase cloud browser session.", source: assisted }

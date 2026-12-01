@@ -17,7 +17,7 @@ classes := {
 	"extract": "read",
 	"navigate": "destructive",
 	"observe": "read",
-	"start": "write",
+	"start": "egress",
 }
 
 profiles := {

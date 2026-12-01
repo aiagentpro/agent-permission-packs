@@ -31,4 +31,4 @@ approval_mode = "prompt"
 approval_mode = "auto"
 
 [mcp_servers.browserbase.tools.start]
-approval_mode = "auto"
+approval_mode = "prompt"

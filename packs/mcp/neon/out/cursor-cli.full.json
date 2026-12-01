@@ -3,10 +3,8 @@
     "allow": [
       "Mcp(neon:compare_database_schema)",
       "Mcp(neon:count_projects)",
-      "Mcp(neon:create_branch)",
       "Mcp(neon:create_postgres_database)",
       "Mcp(neon:create_postgres_endpoint)",
-      "Mcp(neon:create_project)",
       "Mcp(neon:create_snapshot)",
       "Mcp(neon:describe_branch)",
       "Mcp(neon:describe_project)",

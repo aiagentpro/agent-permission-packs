@@ -9,6 +9,8 @@ cases:
   # write
   - { name: "read-only blocks creating a branch", profile: read-only, tool: create_branch, expect: deny }
   - { name: "standard asks before creating a project", profile: standard, tool: create_project, expect: ask }
+  - { name: "full asks before creating a billed project", profile: full, tool: create_project, expect: ask }
+  - { name: "full asks before creating a billed branch", profile: full, tool: create_branch, expect: ask }
   - { profile: full, tool: create_snapshot, expect: allow }
   # egress
   - { name: "standard asks before sending feedback to Neon", profile: standard, tool: send_feedback, expect: ask }

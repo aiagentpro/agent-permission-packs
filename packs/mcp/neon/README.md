@@ -371,10 +371,8 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
     "allow": [
       "mcp__neon__compare_database_schema",
       "mcp__neon__count_projects",
-      "mcp__neon__create_branch",
       "mcp__neon__create_postgres_database",
       "mcp__neon__create_postgres_endpoint",
-      "mcp__neon__create_project",
       "mcp__neon__create_snapshot",
       "mcp__neon__describe_branch",
       "mcp__neon__describe_project",
@@ -448,8 +446,10 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__neon__complete_query_tuning",
       "mcp__neon__create_auth_oauth_client",
       "mcp__neon__create_auth_user",
+      "mcp__neon__create_branch",
       "mcp__neon__create_credential",
       "mcp__neon__create_postgres_role",
+      "mcp__neon__create_project",
       "mcp__neon__create_storage_bucket",
       "mcp__neon__create_trigger",
       "mcp__neon__delete_auth_oauth_client",
@@ -1450,7 +1450,7 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.neon.tools.create_branch]
-approval_mode = "auto"
+approval_mode = "prompt"
 
 [mcp_servers.neon.tools.create_credential]
 approval_mode = "prompt"
@@ -1465,7 +1465,7 @@ approval_mode = "auto"
 approval_mode = "prompt"
 
 [mcp_servers.neon.tools.create_project]
-approval_mode = "auto"
+approval_mode = "prompt"
 
 [mcp_servers.neon.tools.create_snapshot]
 approval_mode = "auto"
@@ -2179,10 +2179,8 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
     "allow": [
       "Mcp(neon:compare_database_schema)",
       "Mcp(neon:count_projects)",
-      "Mcp(neon:create_branch)",
       "Mcp(neon:create_postgres_database)",
       "Mcp(neon:create_postgres_endpoint)",
-      "Mcp(neon:create_project)",
       "Mcp(neon:create_snapshot)",
       "Mcp(neon:describe_branch)",
       "Mcp(neon:describe_project)",
@@ -2419,10 +2417,8 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
   "mcpAllowlist": [
     "neon:compare_database_schema",
     "neon:count_projects",
-    "neon:create_branch",
     "neon:create_postgres_database",
     "neon:create_postgres_endpoint",
-    "neon:create_project",
     "neon:create_snapshot",
     "neon:describe_branch",
     "neon:describe_project",
@@ -2559,12 +2555,12 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `count_projects` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `create_auth_oauth_client` | privilege | deny | deny | ask | Registers an OAuth client, which can then obtain tokens, and returns its secret. _Classed from assisted; not yet reviewed._ |
 | `create_auth_user` | privilege | deny | deny | ask | Creates an app user who can sign in right away. _Classed from assisted; not yet reviewed._ |
-| `create_branch` | write | deny | ask | allow | Creates a branch from its parent's data, with a compute unless no_compute. _Classed from assisted; not yet reviewed._ |
+| `create_branch` | egress | deny | ask | ask | Creates a branch from its parent's data, with a compute unless no_compute; computes are billed. _Classed from assisted; not yet reviewed._ |
 | `create_credential` | privilege | deny | deny | ask | Issues a scoped credential and returns its token. _Classed from assisted; not yet reviewed._ |
 | `create_postgres_database` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `create_postgres_endpoint` | write | deny | ask | allow | Creates a compute endpoint, which can be billed. _Classed from assisted; not yet reviewed._ |
 | `create_postgres_role` | privilege | deny | deny | ask | Creates a Postgres role and returns its password; the default access joins neon_superuser. _Classed from assisted; not yet reviewed._ |
-| `create_project` | write | deny | ask | allow | Creates a project with a default branch and a compute, which can be billed. _Classed from assisted; not yet reviewed._ |
+| `create_project` | egress | deny | ask | ask | Creates a project with a default branch and a compute, which can be billed. _Classed from assisted; not yet reviewed._ |
 | `create_snapshot` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
 | `create_storage_bucket` | egress | deny | ask | ask | Creates an object storage bucket; with access_level public_read anyone can read its objects. _Classed from assisted; not yet reviewed._ |
 | `create_trigger` | destructive | deny | deny | ask | Creates a trigger that runs a function on a cron schedule or after uploads, with nobody watching each run. _Classed from assisted; not yet reviewed._ |

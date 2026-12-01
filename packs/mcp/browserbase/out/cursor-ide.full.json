@@ -1,7 +1,6 @@
 {
   "mcpAllowlist": [
     "browserbase:extract",
-    "browserbase:observe",
-    "browserbase:start"
+    "browserbase:observe"
   ]
 }

@@ -2,8 +2,7 @@
   "permissions": {
     "allow": [
       "Mcp(browserbase:extract)",
-      "Mcp(browserbase:observe)",
-      "Mcp(browserbase:start)"
+      "Mcp(browserbase:observe)"
     ],
     "deny": []
   }

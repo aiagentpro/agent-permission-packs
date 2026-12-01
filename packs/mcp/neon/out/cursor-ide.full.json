@@ -2,10 +2,8 @@
   "mcpAllowlist": [
     "neon:compare_database_schema",
     "neon:count_projects",
-    "neon:create_branch",
     "neon:create_postgres_database",
     "neon:create_postgres_endpoint",
-    "neon:create_project",
     "neon:create_snapshot",
     "neon:describe_branch",
     "neon:describe_project",

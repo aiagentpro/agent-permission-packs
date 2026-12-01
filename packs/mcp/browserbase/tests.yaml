@@ -7,7 +7,7 @@ cases:
   # write
   - { name: "read-only blocks starting a billed browser session", profile: read-only, tool: start, expect: deny }
   - { name: "standard asks before starting a session", profile: standard, tool: start, expect: ask }
-  - { profile: full, tool: start, expect: allow }
+  - { name: "full asks before starting a billed session", profile: full, tool: start, expect: ask }
   # destructive
   - { name: "standard blocks acting on a page", profile: standard, tool: act, expect: deny }
   - { name: "standard blocks opening any URL", profile: standard, tool: navigate, expect: deny }

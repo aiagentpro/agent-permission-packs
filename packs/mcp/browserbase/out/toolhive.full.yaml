@@ -6,5 +6,5 @@ version: "1.0"
 type: cedarv1
 cedar:
   policies:
-    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"browserbase" && [Tool::"extract", Tool::"observe", Tool::"start"].contains(resource) };
+    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"browserbase" && [Tool::"extract", Tool::"observe"].contains(resource) };
   entities_json: '[{"uid":{"type":"MCP","id":"browserbase"},"parents":[],"attrs":{}}]'

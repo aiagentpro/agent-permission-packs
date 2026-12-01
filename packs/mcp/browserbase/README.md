@@ -96,13 +96,13 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
   "permissions": {
     "allow": [
       "mcp__browserbase__extract",
-      "mcp__browserbase__observe",
-      "mcp__browserbase__start"
+      "mcp__browserbase__observe"
     ],
     "ask": [
       "mcp__browserbase__act",
       "mcp__browserbase__end",
-      "mcp__browserbase__navigate"
+      "mcp__browserbase__navigate",
+      "mcp__browserbase__start"
     ],
     "deny": []
   }
@@ -229,7 +229,7 @@ approval_mode = "prompt"
 approval_mode = "auto"
 
 [mcp_servers.browserbase.tools.start]
-approval_mode = "auto"
+approval_mode = "prompt"
 ```
 
 Format reference: https://developers.openai.com/codex/mcp
@@ -301,8 +301,7 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
   "permissions": {
     "allow": [
       "Mcp(browserbase:extract)",
-      "Mcp(browserbase:observe)",
-      "Mcp(browserbase:start)"
+      "Mcp(browserbase:observe)"
     ],
     "deny": []
   }
@@ -362,8 +361,7 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
 {
   "mcpAllowlist": [
     "browserbase:extract",
-    "browserbase:observe",
-    "browserbase:start"
+    "browserbase:observe"
   ]
 }
 ```
@@ -432,7 +430,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `extract` | read | allow | allow | allow | Extracts data from the current page with Stagehand's model; it does not act on the page. _Classed from assisted; not yet reviewed._ |
 | `navigate` | destructive | deny | deny | ask | Opens any URL in the cloud browser with its saved logins, which can send data to any site (egress) or trigger a logged-in GET action. _Classed from assisted; not yet reviewed._ |
 | `observe` | read | allow | allow | allow | Lists actionable elements on the current page; it does not act on them. _Classed from assisted; not yet reviewed._ |
-| `start` | write | deny | ask | allow | Creates (or reuses) a billed Browserbase cloud browser session. _Classed from assisted; not yet reviewed._ |
+| `start` | egress | deny | ask | ask | Creates (or reuses) a billed Browserbase cloud browser session. _Classed from assisted; not yet reviewed._ |
 
 ## Known limits by target
 

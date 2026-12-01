@@ -180,7 +180,7 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.neon.tools.create_branch]
-approval_mode = "auto"
+approval_mode = "prompt"
 
 [mcp_servers.neon.tools.create_credential]
 approval_mode = "prompt"
@@ -195,7 +195,7 @@ approval_mode = "auto"
 approval_mode = "prompt"
 
 [mcp_servers.neon.tools.create_project]
-approval_mode = "auto"
+approval_mode = "prompt"
 
 [mcp_servers.neon.tools.create_snapshot]
 approval_mode = "auto"

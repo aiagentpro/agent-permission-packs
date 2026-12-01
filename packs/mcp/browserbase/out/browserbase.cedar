@@ -19,11 +19,11 @@ when { context.profile == "standard" && ["start"].contains(context.tool) };
 // Profile: full
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"browserbase")
-when { context.profile == "full" && ["extract", "observe", "start"].contains(context.tool) };
+when { context.profile == "full" && ["extract", "observe"].contains(context.tool) };
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"browserbase")
-when { context.profile == "full" && ["act", "end", "navigate"].contains(context.tool) };
+when { context.profile == "full" && ["act", "end", "navigate", "start"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")

@@ -2,13 +2,13 @@
   "permissions": {
     "allow": [
       "mcp__browserbase__extract",
-      "mcp__browserbase__observe",
-      "mcp__browserbase__start"
+      "mcp__browserbase__observe"
     ],
     "ask": [
       "mcp__browserbase__act",
       "mcp__browserbase__end",
-      "mcp__browserbase__navigate"
+      "mcp__browserbase__navigate",
+      "mcp__browserbase__start"
     ],
     "deny": []
   }
