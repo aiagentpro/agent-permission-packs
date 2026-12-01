@@ -1,12 +1,33 @@
+<div align="center">
+
+<img src="site/assets/icon.svg" alt="" width="72" height="72">
+
 # agent-permission-packs
 
-**Least-privilege permissions for AI agents, one ready-to-paste pack per tool.**
+**Least-privilege permissions for AI agents and MCP servers.**<br>
+One tested pack per MCP server, compiled to Claude Code, Codex, Cursor, Cedar, OPA, Docker and ToolHive.
 
 [![Tests](https://github.com/aiagentpro/agent-permission-packs/actions/workflows/test.yml/badge.svg)](https://github.com/aiagentpro/agent-permission-packs/actions/workflows/test.yml)
-[![npm](https://img.shields.io/npm/v/agent-permission-packs)](https://www.npmjs.com/package/agent-permission-packs)
+[![npm version](https://img.shields.io/npm/v/agent-permission-packs?logo=npm)](https://www.npmjs.com/package/agent-permission-packs)
+[![npm downloads](https://img.shields.io/npm/dm/agent-permission-packs?logo=npm)](https://www.npmjs.com/package/agent-permission-packs)
+[![Node](https://img.shields.io/node/v/agent-permission-packs?logo=node.js)](package.json)
+[![MCP](https://img.shields.io/badge/MCP-servers-6f42c1)](https://modelcontextprotocol.io)
+[![Browse packs](https://img.shields.io/badge/browse-all%20packs-0a7ea4)](https://aiagentpro.github.io/agent-permission-packs/)
+<br>
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Packs: CC0](https://img.shields.io/badge/packs-CC0-green)](packs/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
+[![GitHub stars](https://img.shields.io/github/stars/aiagentpro/agent-permission-packs?style=social)](https://github.com/aiagentpro/agent-permission-packs/stargazers)
+
+[Quick start](#quick-start) · [What's inside](#whats-inside) · [Ways to use it](#ways-to-use-it) · [Packs](#packs) · [How it works](#how-it-works) · [Contributing](#contributing)
+
+</div>
+
+## Why
+
+Connecting an MCP server gives your agent every tool on it: delete, push, merge, pay and grant access included. Your agent already has the controls to narrow that down (Claude Code deny and ask rules, Codex `disabled_tools`, Cursor allowlists), but every team has to work out, tool by tool, which ones are dangerous. This repo is the shared answer: every tool of every pack is labelled once, tested, and compiled to the format your agent or gateway already reads.
+
+## Quick start
 
 Make the GitHub MCP server read-only in Claude Code:
 
@@ -46,13 +67,65 @@ Shortened here: 90 more rules in the [full file](./packs/mcp/github/out/claude-c
 **Packs checked against the server's source cover 52% of servers in public MCP configs** (install scan of 2026-11-30); 47% are also verified.
 <!-- coverage:end -->
 
-Every pack also compiles to Codex, Cursor CLI, Cursor IDE, Cedar, OPA / Rego, Docker AI Governance and ToolHive. Prefer not to install anything? The compiled files are in each pack's `out/` folder, ready to copy.
-
 > **Status: 1.0.0.** 20 packs, covering widely used MCP servers, are verified: every tool's class is confirmed by a behaviour test on the real server or by a person. Other packs are marked AI-checked or draft in the [pack table](#packs); `add` refuses drafts unless you pass `--allow-draft`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
-## Why
+## What's inside
 
-Connecting an MCP server gives your agent every tool on it: delete, push, merge, pay and grant access included. Your agent already has the controls to narrow that down (Claude Code deny and ask rules, Codex `disabled_tools`, Cursor allowlists), but every team has to work out, tool by tool, which ones are dangerous. This repo is the shared answer.
+| Part | What it is | Where |
+| --- | --- | --- |
+| **Packs** | One YAML file per MCP server that labels every tool with a risk class, plus test cases and, for verified packs, behaviour-test evidence. CC0, so anyone can embed them. | [`packs/mcp/<server>/`](packs/mcp/) |
+| **Compiled files** | Ready-to-use permission files for every agent, profile and gateway, generated from each pack and tested for parity. | `packs/mcp/<server>/out/` |
+| **CLI** | `npx agent-permission-packs`: finds your MCP servers, merges a profile into your agent's settings with a diff and a backup, checks CI, drafts new packs. | [`cli/`](cli/) |
+| **Format and engine** | JSON Schema for packs and tests, the reference decision engine every output is tested against, and one compiler per target. | [`schema/`](schema/), [`core/`](core/), [`compilers/`](compilers/) |
+| **Site** | Searchable directory of every pack with copy buttons, downloads and badges for server authors. | [aiagentpro.github.io/agent-permission-packs](https://aiagentpro.github.io/agent-permission-packs/) |
+
+## Ways to use it
+
+Pick the one that matches how you run agents. All of them use the same packs and give the same decisions.
+
+### 1. Lock down every MCP server you use (CLI)
+
+The npm package carries every pack and its compiled files, so one command reaches all of them. It needs Node.js 20 or later.
+
+1. **See what you have.** This lists the MCP servers in your Claude Code, Codex and Cursor configs (project and user), the pack for each one, and the profile already applied:
+
+   ```sh
+   npx agent-permission-packs scan
+   ```
+
+2. **Apply a profile to each server.** `scan` prints the exact command for each server. The general form:
+
+   ```sh
+   npx agent-permission-packs add <pack> --profile <read-only|standard|full> --target <claude-code|codex|cursor-cli|cursor-ide|all>
+   ```
+
+   It shows the diff, asks before writing and keeps a `.bak` of the file. Add `--as <name>` when your config gives the server a different name, `--scope user` for your user-level settings, and `--print` to get the snippet without changing anything.
+
+3. **Pick the profile per server.** Start with `read-only`. Use `standard` for everyday work: reads run, edits ask, anything destructive or access-granting is blocked. For servers where nearly every action can change things, such as browsers, `standard` blocks most tools; `add` prints how many tools the profile allows, asks about and denies, and suggests `full`, which asks before each risky call instead of blocking it.
+
+4. **Keep it that way.** Run `npx agent-permission-packs scan --strict` in CI: it fails when a configured server has no profile applied.
+
+### 2. Copy the files, install nothing
+
+Every pack folder has an `out/` directory with one file per target and profile, for example `packs/mcp/github/out/claude-code.read-only.json`, `codex.standard.toml`, `cursor-ide.full.json`. Open the pack's README for the snippet and paste it into your settings, or fetch the file directly:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/aiagentpro/agent-permission-packs/main/packs/mcp/github/out/codex.read-only.toml
+```
+
+### 3. Enforce in a gateway
+
+For rules about arguments (such as "never push to main") or one policy for every agent, load the gateway outputs: `<server>.cedar` for Cedar-based gateways, `<server>.rego` for OPA, `docker.<profile>.cedar` for Docker's MCP gateway and `toolhive.<profile>.yaml` for `thv run --authz-config`. Pin a version by fetching from the npm package, for example `https://cdn.jsdelivr.net/npm/agent-permission-packs@1/packs/mcp/github/out/github.rego`.
+
+### 4. Build on the data
+
+Packs are plain YAML under CC0, validated by [`schema/`](schema/). Read them from the repo, or from `node_modules/agent-permission-packs/packs/` after `npm install agent-permission-packs`, to drive your own policy engine, agent framework or audit tooling. [docs/format.md](docs/format.md) describes every field.
+
+### What the status of a pack means for you
+
+**Verified** packs are confirmed by behaviour tests or a person and the CLI applies them as they are. **AI-checked** packs were checked against the server's source and the CLI applies them with a notice. **Drafts** come from automation, so `add` refuses them without `--allow-draft`; read the diff before you accept one. For a server with no pack yet, [request one](https://github.com/aiagentpro/agent-permission-packs/issues/new?template=pack-request.yml) or draft one yourself with `npx agent-permission-packs draft npm:<package>` and review every class.
+
+Tools a pack does not list (for example ones a server adds after the pack was written) fall back to your agent: Claude Code asks before using them, while the Codex and Cursor outputs are allowlists, so those tools stay off.
 
 ## How it works
 
@@ -80,32 +153,6 @@ Every pack compiles to each target's native format, and the same test cases run 
 | OPA / Rego | `<server>.rego` policies |
 | Docker AI Governance | `docker.<profile>.cedar` MCP policies for Docker Sandboxes' gateway |
 | ToolHive | `toolhive.<profile>.yaml` Cedar authz config for `thv run --authz-config` |
-
-## Lock down every MCP server you use
-
-The npm package carries every pack and its compiled files, so one command reaches all of them. It needs Node.js 20 or later.
-
-1. **See what you have.** This lists the MCP servers in your Claude Code, Codex and Cursor configs (project and user), the pack for each one, and the profile already applied:
-
-   ```sh
-   npx agent-permission-packs scan
-   ```
-
-2. **Apply a profile to each server.** `scan` prints the exact command for each server. The general form:
-
-   ```sh
-   npx agent-permission-packs add <pack> --profile <read-only|standard|full> --target <claude-code|codex|cursor-cli|cursor-ide|all>
-   ```
-
-   It shows the diff, asks before writing and keeps a `.bak` of the file. Add `--as <name>` when your config gives the server a different name, `--scope user` for your user-level settings, and `--print` to get the snippet without changing anything.
-
-3. **Pick the profile per server.** Start with `read-only`. Use `standard` for everyday work: reads run, edits ask, anything destructive or access-granting is blocked. For servers where nearly every action can change things, such as browsers, `standard` blocks most tools; `add` prints how many tools the profile allows, asks about and denies, and suggests `full`, which asks before each risky call instead of blocking it.
-
-4. **Keep it that way.** Run `npx agent-permission-packs scan --strict` in CI: it fails when a configured server has no profile applied.
-
-Pack status decides how much to trust a pack: **verified** packs are confirmed by behaviour tests or a person, **AI-checked** packs were checked against the server's source, and **drafts** come from automation, so `add` refuses them without `--allow-draft`; read the diff before you accept one. For a server with no pack yet, [request one](https://github.com/aiagentpro/agent-permission-packs/issues/new?template=pack-request.yml) or draft one yourself with `npx agent-permission-packs draft npm:<package>` and review every class.
-
-Tools a pack does not list (for example ones a server adds after the pack was written) fall back to your agent: Claude Code asks before using them, while the Codex and Cursor outputs are allowlists, so those tools stay off. Rules about arguments, such as "never push to main", need a gateway: use the Cedar, OPA, Docker or ToolHive output.
 
 ## Packs
 

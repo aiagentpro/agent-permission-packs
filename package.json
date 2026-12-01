@@ -14,7 +14,17 @@
     "cedar",
     "opa",
     "rego",
-    "security"
+    "security",
+    "mcp-server",
+    "mcp-security",
+    "agent-security",
+    "ai-safety",
+    "policy-as-code",
+    "guardrails",
+    "docker",
+    "toolhive",
+    "authorization",
+    "llm"
   ],
   "license": "MIT",
   "author": "The agent-permission-packs Authors",

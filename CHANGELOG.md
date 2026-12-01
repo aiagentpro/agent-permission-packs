@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Sentry: `create_dsn` is now privilege (a new client key grants access) and `remove_team_from_project` is destructive (it only removes access), on behaviour-test evidence.
 - Notion: 22 of 24 tools behaviour-tested on a throwaway page, with no class changes; the two comment tools need comment capabilities on the integration, so the pack stays AI-checked.
 - Firecrawl: 30 of 37 tools behaviour-tested with a free-plan key, with no class changes; the rest need a public site we control or have no way to read back, so the pack stays AI-checked. `run.ts --only --keep` keeps earlier results for tools not rerun.
+- README reorganised for people using the packs: what is inside, four ways to use them (CLI, copying files, gateways, the data itself), more badges and a contents line; more npm keywords.
 - `scripts/review/apply.ts` marks a pack `verified_by_tests` when its sign-off completes a pack that also has behaviour-tested tools.
 
 ### Changed
