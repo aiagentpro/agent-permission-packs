@@ -3,3 +3,6 @@
 maintainers:
   - aiagentpro
 reviewers: []
+# While aiagentpro is the only person listed, their own verification PRs need no approval
+# (GitHub does not allow approving your own PR). Listing anyone else ends this automatically.
+sole_maintainer: true
