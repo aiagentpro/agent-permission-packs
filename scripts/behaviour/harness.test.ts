@@ -3,9 +3,12 @@
 
 import { afterEach, describe, expect, it } from "vitest";
 import { effectsOf, impliedClass } from "../../core/behaviour/effect.js";
+import type { RiskClass } from "../../core/model.js";
 import {
   type Probe,
+  type ToolResult,
   factDiff,
+  keepEarlier,
   lacksProof,
   mergeResults,
   newFacts,
@@ -173,6 +176,21 @@ describe("results from a second setup of the server", () => {
         { a: r("stricter"), b: r("confirmed"), c: r("confirmed") },
       ),
     ).toEqual({ a: r("confirmed"), b: r("confirmed"), c: r("confirmed") });
+  });
+
+  it("keeps earlier evidence on a partial rerun, only for tools not rerun whose class is unchanged", () => {
+    const e = (result: ToolResult["result"], cls: RiskClass = "read"): ToolResult => ({
+      class: cls,
+      calls: [],
+      result,
+    });
+    expect(
+      keepEarlier(
+        { a: e("confirmed") },
+        { a: e("error"), b: e("confirmed"), c: e("confirmed", "write"), gone: e("confirmed") },
+        { a: "read", b: "read", c: "egress" },
+      ),
+    ).toEqual({ a: e("confirmed"), b: e("confirmed") });
   });
 });
 

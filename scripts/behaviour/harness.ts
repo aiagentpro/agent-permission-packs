@@ -298,6 +298,28 @@ export const mergeResults = (
   return out;
 };
 
+/**
+ * With --only --keep, a rerun of some tools (after a rate limit, say) keeps the earlier evidence
+ * of the tools it did not run, for the tools the pack still lists with the same class.
+ */
+export const keepEarlier = (
+  now: Record<string, ToolResult>,
+  earlier: Record<string, ToolResult>,
+  classes: Record<string, RiskClass>,
+): Record<string, ToolResult> =>
+  Object.fromEntries(
+    Object.entries(
+      mergeResults(
+        now,
+        Object.fromEntries(
+          Object.entries(earlier).filter(
+            ([tool, r]) => classes[tool] === r.class && !(tool in now),
+          ),
+        ),
+      ),
+    ).sort(([a], [b]) => a.localeCompare(b)),
+  );
+
 /** Facts for a folder: one per directory and one per line of each file, keyed by relative path. */
 export const folderFacts = (root: string): string[] => {
   const out: string[] = [];
