@@ -1,0 +1,29 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, destructive, privilege).
+cases:
+  # read
+  - { name: "read-only lets the agent read an issue", profile: read-only, tool: jira_get_issue, expect: allow }
+  - { name: "read-only lets the agent search Confluence", profile: read-only, tool: confluence_search, expect: allow }
+  - { profile: read-only, tool: jira_download_attachments, expect: allow }
+  - { profile: standard, tool: confluence_get_page_restrictions, expect: allow }
+  # write
+  - { name: "read-only blocks creating an issue", profile: read-only, tool: jira_create_issue, expect: deny }
+  - { name: "standard asks before creating a page", profile: standard, tool: confluence_create_page, expect: ask }
+  - { name: "standard asks before an inline comment the server marks destructive", profile: standard, tool: confluence_add_inline_comment, expect: ask }
+  - { profile: full, tool: jira_assign_issue, expect: allow }
+  - { profile: full, tool: confluence_copy_page, expect: allow }
+  # egress
+  - { name: "read-only blocks commenting on an issue", profile: read-only, tool: jira_add_comment, expect: deny }
+  - { name: "standard asks before a comment that can reach a customer", profile: standard, tool: jira_add_comment, expect: ask }
+  - { name: "full still asks before creating a customer request", profile: full, tool: jira_create_customer_request, expect: ask }
+  # destructive
+  - { name: "standard blocks deleting an issue", profile: standard, tool: jira_delete_issue, expect: deny }
+  - { name: "standard blocks overwriting a page", profile: standard, tool: confluence_update_page, expect: deny }
+  - { profile: standard, tool: jira_transition_issue, expect: deny }
+  - { name: "full asks before uploading local files as attachments", profile: full, tool: confluence_upload_attachment, expect: ask }
+  # privilege
+  - { name: "standard blocks changing who can see a page", profile: standard, tool: confluence_set_page_restrictions, expect: deny }
+  - { profile: read-only, tool: confluence_set_page_restrictions, expect: deny }
+  - { profile: full, tool: confluence_set_page_restrictions, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

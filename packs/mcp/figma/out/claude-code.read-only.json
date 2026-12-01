@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__figma__download_assets",
+      "mcp__figma__export_video",
+      "mcp__figma__get_code_connect_map",
+      "mcp__figma__get_code_connect_suggestions",
+      "mcp__figma__get_comments",
+      "mcp__figma__get_context_for_code_connect",
+      "mcp__figma__get_design_context",
+      "mcp__figma__get_figjam",
+      "mcp__figma__get_generative_plugin",
+      "mcp__figma__get_libraries",
+      "mcp__figma__get_metadata",
+      "mcp__figma__get_motion_context",
+      "mcp__figma__get_screenshot",
+      "mcp__figma__get_shader",
+      "mcp__figma__get_variable_defs",
+      "mcp__figma__list_file_shaders",
+      "mcp__figma__list_generative_plugins",
+      "mcp__figma__list_shaders",
+      "mcp__figma__search_design_system",
+      "mcp__figma__weave_find_model",
+      "mcp__figma__weave_get_model_run_output",
+      "mcp__figma__weave_get_tool_inputs",
+      "mcp__figma__weave_get_tool_run_output",
+      "mcp__figma__weave_list_tools",
+      "mcp__figma__whoami"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__figma__add_code_connect_map",
+      "mcp__figma__create_generative_plugin",
+      "mcp__figma__create_new_file",
+      "mcp__figma__create_shader",
+      "mcp__figma__generate_diagram",
+      "mcp__figma__generate_figma_design",
+      "mcp__figma__generate_image",
+      "mcp__figma__generate_vector_illustration",
+      "mcp__figma__html_to_figma",
+      "mcp__figma__send_code_connect_mappings",
+      "mcp__figma__send_code_to_figma",
+      "mcp__figma__update_generative_plugin",
+      "mcp__figma__update_shader",
+      "mcp__figma__upload_assets",
+      "mcp__figma__use_figma",
+      "mcp__figma__weave_cancel_tool_run",
+      "mcp__figma__weave_run_model",
+      "mcp__figma__weave_run_tool",
+      "mcp__figma__weave_upload_asset"
+    ]
+  }
+}

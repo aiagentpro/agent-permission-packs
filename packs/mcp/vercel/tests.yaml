@@ -1,0 +1,32 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, destructive, privilege).
+cases:
+  # read
+  - { name: "read-only lets the agent list deployments", profile: read-only, tool: list_deployments, expect: allow }
+  - { name: "read-only lets the agent read runtime logs", profile: read-only, tool: get_runtime_logs, expect: allow }
+  - { name: "read-only allows a price quote, which buys nothing", profile: read-only, tool: get_purchase_quote, expect: allow }
+  - { profile: read-only, tool: web_fetch_vercel_url, expect: allow }
+  - { profile: standard, tool: get_project, expect: allow }
+  # write
+  - { name: "read-only blocks creating a project", profile: read-only, tool: create_project, expect: deny }
+  - { name: "standard asks before a Git project with a preview deployment", profile: standard, tool: create_git_project, expect: ask }
+  - { profile: standard, tool: stage_routes, expect: ask }
+  - { profile: full, tool: create_flag, expect: allow }
+  # egress
+  - { name: "read-only blocks buying a domain", profile: read-only, tool: buy_domain, expect: deny }
+  - { name: "standard asks before buying a domain", profile: standard, tool: buy_domain, expect: ask }
+  - { name: "full still asks before sending logs to a drain URL", profile: full, tool: create_drain, expect: ask }
+  - { profile: standard, tool: run_session_command, expect: ask }
+  # destructive
+  - { name: "standard blocks a deployment that can go to production", profile: standard, tool: create_deployment, expect: deny }
+  - { name: "standard blocks promoting a deployment to production", profile: standard, tool: request_promote, expect: deny }
+  - { profile: standard, tool: create_project_env, expect: deny }
+  - { name: "full asks before changing a DNS record", profile: full, tool: update_record, expect: ask }
+  - { profile: full, tool: delete_drive, expect: ask }
+  # privilege
+  - { name: "standard blocks turning off deployment protection", profile: standard, tool: update_project_deployment_protection, expect: deny }
+  - { name: "standard blocks a shareable link past deployment protection", profile: standard, tool: get_access_to_vercel_url, expect: deny }
+  - { profile: read-only, tool: create_sdk_key, expect: deny }
+  - { name: "full asks before creating a signing key", profile: full, tool: create_kms_signing_key, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

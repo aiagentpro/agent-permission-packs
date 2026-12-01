@@ -1,0 +1,286 @@
+# Atlassian Rovo MCP server (Atlassian, hosted at mcp.atlassian.com/v2/mcp; the server code is not public; OAuth 2.1 or API token).
+# Covers Jira, Jira Align, Confluence, Jira Service Management, Bitbucket Cloud, Teamwork Graph, Rovo search, code search,
+# Loom, Goals, Projects, Teams, Focus areas, Capacity planning and Talent.
+# Tool list taken from Atlassian's published tool reference (developer.atlassian.com/cloud/rovo-mcp/guides/supported-tools,
+# last updated 2026-11-30, read on 2026-12-01): 261 tools. No live tools/list was captured, because that needs an
+# Atlassian login. Every class below follows the tool descriptions and permission groups on that page.
+# How tools reach the agent: a normal connection lists only the primary tools plus discover, executeRead, executeWrite and
+# executeDestructive; every other (deferred) tool is found with discover and run through the execute tool for its risk
+# tier, so an agent's settings file sees only the execute tool's name. Those three are classed by the most dangerous tool
+# they can run. A gateway that needs the full catalog can use https://mcp.atlassian.com/v2/mcp?tools=all, which lists
+# every tool by its own name; the per-tool classes apply there.
+# What a session lists also depends on the sign-in method, scopes and the permission groups an admin has enabled.
+# The delete_jira and manage_jira groups are off by default, Bitbucket and Loom tools need a linked workspace, and
+# submitMcpFeedback needs a client with form elicitation: those tools are tagged optional.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: atlassian
+kind: mcp
+name: "Atlassian Rovo MCP Server"
+homepage: https://developer.atlassian.com/cloud/rovo-mcp/
+server:
+  distributions:
+    - { type: "remote", url: "https://mcp.atlassian.com/v2/mcp" }
+status: checked
+checked_against: "Atlassian Rovo MCP supported tools reference, developer.atlassian.com/cloud/rovo-mcp/guides/supported-tools, last updated 2026-11-30, read 2026-12-01"
+tools:
+  addBitbucketRepoPullRequestComment: { class: write, tags: [optional], source: assisted }
+  addConfluenceContentPermissions: { class: privilege, notes: "Grants users or groups view or edit access to content.", source: assisted }
+  addConfluenceContentSuggestions: { class: write, source: assisted }
+  addConfluenceReaction: { class: write, source: assisted }
+  addConnectionsToGoals: { class: write, source: assisted }
+  addConnectionsToProjects: { class: write, source: assisted }
+  addLabelsToConfluenceContent: { class: write, source: assisted }
+  addLoomInteraction: { class: write, tags: [optional], source: assisted }
+  addOrEditJiraIssueComment: { class: destructive, notes: "Adds a comment, or overwrites an existing one.", source: assisted }
+  addOrEditJiraIssueWorklog: { class: destructive, notes: "Logs time, or overwrites an existing worklog.", source: assisted }
+  addTeamworkGraphContext: { class: write, source: assisted }
+  approveBitbucketRepoPullRequest: { class: write, tags: [optional], notes: "An approval can satisfy merge checks.", source: assisted }
+  approveJsmRequestResolverPlans: { class: destructive, notes: "Approves Request Resolver plans so their steps go ahead on the selected requests.", source: assisted }
+  archiveConfluenceContent: { class: destructive, source: assisted }
+  atlassianUserInfo: { class: read, source: assisted }
+  completeConfluenceTask: { class: write, source: assisted }
+  convertConfluenceContentMode: { class: destructive, notes: "Converts a page between classic and live-doc mode.", source: assisted }
+  convertJiraIssueHierarchy: { class: destructive, notes: "Converts a work item into a sub-task or back, which changes its type and parent.", source: assisted }
+  copyConfluenceContent: { class: write, notes: "Copies content to a new parent, which can be in a space with different viewers.", source: assisted }
+  createBitbucketRepoBranch: { class: write, tags: [optional], source: assisted }
+  createBitbucketRepoCommit: { class: destructive, tags: [optional], notes: "Commits to a branch, which can be the main branch.", source: assisted }
+  createBitbucketRepoPullRequest: { class: write, tags: [optional], source: assisted }
+  createBitbucketRepoPullRequestTask: { class: write, tags: [optional], source: assisted }
+  createCapacityPlanNonProjectWork: { class: write, source: assisted }
+  createConfluenceAttachment: { class: write, notes: "Prepares an upload and returns a curl command that sends a local file to the content.", source: assisted }
+  createConfluenceComment: { class: write, source: assisted }
+  createConfluenceContent: { class: write, source: assisted }
+  createConfluenceInfographicForPage: { class: egress, tags: [moves-money], notes: "Generates an image with Rovo AI, typically 15 to 30 Rovo credits a request.", source: assisted }
+  createConfluenceMauiApp: { class: egress, tags: [moves-money], notes: "Generates an interactive visualization with Rovo AI, typically 15 to 30 Rovo credits a request.", source: assisted }
+  createConfluenceSpace: { class: privilege, notes: "Creates a space; the creator administers it, and the site's default space permissions decide who else can see it.", source: assisted }
+  createFocusArea: { class: write, source: assisted }
+  createFocusAreaStatusUpdate: { class: write, source: assisted }
+  createGoal: { class: write, source: assisted }
+  createGoalUpdate: { class: write, source: assisted }
+  createJiraAlignItem: { class: write, source: assisted }
+  createJiraBoard: { class: write, source: assisted }
+  createJiraIssue: { class: write, source: assisted }
+  createJiraIssueLink: { class: write, source: assisted }
+  createJiraIssueRemoteIssueLink: { class: write, source: assisted }
+  createJiraProject: { class: privilege, tags: [optional], notes: "Creates a space from a template; the template decides who can see and work in it. Off unless an admin enables the manage_jira group.", source: assisted }
+  createJsmRequest: { class: egress, tags: [sends-message], notes: "Creates a customer request; the service desk notifies the reporter and participants, who can be outside your organization.", source: assisted }
+  createLoomObjectFolder: { class: write, tags: [optional], source: assisted }
+  createLoomObjectUpload: { class: write, tags: [optional], notes: "Starts an upload of a local video file.", source: assisted }
+  createProject: { class: write, source: assisted }
+  createProjectUpdate: { class: write, source: assisted }
+  createTalentSkill: { class: write, source: assisted }
+  createTeam: { class: privilege, notes: "Creates a team, with open or invite-only membership and up to 50 members; teams can be given access across Atlassian apps.", source: assisted }
+  decideJsmRequestApproval: { class: privilege, notes: "Approves or declines a pending approval; approvals often gate access, purchase and change requests.", source: assisted }
+  declineBitbucketRepoPullRequest: { class: destructive, tags: [optional], notes: "Declines a pull request; Bitbucket Cloud cannot reopen a declined pull request.", source: assisted }
+  deleteJiraComment: { class: destructive, tags: [optional], notes: "Permanently deletes a comment. Off unless an admin enables the delete_jira group.", source: assisted }
+  deleteJiraIssue: { class: destructive, tags: [optional], notes: "Permanently deletes a work item; Atlassian says this cannot be undone. Off unless an admin enables the delete_jira group.", source: assisted }
+  deleteJiraIssueAttachment: { class: destructive, tags: [optional], notes: "Permanently deletes an attachment. Off unless an admin enables the delete_jira group.", source: assisted }
+  describeJiraAlignItemType: { class: read, source: assisted }
+  diffCodeSymbols: { class: read, source: assisted }
+  diffConfluenceContentVersions: { class: read, source: assisted }
+  disableConfluencePublicLink: { class: destructive, notes: "Turns off a public link; it only takes access away.", source: assisted }
+  discover: { class: read, notes: "Searches the deferred tool catalog; it runs nothing.", source: assisted }
+  downloadConfluenceAttachment: { class: read, notes: "Returns a download URL and a curl command for the agent to run; the tool itself writes no files.", source: assisted }
+  downloadJiraIssueAttachment: { class: read, notes: "Returns a short-lived download URL and a save command for the agent to run; the tool itself writes no files.", source: assisted }
+  editConfluenceInfographicForPage: { class: egress, tags: [moves-money], notes: "Regenerates an infographic, replacing it, typically 15 to 30 Rovo credits a request.", source: assisted }
+  editConfluenceMauiApp: { class: egress, tags: [moves-money], notes: "Regenerates a visualization, replacing it, typically 15 to 30 Rovo credits a request.", source: assisted }
+  editJiraEntityProperty: { class: destructive, notes: "Overwrites a key/value property that apps and automations may rely on.", source: assisted }
+  editJiraIssue: { class: destructive, notes: "Overwrites a work item's fields.", source: assisted }
+  enableConfluencePublicLink: { class: privilege, tags: [publishes], notes: "Turns on a public link: anyone with it can view the page without signing in.", source: assisted }
+  executeDestructive: { class: privilege, notes: "Runs any deferred tool in the destructive tier, such as permanent deletes. Atlassian does not publish which tier each tool is in, so it is classed by the most dangerous a deferred tool can do.", source: assisted }
+  executeRead: { class: read, notes: "Runs a deferred tool that Atlassian puts in the read tier. Atlassian documents that deferred tools run through the execute tool for their risk tier; this class relies on the server refusing other tiers here.", source: assisted }
+  executeWrite: { class: privilege, notes: "Runs any deferred tool in the write tier. Atlassian does not publish which tier each tool is in, and the write groups include changing content permissions, public links, Loom sharing, merges and pipeline runs, so it is classed by the most dangerous.", source: assisted }
+  exportConfluenceContent: { class: read, notes: "Exports content as PDF or Word and returns a download link.", source: assisted }
+  generateFocusAreaStatusUpdateSummary: { class: read, notes: "Drafts summary text; nothing is saved.", source: assisted }
+  getAccessibleAtlassianResources: { class: read, source: assisted }
+  getBitbucketRepoBranch: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoCommit: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoCommitReport: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoCommitReportAnnotations: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoDefaultReviewers: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoDeployment: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoEnvironment: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoFileContent: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoPipeline: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoPipelineStep: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoPipelineStepLog: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoPullRequest: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepoPullRequestDiff: { class: read, tags: [optional], source: assisted }
+  getBitbucketRepository: { class: read, tags: [optional], source: assisted }
+  getBitbucketWorkspace: { class: read, tags: [optional], source: assisted }
+  getCapacityPlanAllocations: { class: read, source: assisted }
+  getCodeFile: { class: read, source: assisted }
+  getCodeSymbol: { class: read, source: assisted }
+  getConfluenceAttachment: { class: read, source: assisted }
+  getConfluenceComment: { class: read, source: assisted }
+  getConfluenceContent: { class: read, source: assisted }
+  getConfluenceContentPermissions: { class: read, source: assisted }
+  getConfluenceContentRestrictionState: { class: read, source: assisted }
+  getConfluenceContentSuggestions: { class: read, source: assisted }
+  getConfluenceContentVersion: { class: read, source: assisted }
+  getConfluenceMauiApp: { class: read, source: assisted }
+  getConfluencePersonalSpace: { class: read, source: assisted }
+  getConfluencePublicLinkStatus: { class: read, source: assisted }
+  getConfluenceReactions: { class: read, source: assisted }
+  getConfluenceSpace: { class: read, source: assisted }
+  getConfluenceSpaceInstructions: { class: read, source: assisted }
+  getConfluenceTask: { class: read, source: assisted }
+  getConfluenceTemplate: { class: read, source: assisted }
+  getContentFormatGuide: { class: read, source: assisted }
+  getFocusArea: { class: read, source: assisted }
+  getFocusAreaTypes: { class: read, source: assisted }
+  getGoal: { class: read, source: assisted }
+  getGoalTypes: { class: read, source: assisted }
+  getGoalUpdate: { class: read, source: assisted }
+  getJiraAlignItem: { class: read, source: assisted }
+  getJiraAlignTerminology: { class: read, source: assisted }
+  getJiraBoardConfig: { class: read, source: assisted }
+  getJiraBoardIssueData: { class: read, source: assisted }
+  getJiraBoardSprintData: { class: read, source: assisted }
+  getJiraCurrentUser: { class: read, source: assisted }
+  getJiraEntityProperty: { class: read, source: assisted }
+  getJiraIssue: { class: read, source: assisted }
+  getJiraIssueTypeMetaWithFields: { class: read, source: assisted }
+  getJiraProjectVersionRelatedWork: { class: read, source: assisted }
+  getJiraProjectVersions: { class: read, source: assisted }
+  getJiraScreen: { class: read, tags: [optional], source: assisted }
+  getJiraUser: { class: read, source: assisted }
+  getJiraWorkflowEditorLink: { class: read, tags: [optional], notes: "Returns a link to the workflow editor with a proposed change; nothing is applied.", source: assisted }
+  getJiraWorkflows: { class: read, tags: [optional], source: assisted }
+  getJsmAgentAvailability: { class: read, source: assisted }
+  getJsmOpsAlerts: { class: read, source: assisted }
+  getJsmOpsScheduleInfo: { class: read, source: assisted }
+  getJsmOpsTeamInfo: { class: read, source: assisted }
+  getJsmRequest: { class: read, source: assisted }
+  getJsmRequestActionMetadata: { class: read, source: assisted }
+  getJsmRequestCreationOptions: { class: read, source: assisted }
+  getJsmRequestResolverPlans: { class: read, source: assisted }
+  getJsmRequestTypeFields: { class: read, source: assisted }
+  getLoomObjectsContent: { class: read, tags: [optional], source: assisted }
+  getLoomVideoDownloadUrl: { class: read, tags: [optional], source: assisted }
+  getProject: { class: read, source: assisted }
+  getProjectUpdate: { class: read, source: assisted }
+  getTalentFields: { class: read, source: assisted }
+  getTalentGroupMetrics: { class: read, source: assisted }
+  getTalentPosition: { class: read, source: assisted }
+  getTalentPositionsByEntity: { class: read, source: assisted }
+  getTalentUser: { class: read, source: assisted }
+  getTeam: { class: read, source: assisted }
+  getTeamworkGraphContext: { class: read, notes: "Enriched calls usually cost 1 to 10 Rovo credits.", source: assisted }
+  getTeamworkGraphObject: { class: read, source: assisted }
+  linkToFocusArea: { class: write, source: assisted }
+  listBitbucketRepoCommitPullRequests: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoCommitReports: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoCommits: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoDeployments: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoEnvironments: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoPipelineStepTestCases: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoPipelineSteps: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoPipelines: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoPullRequestComments: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoPullRequestTasks: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepoPullRequests: { class: read, tags: [optional], source: assisted }
+  listBitbucketRepositories: { class: read, tags: [optional], source: assisted }
+  listBitbucketWorkspaceProjects: { class: read, tags: [optional], source: assisted }
+  listBitbucketWorkspacePullRequests: { class: read, tags: [optional], source: assisted }
+  listBitbucketWorkspaces: { class: read, tags: [optional], source: assisted }
+  listCapacityPlanNonProjectWork: { class: read, source: assisted }
+  listCodeDirectory: { class: read, source: assisted }
+  listConfluenceAttachments: { class: read, source: assisted }
+  listConfluenceComments: { class: read, source: assisted }
+  listConfluenceContent: { class: read, source: assisted }
+  listConfluenceContentVersions: { class: read, source: assisted }
+  listConfluenceSpaces: { class: read, source: assisted }
+  listConfluenceTasks: { class: read, source: assisted }
+  listConfluenceTemplates: { class: read, source: assisted }
+  listJiraAlignItems: { class: read, source: assisted }
+  listJiraBoardSprints: { class: read, source: assisted }
+  listJiraBoards: { class: read, source: assisted }
+  listJiraDashboards: { class: read, source: assisted }
+  listJiraFilters: { class: read, source: assisted }
+  listJiraIssueAssignableUsers: { class: read, source: assisted }
+  listJiraIssueChangelogs: { class: read, source: assisted }
+  listJiraIssueComments: { class: read, source: assisted }
+  listJiraIssueLinkTypes: { class: read, source: assisted }
+  listJiraIssueRemoteIssueLinks: { class: read, source: assisted }
+  listJiraIssueTransitions: { class: read, source: assisted }
+  listJiraIssueWorklogs: { class: read, source: assisted }
+  listJiraProjectComponents: { class: read, source: assisted }
+  listJiraProjectIssueTypesMetadata: { class: read, source: assisted }
+  listJiraProjects: { class: read, source: assisted }
+  listJiraStatuses: { class: read, source: assisted }
+  listLoomObjectFolders: { class: read, tags: [optional], source: assisted }
+  listLoomObjects: { class: read, tags: [optional], source: assisted }
+  listMyBitbucketPullRequests: { class: read, tags: [optional], source: assisted }
+  lookupJiraAccountId: { class: read, source: assisted }
+  manageFocusAreaTags: { class: write, source: assisted }
+  manageJiraProjectVersion: { class: destructive, notes: "Creates, updates, releases or archives a version.", source: assisted }
+  manageJiraProjectVersionRelatedWork: { class: destructive, notes: "Creates or overwrites related work links on a version.", source: assisted }
+  manageJiraSprint: { class: destructive, notes: "Creates, fills, starts, updates or closes a sprint.", source: assisted }
+  mergeBitbucketRepoPullRequest: { class: destructive, tags: [optional], notes: "Merging changes the target branch and can trigger deploys.", source: assisted }
+  moveConfluenceContent: { class: destructive, notes: "Moves content to a new parent or position, which can change who can see it.", source: assisted }
+  moveLoomObjectToFolder: { class: destructive, tags: [optional], notes: "Moving a video into a folder in a shared space can change who can see it.", source: assisted }
+  publishLoomObject: { class: egress, tags: [optional, publishes], notes: "Publishes an uploaded video in Loom.", source: assisted }
+  recoverLoomVideo: { class: write, tags: [optional], source: assisted }
+  removeConfluenceContentPermissions: { class: privilege, notes: "Removes content-level grants, which can also lift a restriction and widen access.", source: assisted }
+  removeConfluenceReaction: { class: write, source: assisted }
+  reopenBitbucketRepoPullRequestComment: { class: write, tags: [optional], source: assisted }
+  reopenConfluenceTask: { class: write, source: assisted }
+  replaceConfluenceContentPermissions: { class: privilege, notes: "Replaces every content-level grant with a new set.", source: assisted }
+  requestChangesOnBitbucketRepoPullRequest: { class: write, tags: [optional], source: assisted }
+  resolveBitbucketRepoPullRequestComment: { class: write, tags: [optional], source: assisted }
+  resolveConfluenceContentMacros: { class: read, source: assisted }
+  restoreConfluenceContentVersion: { class: destructive, notes: "Makes an older version the latest, replacing the current content (which stays in the history).", source: assisted }
+  runBitbucketRepoPipeline: { class: destructive, tags: [optional], notes: "Runs a pipeline, which can deploy.", source: assisted }
+  scanCodeRepo: { class: read, source: assisted }
+  search: { class: read, notes: "Semantic search across Atlassian apps and connected apps; may use up to 10 Rovo credits a call.", source: assisted }
+  searchCode: { class: read, source: assisted }
+  searchConfluence: { class: read, source: assisted }
+  searchFocusAreas: { class: read, source: assisted }
+  searchFocusTags: { class: read, source: assisted }
+  searchGoals: { class: read, source: assisted }
+  searchJiraIssuesUsingJql: { class: read, source: assisted }
+  searchJsmRequests: { class: read, source: assisted }
+  searchProjects: { class: read, source: assisted }
+  searchTalentPositions: { class: read, source: assisted }
+  searchTalentSkillTaxonomy: { class: read, source: assisted }
+  searchTeams: { class: read, source: assisted }
+  setBitbucketRepoPullRequestTaskState: { class: write, tags: [optional], source: assisted }
+  setConfluenceContentRestrictionState: { class: privilege, notes: "Sets content to open, edit-restricted or fully restricted.", source: assisted }
+  setConfluenceContentStatus: { class: write, source: assisted }
+  setConfluenceSpaceInstructions: { class: destructive, notes: "Replaces a space's instructions, which guide agents working in that space.", source: assisted }
+  setJsmAgentAvailability: { class: write, source: assisted }
+  shareLoomObject: { class: privilege, tags: [optional, sends-message], notes: "Gives specific users access to a video and can send them a message.", source: assisted }
+  starConfluenceContent: { class: write, source: assisted }
+  starConfluenceSpace: { class: write, source: assisted }
+  submitMcpFeedback: { class: egress, tags: [optional, sends-message], notes: "Sends feedback to Atlassian after the user approves it; only in clients with form elicitation.", source: assisted }
+  transitionJiraIssue: { class: destructive, notes: "Moves a work item through its workflow (for example to Done) or into a sprint or the backlog; transitions can run workflow rules.", source: assisted }
+  transitionJsmRequest: { class: destructive, notes: "Performs a customer-visible transition (for example resolving a request); the customer is notified.", source: assisted }
+  unarchiveConfluenceContent: { class: write, source: assisted }
+  unstarConfluenceContent: { class: write, source: assisted }
+  unstarConfluenceSpace: { class: write, source: assisted }
+  unwatchConfluenceContent: { class: write, source: assisted }
+  unwatchConfluenceLabel: { class: write, source: assisted }
+  unwatchConfluenceSpace: { class: write, source: assisted }
+  updateBitbucketRepoPullRequest: { class: write, tags: [optional], source: assisted }
+  updateBitbucketRepoPullRequestComment: { class: destructive, tags: [optional], notes: "Overwrites a comment's text.", source: assisted }
+  updateCapacityPlanAllocations: { class: destructive, notes: "Replaces allocations for the given periods; 0 clears a period.", source: assisted }
+  updateCapacityPlanNonProjectWork: { class: write, notes: "Renames a non-project work item.", source: assisted }
+  updateConfluenceComment: { class: destructive, notes: "Overwrites an existing comment.", source: assisted }
+  updateConfluenceCommentResolution: { class: write, source: assisted }
+  updateConfluenceContent: { class: destructive, notes: "Replaces or edits a page, whiteboard or database (older versions stay in the history).", source: assisted }
+  updateFocusArea: { class: destructive, notes: "Can rename, change the owner, archive or re-parent a focus area.", source: assisted }
+  updateJiraAlignItem: { class: destructive, notes: "Overwrites fields on an existing item.", source: assisted }
+  updateJiraProject: { class: privilege, tags: [optional], notes: "Changes a space's settings; the published reference does not say which, so it is classed as able to change who has access. Off unless an admin enables the manage_jira group.", source: assisted }
+  updateJiraScreen: { class: destructive, tags: [optional], notes: "Adds or reorders fields on a screen used by every work item that shares it; changes apply only with an explicit commit.", source: assisted }
+  updateJsmOpsAlert: { class: destructive, notes: "Acknowledges, closes or escalates an alert; closing or acknowledging stops it paging the on-call responders.", source: assisted }
+  updateLoomObjectMetadata: { class: destructive, tags: [optional], notes: "Overwrites a video's title or description.", source: assisted }
+  updateLoomObjectVisibility: { class: privilege, tags: [optional, publishes], notes: "Sets a video to owner-only, workspace or PUBLIC; public videos can be watched by anyone with the link.", source: assisted }
+  updateTalentPositionFocusAreaMappings: { class: destructive, notes: "Replaces a position's current focus-area allocation.", source: assisted }
+  updateTalentWorkerSkillMappings: { class: write, source: assisted }
+  updateTeam: { class: privilege, notes: "Updates a team, which can include its membership settings.", source: assisted }
+  uploadAttachmentToJiraIssue: { class: write, notes: "Attaches a local file to a work item.", source: assisted }
+  watchConfluenceContent: { class: write, source: assisted }
+  watchConfluenceLabel: { class: write, source: assisted }
+  watchConfluenceSpace: { class: write, source: assisted }
+  watchJiraIssue: { class: write, source: assisted }

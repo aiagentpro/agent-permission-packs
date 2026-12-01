@@ -1,0 +1,45 @@
+# Slack MCP server (korotovsky/slack-mcp-server, open source, npm slack-mcp-server; the most used Slack MCP server).
+# Not Slack's own hosted server (mcp.slack.com): Slack does not publish that server's tool names, so it has no pack yet.
+# Tool list and behaviour checked against the v1.3.0 source (pkg/server/server.go: tool registration and annotations;
+# pkg/handler/conversations.go, channels.go, usergroups.go, saved.go: what each call does): 22 tools.
+# Which tools are listed depends on configuration and token type:
+# - conversations_add_message, reactions_add, reactions_remove and attachment_get_data are only listed when their own
+#   variable is set (SLACK_MCP_ADD_MESSAGE_TOOL, SLACK_MCP_REACTION_TOOL, SLACK_MCP_ATTACHMENT_TOOL) or they are named
+#   in SLACK_MCP_ENABLED_TOOLS; the first two can be limited to chosen channels.
+# - conversations_search_messages and conversations_unreads are not listed with bot tokens (xoxb).
+# - saved_list, saved_update and saved_clear_completed are only listed with browser session tokens (xoxc/xoxd).
+# Those tools are tagged optional. With user or browser tokens every action is taken as that person.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: korotovsky-slack
+kind: mcp
+name: "Slack MCP Server (korotovsky)"
+homepage: https://github.com/korotovsky/slack-mcp-server
+server:
+  distributions:
+    - { type: "npm", package: "slack-mcp-server", versions: ">=1.3.0 <2.0.0" }
+    - { type: "docker", image: "ghcr.io/korotovsky/slack-mcp-server", versions: ">=1.3.0 <2.0.0" }
+status: checked
+checked_against: "slack-mcp-server v1.3.0 source (pkg/server/server.go, pkg/handler/*.go)"
+tools:
+  attachment_get_data: { class: read, tags: [optional], notes: "Returns a file's content (up to 5 MB) to the agent; writes no files.", source: assisted }
+  channels_list: { class: read, source: assisted }
+  channels_me: { class: read, source: assisted }
+  conversations_add_message: { class: egress, tags: [optional, sends-message], notes: "Posts a message to any channel, thread or DM the token can reach, including Slack Connect channels shared with other companies; with a user or browser token it is posted as that person.", source: assisted }
+  conversations_history: { class: read, source: assisted }
+  conversations_join: { class: write, notes: "Joins a public channel, which posts a join notice there; public channels are readable without joining.", source: assisted }
+  conversations_leave: { class: destructive, notes: "Leaves a channel or DM; leaving a private channel loses access until someone invites the user back.", source: assisted }
+  conversations_mark: { class: write, notes: "Marks a channel or DM as read, which clears its unread state for the user.", source: assisted }
+  conversations_replies: { class: read, source: assisted }
+  conversations_search_messages: { class: read, tags: [optional], notes: "Searches messages across public and private channels and DMs the token can read.", source: assisted }
+  conversations_unreads: { class: read, tags: [optional], source: assisted }
+  reactions_add: { class: write, tags: [optional], notes: "Adds an emoji reaction that other members can see.", source: assisted }
+  reactions_remove: { class: write, tags: [optional], notes: "Removes the user's own reaction; it can be added again.", source: assisted }
+  saved_clear_completed: { class: destructive, tags: [optional], notes: "Removes every completed item from Save for Later in one call; they cannot be restored.", source: assisted }
+  saved_list: { class: read, tags: [optional], source: assisted }
+  saved_update: { class: write, tags: [optional], notes: "Marks a saved item completed or sets its due date.", source: assisted }
+  usergroups_create: { class: write, notes: "Creates a user group (an @mention group) in the workspace.", source: assisted }
+  usergroups_list: { class: read, source: assisted }
+  usergroups_me: { class: privilege, notes: "Lists the user's groups, or adds or removes the user from any user group; group membership can decide who may post in channels with posting limits, and who an @group mention reaches.", source: assisted }
+  usergroups_update: { class: destructive, notes: "Renames a group, changes its @handle (old mentions stop reaching it) or replaces its default channels.", source: assisted }
+  usergroups_users_update: { class: privilege, notes: "Replaces a group's whole member list: anyone not listed is removed. Group membership can decide who may post in channels with posting limits.", source: assisted }
+  users_search: { class: read, notes: "Returns user details, including emails where the token may read them.", source: assisted }

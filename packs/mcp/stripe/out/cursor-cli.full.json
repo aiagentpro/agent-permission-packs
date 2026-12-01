@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(stripe:atlas_company_formation)",
+      "Mcp(stripe:get_balance_summary)",
+      "Mcp(stripe:get_stripe_account_info)",
+      "Mcp(stripe:search_stripe_documentation)",
+      "Mcp(stripe:setup_recipient)",
+      "Mcp(stripe:stripe_analytics)",
+      "Mcp(stripe:stripe_api_details)",
+      "Mcp(stripe:stripe_api_read)",
+      "Mcp(stripe:stripe_api_search)",
+      "Mcp(stripe:stripe_directory_search)",
+      "Mcp(stripe:stripe_implementation_planner)"
+    ],
+    "deny": []
+  }
+}

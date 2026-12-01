@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__korotovsky-slack__attachment_get_data",
+      "mcp__korotovsky-slack__channels_list",
+      "mcp__korotovsky-slack__channels_me",
+      "mcp__korotovsky-slack__conversations_history",
+      "mcp__korotovsky-slack__conversations_replies",
+      "mcp__korotovsky-slack__conversations_search_messages",
+      "mcp__korotovsky-slack__conversations_unreads",
+      "mcp__korotovsky-slack__saved_list",
+      "mcp__korotovsky-slack__usergroups_list",
+      "mcp__korotovsky-slack__users_search"
+    ],
+    "ask": [
+      "mcp__korotovsky-slack__conversations_add_message",
+      "mcp__korotovsky-slack__conversations_join",
+      "mcp__korotovsky-slack__conversations_mark",
+      "mcp__korotovsky-slack__reactions_add",
+      "mcp__korotovsky-slack__reactions_remove",
+      "mcp__korotovsky-slack__saved_update",
+      "mcp__korotovsky-slack__usergroups_create"
+    ],
+    "deny": [
+      "mcp__korotovsky-slack__conversations_leave",
+      "mcp__korotovsky-slack__saved_clear_completed",
+      "mcp__korotovsky-slack__usergroups_me",
+      "mcp__korotovsky-slack__usergroups_update",
+      "mcp__korotovsky-slack__usergroups_users_update"
+    ]
+  }
+}
