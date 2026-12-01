@@ -960,43 +960,43 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `alexandria_library_read` | egress | deny | ask | ask | Runs up to ten Alexandria data-provider calls, each billed, and passes the given options (for example names or emails) to those providers. _Classed from assisted; not yet reviewed._ |
-| `alexandria_library_search` | read | allow | allow | allow | Runs read-only shell commands over Firecrawl's provider catalogue on Firecrawl's side; free and calls no providers. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_agent` | egress | deny | ask | ask | Starts a research job that browses any sites it chooses and may call paid providers, spending up to 2500 credits by default (the server annotates it read-only). _Classed from assisted; not yet reviewed._ |
-| `firecrawl_agent_status` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_check_crawl_status` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_crawl` | egress | deny | ask | ask | Crawls any site the agent picks, can run scrape actions on every page, and the optional webhook posts the results to any URL. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_credit_usage` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_developer_search` | read | allow | allow | allow | Searches Firecrawl's index of public repositories and code docs. _Classed from assisted; not yet reviewed._ |
+| `alexandria_library_read` | egress | deny | ask | ask | Runs up to ten Alexandria data-provider calls, each billed, and passes the given options (for example names or emails) to those providers. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `alexandria_library_search` | read | allow | allow | allow | Runs read-only shell commands over Firecrawl's provider catalogue on Firecrawl's side; free and calls no providers. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_agent` | egress | deny | ask | ask | Starts a research job that browses any sites it chooses and may call paid providers, spending up to 2500 credits by default (the server annotates it read-only). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_agent_status` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_check_crawl_status` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_crawl` | egress | deny | ask | ask | Crawls any site the agent picks, can run scrape actions on every page, and the optional webhook posts the results to any URL. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_credit_usage` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_developer_search` | read | allow | allow | allow | Searches Firecrawl's index of public repositories and code docs. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `firecrawl_extract` | read | allow | allow | allow | Deprecated stub that is never listed: every call returns an error pointing to firecrawl_scrape and does nothing else. _Classed from assisted; not yet reviewed._ |
 | `firecrawl_feedback` | write | deny | ask | allow | Records a rating and notes about an earlier job with Firecrawl (may refund a credit); nothing goes to third parties. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_find_tools` | read | allow | allow | allow | Never listed but callable; browses Firecrawl's free provider catalogue and runs no providers. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_gov_search` | read | allow | allow | allow | Searches Firecrawl's index of US government legal sources. _Classed from assisted; not yet reviewed._ |
+| `firecrawl_find_tools` | read | allow | allow | allow | Never listed but callable; browses Firecrawl's free provider catalogue and runs no providers. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_gov_search` | read | allow | allow | allow | Searches Firecrawl's index of US government legal sources. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `firecrawl_interact` | destructive | deny | deny | ask | Clicks, fills and submits forms on a live site or runs Bash, Python or Node code in Firecrawl's browser, optionally with a saved team browser profile. _Classed from assisted; not yet reviewed._ |
 | `firecrawl_interact_stop` | write | deny | ask | allow | Ends a remote browser session; it cannot be resumed, but nothing the user made is lost. _Classed from assisted; not yet reviewed._ |
 | `firecrawl_map` | egress | deny | ask | ask | Makes Firecrawl fetch any site the agent picks to list its URLs, so the URL can carry data to any host (the server annotates it read-only). _Classed from assisted; not yet reviewed._ |
-| `firecrawl_monitor_check` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_monitor_checks` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_monitor_create` | egress | deny | ask | ask | Schedules recurring, billed scrapes or searches that can send email or webhook notifications to any address. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_monitor_delete` | destructive | deny | deny | ask | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_monitor_get` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_monitor_list` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_monitor_run` | egress | deny | ask | ask | Runs a monitor's checks now, which fetches its targets and can send its notifications. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_monitor_update` | destructive | deny | deny | ask | Overwrites the targets, schedule, webhook or notifications it is given; the old values are not kept. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_parse` | egress | deny | ask | ask | Reads any local file the agent names (no folder limit) and uploads it to the Firecrawl API; local mode needs FIRECRAWL_API_URL (the server annotates it read-only). _Classed from assisted; not yet reviewed._ |
-| `firecrawl_research_inspect_paper` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_research_lookup_protein` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_research_read_paper` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_research_related_papers` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `firecrawl_monitor_check` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_monitor_checks` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_monitor_create` | egress | deny | ask | ask | Schedules recurring, billed scrapes or searches that can send email or webhook notifications to any address. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_monitor_delete` | destructive | deny | deny | ask | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_monitor_get` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_monitor_list` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_monitor_run` | egress | deny | ask | ask | Runs a monitor's checks now, which fetches its targets and can send its notifications. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_monitor_update` | destructive | deny | deny | ask | Overwrites the targets, schedule, webhook or notifications it is given; the old values are not kept. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_parse` | egress | deny | ask | ask | Reads any local file the agent names (no folder limit) and uploads it to the Firecrawl API; local mode needs FIRECRAWL_API_URL (the server annotates it read-only). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_research_inspect_paper` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_research_lookup_protein` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_research_read_paper` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_research_related_papers` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `firecrawl_research_search_github` | read | allow | allow | allow | Deprecated stub that is never listed: every call returns an error pointing to firecrawl_developer_search. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_research_search_papers` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `firecrawl_save_skill` | destructive | deny | deny | ask | Creates or overwrites a team skill, the instructions every agent on the team follows; an update can replace or turn off an existing skill. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_scrape` | egress | deny | ask | ask | Makes Firecrawl fetch any URL the agent picks (with optional headers, click/write/executeJavascript actions and a team browser profile), or runs billed Alexandria provider calls. _Classed from assisted; not yet reviewed._ |
-| `firecrawl_search` | egress | deny | ask | ask | A plain query only goes to Firecrawl, but scrapeOptions fetches the result pages and can run click, write and executeJavascript actions on them (the server annotates it read-only). _Classed from assisted; not yet reviewed._ |
+| `firecrawl_research_search_papers` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_save_skill` | destructive | deny | deny | ask | Creates or overwrites a team skill, the instructions every agent on the team follows; an update can replace or turn off an existing skill. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_scrape` | egress | deny | ask | ask | Makes Firecrawl fetch any URL the agent picks (with optional headers, click/write/executeJavascript actions and a team browser profile), or runs billed Alexandria provider calls. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `firecrawl_search` | egress | deny | ask | ask | A plain query only goes to Firecrawl, but scrapeOptions fetches the result pages and can run click, write and executeJavascript actions on them (the server annotates it read-only). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `firecrawl_search_feedback` | write | deny | ask | allow | Records feedback on an earlier search with Firecrawl (may refund a credit); nothing goes to third parties. _Classed from assisted; not yet reviewed._ |
-| `jobs_search` | egress | deny | ask | ask | Makes Firecrawl fetch job boards and any posting URLs the agent gives, so the URLs can carry data to any host. _Classed from assisted; not yet reviewed._ |
-| `people_company_enrich` | egress | deny | ask | ask | Sends names, emails, phone numbers or LinkedIn URLs to paid third-party data providers to get contact details; no credit cap unless max_credits is set. _Classed from assisted; not yet reviewed._ |
-| `people_company_search` | egress | deny | ask | ask | Sends search filters to paid third-party people and company data providers. _Classed from assisted; not yet reviewed._ |
+| `jobs_search` | egress | deny | ask | ask | Makes Firecrawl fetch job boards and any posting URLs the agent gives, so the URLs can carry data to any host. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `people_company_enrich` | egress | deny | ask | ask | Sends names, emails, phone numbers or LinkedIn URLs to paid third-party data providers to get contact details; no credit cap unless max_credits is set. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `people_company_search` | egress | deny | ask | ask | Sends search filters to paid third-party people and company data providers. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 
