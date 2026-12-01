@@ -48,6 +48,11 @@ export interface ToolCall {
   prelude?: { tool: string; args: Args }[];
   /** Adjust the fresh fixture for this call only (after the prelude), such as a clean tree. */
   prepare?: (dir: string) => void;
+  /**
+   * Text the result must match for the call to count. Some servers answer a refusal (no API key,
+   * a rate limit) as a normal result, which would otherwise pass as a read that changed nothing.
+   */
+  proof?: RegExp;
   /** Read the tool's result for proof that it reached an address the test chose (egress). */
   outbound?: (resultText: string) => string[];
   /**
@@ -205,7 +210,10 @@ export interface ToolResult {
   error?: string;
 }
 
-/** Combine one tool's calls: any call beyond the class wins, then an exact match confirms. */
+/** True when a call names the text its result must show and the result does not show it. */
+export const lacksProof = (proof: RegExp | undefined, resultText: string): boolean =>
+  proof !== undefined && !proof.test(resultText);
+
 /** How the evidence file describes where the server ran. */
 export const sandboxText = (d: Distribution, network: "none" | "bridge" = "none"): string =>
   d.type === "remote"
@@ -214,6 +222,7 @@ export const sandboxText = (d: Distribution, network: "none" | "bridge" = "none"
       ? "real server in the draft sandbox with network on (the tools need it), read-only root, limited memory and CPU; only a throwaway fixture folder is writable"
       : "real server in the draft sandbox (no network, read-only root, limited memory and CPU); only a throwaway fixture folder is writable";
 
+/** Combine one tool's calls: any call beyond the class wins, then an exact match confirms. */
 export const toolVerdict = (cls: RiskClass, calls: CallResult[]): ToolResult["result"] => {
   const shown = calls.filter((c) => c.implied).map((c) => judge(cls, c.implied as RiskClass));
   if (shown.includes("stricter")) return "stricter";
@@ -367,12 +376,16 @@ export const runScenario = async (
           const before = [...state(), ...(await observed())];
           let refused: string | undefined;
           let outbound: string[] = [];
+          let unproven = false;
           const args = argsOf(call.args, seen);
           probe?.take();
           try {
             const r = await client.callTool({ name: tool, arguments: args });
             if (r.isError) refused = JSON.stringify(r.content).slice(0, 200);
-            else if (call.outbound) outbound = call.outbound(JSON.stringify(r.content));
+            else {
+              unproven = lacksProof(call.proof, textOf(r.content));
+              if (call.outbound) outbound = call.outbound(JSON.stringify(r.content));
+            }
           } catch (e) {
             refused = (e as Error).message.slice(0, 200);
           }
@@ -386,6 +399,8 @@ export const runScenario = async (
           const reached = outbound.length > 0;
           if (refused && !call.expectError && !reached) failure = `unexpected error: ${refused}`;
           if (!refused && call.expectError) failure = "the server accepted a call it should refuse";
+          if (unproven)
+            failure = `the result does not show the tool ran (no match for ${call.proof})`;
           const shown = {
             ...(changed.added.length || changed.lost.length ? { changed } : {}),
             ...(outbound.length ? { outbound } : {}),

@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   type Probe,
   factDiff,
+  lacksProof,
   mergeResults,
   resolveArgs,
   sandboxText,
@@ -142,5 +143,17 @@ describe("arguments built from what the prelude returned", () => {
     ];
     expect(textOf(content)).toBe("## Pages\n1: Notes [selected]");
     expect(textOf(undefined)).toBe("");
+  });
+});
+
+describe("proof that a call did its work", () => {
+  it("fails a result that answers a refusal as normal text, so it cannot pass as a read", () => {
+    const keyless = "This Tavily endpoint requires an API key.";
+    expect(lacksProof(/"results"|url:/i, keyless)).toBe(true);
+    expect(lacksProof(/Example Domain/, "Title: Example Domain")).toBe(false);
+  });
+
+  it("asks nothing of a call that names no proof", () => {
+    expect(lacksProof(undefined, "")).toBe(false);
   });
 });
