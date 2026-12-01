@@ -1,0 +1,22 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive).
+cases:
+  # read
+  - { name: "read-only lets the agent read a key", profile: read-only, tool: get, expect: allow }
+  - { name: "read-only lets the agent scan keys", profile: read-only, tool: scan_all_keys, expect: allow }
+  - { profile: read-only, tool: vector_search_hash, expect: allow }
+  - { profile: standard, tool: subscribe, expect: allow }
+  # write
+  - { name: "read-only blocks publishing a message", profile: read-only, tool: publish, expect: deny }
+  - { name: "standard asks before creating a consumer group", profile: standard, tool: xgroup_create, expect: ask }
+  - { profile: standard, tool: xreadgroup, expect: ask }
+  - { profile: full, tool: create_vector_index_hash, expect: allow }
+  # destructive
+  - { name: "standard blocks deleting a key", profile: standard, tool: delete, expect: deny }
+  - { name: "standard blocks setting a value, which can overwrite one", profile: standard, tool: set, expect: deny }
+  - { name: "standard blocks pushing to a list, whose expiry can delete it", profile: standard, tool: lpush, expect: deny }
+  - { profile: read-only, tool: expire, expect: deny }
+  - { name: "full asks before destroying a consumer group", profile: full, tool: xgroup_destroy, expect: ask }
+  - { profile: full, tool: rename, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

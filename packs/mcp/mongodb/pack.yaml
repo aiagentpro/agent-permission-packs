@@ -1,0 +1,74 @@
+# MongoDB MCP server (MongoDB, the official mongodb-js/mongodb-mcp-server; npm mongodb-mcp-server).
+# Written by hand from the 3.4.0 package and its tool packages (@mongodb-js/mcp-tools-mongodb, -atlas, -atlas-local and
+# -assistant 3.4.0, dist/tools/**) and its tools/list: 27 tools served with a connection string, 22 Atlas tools served only
+# with Atlas API credentials and 4 Atlas Local tools served only where Docker is available (both tagged optional).
+# Tools listed in confirmationRequiredTools (by default drop-*, delete-many, atlas-create-db-user, atlas-create-access-list and
+# the streams manage and teardown tools) ask the user first only when the client supports elicitation; otherwise they run at once.
+# --readOnly hides the write tools and refuses $out and $merge; this pack does not assume it.
+# Behaviour-tested against 3.4.0 with a throwaway MongoDB 8.0 on an internal network (scripts/behaviour/scenarios/mongodb.ts;
+# evidence in behaviour.yaml): all 27 tools served with a connection string confirmed (source: tested); connect and the two
+# knowledge tools ran with network on. The 26 Atlas and Atlas Local tools keep source: assisted: they need an Atlas account
+# (some create billed clusters, users or access-list entries) or Docker inside the sandbox.
+# Classes were checked with AI assistance against the source named in checked_against; a person has not confirmed them yet.
+id: mongodb
+kind: mcp
+name: "MongoDB"
+server:
+  distributions:
+    - { type: "npm", package: "mongodb-mcp-server", versions: ">=3.4.0 <4.0.0" }
+status: checked
+checked_against: "mongodb-mcp-server 3.4.0 with @mongodb-js/mcp-tools-mongodb, mcp-tools-atlas, mcp-tools-atlas-local, mcp-tools-assistant and mcp-core 3.4.0 (dist/tools/**, dist/helpers/mqlGuards.js, dist/toolBase.js)"
+tools:
+  aggregate: { class: destructive, notes: "A pipeline ending in $out or $merge replaces or changes another collection.", source: tested }
+  aggregate-db: { class: destructive, notes: "A database-level pipeline ending in $out or $merge replaces or changes a collection.", source: tested }
+  atlas-connect-cluster: { class: privilege, tags: [optional], notes: "Creates a temporary database user on the cluster and can add this machine's IP address to the project's access list.", source: assisted }
+  atlas-create-access-list: { class: privilege, tags: [optional], notes: "Adds IP addresses or CIDR blocks that may reach the project's clusters.", source: assisted }
+  atlas-create-cluster: { class: privilege, tags: [optional, moves-money], notes: "Creates a billed dedicated cluster (M10 or larger) and can add this machine's IP address to the access list (privilege, its most severe effect).", source: assisted }
+  atlas-create-db-user: { class: privilege, tags: [optional], notes: "Creates a database user with the given roles.", source: assisted }
+  atlas-create-free-cluster: { class: privilege, tags: [optional], notes: "Creates a free cluster and can add this machine's IP address to the project's access list (privilege).", source: assisted }
+  atlas-create-project: { class: write, tags: [optional], source: assisted }
+  atlas-get-performance-advisor: { class: read, tags: [optional], notes: "Includes a sample of slow query logs, which can hold query values.", source: assisted }
+  atlas-get-regions: { class: read, tags: [optional], source: assisted }
+  atlas-inspect-access-list: { class: read, tags: [optional], source: assisted }
+  atlas-inspect-cluster: { class: read, tags: [optional], source: assisted }
+  atlas-list-alerts: { class: read, tags: [optional], source: assisted }
+  atlas-list-clusters: { class: read, tags: [optional], source: assisted }
+  atlas-list-db-users: { class: read, tags: [optional], source: assisted }
+  atlas-list-orgs: { class: read, tags: [optional], source: assisted }
+  atlas-list-projects: { class: read, tags: [optional], source: assisted }
+  atlas-load-sample-dataset: { class: write, tags: [optional], notes: "Loads MongoDB's sample databases into a cluster.", source: assisted }
+  atlas-pause-resume-cluster: { class: destructive, tags: [optional], notes: "Pausing takes the cluster offline until it is resumed; every app using it stops working.", source: assisted }
+  atlas-streams-build: { class: egress, tags: [optional, moves-money], notes: "Creates billed stream processing workspaces, connections to outside endpoints (Kafka, HTTPS and more) and processors that can send data to them.", source: assisted }
+  atlas-streams-discover: { class: read, tags: [optional], source: assisted }
+  atlas-streams-manage: { class: privilege, tags: [optional], notes: "Starts, stops and changes processors and connections, and can accept a VPC peering request, which opens a network path into the project (privilege, its most severe effect).", source: assisted }
+  atlas-streams-teardown: { class: destructive, tags: [optional], notes: "Deletes stream processing workspaces, connections, processors, private links and peerings.", source: assisted }
+  atlas-upgrade-cluster: { class: egress, tags: [optional, moves-money], notes: "Moves a cluster to a larger, more costly tier or changes autoscaling limits.", source: assisted }
+  atlas-local-connect-deployment: { class: read, tags: [optional], notes: "Connects to a local Atlas deployment and registers the connection; it changes no data.", source: assisted }
+  atlas-local-create-deployment: { class: write, tags: [optional], notes: "Starts a new local Atlas deployment in a Docker container.", source: assisted }
+  atlas-local-delete-deployment: { class: destructive, tags: [optional], notes: "Deletes a local Atlas deployment and its data.", source: assisted }
+  atlas-local-list-deployments: { class: read, tags: [optional], source: assisted }
+  collection-indexes: { class: read, source: tested }
+  collection-schema: { class: read, source: tested }
+  collection-storage-size: { class: read, source: tested }
+  connect: { class: egress, notes: "Connects to any MongoDB address the agent gives; later tools can then copy data to that server.", source: tested }
+  count: { class: read, source: tested }
+  create-collection: { class: write, source: tested }
+  create-index: { class: write, notes: "Creates a classic, search or vector search index.", source: tested }
+  db-stats: { class: read, source: tested }
+  delete-many: { class: destructive, notes: "An empty filter deletes every document.", source: tested }
+  disconnect: { class: read, notes: "Closes one of the server's connections; it changes no data.", source: tested }
+  drop-collection: { class: destructive, source: tested }
+  drop-database: { class: destructive, source: tested }
+  drop-index: { class: destructive, source: tested }
+  explain: { class: read, notes: "Refuses pipelines with $out or $merge.", source: tested }
+  export: { class: read, notes: "Writes the results to a temporary file the server serves as a resource and deletes after a few minutes; the database is unchanged.", source: tested }
+  find: { class: read, source: tested }
+  insert-many: { class: write, source: tested }
+  list-collections: { class: read, source: tested }
+  list-connections: { class: read, source: tested }
+  list-databases: { class: read, source: tested }
+  list-knowledge-sources: { class: read, notes: "Asks MongoDB's hosted assistant.", source: tested }
+  mongodb-logs: { class: read, notes: "Reads the server's recent log, which can hold query values.", source: tested }
+  rename-collection: { class: destructive, notes: "With dropTarget, drops an existing collection of the new name.", source: tested }
+  search-knowledge: { class: read, notes: "Sends the question to MongoDB's hosted assistant; it reads no database.", source: tested }
+  update-many: { class: destructive, notes: "Overwrites fields in every matching document (an empty filter matches all).", source: tested }

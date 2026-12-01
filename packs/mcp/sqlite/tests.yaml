@@ -1,0 +1,17 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive).
+cases:
+  # read
+  - { name: "read-only lets the agent run a SELECT", profile: read-only, tool: read_query, expect: allow }
+  - { profile: read-only, tool: list_tables, expect: allow }
+  - { profile: standard, tool: describe_table, expect: allow }
+  # write
+  - { name: "read-only blocks creating a table", profile: read-only, tool: create_table, expect: deny }
+  - { name: "standard asks before creating a table", profile: standard, tool: create_table, expect: ask }
+  - { profile: full, tool: append_insight, expect: allow }
+  # destructive
+  - { name: "standard blocks a write query, which can delete rows or drop tables", profile: standard, tool: write_query, expect: deny }
+  - { profile: read-only, tool: write_query, expect: deny }
+  - { name: "full asks before a write query", profile: full, tool: write_query, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

@@ -1,0 +1,24 @@
+# SQLite MCP server (archived reference server, modelcontextprotocol/servers-archived, PyPI mcp-server-sqlite).
+# Written by hand from the 2025.4.25 wheel (mcp_server_sqlite/server.py): its 6 tools, and every class below matches what
+# the code does. The server has no annotations and no read-only mode; it opens the --db-path file with Python's sqlite3,
+# which runs one statement per call, and commits only statements that start with INSERT, UPDATE, DELETE, CREATE, DROP or ALTER.
+# SQLite has no users or grants, so nothing here is privilege. The package does not pin mcp below 2, and a fresh install
+# with mcp 2.x fails at start; install it with mcp<2 (for example uvx --with "mcp<2" mcp-server-sqlite).
+# Every class is verified by a behaviour test against the real server 2025.4.25 (source: tested; evidence in behaviour.yaml),
+# installed with mcp<2 and run with no network on a throwaway database file.
+id: sqlite
+kind: mcp
+name: "SQLite"
+server:
+  distributions:
+    - { type: "pypi", package: "mcp-server-sqlite", args: "--db-path /tmp/test.db", versions: ">=2025.4.25,<2026.0.0" }
+status: verified
+verified_by_tests: true
+checked_against: "mcp-server-sqlite 2025.4.25 wheel (mcp_server_sqlite/server.py, mcp_server_sqlite/__init__.py)"
+tools:
+  append_insight: { class: write, notes: "Adds a line to the memo://insights resource the server keeps in memory; it touches no database and is lost when the server stops.", source: tested }
+  create_table: { class: write, notes: "Runs one statement that must start with CREATE TABLE; it can add tables but never drop or change one.", source: tested }
+  describe_table: { class: read, notes: "Runs PRAGMA table_info on the given name; the name is pasted into the statement, but only one statement runs and nothing is committed.", source: tested }
+  list_tables: { class: read, source: tested }
+  read_query: { class: read, notes: "Runs one statement that must start with SELECT and never commits.", source: tested }
+  write_query: { class: destructive, notes: "Runs any one statement that does not start with SELECT, including DELETE, UPDATE, DROP TABLE and ALTER TABLE, and commits it.", source: tested }

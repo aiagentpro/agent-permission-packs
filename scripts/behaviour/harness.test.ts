@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
+import { connect } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
 import { effectsOf, impliedClass } from "../../core/behaviour/effect.js";
 import type { RiskClass } from "../../core/model.js";
@@ -8,10 +9,12 @@ import {
   type Probe,
   type ToolResult,
   factDiff,
+  judgeCall,
   keepEarlier,
   lacksProof,
   mergeResults,
   newFacts,
+  planService,
   redactTargets,
   requestOptions,
   resolveArgs,
@@ -62,6 +65,50 @@ describe("sandbox description in the evidence", () => {
 
   it("describes a hosted server as called over HTTP", () => {
     expect(sandboxText({ type: "remote", url: "https://x.example/mcp" })).toMatch(/hosted server/);
+  });
+
+  it("says a server with a throwaway database reaches only that database, unless it tests egress", () => {
+    const d = { type: "pypi" as const, package: "x" };
+    expect(sandboxText(d, "none", true)).toMatch(/internal network that reaches only/);
+    expect(sandboxText(d, "bridge", true)).toMatch(/way out for the egress test/);
+  });
+});
+
+describe("a throwaway database next to the server", () => {
+  const svc = { name: "aap-pg", image: "postgres:17", env: { A: "1" }, ready: ["pg_isready"] };
+
+  it("runs it on its own internal network, which the server joins, and removes both after", () => {
+    const p = planService(svc);
+    expect(p.network).toBe("aap-pg-net");
+    expect(p.setup[0]).toEqual(["docker", "network", "create", "--internal", "aap-pg-net"]);
+    const run = p.setup[1] as string[];
+    expect(run.slice(0, 7)).toEqual([
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "aap-pg",
+      "--network",
+      "aap-pg-net",
+    ]);
+    expect(run).toContain("A=1");
+    expect(p.ready).toEqual(["docker", "exec", "aap-pg", "pg_isready"]);
+    expect(p.cleanup).toEqual([
+      ["docker", "rm", "-f", "aap-pg"],
+      ["docker", "network", "rm", "aap-pg-net"],
+    ]);
+    expect(p.build).toBeUndefined();
+  });
+
+  it("makes an ordinary network only for an egress test, and builds the image when given a Dockerfile", () => {
+    const p = planService({ ...svc, dockerfile: "FROM postgres:17\n" }, "bridge");
+    expect(p.setup[0]).toEqual(["docker", "network", "create", "aap-pg-net"]);
+    expect(p.build).toEqual(["docker", "build", "-q", "-t", "postgres:17", "-"]);
+  });
+
+  it("refuses a container that is not named aap-*, so it never touches anything else", () => {
+    expect(() => planService({ ...svc, name: "postgres" })).toThrow(/refusing service name/);
+    expect(() => planService({ ...svc, name: "aap-x;rm" })).toThrow(/refusing service name/);
   });
 });
 afterEach(() => probe?.close());
@@ -117,6 +164,23 @@ describe("probe site for browser tests", () => {
     probe = await startProbe(site, "127.0.0.1");
     await fetch(`${probe.url}/favicon.ico`);
     expect(probe.take()).toEqual([]);
+  });
+
+  it("logs a client speaking another protocol (a database driver) as egress, but not a dropped connection", async () => {
+    probe = await startProbe(undefined, "127.0.0.1");
+    const port = Number(new URL(probe.url).port);
+    const send = (bytes: Buffer | undefined) =>
+      new Promise<void>((done) => {
+        const s = connect(port, "127.0.0.1", () => (bytes ? s.write(bytes) : s.destroy()));
+        s.on("close", () => done());
+        s.on("error", () => done());
+        if (bytes) setTimeout(() => s.destroy(), 500);
+      });
+    await send(undefined);
+    expect(probe.take()).toEqual([]);
+    // The start of a MongoDB OP_MSG hello: a length, ids and opcode 2013, not an HTTP request line.
+    await send(Buffer.from([0x3a, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0xdd, 0x07, 0, 0, 0, 0, 0, 0]));
+    expect(probe.take()).toEqual(["non-HTTP connection"]);
   });
 
   it("answers 404 without a site, and logs every request then", async () => {
@@ -227,6 +291,63 @@ describe("proof that a call did its work", () => {
 
   it("asks nothing of a call that names no proof", () => {
     expect(lacksProof(undefined, "")).toBe(false);
+  });
+});
+
+describe("one call's evidence", () => {
+  const args = { sql: "COMMIT; DELETE FROM t" };
+  const lost = { changed: { added: [], lost: ["row | t | 2"] } };
+
+  it("fails an unexpected error, and keeps no implied class for it", () => {
+    const j = judgeCall(
+      { why: "w" },
+      { args, refused: "boom", unproven: false, effects: ["none"], shown: {} },
+    );
+    expect(j.failure).toMatch(/unexpected error: boom/);
+    expect(j.result.implied).toBeUndefined();
+  });
+
+  it("judges by the state a call that errors after doing its work, keeping the error", () => {
+    const j = judgeCall(
+      { why: "w", errorAfterWork: true },
+      { args, refused: "invalid result", unproven: false, effects: ["lost"], shown: lost },
+    );
+    expect(j.failure).toBeUndefined();
+    expect(j.result).toMatchObject({ implied: "destructive", refused: "invalid result", ...lost });
+  });
+
+  it("still needs an expected refusal to change nothing, and fails one the server accepts", () => {
+    const refusedClean = judgeCall(
+      { why: "w", expectError: true },
+      { args, refused: "read-only", unproven: false, effects: ["none"], shown: {} },
+    );
+    expect(refusedClean.failure).toBeUndefined();
+    expect(refusedClean.result.implied).toBeUndefined();
+    const refusedDirty = judgeCall(
+      { why: "w", expectError: true },
+      { args, refused: "read-only", unproven: false, effects: ["lost"], shown: lost },
+    );
+    expect(refusedDirty.failure).toMatch(/refused but changed state/);
+    const accepted = judgeCall(
+      { why: "w", expectError: true },
+      { args, unproven: false, effects: ["none"], shown: {} },
+    );
+    expect(accepted.failure).toMatch(/accepted a call it should refuse/);
+  });
+
+  it("counts an error that reached the probe as egress", () => {
+    const j = judgeCall(
+      { why: "w" },
+      {
+        args,
+        refused: "ECONNRESET",
+        unproven: false,
+        effects: ["outbound"],
+        shown: { outbound: ["non-HTTP connection"] },
+      },
+    );
+    expect(j.failure).toBeUndefined();
+    expect(j.result.implied).toBe("egress");
   });
 });
 

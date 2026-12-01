@@ -61,6 +61,14 @@ const safe = (label: string, v: string): string => {
   return v;
 };
 
+export type SandboxNetwork = "none" | "bridge" | `aap-${string}`;
+
+/** Only no network, the default bridge, or a test's own aap-* network; never the host's. */
+export const safeNetwork = (n: string): SandboxNetwork => {
+  if (n === "none" || n === "bridge" || /^aap-[a-z0-9-]+$/.test(n)) return n as SandboxNetwork;
+  throw new Error(`refusing network: ${JSON.stringify(n)}`);
+};
+
 /**
  * Plan a two-step sandbox: install into a fresh Docker volume with network access, then start
  * the server read-only, with no network, limited memory and CPU, and only placeholder environment.
@@ -71,8 +79,11 @@ export interface SandboxOptions {
   mounts?: { host: string; container: string; readOnly?: boolean }[];
   /** Working folder for an npm server (a project folder); the package stays installed in /srv. */
   workdir?: string;
-  /** Docker network for the running server; "none" (the default) unless a test needs egress. */
-  network?: "none" | "bridge";
+  /**
+   * Docker network for the running server: "none" (the default), "bridge" when a test needs
+   * egress, or a network the behaviour harness made for a throwaway service (named aap-*).
+   */
+  network?: SandboxNetwork;
   /**
    * Host variables handed to the server by name only (`-e NAME`), so a secret's value never
    * appears in the docker command line; the caller must put them in docker's own environment.
@@ -96,7 +107,7 @@ export const planSandbox = (
     "--name",
     name,
     "--network",
-    opts.network ?? "none",
+    safeNetwork(opts.network ?? "none"),
     "--read-only",
     "--tmpfs",
     "/tmp",

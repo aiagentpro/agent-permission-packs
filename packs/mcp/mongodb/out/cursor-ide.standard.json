@@ -1,0 +1,31 @@
+{
+  "mcpAllowlist": [
+    "mongodb:atlas-get-performance-advisor",
+    "mongodb:atlas-get-regions",
+    "mongodb:atlas-inspect-access-list",
+    "mongodb:atlas-inspect-cluster",
+    "mongodb:atlas-list-alerts",
+    "mongodb:atlas-list-clusters",
+    "mongodb:atlas-list-db-users",
+    "mongodb:atlas-list-orgs",
+    "mongodb:atlas-list-projects",
+    "mongodb:atlas-local-connect-deployment",
+    "mongodb:atlas-local-list-deployments",
+    "mongodb:atlas-streams-discover",
+    "mongodb:collection-indexes",
+    "mongodb:collection-schema",
+    "mongodb:collection-storage-size",
+    "mongodb:count",
+    "mongodb:db-stats",
+    "mongodb:disconnect",
+    "mongodb:explain",
+    "mongodb:export",
+    "mongodb:find",
+    "mongodb:list-collections",
+    "mongodb:list-connections",
+    "mongodb:list-databases",
+    "mongodb:list-knowledge-sources",
+    "mongodb:mongodb-logs",
+    "mongodb:search-knowledge"
+  ]
+}

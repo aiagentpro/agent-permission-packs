@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(crystaldba-postgres:analyze_db_health)",
+      "Mcp(crystaldba-postgres:get_object_details)",
+      "Mcp(crystaldba-postgres:get_top_queries)",
+      "Mcp(crystaldba-postgres:list_objects)",
+      "Mcp(crystaldba-postgres:list_schemas)"
+    ],
+    "deny": [
+      "Mcp(crystaldba-postgres:analyze_query_indexes)",
+      "Mcp(crystaldba-postgres:execute_sql)",
+      "Mcp(crystaldba-postgres:explain_query)"
+    ]
+  }
+}
