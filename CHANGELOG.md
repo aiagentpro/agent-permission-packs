@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- AI-checked packs for popular SaaS MCP servers: Atlassian Rovo (261 tools), Vercel (259), Figma (44) and Stripe (16), from each vendor's published tool reference because their servers are closed, and the open-source MCP Atlassian by sooperset (98 tools, 0.24.8) and Slack MCP Server by korotovsky (22 tools, v1.3.0), from source. Slack's own hosted server and Linear's are not covered yet: neither vendor publishes its tool names.
+
 ## [1.0.0] - 2026-12-01
 
 ### Verified

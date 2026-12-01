@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "korotovsky-slack:attachment_get_data",
+    "korotovsky-slack:channels_list",
+    "korotovsky-slack:channels_me",
+    "korotovsky-slack:conversations_history",
+    "korotovsky-slack:conversations_replies",
+    "korotovsky-slack:conversations_search_messages",
+    "korotovsky-slack:conversations_unreads",
+    "korotovsky-slack:saved_list",
+    "korotovsky-slack:usergroups_list",
+    "korotovsky-slack:users_search"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__stripe__atlas_company_formation",
+      "mcp__stripe__get_balance_summary",
+      "mcp__stripe__get_stripe_account_info",
+      "mcp__stripe__search_stripe_documentation",
+      "mcp__stripe__setup_recipient",
+      "mcp__stripe__stripe_analytics",
+      "mcp__stripe__stripe_api_details",
+      "mcp__stripe__stripe_api_read",
+      "mcp__stripe__stripe_api_search",
+      "mcp__stripe__stripe_directory_search",
+      "mcp__stripe__stripe_implementation_planner"
+    ],
+    "ask": [
+      "mcp__stripe__convert_currency",
+      "mcp__stripe__send_money",
+      "mcp__stripe__send_stripe_feedback",
+      "mcp__stripe__stripe_api_write",
+      "mcp__stripe__transfer_money"
+    ],
+    "deny": []
+  }
+}

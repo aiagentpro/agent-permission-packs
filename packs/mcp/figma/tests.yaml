@@ -1,0 +1,24 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, destructive).
+cases:
+  # read
+  - { name: "read-only lets the agent get design context", profile: read-only, tool: get_design_context, expect: allow }
+  - { name: "read-only lets the agent take a screenshot", profile: read-only, tool: get_screenshot, expect: allow }
+  - { profile: read-only, tool: get_comments, expect: allow }
+  - { profile: standard, tool: download_assets, expect: allow }
+  # write
+  - { name: "read-only blocks creating a file", profile: read-only, tool: create_new_file, expect: deny }
+  - { name: "standard asks before adding a diagram", profile: standard, tool: generate_diagram, expect: ask }
+  - { profile: standard, tool: upload_assets, expect: ask }
+  - { profile: full, tool: add_code_connect_map, expect: allow }
+  # egress
+  - { name: "read-only blocks generating an image with AI credits", profile: read-only, tool: generate_image, expect: deny }
+  - { name: "standard asks before a paid Weave run", profile: standard, tool: weave_run_model, expect: ask }
+  - { name: "full still asks before spending AI credits", profile: full, tool: generate_vector_illustration, expect: ask }
+  # destructive
+  - { name: "standard blocks the general-purpose editor, which can delete content", profile: standard, tool: use_figma, expect: deny }
+  - { profile: standard, tool: update_shader, expect: deny }
+  - { name: "full asks before replacing a plugin's source", profile: full, tool: update_generative_plugin, expect: ask }
+  - { profile: full, tool: weave_cancel_tool_run, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

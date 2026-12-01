@@ -1,0 +1,29 @@
+{
+  "mcpAllowlist": [
+    "figma:download_assets",
+    "figma:export_video",
+    "figma:get_code_connect_map",
+    "figma:get_code_connect_suggestions",
+    "figma:get_comments",
+    "figma:get_context_for_code_connect",
+    "figma:get_design_context",
+    "figma:get_figjam",
+    "figma:get_generative_plugin",
+    "figma:get_libraries",
+    "figma:get_metadata",
+    "figma:get_motion_context",
+    "figma:get_screenshot",
+    "figma:get_shader",
+    "figma:get_variable_defs",
+    "figma:list_file_shaders",
+    "figma:list_generative_plugins",
+    "figma:list_shaders",
+    "figma:search_design_system",
+    "figma:weave_find_model",
+    "figma:weave_get_model_run_output",
+    "figma:weave_get_tool_inputs",
+    "figma:weave_get_tool_run_output",
+    "figma:weave_list_tools",
+    "figma:whoami"
+  ]
+}

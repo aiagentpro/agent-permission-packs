@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(korotovsky-slack:attachment_get_data)",
+      "Mcp(korotovsky-slack:channels_list)",
+      "Mcp(korotovsky-slack:channels_me)",
+      "Mcp(korotovsky-slack:conversations_history)",
+      "Mcp(korotovsky-slack:conversations_join)",
+      "Mcp(korotovsky-slack:conversations_mark)",
+      "Mcp(korotovsky-slack:conversations_replies)",
+      "Mcp(korotovsky-slack:conversations_search_messages)",
+      "Mcp(korotovsky-slack:conversations_unreads)",
+      "Mcp(korotovsky-slack:reactions_add)",
+      "Mcp(korotovsky-slack:reactions_remove)",
+      "Mcp(korotovsky-slack:saved_list)",
+      "Mcp(korotovsky-slack:saved_update)",
+      "Mcp(korotovsky-slack:usergroups_create)",
+      "Mcp(korotovsky-slack:usergroups_list)",
+      "Mcp(korotovsky-slack:users_search)"
+    ],
+    "deny": []
+  }
+}

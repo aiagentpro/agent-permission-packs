@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(figma:download_assets)",
+      "Mcp(figma:export_video)",
+      "Mcp(figma:get_code_connect_map)",
+      "Mcp(figma:get_code_connect_suggestions)",
+      "Mcp(figma:get_comments)",
+      "Mcp(figma:get_context_for_code_connect)",
+      "Mcp(figma:get_design_context)",
+      "Mcp(figma:get_figjam)",
+      "Mcp(figma:get_generative_plugin)",
+      "Mcp(figma:get_libraries)",
+      "Mcp(figma:get_metadata)",
+      "Mcp(figma:get_motion_context)",
+      "Mcp(figma:get_screenshot)",
+      "Mcp(figma:get_shader)",
+      "Mcp(figma:get_variable_defs)",
+      "Mcp(figma:list_file_shaders)",
+      "Mcp(figma:list_generative_plugins)",
+      "Mcp(figma:list_shaders)",
+      "Mcp(figma:search_design_system)",
+      "Mcp(figma:weave_find_model)",
+      "Mcp(figma:weave_get_model_run_output)",
+      "Mcp(figma:weave_get_tool_inputs)",
+      "Mcp(figma:weave_get_tool_run_output)",
+      "Mcp(figma:weave_list_tools)",
+      "Mcp(figma:whoami)"
+    ],
+    "deny": [
+      "Mcp(figma:add_code_connect_map)",
+      "Mcp(figma:create_generative_plugin)",
+      "Mcp(figma:create_new_file)",
+      "Mcp(figma:create_shader)",
+      "Mcp(figma:generate_diagram)",
+      "Mcp(figma:generate_figma_design)",
+      "Mcp(figma:generate_image)",
+      "Mcp(figma:generate_vector_illustration)",
+      "Mcp(figma:html_to_figma)",
+      "Mcp(figma:send_code_connect_mappings)",
+      "Mcp(figma:send_code_to_figma)",
+      "Mcp(figma:update_generative_plugin)",
+      "Mcp(figma:update_shader)",
+      "Mcp(figma:upload_assets)",
+      "Mcp(figma:use_figma)",
+      "Mcp(figma:weave_cancel_tool_run)",
+      "Mcp(figma:weave_run_model)",
+      "Mcp(figma:weave_run_tool)",
+      "Mcp(figma:weave_upload_asset)"
+    ]
+  }
+}
