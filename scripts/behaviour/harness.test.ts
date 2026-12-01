@@ -10,6 +10,7 @@ import {
   mergeResults,
   newFacts,
   redactTargets,
+  requestOptions,
   resolveArgs,
   sandboxText,
   startProbe,
@@ -208,5 +209,12 @@ describe("proof that a call did its work", () => {
 
   it("asks nothing of a call that names no proof", () => {
     expect(lacksProof(undefined, "")).toBe(false);
+  });
+});
+
+describe("a call that takes longer than the client's default", () => {
+  it("gets the timeout it names, and the client's default otherwise", () => {
+    expect(requestOptions({ timeoutMs: 360_000 })).toEqual({ timeout: 360_000 });
+    expect(requestOptions({})).toBeUndefined();
   });
 });

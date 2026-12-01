@@ -6,7 +6,7 @@ rank,id,tools,read,write,destructive,privilege,egress,annotated
 10,context7,2,2,0,0,0,0,0
 11,playwright,25,1,3,21,0,0,0
 14,worldmonitor,100,97,1,0,0,2,100
-15,supabase,39,22,2,9,3,3,0
+15,supabase,39,22,2,8,4,3,0
 16,filesystem,16,10,3,3,0,0,0
 17,modelcontextprotocol-github,26,0,25,1,0,0,0
 18,github,96,58,22,13,1,2,0
@@ -33,7 +33,7 @@ rank,id,tools,read,write,destructive,privilege,egress,annotated
 57,global-law,18,18,0,0,0,0,18
 59,buzzsearch,9,6,2,0,0,1,9
 62,sosumi,4,4,0,0,0,0,4
-64,sentry,76,51,7,9,5,4,0
+64,sentry,76,51,6,10,5,4,0
 65,certscore,14,13,0,0,0,1,14
 68,puppeteer,7,0,7,0,0,0,0
 70,travel,12,8,1,3,0,0,12

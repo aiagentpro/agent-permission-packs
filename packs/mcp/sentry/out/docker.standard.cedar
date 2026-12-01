@@ -7,4 +7,4 @@ when { resource in MCP::Server::"sentry" && ["find_alert_rules", "find_dashboard
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"sentry" && ["add_issue_note", "analyze_issue_with_seer", "create_alert_rule", "create_dsn", "create_metric_monitor", "create_monitor", "create_uptime_monitor", "link_issue", "onboarding_status_update", "submit_feedback_to_sentry_team", "unlink_issue"].contains(resource.name) };
+when { resource in MCP::Server::"sentry" && ["add_issue_note", "analyze_issue_with_seer", "create_alert_rule", "create_metric_monitor", "create_monitor", "create_uptime_monitor", "link_issue", "onboarding_status_update", "submit_feedback_to_sentry_team", "unlink_issue"].contains(resource.name) };

@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "mcp__sentry__add_issue_note",
-      "mcp__sentry__create_dsn",
       "mcp__sentry__create_metric_monitor",
       "mcp__sentry__create_monitor",
       "mcp__sentry__find_alert_rules",
@@ -64,6 +63,7 @@
       "mcp__sentry__add_team_to_project",
       "mcp__sentry__analyze_issue_with_seer",
       "mcp__sentry__create_alert_rule",
+      "mcp__sentry__create_dsn",
       "mcp__sentry__create_project",
       "mcp__sentry__create_team",
       "mcp__sentry__create_uptime_monitor",

@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "Mcp(sentry:add_issue_note)",
-      "Mcp(sentry:create_dsn)",
       "Mcp(sentry:create_metric_monitor)",
       "Mcp(sentry:create_monitor)",
       "Mcp(sentry:find_alert_rules)",
