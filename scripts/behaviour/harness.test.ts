@@ -2,11 +2,14 @@
 // SPDX-FileCopyrightText: 2026 The agent-permission-packs Authors
 
 import { afterEach, describe, expect, it } from "vitest";
+import { effectsOf, impliedClass } from "../../core/behaviour/effect.js";
 import {
   type Probe,
   factDiff,
   lacksProof,
   mergeResults,
+  newFacts,
+  redactTargets,
   resolveArgs,
   sandboxText,
   startProbe,
@@ -15,6 +18,34 @@ import {
 } from "./harness.js";
 
 let probe: Probe | undefined;
+
+describe("test targets in the evidence", () => {
+  it("replaces the value of each AAP_*_TEST_* variable with its name", () => {
+    const env = {
+      AAP_SUPABASE_TEST_PROJECT: "abcdefghijklmnop",
+      AAP_GITHUB_TEST_REPO: "someone/aap-behaviour-test-1a2b3c",
+      HOME: "/home/x",
+    };
+    const text = "ref: abcdefghijklmnop\nrepo: someone/aap-behaviour-test-1a2b3c\nhome: /home/x\n";
+    expect(redactTargets(text, env)).toBe(
+      "ref: <AAP_SUPABASE_TEST_PROJECT>\nrepo: <AAP_GITHUB_TEST_REPO>\nhome: /home/x\n",
+    );
+  });
+
+  it("also hides the name part of an owner/name value, passed as its own argument", () => {
+    const env = { AAP_GITHUB_TEST_REPO: "someone/aap-behaviour-test-1a2b3c" };
+    expect(redactTargets("owner: someone\nrepo: aap-behaviour-test-1a2b3c\n", env)).toBe(
+      "owner: someone\nrepo: <AAP_GITHUB_TEST_REPO name>\n",
+    );
+  });
+
+  it("replaces the longer value first and ignores values too short to be safe", () => {
+    const env = { AAP_A_TEST_X: "owner", AAP_B_TEST_Y: "owner/repo", AAP_C_TEST_Z: "ab" };
+    expect(redactTargets("owner/repo by owner, ab", env)).toBe(
+      "<AAP_B_TEST_Y> by <AAP_A_TEST_X>, ab",
+    );
+  });
+});
 
 describe("sandbox description in the evidence", () => {
   it("says no network only when the scenario has none", () => {
@@ -89,6 +120,28 @@ describe("probe site for browser tests", () => {
     expect((await fetch(`${probe.url}/records/a`, { method: "DELETE" })).status).toBe(404);
     expect(probe.take()).toEqual(["DELETE /records/a"]);
     expect(probe.facts()).toEqual([]);
+  });
+});
+
+describe("access a call granted", () => {
+  it("is only the access facts the call added, counting repeats", () => {
+    const before = ["anon\0select", "anon\0select"];
+    expect(newFacts(before, [...before, "anon\0insert"])).toEqual(["anon\0insert"]);
+    expect(newFacts(before, ["anon\0select", "anon\0select", "anon\0select"])).toEqual([
+      "anon\0select",
+    ]);
+    expect(newFacts(before, ["anon\0select"])).toEqual([]);
+  });
+
+  it("makes a grant privilege and a revoke destructive", () => {
+    const before = ["access\0anon\0select"];
+    const grant = [...before, "access\0anon\0insert"];
+    expect(
+      impliedClass(effectsOf({ before, after: grant, granted: newFacts(before, grant) })),
+    ).toBe("privilege");
+    expect(impliedClass(effectsOf({ before, after: [], granted: newFacts(before, []) }))).toBe(
+      "destructive",
+    );
   });
 });
 

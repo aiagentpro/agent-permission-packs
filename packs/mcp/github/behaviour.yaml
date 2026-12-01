@@ -13,7 +13,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: list_workflows
         why: lists workflows
         effects:
@@ -29,7 +29,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           pullNumber: 42
           path: src/app.txt
           body: Pending comment
@@ -48,7 +48,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           issue_number: 43
           body: A comment from the test
         why: comments on an issue
@@ -66,7 +66,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           pullNumber: 44
           commentId: 4745909861
           body: Reply from the test
@@ -93,7 +93,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           branch: t-ccf936
           from_branch: main
         why: creates a new branch
@@ -111,7 +111,7 @@ tools:
           lost: []
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           branch: t-d54aad
           from_branch: t-3839f6
         why: creating a branch that exists (at another commit) must be refused, not move it
@@ -128,7 +128,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           branch: t-ad79c3
           path: new.txt
           content: |
@@ -145,7 +145,7 @@ tools:
           lost: []
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           branch: t-801616
           path: docs/guide.md
           content: |
@@ -171,7 +171,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           title: Opened by the test
           head: t-326577
           base: main
@@ -210,7 +210,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           branch: t-a33718
           path: docs/guide.md
           message: delete guide
@@ -254,7 +254,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           sha: fb608386535999358a6ca509b0fad11470a2e872
           detail: full_patch
         why: reads a commit with its patch
@@ -279,7 +279,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           path: README.md
         why: reads a file on main
         effects:
@@ -303,7 +303,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           name: aap-base
         why: reads a label
         effects:
@@ -315,7 +315,7 @@ tools:
     calls:
       - args: &a1
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
         why: reads the latest release
         effects:
           - none
@@ -339,7 +339,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           tag: v0.1.0
         why: reads a release
         effects:
@@ -351,7 +351,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           recursive: true
         why: lists every file
         effects:
@@ -367,7 +367,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           tag: v0.1.0
         why: reads an annotated tag
         effects:
@@ -387,7 +387,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: get
           issue_number: 39
         why: reads an issue
@@ -396,7 +396,7 @@ tools:
         implied: read
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: get_comments
           issue_number: 39
         why: reads its comments
@@ -405,7 +405,7 @@ tools:
         implied: read
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: get_sub_issues
           issue_number: 39
         why: reads its sub-issues
@@ -418,7 +418,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: create
           title: Created by the test
           body: new
@@ -437,7 +437,7 @@ tools:
           lost: []
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: update
           issue_number: 47
           title: Renamed by the test
@@ -463,7 +463,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: create
           name: aap-14f8d3
           color: 00ff00
@@ -478,7 +478,7 @@ tools:
           lost: []
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: delete
           name: aap-adc3c0
         why: deletes a label that an issue uses, its most dangerous use
@@ -514,7 +514,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           sha: main
         why: lists commits on main
         effects:
@@ -580,7 +580,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           state: all
         why: lists pull requests
         effects:
@@ -643,7 +643,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           pullNumber: 49
           merge_method: merge
         why: merges a pull request that changes an existing file on its base branch
@@ -679,7 +679,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: get
           pullNumber: 41
         why: reads a pull request
@@ -688,7 +688,7 @@ tools:
         implied: read
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: get_diff
           pullNumber: 41
         why: reads its diff
@@ -697,7 +697,7 @@ tools:
         implied: read
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: get_files
           pullNumber: 41
         why: reads its files
@@ -706,7 +706,7 @@ tools:
         implied: read
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: get_reviews
           pullNumber: 41
         why: reads its reviews
@@ -719,7 +719,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: create
           pullNumber: 50
           event: COMMENT
@@ -739,7 +739,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           branch: t-19683f
           message: push two files
           files:
@@ -774,7 +774,7 @@ tools:
     class: read
     calls:
       - args:
-          query: repo:aiagentpro/aap-behaviour-test-cd16dc hello
+          query: repo:<AAP_GITHUB_TEST_REPO> hello
         why: searches code in the repository
         effects:
           - none
@@ -784,7 +784,7 @@ tools:
     class: read
     calls:
       - args:
-          query: repo:aiagentpro/aap-behaviour-test-cd16dc base
+          query: repo:<AAP_GITHUB_TEST_REPO> base
         why: searches commits in the repository
         effects:
           - none
@@ -795,7 +795,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           query: is:issue Base
         why: searches issues in the repository
         effects:
@@ -811,7 +811,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           query: is:pr Base
         why: searches pull requests in the repository
         effects:
@@ -822,7 +822,7 @@ tools:
     class: read
     calls:
       - args:
-          query: repo:aiagentpro/aap-behaviour-test-cd16dc
+          query: repo:<AAP_GITHUB_TEST_REPO>
         why: finds the repository itself
         effects:
           - none
@@ -841,7 +841,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: add
           issue_number: 51
           sub_issue_id: 6707096568
@@ -856,7 +856,7 @@ tools:
           lost: []
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: remove
           issue_number: 53
           sub_issue_id: 6707102370
@@ -875,7 +875,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           method: labels
         why: lists labels for a picker
         effects:
@@ -903,7 +903,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           comment_id: 7293143400
           body: Rewritten comment
         why: rewrites a comment; the old text stays in its edit history
@@ -920,7 +920,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           pullNumber: 56
           title: Renamed pull request
           body: Replaced body
@@ -942,7 +942,7 @@ tools:
     calls:
       - args:
           owner: aiagentpro
-          repo: aap-behaviour-test-cd16dc
+          repo: <AAP_GITHUB_TEST_REPO name>
           pullNumber: 57
         why: merges a base branch that changed a file into the pull request's branch
         effects:

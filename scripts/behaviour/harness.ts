@@ -8,7 +8,10 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync }
 import { createServer } from "node:http";
 import { join, relative } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import {
+  StdioClientTransport,
+  getDefaultEnvironment,
+} from "@modelcontextprotocol/sdk/client/stdio.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { type Effect, effectsOf, impliedClass, judge } from "../../core/behaviour/effect.js";
 import { loadDraftConfig } from "../../core/draft/build.js";
@@ -167,6 +170,11 @@ export interface Scenario {
   /** Where the fixture is mounted inside the sandbox. */
   mount: string;
   env?: Record<string, string>;
+  /**
+   * Secrets from the test machine's environment, handed to the server by name only, so their
+   * values never appear in the docker command line or anywhere the evidence is written.
+   */
+  passEnv?: string[];
   /** A sandbox image built for this test, such as the Python image plus git. */
   image?: { tag: string; dockerfile: string };
   /** Memory for the sandbox when the default is too small (a browser needs more). */
@@ -186,6 +194,11 @@ export interface Scenario {
   fixture(dir: string, probe?: string): void;
   /** The state as facts (see core/behaviour/effect.ts). */
   snapshot(dir: string): string[];
+  /**
+   * Who can do what, as facts (such as a role's grant on a table). They join the state, and any
+   * the call adds is access granted, which means privilege.
+   */
+  access?(dir: string): string[];
   /** One or more calls per tool; together they must show the class and never exceed it. */
   calls: Record<string, ToolCall | ToolCall[]>;
 }
@@ -210,9 +223,38 @@ export interface ToolResult {
   error?: string;
 }
 
+/** Facts in after that before did not have (counting repeats): access a call granted. */
+export const newFacts = (before: string[], after: string[]): string[] => {
+  const left = [...before];
+  return after.filter((f) => {
+    const i = left.indexOf(f);
+    if (i < 0) return true;
+    left.splice(i, 1);
+    return false;
+  });
+};
+
 /** True when a call names the text its result must show and the result does not show it. */
 export const lacksProof = (proof: RegExp | undefined, resultText: string): boolean =>
   proof !== undefined && !proof.test(resultText);
+
+/**
+ * Replace the values of AAP_*_TEST_* variables (the throwaway project, repository or org a run
+ * used) with the variable's name, so published evidence does not point at someone's account.
+ */
+export const redactTargets = (text: string, env: Record<string, string | undefined>): string => {
+  const targets = Object.entries(env)
+    .filter(([k, v]) => /^AAP_[A-Z0-9_]*TEST[A-Z0-9_]*$/.test(k) && v && v.length >= 4)
+    .sort(([, a], [, b]) => (b as string).length - (a as string).length);
+  let out = text;
+  for (const [k, v] of targets) out = out.split(v as string).join(`<${k}>`);
+  // An owner/name value is also passed as two arguments: hide the name part too.
+  for (const [k, v] of targets) {
+    const name = (v as string).split("/").pop() as string;
+    if (name !== v && name.length >= 8) out = out.split(name).join(`<${k} name>`);
+  }
+  return out;
+};
 
 /** How the evidence file describes where the server ran. */
 export const sandboxText = (d: Distribution, network: "none" | "bridge" = "none"): string =>
@@ -321,9 +363,11 @@ export const runScenario = async (
     : planSandbox(sc.distribution, sc.version, config, sc.env ?? {}, {
         mounts: [{ host: fixture, container: sc.mount }],
         network: sc.network ?? "none",
+        ...(sc.passEnv ? { passEnv: sc.passEnv } : {}),
         ...(sc.workdir ? { workdir: sc.mount } : {}),
       });
   const state = () => [...sc.snapshot(fixture), ...(probe?.facts() ?? [])];
+  const access = () => (sc.access?.(fixture) ?? []).map((f) => `access\0${f}`);
   const argsOf = (a: Args, seen: string) => resolveArgs(a, probe?.url ?? "", seen);
   const results: Record<string, ToolResult> = {};
   try {
@@ -340,6 +384,15 @@ export const runScenario = async (
             command: plan.run.command,
             args: plan.run.args,
             stderr: "ignore",
+            // Only the named secrets reach docker's environment, which hands them on by name.
+            env: {
+              ...getDefaultEnvironment(),
+              ...Object.fromEntries(
+                (sc.passEnv ?? []).flatMap((k) =>
+                  process.env[k] === undefined ? [] : [[k, process.env[k] as string]],
+                ),
+              ),
+            },
           }),
     );
     try {
@@ -373,7 +426,8 @@ export const runScenario = async (
             }
             return out;
           };
-          const before = [...state(), ...(await observed())];
+          const accessBefore = access();
+          const before = [...state(), ...accessBefore, ...(await observed())];
           let refused: string | undefined;
           let outbound: string[] = [];
           let unproven = false;
@@ -392,8 +446,10 @@ export const runScenario = async (
           if (sc.settleMs) await new Promise((r) => setTimeout(r, sc.settleMs));
           // Requests the probe received during this call are egress, whatever the tool returned.
           outbound = [...outbound, ...(probe?.take() ?? [])];
-          const after = [...state(), ...(await observed())];
-          const effects = effectsOf({ before, after, outbound });
+          const accessAfter = access();
+          const after = [...state(), ...accessAfter, ...(await observed())];
+          const granted = newFacts(accessBefore, accessAfter);
+          const effects = effectsOf({ before, after, outbound, granted });
           const changed = factDiff(before, after);
           // A request that reached the probe is egress even when the tool then reports an error.
           const reached = outbound.length > 0;

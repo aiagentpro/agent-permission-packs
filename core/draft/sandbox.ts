@@ -73,6 +73,11 @@ export interface SandboxOptions {
   workdir?: string;
   /** Docker network for the running server; "none" (the default) unless a test needs egress. */
   network?: "none" | "bridge";
+  /**
+   * Host variables handed to the server by name only (`-e NAME`), so a secret's value never
+   * appears in the docker command line; the caller must put them in docker's own environment.
+   */
+  passEnv?: string[];
 }
 
 export const planSandbox = (
@@ -106,6 +111,7 @@ export const planSandbox = (
   ];
   const envArgs = [
     ...Object.entries(env).flatMap(([k, v]) => ["-e", `${safe("env name", k)}=${v}`]),
+    ...(opts.passEnv ?? []).flatMap((k) => ["-e", safe("env name", k)]),
     ...(opts.mounts ?? []).flatMap((m) => [
       "-v",
       `${safe("mount", m.host)}:${safe("mount", m.container)}${m.readOnly ? ":ro" : ""}`,

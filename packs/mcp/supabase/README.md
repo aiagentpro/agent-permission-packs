@@ -11,7 +11,7 @@ Least-privilege permissions for the Supabase MCP server, ready to paste into you
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| AI-checked | 39 | 9 | 3 | npm `@supabase/mcp-server-supabase` (>=0.21.0 <1.0.0), remote `https://mcp.supabase.com/mcp` |
+| AI-checked | 39 | 8 | 4 | npm `@supabase/mcp-server-supabase` (>=0.21.0 <1.0.0), remote `https://mcp.supabase.com/mcp` |
 
 ## Profiles
 
@@ -1000,44 +1000,44 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `apply_migration` | privilege | deny | deny | ask | Runs any SQL as a migration on the project database, including DROP and GRANT (privilege), and records it in the migration history. _Classed from assisted; not yet reviewed._ |
-| `confirm_cost` | read | allow | allow | allow | Only hashes the quoted cost into the confirm_cost_id that create_project and create_branch ask for; the agent can call it without the user, so it is no spending gate. _Classed from assisted; not yet reviewed._ |
+| `apply_migration` | privilege | deny | deny | ask | Runs any SQL as a migration on the project database, including DROP and GRANT (privilege), and records it in the migration history. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `confirm_cost` | read | allow | allow | allow | Only hashes the quoted cost into the confirm_cost_id that create_project and create_branch ask for; the agent can call it without the user, so it is no spending gate. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `create_branch` | egress | deny | ask | ask | Creates a development branch with its own database, which is billed hourly to the organization. _Classed from assisted; not yet reviewed._ |
 | `create_edge_function_secret` | privilege | deny | deny | ask | Creates or overwrites an Edge Function secret (the user types the value in the dashboard). Served only by hosted setups with secret collection (--http --secret-url-template) to clients that support URL elicitation. _Classed from assisted; not yet reviewed._ |
-| `create_notebook` | write | deny | ask | allow | Saves a notebook (markdown and SQL cells) that everyone with project access can see; it runs nothing. _Classed from assisted; not yet reviewed._ |
+| `create_notebook` | write | deny | ask | allow | Saves a notebook (markdown and SQL cells) that everyone with project access can see; it runs nothing. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `create_project` | egress | deny | ask | ask | Creates a new project, which can add a monthly charge to the organization's bill. _Classed from assisted; not yet reviewed._ |
 | `delete_branch` | destructive | deny | deny | ask | Deletes a development branch and its database. _Classed from assisted; not yet reviewed._ |
 | `delete_feedback` | destructive | deny | deny | ask | Deletes feedback sent with submit_feedback, given its delete token; it cannot be undone. _Classed from assisted; not yet reviewed._ |
-| `delete_notebook` | destructive | deny | deny | ask | Deletes a notebook for everyone with project access; it cannot be undone. _Classed from assisted; not yet reviewed._ |
-| `deploy_edge_function` | destructive | deny | deny | ask | Replaces a live function's code at its public URL right away. The code runs with the project's secrets (including the service role key) and can call any host; verify_jwt=false makes it public. _Classed from assisted; not yet reviewed._ |
-| `execute_sql` | privilege | deny | deny | ask | Runs any SQL as the database owner: it can GRANT roles or change RLS policies (privilege, its most severe effect), delete data, and call out with extensions such as pg_net (egress). _Classed from assisted; not yet reviewed._ |
-| `generate_typescript_types` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_advisors` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_cost` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_edge_function` | read | allow | allow | allow | Returns the function's source files, which may contain hard-coded secrets. _Classed from assisted; not yet reviewed._ |
-| `get_issues` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_logs` | read | allow | allow | allow | Hidden from tools/list wherever query_logs is served (the Supabase API platform), but still callable. _Classed from assisted; not yet reviewed._ |
-| `get_notebook` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `delete_notebook` | destructive | deny | deny | ask | Deletes a notebook for everyone with project access; it cannot be undone. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `deploy_edge_function` | destructive | deny | deny | ask | Replaces a live function's code at its public URL right away. The code runs with the project's secrets (including the service role key) and can call any host; verify_jwt=false makes it public. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `execute_sql` | privilege | deny | deny | ask | Runs any SQL as the database owner: it can GRANT roles or change RLS policies (privilege, its most severe effect), delete data, and call out with extensions such as pg_net (egress). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `generate_typescript_types` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_advisors` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_cost` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_edge_function` | read | allow | allow | allow | Returns the function's source files, which may contain hard-coded secrets. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_issues` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_logs` | read | allow | allow | allow | Hidden from tools/list wherever query_logs is served (the Supabase API platform), but still callable. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_notebook` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_organization` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_project` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_project_url` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_publishable_keys` | read | allow | allow | allow | Returns only the anon and publishable keys (the code filters out secret and service-role keys). These are meant to ship in client apps and are limited by RLS; it creates or changes no key. _Classed from assisted; not yet reviewed._ |
-| `list_branches` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_edge_functions` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_extensions` | read | allow | allow | allow | Runs a fixed query with the read-only flag set. _Classed from assisted; not yet reviewed._ |
-| `list_migrations` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_notebooks` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_project` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_project_url` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_publishable_keys` | read | allow | allow | allow | Returns only the anon and publishable keys (the code filters out secret and service-role keys). These are meant to ship in client apps and are limited by RLS; it creates or changes no key. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_branches` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_edge_functions` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_extensions` | read | allow | allow | allow | Runs a fixed query with the read-only flag set. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_migrations` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_notebooks` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `list_organizations` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_projects` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `list_tables` | read | allow | allow | allow | Runs a fixed query with the read-only flag set. _Classed from assisted; not yet reviewed._ |
+| `list_projects` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `list_tables` | read | allow | allow | allow | Runs a fixed query with the read-only flag set. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `merge_branch` | destructive | deny | deny | ask | Applies a branch's migrations and edge functions to production. _Classed from assisted; not yet reviewed._ |
 | `pause_project` | destructive | deny | deny | ask | Takes the whole project offline (database, API, functions) until it is restored; every app using it stops working. _Classed from assisted; not yet reviewed._ |
-| `query_logs` | read | allow | allow | allow | Runs SQL against the project's log store (the analytics endpoint), not the database. _Classed from assisted; not yet reviewed._ |
+| `query_logs` | read | allow | allow | allow | Runs SQL against the project's log store (the analytics endpoint), not the database. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `rebase_branch` | destructive | deny | deny | ask | Runs newer production migrations on a development branch. _Classed from assisted; not yet reviewed._ |
 | `reset_branch` | destructive | deny | deny | ask | Resets a branch's migrations; untracked data and schema changes on the branch are lost. _Classed from assisted; not yet reviewed._ |
 | `restore_project` | write | deny | ask | allow | Brings a paused project back online. _Classed from assisted; not yet reviewed._ |
-| `run_notebook` | destructive | deny | deny | ask | Runs the notebook's SQL cells, written by anyone with project access, as execute_sql does; cells can change or delete data. _Classed from assisted; not yet reviewed._ |
-| `search_docs` | read | allow | allow | allow | Sends a GraphQL query to the Supabase docs API; changes nothing. _Classed from assisted; not yet reviewed._ |
+| `run_notebook` | privilege | deny | deny | ask | Runs the notebook's SQL cells, written by anyone with project access, as the database owner like execute_sql: cells can delete data and GRANT roles (privilege, its most severe effect). A behaviour test showed a cell granting the anon role access to a table. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_docs` | read | allow | allow | allow | Sends a GraphQL query to the Supabase docs API; changes nothing. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `submit_feedback` | egress | deny | ask | ask | Sends free text to the Supabase team, which could carry project data out. _Classed from assisted; not yet reviewed._ |
 
 ## Known limits by target

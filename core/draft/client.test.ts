@@ -327,6 +327,21 @@ describe("sandbox plan", () => {
     ).toThrow(/unsafe mount/);
   });
 
+  it("passes a secret by name only, so its value is not in the command line", () => {
+    const a = planSandbox(
+      { type: "npm", package: "srv" },
+      "1.0.0",
+      config,
+      {},
+      { passEnv: ["SECRET_TOKEN"] },
+    ).run.args;
+    expect(a[a.indexOf("SECRET_TOKEN") - 1]).toBe("-e");
+    expect(a.some((x) => x.startsWith("SECRET_TOKEN="))).toBe(false);
+    expect(() =>
+      planSandbox({ type: "npm", package: "srv" }, "1.0.0", config, {}, { passEnv: ["A=b"] }),
+    ).toThrow(/unsafe env name/);
+  });
+
   it("removes the named container before its volume", () => {
     const p = planSandbox({ type: "npm", package: "srv" }, "1.0.0", config);
     const name = p.run.args[p.run.args.indexOf("--name") + 1];

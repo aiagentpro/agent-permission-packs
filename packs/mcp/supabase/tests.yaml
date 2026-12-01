@@ -16,11 +16,12 @@ cases:
   - { name: "full asks before merging a branch to production", profile: full, tool: merge_branch, expect: ask }
   - { name: "full asks before deploying an edge function", profile: full, tool: deploy_edge_function, expect: ask }
   - { name: "standard blocks pausing a project", profile: standard, tool: pause_project, expect: deny }
-  - { profile: read-only, tool: run_notebook, expect: deny }
   - { profile: full, tool: delete_branch, expect: ask }
   # privilege
   - { name: "standard blocks setting an edge function secret", profile: standard, tool: create_edge_function_secret, expect: deny }
   - { profile: full, tool: create_edge_function_secret, expect: ask }
+  - { name: "standard blocks running a notebook, whose SQL cells can grant roles", profile: standard, tool: run_notebook, expect: deny }
+  - { profile: read-only, tool: run_notebook, expect: deny }
   # egress
   - { name: "read-only blocks creating a billed project", profile: read-only, tool: create_project, expect: deny }
   - { name: "full asks before creating a billed branch", profile: full, tool: create_branch, expect: ask }

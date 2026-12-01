@@ -48,7 +48,7 @@ classes := {
 	"rebase_branch": "destructive",
 	"reset_branch": "destructive",
 	"restore_project": "write",
-	"run_notebook": "destructive",
+	"run_notebook": "privilege",
 	"search_docs": "read",
 	"submit_feedback": "egress",
 }
