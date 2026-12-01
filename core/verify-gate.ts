@@ -35,6 +35,22 @@ export interface GateResult {
 
 const lower = (xs: string[]) => xs.map((x) => x.toLowerCase());
 
+/** Every tool marked source: tested needs a confirmed behaviour test for the same class. */
+const evidenceProblems = (g: GateInput): string[] => {
+  const tested = Object.entries(actionsOf(g.after)).filter(([, a]) => a.source === "tested");
+  if (!tested.length) return [];
+  if (!g.evidence)
+    return [
+      "tools marked source: tested need the pack's behaviour.yaml (scripts/behaviour/run.ts)",
+    ];
+  return tested
+    .filter(([n, a]) => {
+      const e = g.evidence?.[n];
+      return !e || e.result !== "confirmed" || e.class !== a.class;
+    })
+    .map(([n, a]) => `${n}: no confirmed behaviour test for class ${a.class} in behaviour.yaml`);
+};
+
 /**
  * The rule for moving a pack to verified: a hand-written test for every class present; every tool
  * confirmed by a person (source: human, with the PR author in verified_by) or by a behaviour test
@@ -68,18 +84,7 @@ export const verifyGate = (g: GateInput): GateResult => {
     );
   }
 
-  const tested = actions.filter(([, a]) => a.source === "tested");
-  if (tested.length && !g.evidence) {
-    problems.push(
-      "tools marked source: tested need the pack's behaviour.yaml (scripts/behaviour/run.ts)",
-    );
-  } else {
-    for (const [n, a] of tested) {
-      const e = g.evidence?.[n];
-      if (!e || e.result !== "confirmed" || e.class !== a.class)
-        problems.push(`${n}: no confirmed behaviour test for class ${a.class} in behaviour.yaml`);
-    }
-  }
+  problems.push(...evidenceProblems(g));
 
   const byPerson = actions.some(([, a]) => a.source === "human" || a.source === undefined);
   if (byPerson && !lower(g.after.verified_by ?? []).includes(g.prAuthor.toLowerCase())) {
@@ -110,7 +115,8 @@ export const verifyGate = (g: GateInput): GateResult => {
 /**
  * The rule for moving a pack from draft to checked (AI-checked against the server's source, not yet
  * confirmed by a person): a hand-written test for every class present and every tool checked
- * (source assisted or human). No approval beyond the usual merge review: checked makes no claim
+ * (source assisted or human, or tested with a confirmed behaviour test for its class, for a pack
+ * whose keyless tools were behaviour-tested before it was checked). No approval beyond the usual merge review: checked makes no claim
  * that a person confirmed the classes.
  */
 const checkGate = (g: GateInput): GateResult => {
@@ -122,10 +128,11 @@ const checkGate = (g: GateInput): GateResult => {
   if (cov.missing.length)
     problems.push(`add a hand-written test case for each class: missing ${cov.missing.join(", ")}`);
   const unchecked = Object.entries(actionsOf(g.after))
-    .filter(([, a]) => a.source !== "assisted" && a.source !== "human")
+    .filter(([, a]) => a.source !== "assisted" && a.source !== "human" && a.source !== "tested")
     .map(([n, a]) => `${n} (${a.source ?? "no source"})`);
   if (unchecked.length)
     problems.push(`check every tool against the source first: ${unchecked.join(", ")}`);
+  problems.push(...evidenceProblems(g));
   return { applies: true, ok: problems.length === 0, problems };
 };
 

@@ -74,6 +74,33 @@ describe("check gate (draft to checked)", () => {
     expect(r.problems.join()).toMatch(/drop_x \(heuristic\)/);
   });
 
+  it("accepts behaviour-tested tools in a pack that becomes checked, with confirmed evidence", () => {
+    const tools = {
+      ...checked().tools,
+      get_x: { class: "read" as const, source: "tested" as const },
+    };
+    const evidence = { get_x: { class: "read", result: "confirmed" } };
+    expect(gate({ after: checked(tools), evidence, approvals: [] })).toEqual({
+      applies: true,
+      ok: true,
+      problems: [],
+    });
+  });
+
+  it("refuses a tested tool in a pack that becomes checked without confirmed evidence", () => {
+    const tools = {
+      ...checked().tools,
+      get_x: { class: "read" as const, source: "tested" as const },
+    };
+    expect(gate({ after: checked(tools), approvals: [] }).problems.join()).toMatch(
+      /behaviour\.yaml/,
+    );
+    const milder = { get_x: { class: "read", result: "error" } };
+    expect(
+      gate({ after: checked(tools), evidence: milder, approvals: [] }).problems.join(),
+    ).toMatch(/get_x: no confirmed behaviour test for class read/);
+  });
+
   it("does not apply to a checked pack that stays checked", () => {
     expect(gate({ before: checked(), after: checked() }).applies).toBe(false);
   });

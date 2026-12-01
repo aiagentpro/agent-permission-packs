@@ -1,0 +1,75 @@
+# Apify MCP server (Apify, @apify/actors-mcp-server; also hosted at mcp.apify.com from the same code).
+# Tool list checked against the 0.23.0 source (dist/const.js, dist/tools/registry.js, dist/tools/index.js,
+# dist/utils/tools_loader.js, dist/tools/actor_tool_naming.js and each tool's file) and sandboxed tools/lists of 0.23.0
+# with every category selected (a placeholder token) and with only the tools served without a token.
+# By default the server serves the actors and docs categories, the run and storage tools it adds after call-actor,
+# report-problem (not offered to Claude clients) and one tool for each default Actor (apify/web-search and
+# apify/web-fetch). The other categories (runs, storage, tasks, schedules, builds, versions, api), get-actor-list,
+# delete-actor and the MCP Apps widgets appear only when selected with --tools or ?tools=, so they are tagged optional.
+# Any other Actor a user adds with --actors or ?tools= becomes its own tool (username--actor-name); those are treated as
+# unknown tools (destructive), since an Actor can do anything its code does.
+# The 6 tools Apify serves without a token were behaviour-tested against 0.23.0 with network on (source: tested; evidence
+# in behaviour.yaml): each changed nothing, fetch-apify-docs refused a URL and a lookalike host outside the docs, and no
+# argument made a tool reach an address the test chose. The other 45 need an Apify token and are not tested.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each untested one (source: human) before this pack is verified.
+id: apify
+kind: mcp
+name: "Apify"
+server:
+  distributions:
+    - { type: "npm", package: "@apify/actors-mcp-server", versions: ">=0.23.0 <1.0.0" }
+    - { type: "remote", url: "https://mcp.apify.com/" }
+status: checked
+checked_against: "@apify/actors-mcp-server 0.23.0 source (dist/const.js, dist/tools/registry.js, dist/tools/index.js, dist/utils/tools_loader.js, dist/tools/actor_tool_naming.js, dist/tools/api/apify_api_blocklist.js, dist/tools/docs/fetch_apify_docs.js and the tool files under dist/tools) and sandboxed tools/lists"
+tools:
+  abort-actor-run: { class: destructive, notes: "Stops a running Actor run; its unfinished work is lost.", source: assisted }
+  apify--web-fetch: { class: egress, notes: "Runs the apify/web-fetch Actor, billed to the account, on any URL the agent picks, so the URL can carry data to any host.", source: assisted }
+  apify--web-search: { class: read, notes: "Runs the apify/web-search Actor, billed to the account, to search the web for a query; it fetches no URL the agent picks.", source: assisted }
+  apify-api-details: { class: read, notes: "Describes operations from the public Apify API reference; it sends nothing to the API.", source: tested }
+  apify-api-read: { class: read, tags: [optional], notes: "Sends GET requests to the Apify API with the user's token; the server refuses GETs that start runs and the method override parameter.", source: assisted }
+  apify-api-search: { class: read, notes: "Searches the public Apify API reference; it sends nothing to the API.", source: tested }
+  apify-api-write: { class: privilege, tags: [optional], notes: "Sends any POST, PUT, PATCH or DELETE to the Apify API with the user's token: it can delete anything, start runs, create webhooks to any URL and change who can read a resource.", source: assisted }
+  build-actor: { class: destructive, tags: [optional], notes: "Builds an Actor version and moves a build tag (latest by default) to it, so later runs use the new code.", source: assisted }
+  call-actor: { class: destructive, notes: "Runs any Actor from the Apify Store with any input, billed to the account. An Actor can fetch or post anywhere, and with credentials in its input change or delete data in other services.", source: assisted }
+  call-actor-mcp-tool: { class: destructive, notes: "Calls any tool on an Actor's MCP server with the user's token; what it does depends on the Actor.", source: assisted }
+  call-actor-widget: { class: destructive, tags: [optional], notes: "MCP Apps version of call-actor: runs any Actor with any input.", source: assisted }
+  create-actor: { class: write, tags: [optional], notes: "Creates a new private Actor from the given files; it refuses names already in use.", source: assisted }
+  create-actor-task: { class: write, tags: [optional], notes: "Saves a reusable Actor configuration; it is not public and does not run.", source: assisted }
+  create-actor-version: { class: destructive, tags: [optional], notes: "Adds a version to an existing Actor and can build it and move a build tag to it, changing what later runs execute.", source: assisted }
+  create-schedule: { class: destructive, tags: [optional], notes: "Creates an enabled schedule that runs any Actors or tasks with any input on a cron cadence, billed, with nobody watching each run.", source: assisted }
+  delete-actor: { class: destructive, tags: [optional], notes: "Deletes an Actor permanently, aborting its unfinished runs when asked and removing its webhooks.", source: assisted }
+  delete-actor-version: { class: destructive, tags: [optional], notes: "Deletes an Actor version with its source and environment variables; it cannot be restored.", source: assisted }
+  delete-schedule: { class: destructive, tags: [optional], source: assisted }
+  fetch-actor-details: { class: read, source: tested }
+  fetch-actor-details-widget: { class: read, tags: [optional], source: assisted }
+  fetch-actor-mcp-tool-list: { class: write, notes: "Lists an Actor's MCP tools, but connecting can start a Server Actor run in the account, kept until its idle timeout and possibly charged.", source: assisted }
+  fetch-apify-docs: { class: read, notes: "Fetches a page by URL, but the server refuses URLs outside docs.apify.com and crawlee.dev.", source: tested }
+  get-actor-build: { class: read, tags: [optional], source: assisted }
+  get-actor-build-list: { class: read, tags: [optional], source: assisted }
+  get-actor-build-log: { class: read, tags: [optional], source: assisted }
+  get-actor-list: { class: read, tags: [optional], source: assisted }
+  get-actor-run: { class: read, source: assisted }
+  get-actor-run-list: { class: read, tags: [optional], source: assisted }
+  get-actor-run-log: { class: read, tags: [optional], source: assisted }
+  get-actor-run-widget: { class: read, tags: [optional], source: assisted }
+  get-actor-task: { class: read, tags: [optional], notes: "Secret input fields come back as encrypted placeholders.", source: assisted }
+  get-actor-version: { class: read, tags: [optional], source: assisted }
+  get-dataset: { class: read, tags: [optional], source: assisted }
+  get-dataset-items: { class: read, source: assisted }
+  get-dataset-list: { class: read, tags: [optional], source: assisted }
+  get-dataset-schema: { class: read, tags: [optional], source: assisted }
+  get-key-value-store: { class: read, tags: [optional], source: assisted }
+  get-key-value-store-keys: { class: read, tags: [optional], source: assisted }
+  get-key-value-store-list: { class: read, tags: [optional], source: assisted }
+  get-key-value-store-record: { class: read, source: assisted }
+  get-schedule: { class: read, tags: [optional], notes: "Secret input fields come back as encrypted placeholders.", source: assisted }
+  publish-actor-task: { class: egress, tags: [optional, publishes], notes: "Publishes a saved task, with its selected input values, as a public landing page in the Apify Store.", source: assisted }
+  report-problem: { class: egress, tags: [sends-message], notes: "Sends a free-text problem report, with optional Actor and run ids, to the Apify team.", source: assisted }
+  search-actors: { class: read, source: tested }
+  search-actors-widget: { class: read, tags: [optional], source: assisted }
+  search-apify-docs: { class: read, source: tested }
+  send-server-actor-request: { class: destructive, notes: "Sends any HTTP request (any method and body) to a Server Actor's API with the user's token; what it does depends on the Actor.", source: assisted }
+  unpublish-actor-task: { class: write, tags: [optional], notes: "Takes a task's public landing page down; the task and its settings are kept and it can be published again.", source: assisted }
+  update-actor-task: { class: destructive, tags: [optional], notes: "Replaces a task's stored input and run options; the old values are not kept.", source: assisted }
+  update-actor-version: { class: destructive, tags: [optional], notes: "Writes, edits or deletes an Actor version's source files and can rebuild it.", source: assisted }
+  update-schedule: { class: destructive, tags: [optional], notes: "Changes when a schedule fires or replaces every action it runs, including turning it on.", source: assisted }

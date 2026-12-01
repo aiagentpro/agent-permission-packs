@@ -1,0 +1,29 @@
+# Brave Search MCP server (Brave, @brave/brave-search-mcp-server; replaces the archived
+# @modelcontextprotocol/server-brave-search). Tool list checked against the 2.2.0 source (dist/server.js,
+# dist/config.js, dist/tools/index.js, dist/tools/*/index.js, dist/BraveAPI/index.js) and a sandboxed tools/list of 2.2.0
+# started with a placeholder BRAVE_API_KEY: the same 9 tools, all listed unless --enabled-tools or --disabled-tools
+# (BRAVE_MCP_ENABLED_TOOLS, BRAVE_MCP_DISABLED_TOOLS) narrows them. Every tool is annotated read-only.
+# Every tool only sends its arguments to the Brave Search API (api.search.brave.com) and returns what it answers; none
+# fetches a page the agent picks or changes anything. Goggles (a re-ranking file the web, news and LLM context searches
+# accept by URL) must, per Brave's API docs, be hosted on GitHub, a gist or GitLab and registered with Brave before use,
+# so they cannot point Brave at an arbitrary host.
+# Not behaviour-tested: the server needs a Brave Search API key for every call.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: brave-search
+kind: mcp
+name: "Brave Search"
+server:
+  distributions:
+    - { type: "npm", package: "@brave/brave-search-mcp-server", versions: ">=2.2.0 <3.0.0" }
+status: checked
+checked_against: "@brave/brave-search-mcp-server 2.2.0 source (dist/server.js, dist/config.js, dist/tools/index.js, dist/tools/*/index.js, dist/BraveAPI/index.js, dist/BraveAPI/chatCompletions.js) and a sandboxed tools/list"
+tools:
+  brave_answers: { class: read, notes: "Asks Brave's Answers API for an answer grounded in Brave search results, optionally in multi-search research mode; billed per plan, it fetches no URL the agent picks.", source: assisted }
+  brave_image_search: { class: read, source: assisted }
+  brave_llm_context: { class: read, notes: "Returns search results as context for a model; changes nothing.", source: assisted }
+  brave_local_search: { class: read, source: assisted }
+  brave_news_search: { class: read, source: assisted }
+  brave_place_search: { class: read, source: assisted }
+  brave_summarizer: { class: read, notes: "Fetches Brave's summary for a key returned by an earlier web search.", source: assisted }
+  brave_video_search: { class: read, source: assisted }
+  brave_web_search: { class: read, notes: "Searches Brave's index; a goggle URL re-ranks results only if it is hosted on GitHub or GitLab and registered with Brave.", source: assisted }

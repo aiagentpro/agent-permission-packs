@@ -1,0 +1,18 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive).
+cases:
+  # read
+  - { name: "read-only lets the agent extract data from the page", profile: read-only, tool: extract, expect: allow }
+  - { profile: read-only, tool: observe, expect: allow }
+  - { profile: standard, tool: extract, expect: allow }
+  # write
+  - { name: "read-only blocks starting a billed browser session", profile: read-only, tool: start, expect: deny }
+  - { name: "standard asks before starting a session", profile: standard, tool: start, expect: ask }
+  - { profile: full, tool: start, expect: allow }
+  # destructive
+  - { name: "standard blocks acting on a page", profile: standard, tool: act, expect: deny }
+  - { name: "standard blocks opening any URL", profile: standard, tool: navigate, expect: deny }
+  - { profile: full, tool: end, expect: ask }
+  - { profile: read-only, tool: navigate, expect: deny }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

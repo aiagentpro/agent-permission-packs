@@ -19,8 +19,8 @@
   "safeDefaultServers": 3,
   "verifiedInstallCoverage": 73.3,
   "privilegeShare": 6.6,
-  "annotatedToolShare": 65.3,
-  "readOnlyHintShare": 39.8,
+  "annotatedToolShare": 65.4,
+  "readOnlyHintShare": 39.9,
   "tools": 4101,
   "failedToStart": 329,
   "topPrivilegeTools": [

@@ -124,7 +124,7 @@ rank,id,tools,read,write,destructive,privilege,egress,annotated
 313,mcpcap,9,0,9,0,0,0,0
 332,clerk,43,23,9,5,0,6,43
 341,datasignals-lab-events,7,7,0,0,0,0,7
-370,dev,5,0,5,0,0,0,0
+370,dev,5,4,0,0,0,1,0
 382,feedback-enhanced,2,0,2,0,0,0,0
 383,googleapis-bigquery,9,7,0,2,0,0,9
 385,googleapis-gmailmcp,30,7,12,8,0,3,30

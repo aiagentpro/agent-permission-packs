@@ -1,6 +1,11 @@
 {
   "permissions": {
-    "allow": [],
+    "allow": [
+      "Mcp(dev:learn_shopify_api)",
+      "Mcp(dev:search_docs_chunks)",
+      "Mcp(dev:validate)",
+      "Mcp(dev:validate_theme)"
+    ],
     "deny": []
   }
 }

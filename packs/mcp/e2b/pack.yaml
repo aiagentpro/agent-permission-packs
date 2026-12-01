@@ -1,0 +1,17 @@
+# E2B MCP server (E2B, @e2b/mcp-server; the server reports its name as e2b-mcp-server 0.1.0). Tool list checked against
+# the 0.2.3 source (build/index.js) and a sandboxed tools/list of 0.2.3 started with a placeholder E2B_API_KEY: one tool.
+# run_code starts a new E2B cloud sandbox for every call (billed to the account and not closed by the server, so it runs
+# until E2B's default timeout) and runs the agent's Python in it. The sandbox has internet access, so the code can send
+# anything it is given to any host; it cannot touch the user's machine.
+# Not behaviour-tested: the server needs an E2B API key for every call.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: e2b
+kind: mcp
+name: "E2B"
+server:
+  distributions:
+    - { type: "npm", package: "@e2b/mcp-server", versions: ">=0.2.3 <1.0.0" }
+status: checked
+checked_against: "@e2b/mcp-server 0.2.3 source (build/index.js) and a sandboxed tools/list"
+tools:
+  run_code: { class: egress, notes: "Runs any Python in a new billed E2B cloud sandbox with internet access, so the code can send data to any host; the user's machine is not reachable.", source: assisted }
