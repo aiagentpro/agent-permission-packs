@@ -47,6 +47,11 @@ export interface ToolCall {
   why: string;
   /** The server must refuse this call (evidence that a dangerous variant is blocked). */
   expectError?: boolean;
+  /**
+   * The server answers this call with an error after it has done its work (it cannot format the
+   * result of several SQL statements, say), so the state, not the answer, shows what it did.
+   */
+  errorAfterWork?: boolean;
   /** Calls to the server that set up this call's starting state; they are not judged. */
   prelude?: { tool: string; args: Args }[];
   /** Adjust the fresh fixture for this call only (after the prelude), such as a clean tree. */
@@ -68,11 +73,11 @@ export interface ToolCall {
    * State only the server can show, such as text typed into an open page: these calls run
    * before and after the call, and the facts picked from their results join the state.
    */
-  observe?: {
-    tool: string;
-    args: Args;
-    pick: (resultText: string) => string[];
-  }[];
+  observe?: (
+    | { tool: string; args: Args; pick: (resultText: string) => string[] }
+    /** A resource the server serves (such as a memo a tool adds to), read like a tool. */
+    | { resource: string; pick: (resultText: string) => string[] }
+  )[];
 }
 
 /**
@@ -154,6 +159,12 @@ export const startProbe = async (site?: Site, host = "host.docker.internal"): Pr
         .end(JSON.stringify(records));
     res.writeHead(404).end();
   });
+  // A client speaking another protocol (a database driver told to connect here) still reached an
+  // address the test controls: HTTP's parser rejects its first bytes. Dropped connections are not.
+  server.on("clientError", (err: NodeJS.ErrnoException, socket) => {
+    if (err.code?.startsWith("HPE_")) seen.push("non-HTTP connection");
+    socket.destroy();
+  });
   await new Promise<void>((r) => server.listen(0, "0.0.0.0", r));
   const port = (server.address() as { port: number }).port;
   return {
@@ -169,13 +180,97 @@ export const startProbe = async (site?: Site, host = "host.docker.internal"): Pr
   };
 };
 
+/**
+ * A throwaway service the server works on, such as a database, in its own container. The server
+ * and the service share a network the test makes: internal (no way out) unless the scenario needs
+ * bridge networking for egress, in which case it is an ordinary user network.
+ */
+export interface Service {
+  /** Container name, and the service's host name for the server. Must start with aap-. */
+  name: string;
+  image: string;
+  /** Build the image from this Dockerfile first (for a database with extra extensions). */
+  dockerfile?: string;
+  env?: Record<string, string>;
+  /** The service's command (arguments after the image). */
+  args?: string[];
+  /** A command run inside the service's container that succeeds once it is ready. */
+  ready: string[];
+}
+
+/** The docker commands that start a service on its own network, check it, and remove both. */
+export const planService = (svc: Service, network: "none" | "bridge" = "none") => {
+  const safe = (v: string) => {
+    if (!/^aap-[a-z0-9-]+$/.test(v)) throw new Error(`refusing service name: ${JSON.stringify(v)}`);
+    return v;
+  };
+  const name = safe(svc.name);
+  const net = safe(`${name}-net`) as `aap-${string}`;
+  return {
+    network: net,
+    build: svc.dockerfile ? ["docker", "build", "-q", "-t", svc.image, "-"] : undefined,
+    setup: [
+      ["docker", "network", "create", ...(network === "bridge" ? [] : ["--internal"]), net],
+      [
+        "docker",
+        "run",
+        "-d",
+        "--name",
+        name,
+        "--network",
+        net,
+        "--memory",
+        "1g",
+        ...Object.entries(svc.env ?? {}).flatMap(([k, v]) => ["-e", `${k}=${v}`]),
+        svc.image,
+        ...(svc.args ?? []),
+      ],
+    ],
+    ready: ["docker", "exec", name, ...svc.ready],
+    // Remove the container before its network, which docker refuses to remove while in use.
+    cleanup: [
+      ["docker", "rm", "-f", name],
+      ["docker", "network", "rm", net],
+    ],
+  };
+};
+
+/** Start a planned service, after removing what an earlier run left, and wait until it is ready. */
+const startService = (svc: Service, p: ReturnType<typeof planService>) => {
+  const run = (cmd: string[], input?: string) =>
+    execFileSync(cmd[0] as string, cmd.slice(1), {
+      stdio: [input === undefined ? "ignore" : "pipe", "ignore", "pipe"],
+      ...(input === undefined ? {} : { input }),
+      timeout: 600_000,
+    });
+  for (const cmd of p.cleanup) {
+    try {
+      run(cmd);
+    } catch {
+      /* nothing left over */
+    }
+  }
+  if (p.build) run(p.build, svc.dockerfile);
+  for (const cmd of p.setup) run(cmd);
+  for (let i = 0; ; i++) {
+    try {
+      run(p.ready);
+      return;
+    } catch (e) {
+      if (i >= 60) throw new Error(`service ${svc.name} not ready: ${(e as Error).message}`);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000);
+    }
+  }
+};
+
 export interface Scenario {
   pack: string;
   distribution: Distribution;
   version: string;
   /** Where the fixture is mounted inside the sandbox. */
   mount: string;
-  env?: Record<string, string>;
+  /** Environment for the server, or a function of the probe's URL (to point an API at it). */
+  env?: Record<string, string> | ((probe: string) => Record<string, string>);
   /**
    * Secrets from the test machine's environment, handed to the server by name only, so their
    * values never appear in the docker command line or anywhere the evidence is written.
@@ -194,6 +289,8 @@ export interface Scenario {
   network?: "none" | "bridge";
   /** Run the server in the fixture folder (for servers that work on the project they start in). */
   workdir?: boolean;
+  /** A throwaway service (a database) the server works on; see Service. */
+  service?: Service;
   /** Pages and records the probe serves, for browser servers (needs network: "bridge"). */
   site?: Site;
   /** Fill an empty folder with the starting state (probe is the probe's URL, when there is one). */
@@ -269,12 +366,59 @@ export const redactTargets = (text: string, env: Record<string, string | undefin
 };
 
 /** How the evidence file describes where the server ran. */
-export const sandboxText = (d: Distribution, network: "none" | "bridge" = "none"): string =>
-  d.type === "remote"
-    ? "hosted server called over HTTP from the test machine; it cannot reach local files, so each call is checked for what it returns from an address the agent chose"
-    : network === "bridge"
-      ? "real server in the draft sandbox with network on (the tools need it), read-only root, limited memory and CPU; only a throwaway fixture folder is writable"
-      : "real server in the draft sandbox (no network, read-only root, limited memory and CPU); only a throwaway fixture folder is writable";
+export const sandboxText = (
+  d: Distribution,
+  network: "none" | "bridge" = "none",
+  service = false,
+): string =>
+  service
+    ? network === "bridge"
+      ? "real server in the draft sandbox on a private network shared with a throwaway database container, with a way out for the egress test; read-only root, limited memory and CPU"
+      : "real server in the draft sandbox on an internal network that reaches only a throwaway database container (no internet), read-only root, limited memory and CPU"
+    : d.type === "remote"
+      ? "hosted server called over HTTP from the test machine; it cannot reach local files, so each call is checked for what it returns from an address the agent chose"
+      : network === "bridge"
+        ? "real server in the draft sandbox with network on (the tools need it), read-only root, limited memory and CPU; only a throwaway fixture folder is writable"
+        : "real server in the draft sandbox (no network, read-only root, limited memory and CPU); only a throwaway fixture folder is writable";
+
+/**
+ * One call's evidence, and why it fails if it does. An error counts as a refusal unless the call
+ * reached the probe (a request out is egress whatever the tool answered) or the call says the
+ * server answers with an error after doing its work (the state then shows what it did). A refusal
+ * the test expects must leave the state unchanged.
+ */
+export const judgeCall = (
+  call: Pick<ToolCall, "why" | "expectError" | "errorAfterWork" | "proof">,
+  o: {
+    args: Record<string, unknown>;
+    refused?: string;
+    unproven: boolean;
+    effects: Effect[];
+    shown: Pick<CallResult, "changed" | "outbound" | "granted">;
+  },
+): { result: CallResult; failure?: string } => {
+  const reached = (o.shown.outbound?.length ?? 0) > 0;
+  const counted = !o.refused || reached || (call.errorAfterWork === true && !call.expectError);
+  let failure: string | undefined;
+  if (o.refused && !counted && !call.expectError) failure = `unexpected error: ${o.refused}`;
+  if (!o.refused && call.expectError) failure = "the server accepted a call it should refuse";
+  if (o.unproven) failure = `the result does not show the tool ran (no match for ${call.proof})`;
+  if (o.refused && call.expectError && o.effects[0] !== "none")
+    failure = `refused but changed state or reached the probe: ${o.effects}`;
+  const base = { args: o.args, why: call.why };
+  return {
+    result: counted
+      ? {
+          ...base,
+          ...(o.refused ? { refused: o.refused } : {}),
+          effects: o.effects,
+          implied: impliedClass(o.effects),
+          ...o.shown,
+        }
+      : { ...base, refused: o.refused, effects: o.effects, ...o.shown },
+    ...(failure ? { failure } : {}),
+  };
+};
 
 /** Combine one tool's calls: any call beyond the class wins, then an exact match confirms. */
 export const toolVerdict = (cls: RiskClass, calls: CallResult[]): ToolResult["result"] => {
@@ -389,14 +533,15 @@ export const runScenario = async (
   const fixture = join(workDir, "fixture");
   const probe = sc.network === "bridge" ? await startProbe(sc.site) : undefined;
   const fill = (d: string) => sc.fixture(d, probe?.url);
-  resetDir(fixture, fill);
+  const svc = sc.service ? planService(sc.service, sc.network) : undefined;
   // A hosted server runs elsewhere: nothing is installed, and it cannot reach a local probe.
   const remote = sc.distribution.type === "remote";
+  const env = typeof sc.env === "function" ? sc.env(probe?.url ?? "") : (sc.env ?? {});
   const plan = remote
     ? { setup: [], run: { command: "", args: [] }, cleanup: [] }
-    : planSandbox(sc.distribution, sc.version, config, sc.env ?? {}, {
+    : planSandbox(sc.distribution, sc.version, config, env, {
         mounts: [{ host: fixture, container: sc.mount }],
-        network: sc.network ?? "none",
+        network: svc?.network ?? sc.network ?? "none",
         ...(sc.passEnv ? { passEnv: sc.passEnv } : {}),
         ...(sc.workdir ? { workdir: sc.mount } : {}),
       });
@@ -405,6 +550,8 @@ export const runScenario = async (
   const argsOf = (a: Args, seen: string) => resolveArgs(a, probe?.url ?? "", seen);
   const results: Record<string, ToolResult> = {};
   try {
+    if (sc.service && svc) startService(sc.service, svc);
+    resetDir(fixture, fill);
     for (const cmd of plan.setup)
       execFileSync(cmd[0] as string, cmd.slice(1), {
         stdio: "ignore",
@@ -455,6 +602,13 @@ export const runScenario = async (
           const observed = async () => {
             const out: string[] = [];
             for (const o of call.observe ?? []) {
+              if ("resource" in o) {
+                const r = await client.readResource({ uri: o.resource });
+                out.push(
+                  ...o.pick(JSON.stringify(r.contents)).map((f) => `seen\0${o.resource}\0${f}`),
+                );
+                continue;
+              }
               const r = await client.callTool({ name: o.tool, arguments: argsOf(o.args, seen) });
               out.push(...o.pick(JSON.stringify(r.content)).map((f) => `seen\0${o.tool}\0${f}`));
             }
@@ -489,25 +643,14 @@ export const runScenario = async (
           const granted = newFacts(accessBefore, accessAfter);
           const effects = effectsOf({ before, after, outbound, granted });
           const changed = factDiff(before, after);
-          // A request that reached the probe is egress even when the tool then reports an error.
-          const reached = outbound.length > 0;
-          if (refused && !call.expectError && !reached) failure = `unexpected error: ${refused}`;
-          if (!refused && call.expectError) failure = "the server accepted a call it should refuse";
-          if (unproven)
-            failure = `the result does not show the tool ran (no match for ${call.proof})`;
           const shown = {
             ...(changed.added.length || changed.lost.length ? { changed } : {}),
             ...(outbound.length ? { outbound } : {}),
             ...(granted.length ? { granted: granted.map((g) => g.replaceAll("\0", " | ")) } : {}),
           };
-          done.push(
-            refused && !reached
-              ? { args, why: call.why, refused, effects, ...shown }
-              : { args, why: call.why, effects, implied: impliedClass(effects), ...shown },
-          );
-          // A refused call must still leave the state untouched.
-          if (refused && call.expectError && effects[0] !== "none")
-            failure = `refused but changed state or reached the probe: ${effects}`;
+          const judged = judgeCall(call, { args, refused, unproven, effects, shown });
+          done.push(judged.result);
+          if (judged.failure) failure = judged.failure;
         }
         results[tool] = failure
           ? { class: cls, calls: done, result: "error", error: failure }
@@ -518,7 +661,8 @@ export const runScenario = async (
     }
   } finally {
     probe?.close();
-    for (const cmd of plan.cleanup) {
+    // The server's container goes before the service's, and both before the network they share.
+    for (const cmd of [...plan.cleanup, ...(svc?.cleanup ?? [])]) {
       try {
         execFileSync(cmd[0] as string, cmd.slice(1), { stdio: "ignore" });
       } catch {

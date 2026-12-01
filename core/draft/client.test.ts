@@ -301,6 +301,27 @@ describe("sandbox plan", () => {
     expect(on[on.indexOf("--network") + 1]).toBe("bridge");
   });
 
+  it("joins a test's own aap-* network (one that reaches a throwaway database), and no other", () => {
+    const a = planSandbox(
+      { type: "npm", package: "srv" },
+      "1.0.0",
+      config,
+      {},
+      { network: "aap-pg-net" },
+    ).run.args;
+    expect(a[a.indexOf("--network") + 1]).toBe("aap-pg-net");
+    for (const bad of ["host", "container:db", "aap-x;rm", "my-net"])
+      expect(() =>
+        planSandbox(
+          { type: "npm", package: "srv" },
+          "1.0.0",
+          config,
+          {},
+          { network: bad as "none" },
+        ),
+      ).toThrow(/refusing network/);
+  });
+
   it("mounts a test fixture folder when asked, and refuses an unsafe one", () => {
     const p = planSandbox(
       { type: "npm", package: "srv", args: "/work" },

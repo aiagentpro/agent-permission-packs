@@ -70,7 +70,7 @@ const date = new Date().toISOString().slice(0, 10);
 const evidence = {
   server: `${scenario.distribution.package ?? scenario.distribution.image ?? scenario.distribution.url}@${scenario.version}`,
   date,
-  sandbox: sandboxText(scenario.distribution, scenario.network),
+  sandbox: sandboxText(scenario.distribution, scenario.network, scenario.service !== undefined),
   method:
     "state compared before and after each call; lost facts mean destructive, added facts write, no change read. A refused call must leave the state unchanged.",
   tools: results,
