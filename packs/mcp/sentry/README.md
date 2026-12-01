@@ -11,7 +11,7 @@ Least-privilege permissions for the Sentry MCP MCP server, ready to paste into y
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| AI-checked | 76 | 9 | 5 | npm `@sentry/mcp-server` (>=0.51.0 <1.0.0), remote `https://mcp.sentry.dev/mcp` |
+| AI-checked | 76 | 10 | 5 | npm `@sentry/mcp-server` (>=0.51.0 <1.0.0), remote `https://mcp.sentry.dev/mcp` |
 
 ## Profiles
 
@@ -194,7 +194,6 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__sentry__add_issue_note",
       "mcp__sentry__analyze_issue_with_seer",
       "mcp__sentry__create_alert_rule",
-      "mcp__sentry__create_dsn",
       "mcp__sentry__create_metric_monitor",
       "mcp__sentry__create_monitor",
       "mcp__sentry__create_uptime_monitor",
@@ -205,6 +204,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     ],
     "deny": [
       "mcp__sentry__add_team_to_project",
+      "mcp__sentry__create_dsn",
       "mcp__sentry__create_project",
       "mcp__sentry__create_team",
       "mcp__sentry__delete_alert_rule",
@@ -236,7 +236,6 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
   "permissions": {
     "allow": [
       "mcp__sentry__add_issue_note",
-      "mcp__sentry__create_dsn",
       "mcp__sentry__create_metric_monitor",
       "mcp__sentry__create_monitor",
       "mcp__sentry__find_alert_rules",
@@ -298,6 +297,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__sentry__add_team_to_project",
       "mcp__sentry__analyze_issue_with_seer",
       "mcp__sentry__create_alert_rule",
+      "mcp__sentry__create_dsn",
       "mcp__sentry__create_project",
       "mcp__sentry__create_team",
       "mcp__sentry__create_uptime_monitor",
@@ -596,7 +596,6 @@ enabled_tools = [
   "add_issue_note",
   "analyze_issue_with_seer",
   "create_alert_rule",
-  "create_dsn",
   "create_metric_monitor",
   "create_monitor",
   "create_uptime_monitor",
@@ -658,6 +657,7 @@ enabled_tools = [
 ]
 disabled_tools = [
   "add_team_to_project",
+  "create_dsn",
   "create_project",
   "create_team",
   "delete_alert_rule",
@@ -681,9 +681,6 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_alert_rule]
-approval_mode = "prompt"
-
-[mcp_servers.sentry.tools.create_dsn]
 approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_metric_monitor]
@@ -970,7 +967,7 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_dsn]
-approval_mode = "auto"
+approval_mode = "prompt"
 
 [mcp_servers.sentry.tools.create_metric_monitor]
 approval_mode = "auto"
@@ -1354,6 +1351,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
     ],
     "deny": [
       "Mcp(sentry:add_team_to_project)",
+      "Mcp(sentry:create_dsn)",
       "Mcp(sentry:create_project)",
       "Mcp(sentry:create_team)",
       "Mcp(sentry:delete_alert_rule)",
@@ -1385,7 +1383,6 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
   "permissions": {
     "allow": [
       "Mcp(sentry:add_issue_note)",
-      "Mcp(sentry:create_dsn)",
       "Mcp(sentry:create_metric_monitor)",
       "Mcp(sentry:create_monitor)",
       "Mcp(sentry:find_alert_rules)",
@@ -1599,7 +1596,6 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
 {
   "mcpAllowlist": [
     "sentry:add_issue_note",
-    "sentry:create_dsn",
     "sentry:create_metric_monitor",
     "sentry:create_monitor",
     "sentry:find_alert_rules",
@@ -1719,82 +1715,82 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `add_issue_note` | write | deny | ask | allow | Posts a comment on the issue inside your Sentry organization, visible to the whole team. _Classed from assisted; not yet reviewed._ |
-| `add_team_to_project` | privilege | deny | deny | ask | Grants a team access to a project. _Classed from assisted; not yet reviewed._ |
+| `add_issue_note` | write | deny | ask | allow | Posts a comment on the issue inside your Sentry organization, visible to the whole team. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `add_team_to_project` | privilege | deny | deny | ask | Grants a team access to a project. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `analyze_issue_with_seer` | egress | deny | ask | ask | Starts a Seer AI run (may be billed) that sends the issue, and linked repository code, to Sentry's AI. _Classed from assisted; not yet reviewed._ |
 | `create_alert_rule` | egress | deny | ask | ask | Creates an Alert that sends issue data to Slack, email, PagerDuty, webhooks or other integrations. _Classed from assisted; not yet reviewed._ |
-| `create_dsn` | write | deny | ask | allow | Creates a new client key (DSN) for a project; a DSN only lets apps send events in and reads nothing. _Classed from assisted; not yet reviewed._ |
-| `create_metric_monitor` | write | deny | ask | allow | _Classed from assisted; not yet reviewed._ |
-| `create_monitor` | write | deny | ask | allow | Creates a cron monitor; may use a paid cron seat. _Classed from assisted; not yet reviewed._ |
-| `create_project` | privilege | deny | deny | ask | Creates a project and provisions a client key (DSN) for it; can also link a repository. _Classed from assisted; not yet reviewed._ |
-| `create_team` | privilege | deny | deny | ask | Creates a team; Sentry may add the caller to it as a member. _Classed from assisted; not yet reviewed._ |
+| `create_dsn` | privilege | deny | deny | ask | Creates a new client key (DSN): whoever holds it can send events into the project, the same access create_project and update_dsn grant. Was write; a behaviour test showed it grants access. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `create_metric_monitor` | write | deny | ask | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `create_monitor` | write | deny | ask | allow | Creates a cron monitor; may use a paid cron seat. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `create_project` | privilege | deny | deny | ask | Creates a project and provisions a client key (DSN) for it; can also link a repository. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `create_team` | privilege | deny | deny | ask | Creates a team; Sentry may add the caller to it as a member. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `create_uptime_monitor` | egress | deny | ask | ask | Makes Sentry send HTTP requests, with agent-chosen method, headers and body, to any URL on a schedule. _Classed from assisted; not yet reviewed._ |
-| `delete_alert_rule` | destructive | deny | deny | ask | _Classed from assisted; not yet reviewed._ |
-| `delete_metric_monitor` | destructive | deny | deny | ask | _Classed from assisted; not yet reviewed._ |
-| `delete_monitor_environment` | destructive | deny | deny | ask | Deletes a cron monitor environment and its history, irreversibly. _Classed from assisted; not yet reviewed._ |
-| `delete_uptime_monitor` | destructive | deny | deny | ask | _Classed from assisted; not yet reviewed._ |
-| `find_alert_rules` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_dashboards` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_dropped_events` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_dsns` | read | allow | allow | allow | Returns the project's client keys (DSNs); they let anyone send events to the project. _Classed from assisted; not yet reviewed._ |
-| `find_metric_monitors` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_monitors` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_organizations` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_projects` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_related_issues` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_releases` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_teams` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `find_uptime_monitors` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_agent_conversation_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_alert_options` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_alert_rule` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_dashboard_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_doc` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_event_attachment` | read | allow | allow | allow | Returns attachment contents (screenshots, logs, minidumps) to the agent; writes no files. _Classed from assisted; not yet reviewed._ |
-| `get_event_stacktrace` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_issue_activity` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_issue_breadcrumbs` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_issue_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_issue_tag_values` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_issue_user_reports` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `delete_alert_rule` | destructive | deny | deny | ask | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `delete_metric_monitor` | destructive | deny | deny | ask | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `delete_monitor_environment` | destructive | deny | deny | ask | Deletes a cron monitor environment and its history, irreversibly. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `delete_uptime_monitor` | destructive | deny | deny | ask | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_alert_rules` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_dashboards` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_dropped_events` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_dsns` | read | allow | allow | allow | Returns the project's client keys (DSNs); they let anyone send events to the project. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_metric_monitors` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_monitors` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_organizations` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_projects` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_related_issues` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_releases` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_teams` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `find_uptime_monitors` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_agent_conversation_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_alert_options` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_alert_rule` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_dashboard_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_doc` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_event_attachment` | read | allow | allow | allow | Returns attachment contents (screenshots, logs, minidumps) to the agent; writes no files. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_event_stacktrace` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_issue_activity` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_issue_breadcrumbs` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_issue_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_issue_tag_values` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_issue_user_reports` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_latest_base_snapshot` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_metric_monitor_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_monitor_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_profile` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_metric_monitor_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_monitor_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_profile` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_profile_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_release_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_release_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_replay_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_sentry_mcp_info` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_sentry_resource` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_sentry_mcp_info` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_sentry_resource` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_snapshot` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_snapshot_image` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_span_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_trace_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_uptime_monitor_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_span_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_trace_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_uptime_monitor_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `link_issue` | write | deny | ask | allow | Adds a link to an existing external ticket or pull request; it creates nothing outside Sentry. _Classed from assisted; not yet reviewed._ |
 | `onboarding_status_update` | write | deny | ask | allow | Reports setup progress to your organization's onboarding page in Sentry. _Classed from assisted; not yet reviewed._ |
-| `remove_team_from_project` | privilege | deny | deny | ask | Revokes a team's access to a project. _Classed from assisted; not yet reviewed._ |
-| `render_issue_chart` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `render_sentry_chart` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_agent_conversations` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_docs` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_errors` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_issue_events` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_issues` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_logs` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_metrics` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `remove_team_from_project` | destructive | deny | deny | ask | Revokes a team's access to a project: access is lost, none is granted. Was privilege; same decision in every profile. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `render_issue_chart` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `render_sentry_chart` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_agent_conversations` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_docs` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_errors` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_issue_events` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_issues` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_logs` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_metrics` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `search_profiles` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_replays` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_traces` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_replays` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_traces` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `submit_feedback_to_sentry_team` | egress | deny | ask | ask | Sends a report to the Sentry MCP maintainers, outside your organization. _Classed from assisted; not yet reviewed._ |
 | `unlink_issue` | write | deny | ask | allow | Removes only the link to an external ticket; the link can be added again. _Classed from assisted; not yet reviewed._ |
-| `update_alert_rule` | destructive | deny | deny | ask | Can disable an Alert, which silences notifications, or redirect its actions to another destination. _Classed from assisted; not yet reviewed._ |
-| `update_dsn` | privilege | deny | deny | ask | Activates or deactivates a client key or changes its rate limit, which decides who can send events. _Classed from assisted; not yet reviewed._ |
-| `update_issue` | destructive | deny | deny | ask | Resolves, ignores (even forever) or reassigns an issue; ignoring silences its alerts, so real errors can go unseen. _Classed from assisted; not yet reviewed._ |
-| `update_metric_monitor` | destructive | deny | deny | ask | Can disable a monitor or change its thresholds, which silences alerts. _Classed from assisted; not yet reviewed._ |
-| `update_project` | destructive | deny | deny | ask | Renaming the slug breaks URLs and CI configs (releases, source maps) that use it. _Classed from assisted; not yet reviewed._ |
-| `update_uptime_monitor` | destructive | deny | deny | ask | Can disable the monitor or point its requests, with headers and body, at any URL. _Classed from assisted; not yet reviewed._ |
-| `whoami` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `update_alert_rule` | destructive | deny | deny | ask | Can disable an Alert, which silences notifications, or redirect its actions to another destination. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `update_dsn` | privilege | deny | deny | ask | Activates or deactivates a client key or changes its rate limit, which decides who can send events. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `update_issue` | destructive | deny | deny | ask | Resolves, ignores (even forever) or reassigns an issue; ignoring silences its alerts, so real errors can go unseen. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `update_metric_monitor` | destructive | deny | deny | ask | Can disable a monitor or change its thresholds, which silences alerts. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `update_project` | destructive | deny | deny | ask | Renaming the slug breaks URLs and CI configs (releases, source maps) that use it. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `update_uptime_monitor` | destructive | deny | deny | ask | Can disable the monitor or point its requests, with headers and body, at any URL. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `whoami` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

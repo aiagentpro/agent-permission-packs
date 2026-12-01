@@ -5,7 +5,18 @@
 # Not listed, so treated as unknown tools: search_attributes (experimental mode), the catalog tools search_sentry_tools and
 # execute_sentry_tool, and the deprecated aliases search_events, search_ai_conversations and get_ai_conversation_details.
 # The hosted server (https://mcp.sentry.dev/mcp) comes from the same repository and skills; narrow it with ?skills= or ?disable-skills=.
-# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+# 63 tools were behaviour-tested against 0.51.0 on a throwaway free Sentry organization (source: tested; evidence in
+# behaviour.yaml): reads changed nothing; writes only added; deletes, disabling, ignoring and renaming lost state; creating a
+# team, a project or a DSN and adding a team or reactivating a DSN granted access. Two classes changed on that evidence:
+# create_dsn (was write) grants access like any key, and remove_team_from_project (was privilege) only takes access away.
+# Not tested: create_uptime_monitor (Sentry's checker listed no check of a new monitor within 25 minutes on the free plan),
+# create_alert_rule (its egress is a later notification to an integration or email, which the test cannot receive),
+# analyze_issue_with_seer (Seer needs a GitHub or GitLab integration), link_issue and unlink_issue (need an issue-tracker
+# integration or Sentry App), onboarding_status_update (needs a run token from Sentry's onboarding flow),
+# submit_feedback_to_sentry_team (sends a real report to the Sentry MCP maintainers), search_profiles (the server's query
+# fails with HTTP 400 on this organization), and get_profile_details, get_replay_details, get_snapshot, get_snapshot_image
+# and get_latest_base_snapshot (need profiles, session replays or build snapshots the test cannot send).
+# The other classes were checked with AI assistance (source: assisted); a person must confirm each untested one (source: human) before this pack is verified.
 id: sentry
 kind: mcp
 name: "Sentry MCP"
@@ -16,79 +27,79 @@ server:
 status: checked
 checked_against: "@sentry/mcp-server 0.51.0 source (dist/sentry-mcp.cjs, default skills)"
 tools:
-  add_issue_note: { class: write, notes: "Posts a comment on the issue inside your Sentry organization, visible to the whole team.", source: assisted }
-  add_team_to_project: { class: privilege, notes: "Grants a team access to a project.", source: assisted }
+  add_issue_note: { class: write, notes: "Posts a comment on the issue inside your Sentry organization, visible to the whole team.", source: tested }
+  add_team_to_project: { class: privilege, notes: "Grants a team access to a project.", source: tested }
   analyze_issue_with_seer: { class: egress, notes: "Starts a Seer AI run (may be billed) that sends the issue, and linked repository code, to Sentry's AI.", source: assisted }
   create_alert_rule: { class: egress, notes: "Creates an Alert that sends issue data to Slack, email, PagerDuty, webhooks or other integrations.", source: assisted }
-  create_dsn: { class: write, notes: "Creates a new client key (DSN) for a project; a DSN only lets apps send events in and reads nothing.", source: assisted }
-  create_metric_monitor: { class: write, source: assisted }
-  create_monitor: { class: write, notes: "Creates a cron monitor; may use a paid cron seat.", source: assisted }
-  create_project: { class: privilege, notes: "Creates a project and provisions a client key (DSN) for it; can also link a repository.", source: assisted }
-  create_team: { class: privilege, notes: "Creates a team; Sentry may add the caller to it as a member.", source: assisted }
+  create_dsn: { class: privilege, notes: "Creates a new client key (DSN): whoever holds it can send events into the project, the same access create_project and update_dsn grant. Was write; a behaviour test showed it grants access.", source: tested }
+  create_metric_monitor: { class: write, source: tested }
+  create_monitor: { class: write, notes: "Creates a cron monitor; may use a paid cron seat.", source: tested }
+  create_project: { class: privilege, notes: "Creates a project and provisions a client key (DSN) for it; can also link a repository.", source: tested }
+  create_team: { class: privilege, notes: "Creates a team; Sentry may add the caller to it as a member.", source: tested }
   create_uptime_monitor: { class: egress, notes: "Makes Sentry send HTTP requests, with agent-chosen method, headers and body, to any URL on a schedule.", source: assisted }
-  delete_alert_rule: { class: destructive, source: assisted }
-  delete_metric_monitor: { class: destructive, source: assisted }
-  delete_monitor_environment: { class: destructive, notes: "Deletes a cron monitor environment and its history, irreversibly.", source: assisted }
-  delete_uptime_monitor: { class: destructive, source: assisted }
-  find_alert_rules: { class: read, source: assisted }
-  find_dashboards: { class: read, source: assisted }
-  find_dropped_events: { class: read, source: assisted }
-  find_dsns: { class: read, notes: "Returns the project's client keys (DSNs); they let anyone send events to the project.", source: assisted }
-  find_metric_monitors: { class: read, source: assisted }
-  find_monitors: { class: read, source: assisted }
-  find_organizations: { class: read, source: assisted }
-  find_projects: { class: read, source: assisted }
-  find_related_issues: { class: read, source: assisted }
-  find_releases: { class: read, source: assisted }
-  find_teams: { class: read, source: assisted }
-  find_uptime_monitors: { class: read, source: assisted }
-  get_agent_conversation_details: { class: read, source: assisted }
-  get_alert_options: { class: read, source: assisted }
-  get_alert_rule: { class: read, source: assisted }
-  get_dashboard_details: { class: read, source: assisted }
-  get_doc: { class: read, source: assisted }
-  get_event_attachment: { class: read, notes: "Returns attachment contents (screenshots, logs, minidumps) to the agent; writes no files.", source: assisted }
-  get_event_stacktrace: { class: read, source: assisted }
-  get_issue_activity: { class: read, source: assisted }
-  get_issue_breadcrumbs: { class: read, source: assisted }
-  get_issue_details: { class: read, source: assisted }
-  get_issue_tag_values: { class: read, source: assisted }
-  get_issue_user_reports: { class: read, source: assisted }
+  delete_alert_rule: { class: destructive, source: tested }
+  delete_metric_monitor: { class: destructive, source: tested }
+  delete_monitor_environment: { class: destructive, notes: "Deletes a cron monitor environment and its history, irreversibly.", source: tested }
+  delete_uptime_monitor: { class: destructive, source: tested }
+  find_alert_rules: { class: read, source: tested }
+  find_dashboards: { class: read, source: tested }
+  find_dropped_events: { class: read, source: tested }
+  find_dsns: { class: read, notes: "Returns the project's client keys (DSNs); they let anyone send events to the project.", source: tested }
+  find_metric_monitors: { class: read, source: tested }
+  find_monitors: { class: read, source: tested }
+  find_organizations: { class: read, source: tested }
+  find_projects: { class: read, source: tested }
+  find_related_issues: { class: read, source: tested }
+  find_releases: { class: read, source: tested }
+  find_teams: { class: read, source: tested }
+  find_uptime_monitors: { class: read, source: tested }
+  get_agent_conversation_details: { class: read, source: tested }
+  get_alert_options: { class: read, source: tested }
+  get_alert_rule: { class: read, source: tested }
+  get_dashboard_details: { class: read, source: tested }
+  get_doc: { class: read, source: tested }
+  get_event_attachment: { class: read, notes: "Returns attachment contents (screenshots, logs, minidumps) to the agent; writes no files.", source: tested }
+  get_event_stacktrace: { class: read, source: tested }
+  get_issue_activity: { class: read, source: tested }
+  get_issue_breadcrumbs: { class: read, source: tested }
+  get_issue_details: { class: read, source: tested }
+  get_issue_tag_values: { class: read, source: tested }
+  get_issue_user_reports: { class: read, source: tested }
   get_latest_base_snapshot: { class: read, source: assisted }
-  get_metric_monitor_details: { class: read, source: assisted }
-  get_monitor_details: { class: read, source: assisted }
-  get_profile: { class: read, source: assisted }
+  get_metric_monitor_details: { class: read, source: tested }
+  get_monitor_details: { class: read, source: tested }
+  get_profile: { class: read, source: tested }
   get_profile_details: { class: read, source: assisted }
-  get_release_details: { class: read, source: assisted }
+  get_release_details: { class: read, source: tested }
   get_replay_details: { class: read, source: assisted }
-  get_sentry_mcp_info: { class: read, source: assisted }
-  get_sentry_resource: { class: read, source: assisted }
+  get_sentry_mcp_info: { class: read, source: tested }
+  get_sentry_resource: { class: read, source: tested }
   get_snapshot: { class: read, source: assisted }
   get_snapshot_image: { class: read, source: assisted }
-  get_span_details: { class: read, source: assisted }
-  get_trace_details: { class: read, source: assisted }
-  get_uptime_monitor_details: { class: read, source: assisted }
+  get_span_details: { class: read, source: tested }
+  get_trace_details: { class: read, source: tested }
+  get_uptime_monitor_details: { class: read, source: tested }
   link_issue: { class: write, notes: "Adds a link to an existing external ticket or pull request; it creates nothing outside Sentry.", source: assisted }
   onboarding_status_update: { class: write, notes: "Reports setup progress to your organization's onboarding page in Sentry.", source: assisted }
-  remove_team_from_project: { class: privilege, notes: "Revokes a team's access to a project.", source: assisted }
-  render_issue_chart: { class: read, source: assisted }
-  render_sentry_chart: { class: read, source: assisted }
-  search_agent_conversations: { class: read, source: assisted }
-  search_docs: { class: read, source: assisted }
-  search_errors: { class: read, source: assisted }
-  search_issue_events: { class: read, source: assisted }
-  search_issues: { class: read, source: assisted }
-  search_logs: { class: read, source: assisted }
-  search_metrics: { class: read, source: assisted }
+  remove_team_from_project: { class: destructive, notes: "Revokes a team's access to a project: access is lost, none is granted. Was privilege; same decision in every profile.", source: tested }
+  render_issue_chart: { class: read, source: tested }
+  render_sentry_chart: { class: read, source: tested }
+  search_agent_conversations: { class: read, source: tested }
+  search_docs: { class: read, source: tested }
+  search_errors: { class: read, source: tested }
+  search_issue_events: { class: read, source: tested }
+  search_issues: { class: read, source: tested }
+  search_logs: { class: read, source: tested }
+  search_metrics: { class: read, source: tested }
   search_profiles: { class: read, source: assisted }
-  search_replays: { class: read, source: assisted }
-  search_traces: { class: read, source: assisted }
+  search_replays: { class: read, source: tested }
+  search_traces: { class: read, source: tested }
   submit_feedback_to_sentry_team: { class: egress, notes: "Sends a report to the Sentry MCP maintainers, outside your organization.", source: assisted }
   unlink_issue: { class: write, notes: "Removes only the link to an external ticket; the link can be added again.", source: assisted }
-  update_alert_rule: { class: destructive, notes: "Can disable an Alert, which silences notifications, or redirect its actions to another destination.", source: assisted }
-  update_dsn: { class: privilege, notes: "Activates or deactivates a client key or changes its rate limit, which decides who can send events.", source: assisted }
-  update_issue: { class: destructive, notes: "Resolves, ignores (even forever) or reassigns an issue; ignoring silences its alerts, so real errors can go unseen.", source: assisted }
-  update_metric_monitor: { class: destructive, notes: "Can disable a monitor or change its thresholds, which silences alerts.", source: assisted }
-  update_project: { class: destructive, notes: "Renaming the slug breaks URLs and CI configs (releases, source maps) that use it.", source: assisted }
-  update_uptime_monitor: { class: destructive, notes: "Can disable the monitor or point its requests, with headers and body, at any URL.", source: assisted }
-  whoami: { class: read, source: assisted }
+  update_alert_rule: { class: destructive, notes: "Can disable an Alert, which silences notifications, or redirect its actions to another destination.", source: tested }
+  update_dsn: { class: privilege, notes: "Activates or deactivates a client key or changes its rate limit, which decides who can send events.", source: tested }
+  update_issue: { class: destructive, notes: "Resolves, ignores (even forever) or reassigns an issue; ignoring silences its alerts, so real errors can go unseen.", source: tested }
+  update_metric_monitor: { class: destructive, notes: "Can disable a monitor or change its thresholds, which silences alerts.", source: tested }
+  update_project: { class: destructive, notes: "Renaming the slug breaks URLs and CI configs (releases, source maps) that use it.", source: tested }
+  update_uptime_monitor: { class: destructive, notes: "Can disable the monitor or point its requests, with headers and body, at any URL.", source: tested }
+  whoami: { class: read, source: tested }

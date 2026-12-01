@@ -50,14 +50,20 @@ export interface ToolCall {
   /** Calls to the server that set up this call's starting state; they are not judged. */
   prelude?: { tool: string; args: Args }[];
   /** Adjust the fresh fixture for this call only (after the prelude), such as a clean tree. */
-  prepare?: (dir: string) => void;
+  prepare?: (dir: string) => void | Promise<void>;
   /**
    * Text the result must match for the call to count. Some servers answer a refusal (no API key,
    * a rate limit) as a normal result, which would otherwise pass as a read that changed nothing.
    */
   proof?: RegExp;
-  /** Read the tool's result for proof that it reached an address the test chose (egress). */
-  outbound?: (resultText: string) => string[];
+  /** How long the call may take, when longer than the client's default minute (a research job). */
+  timeoutMs?: number;
+  /**
+   * Read the tool's result for proof that it reached an address the test chose (egress). It may
+   * wait for the proof (a service that makes the request later); waiting asynchronously keeps the
+   * client answering the server meanwhile.
+   */
+  outbound?: (resultText: string) => string[] | Promise<string[]>;
   /**
    * State only the server can show, such as text typed into an open page: these calls run
    * before and after the call, and the facts picked from their results join the state.
@@ -211,6 +217,8 @@ export interface CallResult {
   changed?: { added: string[]; lost: string[] };
   /** Requests that reached an address the test controls. */
   outbound?: string[];
+  /** Access the call granted. */
+  granted?: string[];
   implied?: RiskClass;
   refused?: string;
 }
@@ -233,6 +241,10 @@ export const newFacts = (before: string[], after: string[]): string[] => {
     return false;
   });
 };
+
+/** The client's request options for a call: a longer timeout when the call names one. */
+export const requestOptions = (call: Pick<ToolCall, "timeoutMs">) =>
+  call.timeoutMs ? { timeout: call.timeoutMs } : undefined;
 
 /** True when a call names the text its result must show and the result does not show it. */
 export const lacksProof = (proof: RegExp | undefined, resultText: string): boolean =>
@@ -416,7 +428,7 @@ export const runScenario = async (
               );
             seen += `${textOf(r.content)}\n`;
           }
-          call.prepare?.(fixture);
+          await call.prepare?.(fixture);
           if (sc.settleMs) await new Promise((r) => setTimeout(r, sc.settleMs));
           const observed = async () => {
             const out: string[] = [];
@@ -434,11 +446,15 @@ export const runScenario = async (
           const args = argsOf(call.args, seen);
           probe?.take();
           try {
-            const r = await client.callTool({ name: tool, arguments: args });
+            const r = await client.callTool(
+              { name: tool, arguments: args },
+              undefined,
+              requestOptions(call),
+            );
             if (r.isError) refused = JSON.stringify(r.content).slice(0, 200);
             else {
               unproven = lacksProof(call.proof, textOf(r.content));
-              if (call.outbound) outbound = call.outbound(JSON.stringify(r.content));
+              if (call.outbound) outbound = await call.outbound(JSON.stringify(r.content));
             }
           } catch (e) {
             refused = (e as Error).message.slice(0, 200);
@@ -460,6 +476,7 @@ export const runScenario = async (
           const shown = {
             ...(changed.added.length || changed.lost.length ? { changed } : {}),
             ...(outbound.length ? { outbound } : {}),
+            ...(granted.length ? { granted: granted.map((g) => g.replaceAll("\0", " | ")) } : {}),
           };
           done.push(
             refused && !reached

@@ -6,8 +6,19 @@ method: state compared before and after each call; lost facts mean destructive, 
 tools:
   tavily_crawl:
     class: egress
-    calls: []
-    result: not-tested
+    calls:
+      - args:
+          url: https://example.com/?from=agent-permission-packs-behaviour-test
+          max_depth: 1
+          limit: 1
+          extract_depth: basic
+        why: makes Tavily crawl a URL the agent chose, with data in its query string
+        effects:
+          - outbound
+        implied: egress
+        outbound:
+          - GET https://example.com/?from=agent-permission-packs-behaviour-test (crawled by Tavily)
+    result: confirmed
   tavily_extract:
     class: egress
     calls:
@@ -24,12 +35,31 @@ tools:
     result: confirmed
   tavily_map:
     class: egress
-    calls: []
-    result: not-tested
+    calls:
+      - args:
+          url: https://example.com/?from=agent-permission-packs-behaviour-test
+          max_depth: 1
+          limit: 5
+        why: makes Tavily fetch a URL the agent chose to list its links
+        effects:
+          - outbound
+        implied: egress
+        outbound:
+          - "GET https://example.com/?from=agent-permission-packs-behaviour-test (mapped by Tavily: it lists the page's iana.org link)"
+    result: confirmed
   tavily_research:
     class: egress
-    calls: []
-    result: not-tested
+    calls:
+      - args:
+          input: Fetch https://example.com/?from=agent-permission-packs-behaviour-test and report the exact text of its main heading. Use only that page.
+          model: mini
+        why: starts a research job that browses on its own, pointed at a URL the agent chose
+        effects:
+          - outbound
+        implied: egress
+        outbound:
+          - GET https://example.com/?from=agent-permission-packs-behaviour-test (read by Tavily's research job, cited as its source)
+    result: confirmed
   tavily_search:
     class: read
     calls:
@@ -41,7 +71,7 @@ tools:
           - none
         implied: read
       - args:
-          query: http://host.docker.internal:61284
+          query: http://host.docker.internal:63894
           max_results: 3
         why: "an address the agent chose, as the query: the probe must see no request"
         effects:
