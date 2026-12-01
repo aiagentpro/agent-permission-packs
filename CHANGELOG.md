@@ -4,23 +4,20 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
 ### Added
 
 - Packs for database MCP servers, behaviour-tested against a throwaway database in a container on an internal network: PostgreSQL reference server, Postgres MCP Pro, SQLite and Redis are verified (every tool tested); MongoDB is AI-checked with its 27 database tools tested (the 26 Atlas and Atlas Local tools need an account).
 - The PostgreSQL reference server's `query` tool is privilege: SQL that starts with `COMMIT` escapes its read-only transaction. In Postgres MCP Pro, `explain_query` and `analyze_query_indexes` also run any SQL in the default unrestricted mode.
 - Behaviour scenarios can run a throwaway service (`service`) on a network of their own, read a resource as state (`observe` with `resource`), count a non-HTTP connection to the probe as egress, and judge a call that errors after doing its work by the state (`errorAfterWork`).
-
-## [1.0.0] - 2026-12-01
-
-### Added
-
 - AI-checked packs for search, AI-platform and developer servers: Brave Search (9 tools), Perplexity (5), Neon (143), Browserbase (6), Apify (51), E2B (1), Hugging Face (11) and Shopify Dev MCP (5, upgraded from a draft). Their 14 keyless tools are behaviour-tested; the rest need an account.
 - The check gate accepts behaviour-tested tools in a pack moving to AI-checked when `behaviour.yaml` confirms the same class.
 - AI-checked packs for popular SaaS MCP servers: Atlassian Rovo (261 tools), Vercel (259), Figma (44) and Stripe (16), from each vendor's published tool reference because their servers are closed, and the open-source MCP Atlassian by sooperset (98 tools, 0.24.8) and Slack MCP Server by korotovsky (22 tools, v1.3.0), from source. Slack's own hosted server and Linear's are not covered yet: neither vendor publishes its tool names.
 
 ### Verified
 
-- 20 packs are verified: every tool's class is confirmed by a behaviour test against the real server or by a maintainer. New this release: Tavily (all tools behaviour-tested), and Supabase, Sentry and Next DevTools (behaviour tests plus a maintainer's sign-off on the tools a test cannot reach safely).
+- 24 packs are verified: every tool's class is confirmed by a behaviour test against the real server or by a maintainer. New this release: Tavily, PostgreSQL (reference and Postgres MCP Pro), SQLite and Redis (all tools behaviour-tested), and Supabase, Sentry and Next DevTools (behaviour tests plus a maintainer's sign-off on the tools a test cannot reach safely).
 - Sentry: `create_dsn` is now privilege (a new client key grants access) and `remove_team_from_project` is destructive (it only removes access), on behaviour-test evidence.
 - Notion: 22 of 24 tools behaviour-tested on a throwaway page, with no class changes; the two comment tools need comment capabilities on the integration, so the pack stays AI-checked.
 - Firecrawl: 30 of 37 tools behaviour-tested with a free-plan key, with no class changes; the rest need a public site we control or have no way to read back, so the pack stays AI-checked. `run.ts --only --keep` keeps earlier results for tools not rerun.
