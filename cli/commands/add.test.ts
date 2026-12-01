@@ -71,6 +71,34 @@ describe("add", () => {
     expect(r.stdout).toMatch(/\+\+\+ b\/\.cursor\/cli\.json/);
     expect(r.stdout).toMatch(/\+\s+"Mcp\(fixture:get_item\)"/);
     expect(existsSync(join(t.project, ".cursor/cli.json"))).toBe(false);
+    expect(r.stdout).toMatch(/allows 2, asks about 3 and denies 3 of 8 tools/);
+    expect(r.stdout).not.toMatch(/most of this server is blocked/);
+  });
+
+  it("points to full when standard blocks most of the server", async () => {
+    const t = setup();
+    const file = join(t.packs, "mcp", "fixture", "pack.yaml");
+    writeFileSync(
+      file,
+      readFileSync(file, "utf8").replace(
+        "create_item: { class: write }",
+        "create_item: { class: destructive }",
+      ),
+    );
+    const r = await t.add("fixture", "--profile", "standard", "--target", "codex", "--dry-run");
+    expect(r.code).toBe(EXIT.ok);
+    expect(r.stdout).toMatch(/denies 4 of 8 tools/);
+    expect(r.stdout).not.toMatch(/most of this server is blocked/);
+    writeFileSync(
+      file,
+      readFileSync(file, "utf8").replace(
+        "update_item: { class: write }",
+        "update_item: { class: destructive }",
+      ),
+    );
+    const r2 = await t.add("fixture", "--profile", "standard", "--target", "codex", "--dry-run");
+    expect(r2.stdout).toMatch(/denies 5 of 8 tools, so most of this server is blocked/);
+    expect(r2.stdout).toMatch(/--profile full/);
   });
 
   it("leaves files untouched when the user declines", async () => {
