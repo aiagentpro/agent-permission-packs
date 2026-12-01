@@ -408,10 +408,10 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `tavily_crawl` | egress | deny | ask | ask | Makes Tavily crawl any site the agent picks (optionally following external links), so the URL can carry data to any host. _Classed from assisted; not yet reviewed._ |
-| `tavily_extract` | egress | deny | ask | ask | Makes Tavily fetch any URLs the agent picks, so the URLs can carry data to any host. _Classed from assisted; not yet reviewed._ |
+| `tavily_extract` | egress | deny | ask | ask | Makes Tavily fetch any URLs the agent picks, so the URLs can carry data to any host. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `tavily_map` | egress | deny | ask | ask | Makes Tavily fetch any site the agent picks to list its URLs, so the URL can carry data to any host. _Classed from assisted; not yet reviewed._ |
 | `tavily_research` | egress | deny | ask | ask | Starts a billed Tavily research job that browses any sites it chooses for up to 15 minutes. _Classed from assisted; not yet reviewed._ |
-| `tavily_search` | read | allow | allow | allow | Sends the query to Tavily's search API and returns results; it fetches no URL the agent picks and changes nothing. _Classed from assisted; not yet reviewed._ |
+| `tavily_search` | read | allow | allow | allow | Sends the query to Tavily's search API and returns results; it fetches no URL the agent picks and changes nothing. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 
 ## Known limits by target
 

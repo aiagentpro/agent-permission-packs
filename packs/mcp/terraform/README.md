@@ -1421,18 +1421,18 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `force_unlock_workspace` | destructive | deny | deny | ask | Force-unlocks a workspace, which can let two runs write state at once. Needs ENABLE_TF_OPERATIONS=true. _Classed from assisted; not yet reviewed._ |
 | `get_apply_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_apply_logs` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_latest_module_version` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_latest_provider_version` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_module_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_latest_module_version` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_latest_provider_version` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_module_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_plan_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_plan_json_output` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_plan_logs` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_policy_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_policy_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_private_module_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_private_provider_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_project` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_provider_capabilities` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `get_provider_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `get_provider_capabilities` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_provider_details` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_run_comments` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_run_details` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `get_sentinel_mock` | write | deny | ask | allow | Creates a plan export in HCP Terraform, then downloads the Sentinel mock data. _Classed from assisted; not yet reviewed._ |
@@ -1453,11 +1453,11 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `list_workspace_variables` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `list_workspaces` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `read_workspace_tags` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_modules` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_policies` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_modules` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `search_policies` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `search_private_modules` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `search_private_providers` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
-| `search_provider_docs` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `search_provider_docs` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `update_workspace` | destructive | deny | deny | ask | Changes workspace settings such as auto-apply, execution mode, Terraform version and triggers. _Classed from assisted; not yet reviewed._ |
 | `update_workspace_variable` | destructive | deny | deny | ask | Overwrites a workspace variable's value; the old value is not kept. _Classed from assisted; not yet reviewed._ |
 | `whoami` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
