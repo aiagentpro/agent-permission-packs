@@ -1,0 +1,24 @@
+# Perplexity MCP server (Perplexity, @perplexity-ai/mcp-server). Tool list checked against the 1.5.0 source
+# (dist/server.js, dist/index.js) and a sandboxed tools/list of 1.5.0 started with a placeholder PERPLEXITY_API_KEY:
+# the same 5 tools, all listed. Every tool is annotated read-only and sends its arguments to the Perplexity API
+# (api.perplexity.ai, or PERPLEXITY_BASE_URL); none changes anything.
+# A tool is egress when it makes Perplexity fetch a URL the agent picks (the URL can carry data to any host).
+# perplexity_context fetches the URLs it is given. perplexity_reason and perplexity_research run the Agent API's medium
+# and high presets, which per Perplexity's preset docs include the fetch_url tool, so a URL in the question can be
+# fetched. perplexity_ask runs the fast preset (web_search only) and perplexity_search the Search API, so they are read.
+# Not behaviour-tested: the server needs a Perplexity API key for every call.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: perplexity
+kind: mcp
+name: "Perplexity"
+server:
+  distributions:
+    - { type: "npm", package: "@perplexity-ai/mcp-server", versions: ">=1.5.0 <2.0.0" }
+status: checked
+checked_against: "@perplexity-ai/mcp-server 1.5.0 source (dist/server.js: createPerplexityServer, performAgentResponse, performSearch, performContext) and the Agent API presets page (docs.perplexity.ai/docs/agent-api/presets)"
+tools:
+  perplexity_ask: { class: read, notes: "Asks the Agent API's fast preset, which searches the web but has no fetch_url tool, for a cited answer.", source: assisted }
+  perplexity_context: { class: egress, notes: "Makes Perplexity fetch up to 50 URLs the agent picks (live unless a stored copy is accepted), so the URLs can carry data to any host.", source: assisted }
+  perplexity_reason: { class: egress, notes: "Runs the Agent API's medium preset, which can fetch a URL named in the question (fetch_url), so the URL can carry data to any host.", source: assisted }
+  perplexity_research: { class: egress, notes: "Runs the Agent API's high preset for minutes of billed multi-source research; it can fetch URLs named in the question (fetch_url).", source: assisted }
+  perplexity_search: { class: read, notes: "Returns ranked search results from Perplexity's Search API; it fetches no URL the agent picks.", source: assisted }

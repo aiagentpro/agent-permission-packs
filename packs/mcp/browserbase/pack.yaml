@@ -1,0 +1,25 @@
+# Browserbase MCP server (Browserbase, @browserbasehq/mcp; formerly @browserbasehq/mcp-server-browserbase, now
+# deprecated in its favour). Browserbase also hosts the server at mcp.browserbase.com/mcp, which its README says has the
+# same tools. Tool list checked against the 3.0.0 source (dist/index.js, dist/tools/index.js, dist/tools/*.js,
+# dist/sessionManager.js, dist/config.js) and a sandboxed tools/list of 3.0.0 started with placeholder
+# BROWSERBASE_API_KEY, BROWSERBASE_PROJECT_ID and GEMINI_API_KEY: the same 6 tools, none annotated.
+# The tools drive a Browserbase cloud browser through Stagehand, billed to the account. With --contextId the browser
+# keeps a saved context (cookies and logins) between sessions, so the page actions are classed as they would be on a
+# logged-in browser, like the Playwright and Chrome DevTools packs.
+# Not behaviour-tested: the server needs a Browserbase API key and project for every call.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: browserbase
+kind: mcp
+name: "Browserbase"
+server:
+  distributions:
+    - { type: "npm", package: "@browserbasehq/mcp", versions: ">=3.0.0 <4.0.0" }
+status: checked
+checked_against: "@browserbasehq/mcp 3.0.0 source (dist/index.js, dist/tools/index.js, dist/tools/session.js, navigate.js, act.js, observe.js, extract.js, dist/sessionManager.js, dist/config.js) and a sandboxed tools/list"
+tools:
+  act: { class: destructive, notes: "Performs any natural-language action on the page (click, type, submit); the page decides what that does, which can buy, post or delete while logged in.", source: assisted }
+  end: { class: destructive, notes: "Closes the current cloud browser session; its open pages and unsaved state are lost.", source: assisted }
+  extract: { class: read, notes: "Extracts data from the current page with Stagehand's model; it does not act on the page.", source: assisted }
+  navigate: { class: destructive, notes: "Opens any URL in the cloud browser with its saved logins, which can send data to any site (egress) or trigger a logged-in GET action.", source: assisted }
+  observe: { class: read, notes: "Lists actionable elements on the current page; it does not act on them.", source: assisted }
+  start: { class: write, notes: "Creates (or reuses) a billed Browserbase cloud browser session.", source: assisted }

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(hf:hf_fs)",
+      "Mcp(hf:hf_whoami)",
+      "Mcp(hf:hub_repo_details)",
+      "Mcp(hf:hub_repo_search)"
+    ],
+    "deny": [
+      "Mcp(hf:hf_fs_write)",
+      "Mcp(hf:hf_jobs)",
+      "Mcp(hf:hf_sandbox)",
+      "Mcp(hf:hf_sandbox_exec)",
+      "Mcp(hf:hf_sandbox_fs)"
+    ]
+  }
+}

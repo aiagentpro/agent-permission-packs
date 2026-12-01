@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(apify:apify--web-search)",
+      "Mcp(apify:apify-api-details)",
+      "Mcp(apify:apify-api-read)",
+      "Mcp(apify:apify-api-search)",
+      "Mcp(apify:create-actor)",
+      "Mcp(apify:create-actor-task)",
+      "Mcp(apify:fetch-actor-details)",
+      "Mcp(apify:fetch-actor-details-widget)",
+      "Mcp(apify:fetch-actor-mcp-tool-list)",
+      "Mcp(apify:fetch-apify-docs)",
+      "Mcp(apify:get-actor-build)",
+      "Mcp(apify:get-actor-build-list)",
+      "Mcp(apify:get-actor-build-log)",
+      "Mcp(apify:get-actor-list)",
+      "Mcp(apify:get-actor-run)",
+      "Mcp(apify:get-actor-run-list)",
+      "Mcp(apify:get-actor-run-log)",
+      "Mcp(apify:get-actor-run-widget)",
+      "Mcp(apify:get-actor-task)",
+      "Mcp(apify:get-actor-version)",
+      "Mcp(apify:get-dataset)",
+      "Mcp(apify:get-dataset-items)",
+      "Mcp(apify:get-dataset-list)",
+      "Mcp(apify:get-dataset-schema)",
+      "Mcp(apify:get-key-value-store)",
+      "Mcp(apify:get-key-value-store-keys)",
+      "Mcp(apify:get-key-value-store-list)",
+      "Mcp(apify:get-key-value-store-record)",
+      "Mcp(apify:get-schedule)",
+      "Mcp(apify:search-actors)",
+      "Mcp(apify:search-actors-widget)",
+      "Mcp(apify:search-apify-docs)",
+      "Mcp(apify:unpublish-actor-task)"
+    ],
+    "deny": []
+  }
+}

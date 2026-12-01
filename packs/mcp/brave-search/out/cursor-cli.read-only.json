@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(brave-search:brave_answers)",
+      "Mcp(brave-search:brave_image_search)",
+      "Mcp(brave-search:brave_llm_context)",
+      "Mcp(brave-search:brave_local_search)",
+      "Mcp(brave-search:brave_news_search)",
+      "Mcp(brave-search:brave_place_search)",
+      "Mcp(brave-search:brave_summarizer)",
+      "Mcp(brave-search:brave_video_search)",
+      "Mcp(brave-search:brave_web_search)"
+    ],
+    "deny": []
+  }
+}

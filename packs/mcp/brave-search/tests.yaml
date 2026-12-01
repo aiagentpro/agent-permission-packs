@@ -1,0 +1,11 @@
+# Hand-written cases: at least one per class in the pack (read only).
+cases:
+  # read
+  - { name: "read-only lets the agent search the web", profile: read-only, tool: brave_web_search, expect: allow }
+  - { name: "read-only lets the agent ask for a grounded answer", profile: read-only, tool: brave_answers, expect: allow }
+  - { profile: read-only, tool: brave_news_search, expect: allow }
+  - { profile: standard, tool: brave_local_search, expect: allow }
+  - { profile: full, tool: brave_summarizer, expect: allow }
+  # tools the server adds later
+  - { name: "standard blocks a tool the pack does not list", profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }
