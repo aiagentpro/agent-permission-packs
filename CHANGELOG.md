@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - 20 packs are verified: every tool's class is confirmed by a behaviour test against the real server or by a maintainer. New this release: Tavily (all tools behaviour-tested), and Supabase, Sentry and Next DevTools (behaviour tests plus a maintainer's sign-off on the tools a test cannot reach safely).
 - Sentry: `create_dsn` is now privilege (a new client key grants access) and `remove_team_from_project` is destructive (it only removes access), on behaviour-test evidence.
+- Notion: 22 of 24 tools behaviour-tested on a throwaway page, with no class changes; the two comment tools need comment capabilities on the integration, so the pack stays AI-checked.
 - `scripts/review/apply.ts` marks a pack `verified_by_tests` when its sign-off completes a pack that also has behaviour-tested tools.
 
 ### Changed
