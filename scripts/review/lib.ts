@@ -62,6 +62,8 @@ export const applyDecision = (
   const verified = sources.length > 0 && left === 0;
   if (verified) {
     out = out.replace(/^status: (draft|checked)$/m, "status: verified");
+    if (sources.includes("tested") && !/^verified_by_tests: true$/m.test(out))
+      out = out.replace(/^(verified_by: \[.*\])$/m, "$1\nverified_by_tests: true");
     out = out.replace(
       /^# Classes were checked with AI assistance.*$/m,
       "# Every class is confirmed by a person (source: human) or a behaviour test (source: tested).",

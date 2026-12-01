@@ -39,6 +39,24 @@ describe("applying a person's review answers", () => {
     expect(r.verified).toBe(true);
     expect(r.text).toMatch(/^status: verified$/m);
     expect(r.text).not.toMatch(/a person must confirm each one/);
+    expect(r.text).toMatch(/^status: verified\nverified_by: \[alice\]\nverified_by_tests: true$/m);
+  });
+
+  it("does not mark a pack verified by tests when a person confirmed every tool", () => {
+    const r = applyDecision(pack, { get_x: "ok", make_x: "ok", drop_x: "ok" }, "alice");
+    expect(r.verified).toBe(true);
+    expect(r.text).not.toMatch(/verified_by_tests/);
+  });
+
+  it("does not repeat verified_by_tests when the pack already has it", () => {
+    const tested = pack
+      .replace("status: checked", "status: checked\nverified_by_tests: true")
+      .replace(
+        'drop_x: { class: destructive, notes: "Drops an x.", source: assisted }',
+        "drop_x: { class: destructive, source: tested }",
+      );
+    const r = applyDecision(tested, { get_x: "ok", make_x: "ok" }, "alice");
+    expect(r.text.match(/verified_by_tests/g)).toHaveLength(1);
   });
 
   it("adds a second reviewer without repeating the first, and skips unknown tools and bad classes", () => {

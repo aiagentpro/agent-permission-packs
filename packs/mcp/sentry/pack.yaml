@@ -16,7 +16,7 @@
 # submit_feedback_to_sentry_team (sends a real report to the Sentry MCP maintainers), search_profiles (the server's query
 # fails with HTTP 400 on this organization), and get_profile_details, get_replay_details, get_snapshot, get_snapshot_image
 # and get_latest_base_snapshot (need profiles, session replays or build snapshots the test cannot send).
-# The other classes were checked with AI assistance (source: assisted); a person must confirm each untested one (source: human) before this pack is verified.
+# The other classes were checked with AI assistance and then confirmed by a person (source: human).
 id: sentry
 kind: mcp
 name: "Sentry MCP"
@@ -24,19 +24,21 @@ server:
   distributions:
     - { type: "npm", package: "@sentry/mcp-server", versions: ">=0.51.0 <1.0.0" }
     - { type: "remote", url: "https://mcp.sentry.dev/mcp" }
-status: checked
+status: verified
+verified_by: [aiagentpro]
+verified_by_tests: true
 checked_against: "@sentry/mcp-server 0.51.0 source (dist/sentry-mcp.cjs, default skills)"
 tools:
   add_issue_note: { class: write, notes: "Posts a comment on the issue inside your Sentry organization, visible to the whole team.", source: tested }
   add_team_to_project: { class: privilege, notes: "Grants a team access to a project.", source: tested }
-  analyze_issue_with_seer: { class: egress, notes: "Starts a Seer AI run (may be billed) that sends the issue, and linked repository code, to Sentry's AI.", source: assisted }
-  create_alert_rule: { class: egress, notes: "Creates an Alert that sends issue data to Slack, email, PagerDuty, webhooks or other integrations.", source: assisted }
+  analyze_issue_with_seer: { class: egress, notes: "Starts a Seer AI run (may be billed) that sends the issue, and linked repository code, to Sentry's AI.", source: human }
+  create_alert_rule: { class: egress, notes: "Creates an Alert that sends issue data to Slack, email, PagerDuty, webhooks or other integrations.", source: human }
   create_dsn: { class: privilege, notes: "Creates a new client key (DSN): whoever holds it can send events into the project, the same access create_project and update_dsn grant. Was write; a behaviour test showed it grants access.", source: tested }
   create_metric_monitor: { class: write, source: tested }
   create_monitor: { class: write, notes: "Creates a cron monitor; may use a paid cron seat.", source: tested }
   create_project: { class: privilege, notes: "Creates a project and provisions a client key (DSN) for it; can also link a repository.", source: tested }
   create_team: { class: privilege, notes: "Creates a team; Sentry may add the caller to it as a member.", source: tested }
-  create_uptime_monitor: { class: egress, notes: "Makes Sentry send HTTP requests, with agent-chosen method, headers and body, to any URL on a schedule.", source: assisted }
+  create_uptime_monitor: { class: egress, notes: "Makes Sentry send HTTP requests, with agent-chosen method, headers and body, to any URL on a schedule.", source: human }
   delete_alert_rule: { class: destructive, source: tested }
   delete_metric_monitor: { class: destructive, source: tested }
   delete_monitor_environment: { class: destructive, notes: "Deletes a cron monitor environment and its history, irreversibly.", source: tested }
@@ -65,22 +67,22 @@ tools:
   get_issue_details: { class: read, source: tested }
   get_issue_tag_values: { class: read, source: tested }
   get_issue_user_reports: { class: read, source: tested }
-  get_latest_base_snapshot: { class: read, source: assisted }
+  get_latest_base_snapshot: { class: read, source: human }
   get_metric_monitor_details: { class: read, source: tested }
   get_monitor_details: { class: read, source: tested }
   get_profile: { class: read, source: tested }
-  get_profile_details: { class: read, source: assisted }
+  get_profile_details: { class: read, source: human }
   get_release_details: { class: read, source: tested }
-  get_replay_details: { class: read, source: assisted }
+  get_replay_details: { class: read, source: human }
   get_sentry_mcp_info: { class: read, source: tested }
   get_sentry_resource: { class: read, source: tested }
-  get_snapshot: { class: read, source: assisted }
-  get_snapshot_image: { class: read, source: assisted }
+  get_snapshot: { class: read, source: human }
+  get_snapshot_image: { class: read, source: human }
   get_span_details: { class: read, source: tested }
   get_trace_details: { class: read, source: tested }
   get_uptime_monitor_details: { class: read, source: tested }
-  link_issue: { class: write, notes: "Adds a link to an existing external ticket or pull request; it creates nothing outside Sentry.", source: assisted }
-  onboarding_status_update: { class: write, notes: "Reports setup progress to your organization's onboarding page in Sentry.", source: assisted }
+  link_issue: { class: write, notes: "Adds a link to an existing external ticket or pull request; it creates nothing outside Sentry.", source: human }
+  onboarding_status_update: { class: write, notes: "Reports setup progress to your organization's onboarding page in Sentry.", source: human }
   remove_team_from_project: { class: destructive, notes: "Revokes a team's access to a project: access is lost, none is granted. Was privilege; same decision in every profile.", source: tested }
   render_issue_chart: { class: read, source: tested }
   render_sentry_chart: { class: read, source: tested }
@@ -91,11 +93,11 @@ tools:
   search_issues: { class: read, source: tested }
   search_logs: { class: read, source: tested }
   search_metrics: { class: read, source: tested }
-  search_profiles: { class: read, source: assisted }
+  search_profiles: { class: read, source: human }
   search_replays: { class: read, source: tested }
   search_traces: { class: read, source: tested }
-  submit_feedback_to_sentry_team: { class: egress, notes: "Sends a report to the Sentry MCP maintainers, outside your organization.", source: assisted }
-  unlink_issue: { class: write, notes: "Removes only the link to an external ticket; the link can be added again.", source: assisted }
+  submit_feedback_to_sentry_team: { class: egress, notes: "Sends a report to the Sentry MCP maintainers, outside your organization.", source: human }
+  unlink_issue: { class: write, notes: "Removes only the link to an external ticket; the link can be added again.", source: human }
   update_alert_rule: { class: destructive, notes: "Can disable an Alert, which silences notifications, or redirect its actions to another destination.", source: tested }
   update_dsn: { class: privilege, notes: "Activates or deactivates a client key or changes its rate limit, which decides who can send events.", source: tested }
   update_issue: { class: destructive, notes: "Resolves, ignores (even forever) or reassigns an issue; ignoring silences its alerts, so real errors can go unseen.", source: tested }
