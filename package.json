@@ -1,6 +1,6 @@
 {
   "name": "agent-permission-packs",
-  "version": "0.0.0",
+  "version": "1.0.0-rc.1",
   "description": "Least-privilege permissions for AI agents, one ready-to-paste pack per tool.",
   "keywords": [
     "mcp",

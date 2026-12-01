@@ -7,6 +7,7 @@ import { compilePack } from "../../compilers/compile.js";
 import { compilerFor } from "../../compilers/index.js";
 import { PROFILES, type Pack, type ProfileName, actionsOf } from "../../core/model.js";
 import { findPackDir, listPacksIn, loadPackDir } from "../../core/packs.js";
+import { profileAdvice, profileSummary } from "../../core/profiles.js";
 import { type TargetSpec, loadTargets } from "../../core/targets.js";
 import { type Command, type CommandContext, emit } from "../command.js";
 import { resolvePacksDir } from "../context.js";
@@ -171,8 +172,12 @@ export const addCommand: Command = {
       return EXIT.ok;
     }
 
+    const counts = profileSummary(pack, profile);
+    const advice = profileAdvice(pack, profile);
     const header = [
       `${pack.id} (${pack.status}) -> profile ${profile}, server name '${alias}'`,
+      `${profile} allows ${counts.allow}, asks about ${counts.ask} and denies ${counts.deny} of ${counts.total} tools.`,
+      ...(advice ? [`hint: ${advice}`] : []),
       ...(pack.status === "draft" ? ["DRAFT: not human-verified. Review the diff carefully."] : []),
       ...(pack.status === "checked"
         ? [
@@ -197,7 +202,7 @@ export const addCommand: Command = {
 
     const anyChange = plans.some((p) => p.plan.changed);
     if (values["dry-run"] || !anyChange) {
-      if (ctx.json) emit(ctx, { ok: true, written: false, plans: summary }, "");
+      if (ctx.json) emit(ctx, { ok: true, written: false, plans: summary, tools: counts }, "");
       return EXIT.ok;
     }
     if (!values.yes) {
@@ -218,7 +223,14 @@ export const addCommand: Command = {
     const notes = [...new Set(plans.flatMap((p) => [...(p.caveat ? [p.caveat] : [])]))];
     emit(
       ctx,
-      { ok: true, written: true, plans: summary, files: written.map((w) => w.file), notes },
+      {
+        ok: true,
+        written: true,
+        plans: summary,
+        tools: counts,
+        files: written.map((w) => w.file),
+        notes,
+      },
       [
         `Wrote ${written.map((w) => w.file).join(", ")} (previous version kept as .bak).`,
         ...notes.map((n) => `note: ${n}`),
