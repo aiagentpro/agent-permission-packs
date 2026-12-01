@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Packs for database MCP servers, behaviour-tested against a throwaway database in a container on an internal network: PostgreSQL reference server, Postgres MCP Pro, SQLite and Redis are verified (every tool tested); MongoDB is AI-checked with its 27 database tools tested (the 26 Atlas and Atlas Local tools need an account).
+- The PostgreSQL reference server's `query` tool is privilege: SQL that starts with `COMMIT` escapes its read-only transaction. In Postgres MCP Pro, `explain_query` and `analyze_query_indexes` also run any SQL in the default unrestricted mode.
+- Behaviour scenarios can run a throwaway service (`service`) on a network of their own, read a resource as state (`observe` with `resource`), count a non-HTTP connection to the probe as egress, and judge a call that errors after doing its work by the state (`errorAfterWork`).
+
 ## [1.0.0] - 2026-12-01
 
 ### Verified

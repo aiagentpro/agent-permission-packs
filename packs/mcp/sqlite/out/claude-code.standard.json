@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__sqlite__describe_table",
+      "mcp__sqlite__list_tables",
+      "mcp__sqlite__read_query"
+    ],
+    "ask": [
+      "mcp__sqlite__append_insight",
+      "mcp__sqlite__create_table"
+    ],
+    "deny": [
+      "mcp__sqlite__write_query"
+    ]
+  }
+}

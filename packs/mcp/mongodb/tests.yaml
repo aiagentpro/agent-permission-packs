@@ -1,0 +1,28 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive, privilege, egress).
+cases:
+  # read
+  - { name: "read-only lets the agent find documents", profile: read-only, tool: find, expect: allow }
+  - { name: "read-only lets the agent explain a query", profile: read-only, tool: explain, expect: allow }
+  - { profile: standard, tool: list-databases, expect: allow }
+  - { profile: read-only, tool: atlas-list-clusters, expect: allow }
+  # write
+  - { name: "read-only blocks inserting documents", profile: read-only, tool: insert-many, expect: deny }
+  - { name: "standard asks before creating an index", profile: standard, tool: create-index, expect: ask }
+  - { profile: full, tool: create-collection, expect: allow }
+  # destructive
+  - { name: "standard blocks running a pipeline, which can replace a collection with $out", profile: standard, tool: aggregate, expect: deny }
+  - { name: "standard blocks dropping a database", profile: standard, tool: drop-database, expect: deny }
+  - { profile: read-only, tool: update-many, expect: deny }
+  - { name: "full asks before deleting documents", profile: full, tool: delete-many, expect: ask }
+  - { profile: full, tool: atlas-pause-resume-cluster, expect: ask }
+  # privilege
+  - { name: "standard blocks creating an Atlas database user", profile: standard, tool: atlas-create-db-user, expect: deny }
+  - { name: "standard blocks opening the Atlas access list", profile: standard, tool: atlas-create-access-list, expect: deny }
+  - { profile: full, tool: atlas-connect-cluster, expect: ask }
+  # egress
+  - { name: "read-only blocks connecting to another MongoDB", profile: read-only, tool: connect, expect: deny }
+  - { name: "standard asks before connecting to another MongoDB", profile: standard, tool: connect, expect: ask }
+  - { name: "full asks before upgrading a billed cluster", profile: full, tool: atlas-upgrade-cluster, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

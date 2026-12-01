@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(redis:client_list)",
+      "Mcp(redis:create_vector_index_hash)",
+      "Mcp(redis:dbsize)",
+      "Mcp(redis:get)",
+      "Mcp(redis:get_index_info)",
+      "Mcp(redis:get_indexed_keys_number)",
+      "Mcp(redis:get_indexes)",
+      "Mcp(redis:get_vector_from_hash)",
+      "Mcp(redis:hexists)",
+      "Mcp(redis:hget)",
+      "Mcp(redis:hgetall)",
+      "Mcp(redis:hybrid_search)",
+      "Mcp(redis:info)",
+      "Mcp(redis:json_get)",
+      "Mcp(redis:llen)",
+      "Mcp(redis:lrange)",
+      "Mcp(redis:psubscribe)",
+      "Mcp(redis:publish)",
+      "Mcp(redis:read_messages)",
+      "Mcp(redis:scan_all_keys)",
+      "Mcp(redis:scan_keys)",
+      "Mcp(redis:search_redis_documents)",
+      "Mcp(redis:smembers)",
+      "Mcp(redis:subscribe)",
+      "Mcp(redis:type)",
+      "Mcp(redis:unsubscribe)",
+      "Mcp(redis:vector_search_hash)",
+      "Mcp(redis:xgroup_create)",
+      "Mcp(redis:xrange)",
+      "Mcp(redis:xreadgroup)",
+      "Mcp(redis:zrange)"
+    ],
+    "deny": []
+  }
+}

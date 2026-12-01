@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "crystaldba-postgres:analyze_db_health",
+    "crystaldba-postgres:get_object_details",
+    "crystaldba-postgres:get_top_queries",
+    "crystaldba-postgres:list_objects",
+    "crystaldba-postgres:list_schemas"
+  ]
+}

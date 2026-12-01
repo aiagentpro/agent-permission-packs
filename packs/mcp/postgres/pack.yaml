@@ -1,0 +1,19 @@
+# PostgreSQL MCP server (archived reference server, modelcontextprotocol/servers-archived, npm @modelcontextprotocol/server-postgres).
+# Drafted from 0.6.2 with the draft tool; the class was checked against the 0.6.2 package source (dist/index.js). The package
+# is deprecated on npm ("Archived and unmaintained; no security guarantees") but is still one of the most installed MCP servers.
+# Its only tool, query, says it is read-only: it wraps the SQL in BEGIN TRANSACTION READ ONLY, but runs the text with the simple
+# query protocol, so SQL that starts with COMMIT leaves the read-only transaction and the rest runs as the connecting user.
+# Class it by that user's rights: with a role that may only read (and owns nothing), query is read in effect, but the pack
+# cannot know that. The schema resources it serves are not tools and are not listed.
+# Every class is verified by a behaviour test against the real server 0.6.2 (source: tested; evidence in behaviour.yaml).
+id: postgres
+kind: mcp
+name: "PostgreSQL (reference)"
+server:
+  distributions:
+    - { type: "npm", package: "@modelcontextprotocol/server-postgres", args: "postgresql://localhost/mydb", versions: ">=0.6.2 <1.0.0" }
+status: verified
+verified_by_tests: true
+checked_against: "@modelcontextprotocol/server-postgres 0.6.2 package source (dist/index.js)"
+tools:
+  query: { class: privilege, notes: "Described as a read-only query, but SQL that starts with COMMIT escapes the read-only transaction: it can then delete or drop data and GRANT access (privilege, its most severe effect) with the connecting user's rights.", source: tested }
