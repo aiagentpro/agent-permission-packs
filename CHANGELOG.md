@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
+### Verified
+
+- 20 packs are verified: every tool's class is confirmed by a behaviour test against the real server or by a maintainer. New this release: Tavily (all tools behaviour-tested), and Supabase, Sentry and Next DevTools (behaviour tests plus a maintainer's sign-off on the tools a test cannot reach safely).
+- Sentry: `create_dsn` is now privilege (a new client key grants access) and `remove_team_from_project` is destructive (it only removes access), on behaviour-test evidence.
+- `scripts/review/apply.ts` marks a pack `verified_by_tests` when its sign-off completes a pack that also has behaviour-tested tools.
+
 ### Changed
 
 - The project is now called **agent-permission-packs** (it was awesome-agent-permissions): it is a tested rule set, not an awesome list. The npm package, CLI command and repository use the new name, and `AGENT_PERMISSION_PACKS_DIR` replaces the old packs-folder variable.
