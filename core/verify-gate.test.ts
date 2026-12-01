@@ -168,6 +168,22 @@ describe("verify gate", () => {
     expect(gate({ approvals: ["REV1"] }).ok).toBe(true);
   });
 
+  it("lets a sole maintainer verify through their own PR only when reviewers.yaml says so", () => {
+    const solo = { maintainers: ["maint"], reviewers: [] };
+    const own = { prAuthor: "maint", approvals: [], after: verified({ verified_by: ["maint"] }) };
+    expect(gate({ ...own, reviewers: solo }).problems.join()).toMatch(/needs an approval/);
+    expect(gate({ ...own, reviewers: { ...solo, sole_maintainer: true } }).ok).toBe(true);
+  });
+
+  it("ignores the sole-maintainer setting once anyone else can approve, and for other authors", () => {
+    const own = { prAuthor: "maint", approvals: [], after: verified({ verified_by: ["maint"] }) };
+    expect(gate({ ...own, reviewers: { ...reviewers, sole_maintainer: true } }).ok).toBe(false);
+    const solo = { maintainers: ["maint"], reviewers: [], sole_maintainer: true };
+    expect(gate({ reviewers: solo, approvals: [] }).ok).toBe(false);
+    const authorOwn = verified({ verified_by: ["maint"], verified_by_author: true });
+    expect(gate({ ...own, after: authorOwn, reviewers: solo }).ok).toBe(false);
+  });
+
   it("needs two independent approvals when a server author verifies their own pack", () => {
     const after = verified({ verified_by_author: true });
     expect(gate({ after, approvals: ["rev1"] }).problems.join()).toMatch(/needs 2 approvals/);

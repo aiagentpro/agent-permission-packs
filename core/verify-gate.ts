@@ -7,6 +7,11 @@ import { type TestCase, classCoverage } from "./tests-file.js";
 export interface Reviewers {
   maintainers: string[];
   reviewers: string[];
+  /**
+   * The project has one maintainer, who cannot approve their own PR on GitHub. Their own
+   * verification PRs then need no approval; this stops applying as soon as anyone else is listed.
+   */
+  sole_maintainer?: boolean;
 }
 
 export interface GateInput {
@@ -85,7 +90,13 @@ export const verifyGate = (g: GateInput): GateResult => {
   const independent = [...new Set(lower(g.approvals))].filter(
     (a) => a !== g.prAuthor.toLowerCase() && trusted.has(a),
   );
-  const needed = g.after.verified_by_author ? 2 : 1;
+  const author = g.prAuthor.toLowerCase();
+  const soleMaintainer =
+    g.reviewers.sole_maintainer === true &&
+    !g.after.verified_by_author &&
+    [...trusted].every((t) => t === author) &&
+    lower(g.reviewers.maintainers).includes(author);
+  const needed = soleMaintainer ? 0 : g.after.verified_by_author ? 2 : 1;
   if (independent.length < needed) {
     problems.push(
       g.after.verified_by_author
