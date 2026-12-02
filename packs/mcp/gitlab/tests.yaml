@@ -1,0 +1,42 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive, privilege, egress), including optional tools.
+cases:
+  # read
+  - { name: "read-only lets the agent read a file", profile: read-only, tool: get_file_contents, expect: allow }
+  - { name: "read-only lets the agent list merge requests", profile: read-only, tool: list_merge_requests, expect: allow }
+  - { profile: standard, tool: get_merge_request_diffs, expect: allow }
+  - { profile: full, tool: get_pipeline_job_output, expect: allow }
+  - { name: "read-only lets the agent wait for a pipeline", profile: read-only, tool: wait_for_pipeline, expect: allow }
+  - { profile: read-only, tool: discover_tools, expect: allow }
+  # write
+  - { name: "read-only blocks opening an issue", profile: read-only, tool: create_issue, expect: deny }
+  - { name: "standard asks before opening a merge request", profile: standard, tool: create_merge_request, expect: ask }
+  - { profile: standard, tool: create_issue_note, expect: ask }
+  - { profile: full, tool: update_merge_request, expect: allow }
+  - { profile: standard, tool: approve_merge_request, expect: ask }
+  - { name: "standard asks before saving job artifacts to disk", profile: standard, tool: download_job_artifacts, expect: ask }
+  # destructive
+  - { name: "standard blocks merging a merge request", profile: standard, tool: merge_merge_request, expect: deny }
+  - { name: "standard blocks pushing files", profile: standard, tool: push_files, expect: deny }
+  - { name: "full asks before running a pipeline", profile: full, tool: create_pipeline, expect: ask }
+  - { name: "full asks before deleting an issue", profile: full, tool: delete_issue, expect: ask }
+  - { profile: read-only, tool: create_or_update_file, expect: deny }
+  - { profile: standard, tool: update_project_variable, expect: deny }
+  - { profile: full, tool: rebase_merge_request, expect: ask }
+  - { profile: standard, tool: approve_deployment, expect: deny }
+  # privilege
+  - { name: "standard denies protecting a branch", profile: standard, tool: protect_branch, expect: deny }
+  - { name: "full asks before removing branch protection", profile: full, tool: unprotect_branch, expect: ask }
+  - { name: "standard denies changing project visibility", profile: standard, tool: update_project, expect: deny }
+  - { profile: read-only, tool: create_pipeline_trigger, expect: deny }
+  - { profile: full, tool: execute_graphql, expect: ask }
+  - { profile: standard, tool: gitlab_api_request, expect: deny }
+  # egress
+  - { name: "read-only blocks creating a webhook", profile: read-only, tool: create_webhook, expect: deny }
+  - { name: "standard asks before creating a snippet that may be public", profile: standard, tool: create_snippet, expect: ask }
+  - { name: "full asks before uploading a local file", profile: full, tool: upload_markdown, expect: ask }
+  # argument constraints (gateways only)
+  - { name: "full denies pushing files to main", profile: full, tool: push_files, args: { branch: main }, expect: deny }
+  - { profile: full, tool: delete_branch, args: { branch_name: master }, expect: deny }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

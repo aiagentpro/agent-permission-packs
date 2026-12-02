@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Packs for infrastructure and observability servers, each checked against the server's source at a pinned version and behaviour-tested against throwaway local targets where possible:
+  - Elasticsearch (`docker.elastic.co/mcp/elasticsearch` 0.4.6): verified, all 5 tools behaviour-tested on a single-node cluster.
+  - Docker (`mcp-server-docker` 0.3.0): AI-checked, 18 of 19 tools behaviour-tested on a Docker-in-Docker engine; running a container that mounts the host is privilege.
+  - Kubernetes (`kubernetes-mcp-server` 0.1.3): AI-checked, 23 of 75 tools behaviour-tested on a k3s cluster; applying any manifest and installing a Helm chart are privilege.
+  - Grafana (`grafana/mcp-grafana` 2.4.0): AI-checked, 48 of 134 tools behaviour-tested on Grafana OSS and Prometheus; the raw API tool is privilege, and creating a datasource or an external snapshot is egress.
+  - GitLab (`@zereight/mcp-gitlab` 3.1.0): AI-checked against the source only, 291 tools; a local GitLab is too large to run for a behaviour test.
+
 ## [1.0.0] - 2026-12-01
 
 ### Verified

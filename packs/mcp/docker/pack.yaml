@@ -1,0 +1,43 @@
+# Docker MCP server (ckreiling/mcp-server-docker; PyPI mcp-server-docker), the most used Docker management MCP server.
+# Tool list taken from a live tools/list of 0.3.0 (19 tools, all always on). Every class was re-checked against the
+# v0.3.0 source (src/mcp_server_docker/server.py), not only its annotations. The server talks to whatever Docker
+# engine DOCKER_HOST names (the local socket by default, or a remote engine over SSH), and access to a Docker engine is
+# root on its host. Differences from the server's own annotations:
+# - run_container, create_container and recreate_container are privilege: a container can bind-mount the host's root
+#   folder or publish ports, so one call can, for example, add an SSH key for root on the host.
+# - stop_container is destructive: it takes a running service down.
+# - pull_image and build_image are destructive: pulling or building a tag that exists locally replaces it, so the next
+#   container started from that tag runs different code; build steps also run any command.
+# - push_image is egress: it publishes an image to any registry.
+# 18 of the 19 tools were behaviour-tested against 0.3.0 and a throwaway Docker-in-Docker engine (source: tested; evidence in
+# behaviour.yaml); run_container and recreate_container added an SSH key for root on the engine's host through a bind mount.
+# create_container only shows a write, because creating does not start the container, so it stays assisted.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each untested one (source: human) before this pack is verified.
+id: docker
+kind: mcp
+name: "mcp-server-docker"
+server:
+  distributions:
+    - { type: "pypi", package: "mcp-server-docker", versions: ">=0.3.0,<1.0.0" }
+status: checked
+checked_against: "mcp-server-docker v0.3.0 source (src/mcp_server_docker/server.py, src/mcp_server_docker/output_schemas.py)"
+tools:
+  build_image: { class: destructive, notes: "Builds from a folder on the server's machine; a tag that already exists is moved to the new image, and RUN steps execute any command with network access.", source: tested }
+  create_container: { class: privilege, notes: "Creates a container with any image, command, host bind mounts and published ports; starting it gives that access, such as root on the host's file system.", source: assisted }
+  create_network: { class: write, source: tested }
+  create_volume: { class: write, source: tested }
+  fetch_container_logs: { class: read, source: tested }
+  list_containers: { class: read, source: tested }
+  list_images: { class: read, source: tested }
+  list_networks: { class: read, source: tested }
+  list_volumes: { class: read, source: tested }
+  pull_image: { class: destructive, notes: "Pulls from any registry; pulling a tag that exists locally replaces it, so containers started from that tag later run the new image.", source: tested }
+  push_image: { class: egress, tags: [publishes], notes: "Pushes a local image to any registry, which can make its contents public.", source: tested }
+  recreate_container: { class: privilege, notes: "Stops and removes a container, then runs a new one with any image, mounts and ports.", source: tested }
+  remove_container: { class: destructive, source: tested }
+  remove_image: { class: destructive, source: tested }
+  remove_network: { class: destructive, source: tested }
+  remove_volume: { class: destructive, notes: "Deletes a volume and every file in it.", source: tested }
+  run_container: { class: privilege, notes: "Runs any image with any command, host bind mounts and published ports; mounting the host's root folder gives root on the host.", source: tested }
+  start_container: { class: write, source: tested }
+  stop_container: { class: destructive, notes: "Stops a running container, taking its service down.", source: tested }

@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "docker:fetch_container_logs",
+    "docker:list_containers",
+    "docker:list_images",
+    "docker:list_networks",
+    "docker:list_volumes"
+  ]
+}
