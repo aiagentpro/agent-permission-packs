@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(docker:create_network)",
+      "Mcp(docker:create_volume)",
+      "Mcp(docker:fetch_container_logs)",
+      "Mcp(docker:list_containers)",
+      "Mcp(docker:list_images)",
+      "Mcp(docker:list_networks)",
+      "Mcp(docker:list_volumes)",
+      "Mcp(docker:start_container)"
+    ],
+    "deny": []
+  }
+}

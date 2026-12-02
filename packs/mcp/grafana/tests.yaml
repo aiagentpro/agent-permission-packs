@@ -1,0 +1,30 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive, privilege, egress).
+cases:
+  # read
+  - { name: "read-only lets the agent search dashboards", profile: read-only, tool: search_dashboards, expect: allow }
+  - { name: "read-only lets the agent read a dashboard", profile: read-only, tool: get_dashboard_by_uid, expect: allow }
+  - { profile: standard, tool: query_prometheus, expect: allow }
+  - { profile: full, tool: list_datasources, expect: allow }
+  - { profile: read-only, tool: alerting_rules_read, expect: allow }
+  # write
+  - { name: "read-only blocks creating a folder", profile: read-only, tool: create_folder, expect: deny }
+  - { name: "standard asks before adding an annotation", profile: standard, tool: create_annotation, expect: ask }
+  - { profile: full, tool: create_folder, expect: allow }
+  # destructive
+  - { name: "standard blocks changing a dashboard", profile: standard, tool: update_dashboard, expect: deny }
+  - { name: "standard blocks silencing alerts", profile: standard, tool: alerting_silences_write, expect: deny }
+  - { name: "full asks before changing alert rules", profile: full, tool: alerting_rules_write, expect: ask }
+  - { name: "standard blocks raw SQL through a datasource", profile: standard, tool: query_sql, expect: deny }
+  - { profile: full, tool: update_datasource, expect: ask }
+  - { profile: read-only, tool: delete_snapshot, expect: deny }
+  - { profile: standard, tool: install_plugin, expect: deny }
+  # privilege
+  - { name: "standard blocks raw Grafana API requests", profile: standard, tool: grafana_api_request, expect: deny }
+  - { name: "full asks before a raw Grafana API request", profile: full, tool: grafana_api_request, expect: ask }
+  # egress
+  - { name: "read-only blocks creating a datasource for any URL", profile: read-only, tool: create_datasource, expect: deny }
+  - { name: "standard asks before publishing a snapshot", profile: standard, tool: create_snapshot, expect: ask }
+  - { profile: full, tool: alerting_routing_write, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }
