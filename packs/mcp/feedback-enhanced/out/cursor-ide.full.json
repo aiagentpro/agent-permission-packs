@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "feedback-enhanced:get_system_info",
+    "feedback-enhanced:interactive_feedback"
+  ]
+}

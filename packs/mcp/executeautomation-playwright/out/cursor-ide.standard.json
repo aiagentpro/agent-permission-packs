@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "executeautomation-playwright:get_codegen_session",
+    "executeautomation-playwright:playwright_assert_response",
+    "executeautomation-playwright:playwright_expect_response",
+    "executeautomation-playwright:playwright_get_visible_html",
+    "executeautomation-playwright:playwright_get_visible_text"
+  ]
+}

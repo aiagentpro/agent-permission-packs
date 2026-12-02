@@ -1,0 +1,34 @@
+# Hugging Face MCP server (Hugging Face, hosted at huggingface.co/mcp; code in huggingface/hf-mcp-server, published as
+# @llmindset/hf-mcp-server). Tool list checked against the v0.5.1 source (packages/app/src/server/mcp-server.ts,
+# packages/app/src/shared/settings.ts, packages/mcp/src/tool-ids.ts and each tool's config) and an anonymous tools/list
+# of the hosted server, which reported version 0.5.1 on 2026-12-01.
+# With no token the server lists only hf_whoami, hub_repo_search, hub_repo_details and hf_fs. With a token it serves the
+# built-in tools picked in the user's settings at hf.co/settings/mcp (all of them by default), so create_repo, hf_jobs
+# and dynamic_space appear too. The sandbox tools come only with the sandbox bouquet or mix, and hf_fs_write only with
+# file writes turned on for an OAuth login, so those are tagged optional.
+# Not listed: tools named after the Gradio Spaces a user adds in their settings, the opt-in programmatic tool calling
+# tools and proxied tools. Their names depend on the user's settings; they are treated as unknown tools (destructive).
+# The 4 tools served without a token were behaviour-tested against the hosted server on 2026-12-01 (source: tested;
+# evidence in behaviour.yaml): each read public Hub data, and none returned the text of a URL outside the Hub that the test
+# chose. The other 7 need a Hugging Face login and are not tested.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each untested one (source: human) before this pack is verified.
+id: hf
+kind: mcp
+name: "Hugging Face"
+server:
+  distributions:
+    - { type: "remote", url: "https://huggingface.co/mcp" }
+status: checked
+checked_against: "hf-mcp-server v0.5.1 source (packages/app/src/server/mcp-server.ts, packages/app/src/shared/settings.ts, packages/mcp/src/tool-ids.ts, create-repo.ts, hf-fs.ts, hf-fs-write.ts, jobs/jobs-tool.ts, sandbox-tool.ts, space/dynamic-space-tool.ts) and an anonymous tools/list on 2026-12-01"
+tools:
+  create_repo: { class: egress, tags: [publishes], notes: "Creates a model, dataset, Space or bucket repository, or duplicates one; with private false the copy is public, so duplicating a private repository can publish its contents.", source: assisted }
+  dynamic_space: { class: egress, notes: "Finds and invokes any public Gradio Space with the agent's inputs; the Space is third-party code that receives those inputs and can fetch anything.", source: assisted }
+  hf_fs: { class: read, notes: "Lists and reads files, cards, papers and docs on the Hub by hf:// URI; refuses other URLs. With a token it also reads private repositories the token can see.", source: tested }
+  hf_fs_write: { class: destructive, tags: [optional], notes: "Puts or removes files in the user's repositories (directly or as a pull request); a put to a public repository publishes it.", source: assisted }
+  hf_jobs: { class: privilege, notes: "Runs any container or script on billed CPU or GPU hardware, now or on a schedule, and cancels or deletes jobs. Passing secrets HF_TOKEN gives the job the user's token, which can change repository settings and access.", source: assisted }
+  hf_sandbox: { class: destructive, tags: [optional], notes: "Creates (optionally forwarding the user's HF token), terminates and kills processes in billed sandboxes; terminating loses the sandbox's state.", source: assisted }
+  hf_sandbox_exec: { class: privilege, tags: [optional], notes: "Runs any command in a sandbox that has internet access and can hold the user's forwarded HF token, which can change repository settings and access.", source: assisted }
+  hf_sandbox_fs: { class: destructive, tags: [optional], notes: "Reads and writes files in a sandbox; a write replaces a file.", source: assisted }
+  hf_whoami: { class: read, notes: "Reports the token's account, organizations and access; never returns the token.", source: tested }
+  hub_repo_details: { class: read, source: tested }
+  hub_repo_search: { class: read, source: tested }

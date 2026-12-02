@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(killmyidea:get_stats)"
+    ],
+    "deny": []
+  }
+}

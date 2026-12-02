@@ -1,0 +1,27 @@
+{
+  "mcpAllowlist": [
+    "cookwala:catalog_listing",
+    "cookwala:catalog_stats",
+    "cookwala:catalog_status",
+    "cookwala:check_envelope",
+    "cookwala:check_mandate",
+    "cookwala:compare_recipes",
+    "cookwala:current_certifications",
+    "cookwala:dry_run",
+    "cookwala:explain_step",
+    "cookwala:fifi_search",
+    "cookwala:fifi_source",
+    "cookwala:get_recipe",
+    "cookwala:ingredient_profile",
+    "cookwala:list_collections",
+    "cookwala:list_device_presets",
+    "cookwala:list_operations",
+    "cookwala:plan_meals",
+    "cookwala:query_recipes",
+    "cookwala:search_recipes",
+    "cookwala:shopping_list",
+    "cookwala:similar_recipes",
+    "cookwala:verify_certification",
+    "cookwala:verify_recipe"
+  ]
+}

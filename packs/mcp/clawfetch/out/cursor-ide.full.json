@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "clawfetch:check_domains",
+    "clawfetch:enrich_company",
+    "clawfetch:extract_data",
+    "clawfetch:fetch_url",
+    "clawfetch:health_check",
+    "clawfetch:list_extractors",
+    "clawfetch:parse_document",
+    "clawfetch:render_page",
+    "clawfetch:research_topic",
+    "clawfetch:suggest_domains",
+    "clawfetch:wallet_info"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__nx-plugin__add-to-existing-project",
+      "mcp__nx-plugin__best-practices",
+      "mcp__nx-plugin__create-workspace-command",
+      "mcp__nx-plugin__general-guidance",
+      "mcp__nx-plugin__generator-guide",
+      "mcp__nx-plugin__list-generators",
+      "mcp__nx-plugin__upgrade-workspace"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

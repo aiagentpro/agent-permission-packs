@@ -1,0 +1,32 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, destructive, privilege).
+cases:
+  # read, including the deferred-tool search and the read-tier execute tool
+  - { name: "read-only lets the agent read a work item", profile: read-only, tool: getJiraIssue, expect: allow }
+  - { name: "read-only lets the agent search with JQL", profile: read-only, tool: searchJiraIssuesUsingJql, expect: allow }
+  - { name: "read-only lets the agent discover deferred tools", profile: read-only, tool: discover, expect: allow }
+  - { name: "read-only lets the agent run read-tier deferred tools", profile: read-only, tool: executeRead, expect: allow }
+  - { profile: standard, tool: getConfluenceContent, expect: allow }
+  - { profile: standard, tool: search, expect: allow }
+  # write
+  - { name: "read-only blocks creating a work item", profile: read-only, tool: createJiraIssue, expect: deny }
+  - { name: "standard asks before creating a page", profile: standard, tool: createConfluenceContent, expect: ask }
+  - { profile: full, tool: createBitbucketRepoPullRequest, expect: allow }
+  # egress
+  - { name: "standard asks before a paid Rovo generation", profile: standard, tool: createConfluenceInfographicForPage, expect: ask }
+  - { name: "full still asks before creating a customer request", profile: full, tool: createJsmRequest, expect: ask }
+  - { profile: read-only, tool: publishLoomObject, expect: deny }
+  # destructive
+  - { name: "standard blocks deleting a work item", profile: standard, tool: deleteJiraIssue, expect: deny }
+  - { name: "standard blocks merging a pull request", profile: standard, tool: mergeBitbucketRepoPullRequest, expect: deny }
+  - { profile: standard, tool: editJiraIssue, expect: deny }
+  - { name: "full asks before overwriting a page", profile: full, tool: updateConfluenceContent, expect: ask }
+  # privilege, including the write and destructive execute tools
+  - { name: "standard blocks the write-tier execute tool", profile: standard, tool: executeWrite, expect: deny }
+  - { name: "standard blocks the destructive-tier execute tool", profile: standard, tool: executeDestructive, expect: deny }
+  - { name: "standard blocks turning on a public link", profile: standard, tool: enableConfluencePublicLink, expect: deny }
+  - { profile: read-only, tool: addConfluenceContentPermissions, expect: deny }
+  - { name: "full asks before making a Loom video public", profile: full, tool: updateLoomObjectVisibility, expect: ask }
+  - { profile: full, tool: executeWrite, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(mason:get_context)",
+      "Mcp(mason:get_impact)",
+      "Mcp(mason:get_snapshot)",
+      "Mcp(mason:mason_automation)",
+      "Mcp(mason:mason_check_drift)",
+      "Mcp(mason:mason_complete_init)",
+      "Mcp(mason:mason_init)",
+      "Mcp(mason:review_decision)",
+      "Mcp(mason:save_decision)",
+      "Mcp(mason:save_snapshot)",
+      "Mcp(mason:save_verification)",
+      "Mcp(mason:verify_snapshot)"
+    ]
+  }
+}

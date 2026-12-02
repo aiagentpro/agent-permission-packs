@@ -1,0 +1,27 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, destructive, privilege).
+cases:
+  # read
+  - { name: "read-only lets the agent read channel history", profile: read-only, tool: conversations_history, expect: allow }
+  - { name: "read-only lets the agent search messages", profile: read-only, tool: conversations_search_messages, expect: allow }
+  - { profile: read-only, tool: attachment_get_data, expect: allow }
+  - { profile: standard, tool: users_search, expect: allow }
+  # write
+  - { name: "read-only blocks adding a reaction", profile: read-only, tool: reactions_add, expect: deny }
+  - { name: "standard asks before joining a channel", profile: standard, tool: conversations_join, expect: ask }
+  - { profile: full, tool: conversations_mark, expect: allow }
+  - { profile: full, tool: usergroups_create, expect: allow }
+  # egress
+  - { name: "read-only blocks posting a message", profile: read-only, tool: conversations_add_message, expect: deny }
+  - { name: "standard asks before posting a message", profile: standard, tool: conversations_add_message, expect: ask }
+  - { name: "full still asks before posting a message", profile: full, tool: conversations_add_message, expect: ask }
+  # destructive
+  - { name: "standard blocks leaving a channel", profile: standard, tool: conversations_leave, expect: deny }
+  - { profile: standard, tool: saved_clear_completed, expect: deny }
+  - { name: "full asks before changing a user group's handle", profile: full, tool: usergroups_update, expect: ask }
+  # privilege
+  - { name: "standard blocks replacing a user group's members", profile: standard, tool: usergroups_users_update, expect: deny }
+  - { profile: read-only, tool: usergroups_me, expect: deny }
+  - { name: "full asks before joining or leaving a user group", profile: full, tool: usergroups_me, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

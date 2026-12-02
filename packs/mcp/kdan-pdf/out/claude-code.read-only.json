@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__kdan-pdf__check_upload_status",
+      "mcp__kdan-pdf__compare_pdfs",
+      "mcp__kdan-pdf__get_latest_comparison",
+      "mcp__kdan-pdf__get_pdf_info",
+      "mcp__kdan-pdf__get_pdf_page_images",
+      "mcp__kdan-pdf__get_pdf_status",
+      "mcp__kdan-pdf__list_redactable_line_text",
+      "mcp__kdan-pdf__view_pdf"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__kdan-pdf__batch_upload_pdf",
+      "mcp__kdan-pdf__change_password",
+      "mcp__kdan-pdf__compress_pdf",
+      "mcp__kdan-pdf__create_upload_page",
+      "mcp__kdan-pdf__delete_pdf_page",
+      "mcp__kdan-pdf__redact_by_text_range",
+      "mcp__kdan-pdf__set_password",
+      "mcp__kdan-pdf__upload_pdf"
+    ]
+  }
+}

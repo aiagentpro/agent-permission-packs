@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(task-master-ai:get_task)",
+      "Mcp(task-master-ai:get_tasks)",
+      "Mcp(task-master-ai:next_task)"
+    ],
+    "deny": [
+      "Mcp(task-master-ai:expand_task)",
+      "Mcp(task-master-ai:parse_prd)"
+    ]
+  }
+}

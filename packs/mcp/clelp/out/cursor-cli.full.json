@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(clelp:clelp_get_skill)",
+      "Mcp(clelp:clelp_rate)",
+      "Mcp(clelp:clelp_search)"
+    ],
+    "deny": []
+  }
+}

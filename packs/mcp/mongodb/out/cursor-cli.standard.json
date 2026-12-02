@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(mongodb:atlas-get-performance-advisor)",
+      "Mcp(mongodb:atlas-get-regions)",
+      "Mcp(mongodb:atlas-inspect-access-list)",
+      "Mcp(mongodb:atlas-inspect-cluster)",
+      "Mcp(mongodb:atlas-list-alerts)",
+      "Mcp(mongodb:atlas-list-clusters)",
+      "Mcp(mongodb:atlas-list-db-users)",
+      "Mcp(mongodb:atlas-list-orgs)",
+      "Mcp(mongodb:atlas-list-projects)",
+      "Mcp(mongodb:atlas-local-connect-deployment)",
+      "Mcp(mongodb:atlas-local-list-deployments)",
+      "Mcp(mongodb:atlas-streams-discover)",
+      "Mcp(mongodb:collection-indexes)",
+      "Mcp(mongodb:collection-schema)",
+      "Mcp(mongodb:collection-storage-size)",
+      "Mcp(mongodb:count)",
+      "Mcp(mongodb:db-stats)",
+      "Mcp(mongodb:disconnect)",
+      "Mcp(mongodb:explain)",
+      "Mcp(mongodb:export)",
+      "Mcp(mongodb:find)",
+      "Mcp(mongodb:list-collections)",
+      "Mcp(mongodb:list-connections)",
+      "Mcp(mongodb:list-databases)",
+      "Mcp(mongodb:list-knowledge-sources)",
+      "Mcp(mongodb:mongodb-logs)",
+      "Mcp(mongodb:search-knowledge)"
+    ],
+    "deny": [
+      "Mcp(mongodb:aggregate)",
+      "Mcp(mongodb:aggregate-db)",
+      "Mcp(mongodb:atlas-connect-cluster)",
+      "Mcp(mongodb:atlas-create-access-list)",
+      "Mcp(mongodb:atlas-create-cluster)",
+      "Mcp(mongodb:atlas-create-db-user)",
+      "Mcp(mongodb:atlas-create-free-cluster)",
+      "Mcp(mongodb:atlas-local-delete-deployment)",
+      "Mcp(mongodb:atlas-pause-resume-cluster)",
+      "Mcp(mongodb:atlas-streams-manage)",
+      "Mcp(mongodb:atlas-streams-teardown)",
+      "Mcp(mongodb:delete-many)",
+      "Mcp(mongodb:drop-collection)",
+      "Mcp(mongodb:drop-database)",
+      "Mcp(mongodb:drop-index)",
+      "Mcp(mongodb:rename-collection)",
+      "Mcp(mongodb:update-many)"
+    ]
+  }
+}

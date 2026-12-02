@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__gitdiagram__find_repository_diagrams",
+      "mcp__gitdiagram__get_explainer_video",
+      "mcp__gitdiagram__get_repository_diagram"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

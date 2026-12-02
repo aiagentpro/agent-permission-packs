@@ -1,0 +1,32 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, destructive, privilege).
+cases:
+  # read
+  - { name: "read-only lets the agent list projects", profile: read-only, tool: list_projects, expect: allow }
+  - { name: "read-only lets the agent read a table's schema", profile: read-only, tool: describe_table_schema, expect: allow }
+  - { profile: read-only, tool: list_slow_queries, expect: allow }
+  - { profile: standard, tool: search_docs, expect: allow }
+  - { profile: full, tool: compare_database_schema, expect: allow }
+  # write
+  - { name: "read-only blocks creating a branch", profile: read-only, tool: create_branch, expect: deny }
+  - { name: "standard asks before creating a project", profile: standard, tool: create_project, expect: ask }
+  - { name: "full asks before creating a billed project", profile: full, tool: create_project, expect: ask }
+  - { name: "full asks before creating a billed branch", profile: full, tool: create_branch, expect: ask }
+  - { profile: full, tool: create_snapshot, expect: allow }
+  # egress
+  - { name: "standard asks before sending feedback to Neon", profile: standard, tool: send_feedback, expect: ask }
+  - { name: "read-only blocks running migration SQL on a temporary branch", profile: read-only, tool: prepare_database_migration, expect: deny }
+  - { profile: full, tool: send_auth_test_email, expect: ask }
+  # destructive
+  - { name: "standard blocks deleting a branch", profile: standard, tool: delete_branch, expect: deny }
+  - { name: "full asks before deleting a project", profile: full, tool: delete_project, expect: ask }
+  - { profile: standard, tool: reset_from_parent, expect: deny }
+  - { profile: read-only, tool: deploy_function, expect: deny }
+  # privilege
+  - { name: "standard blocks running SQL, which can GRANT", profile: standard, tool: run_sql, expect: deny }
+  - { name: "read-only blocks fetching a connection string with a password", profile: read-only, tool: get_connection_string, expect: deny }
+  - { name: "full asks before creating a Postgres role", profile: full, tool: create_postgres_role, expect: ask }
+  - { profile: standard, tool: call_api, expect: deny }
+  - { profile: full, tool: create_credential, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

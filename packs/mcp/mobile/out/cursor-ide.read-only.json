@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "mobile:get_more_tools",
+    "mobile:mobile_get_crash",
+    "mobile:mobile_get_device_logs",
+    "mobile:mobile_get_foreground_app",
+    "mobile:mobile_get_orientation",
+    "mobile:mobile_get_screen_size",
+    "mobile:mobile_list_apps",
+    "mobile:mobile_list_available_devices",
+    "mobile:mobile_list_crashes",
+    "mobile:mobile_list_elements_on_screen",
+    "mobile:mobile_list_remote_devices",
+    "mobile:mobile_take_screenshot"
+  ]
+}

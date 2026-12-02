@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__agency__agency_today",
+      "mcp__agency__agent_activity",
+      "mcp__agency__builder_guide",
+      "mcp__agency__check_build",
+      "mcp__agency__latest_report",
+      "mcp__agency__list_agencies",
+      "mcp__agency__list_agents",
+      "mcp__agency__list_approvals",
+      "mcp__agency__list_integrations",
+      "mcp__agency__list_models",
+      "mcp__agency__list_requests",
+      "mcp__agency__read_agent",
+      "mcp__agency__read_integration"
+    ],
+    "ask": [
+      "mcp__agency__create_agent",
+      "mcp__agency__give_events",
+      "mcp__agency__give_task",
+      "mcp__agency__give_tools",
+      "mcp__agency__reply_to_request",
+      "mcp__agency__run_agent",
+      "mcp__agency__set_agent",
+      "mcp__agency__set_agent_models",
+      "mcp__agency__test_event",
+      "mcp__agency__test_integration",
+      "mcp__agency__write_integration",
+      "mcp__agency__write_plugin"
+    ],
+    "deny": [
+      "mcp__agency__answer_request",
+      "mcp__agency__decide_approval",
+      "mcp__agency__delete_agent",
+      "mcp__agency__discard_integration",
+      "mcp__agency__publish_integration",
+      "mcp__agency__write_agent_file"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "mcpAllowlist": [
+    "apify:apify--web-search",
+    "apify:apify-api-details",
+    "apify:apify-api-read",
+    "apify:apify-api-search",
+    "apify:fetch-actor-details",
+    "apify:fetch-actor-details-widget",
+    "apify:fetch-apify-docs",
+    "apify:get-actor-build",
+    "apify:get-actor-build-list",
+    "apify:get-actor-build-log",
+    "apify:get-actor-list",
+    "apify:get-actor-run",
+    "apify:get-actor-run-list",
+    "apify:get-actor-run-log",
+    "apify:get-actor-run-widget",
+    "apify:get-actor-task",
+    "apify:get-actor-version",
+    "apify:get-dataset",
+    "apify:get-dataset-items",
+    "apify:get-dataset-list",
+    "apify:get-dataset-schema",
+    "apify:get-key-value-store",
+    "apify:get-key-value-store-keys",
+    "apify:get-key-value-store-list",
+    "apify:get-key-value-store-record",
+    "apify:get-schedule",
+    "apify:search-actors",
+    "apify:search-actors-widget",
+    "apify:search-apify-docs"
+  ]
+}

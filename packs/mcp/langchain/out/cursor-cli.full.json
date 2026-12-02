@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(langchain:query_docs_filesystem_docs_by_lang_chain)",
+      "Mcp(langchain:search_docs_by_lang_chain)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "call-me:poll_result",
+    "call-me:setup",
+    "call-me:wait_for_reply"
+  ]
+}

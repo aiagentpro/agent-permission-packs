@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "mcp__chronary__sign_up_anonymous"
+    ]
+  }
+}

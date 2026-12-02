@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "executeautomation-playwright:end_codegen_session",
+    "executeautomation-playwright:get_codegen_session",
+    "executeautomation-playwright:playwright_assert_response",
+    "executeautomation-playwright:playwright_custom_user_agent",
+    "executeautomation-playwright:playwright_expect_response",
+    "executeautomation-playwright:playwright_get_visible_html",
+    "executeautomation-playwright:playwright_get_visible_text",
+    "executeautomation-playwright:playwright_hover",
+    "executeautomation-playwright:playwright_resize",
+    "executeautomation-playwright:playwright_screenshot",
+    "executeautomation-playwright:start_codegen_session"
+  ]
+}

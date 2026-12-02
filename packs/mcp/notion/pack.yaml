@@ -1,0 +1,42 @@
+# Notion MCP server (open-source, API-based @notionhq/notion-mcp-server; not the hosted mcp.notion.com server).
+# Tool list and behaviour checked against the 2.6.1 package (the latest npm release): tools are generated one per operation
+# in scripts/notion-openapi.json by src/openapi-mcp-server/mcp/proxy.ts. The same 24 tools; the server's own annotations
+# only say GET = read-only and everything else = destructive, so every class below comes from what each API call does.
+# Behaviour-tested against 2.6.1 on one throwaway shared page (scripts/behaviour/scenarios/notion.ts; evidence in behaviour.yaml):
+# every class was confirmed except the two comment tools, which keep source: assisted because the test integration has no
+# comment capabilities (Notion answers 403 to reading and adding comments). Notion's errors come back as normal results, so
+# each call names text its result must show.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: notion
+kind: mcp
+name: "Notion"
+server:
+  distributions:
+    - { type: "npm", package: "@notionhq/notion-mcp-server", versions: ">=2.6.1 <3.0.0" }
+status: checked
+checked_against: "@notionhq/notion-mcp-server 2.6.1 source (scripts/notion-openapi.json, src/openapi-mcp-server/mcp/proxy.ts)"
+tools:
+  API-create-a-comment: { class: write, notes: "Adds a comment; mentioned people are notified inside the workspace.", source: assisted }
+  API-create-a-data-source: { class: write, notes: "Adds a data source (a new table) to an existing database. With a page as the parent, as the tool's schema describes, Notion refuses the call for API version 2025-09-03 and later.", source: tested }
+  API-delete-a-block: { class: destructive, notes: "Deletes a block, or a whole page when given a page id.", source: tested }
+  API-get-block-children: { class: read, source: tested }
+  API-get-self: { class: read, source: tested }
+  API-get-user: { class: read, source: tested }
+  API-get-users: { class: read, notes: "Lists every member of the workspace, with emails if the integration may read them.", source: tested }
+  API-list-data-source-templates: { class: read, source: tested }
+  API-move-page: { class: destructive, notes: "Moves a page to a new parent, which can change who can see it.", source: tested }
+  API-patch-block-children: { class: write, notes: "Appends blocks to a page; existing content is not changed.", source: tested }
+  API-patch-page: { class: destructive, notes: "Updates page properties, and can trash or archive the page (in_trash, archived).", source: tested }
+  API-post-page: { class: write, notes: "Creates a page.", source: tested }
+  API-post-search: { class: read, notes: "Searches pages and data sources; uses HTTP POST, which is why the server does not mark it read-only.", source: tested }
+  API-query-data-source: { class: read, notes: "Queries rows of a data source; uses HTTP POST, which is why the server does not mark it read-only.", source: tested }
+  API-retrieve-a-block: { class: read, source: tested }
+  API-retrieve-a-comment: { class: read, source: assisted }
+  API-retrieve-a-data-source: { class: read, source: tested }
+  API-retrieve-a-database: { class: read, source: tested }
+  API-retrieve-a-page: { class: read, source: tested }
+  API-retrieve-a-page-property: { class: read, source: tested }
+  API-retrieve-page-markdown: { class: read, source: tested }
+  API-update-a-block: { class: destructive, notes: "Overwrites a block's content or archives (deletes) it. Notion refuses page blocks here (use patch-page).", source: tested }
+  API-update-a-data-source: { class: destructive, notes: "Schema changes can drop properties and their values.", source: tested }
+  API-update-page-markdown: { class: destructive, notes: "replace_content overwrites the whole page and can delete child pages and databases.", source: tested }

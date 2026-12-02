@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__1inch-business__authenticate",
+      "mcp__1inch-business__debug",
+      "mcp__1inch-business__feedback",
+      "mcp__1inch-business__get_example",
+      "mcp__1inch-business__list_examples",
+      "mcp__1inch-business__search"
+    ],
+    "ask": [
+      "mcp__1inch-business__aqua",
+      "mcp__1inch-business__orderbook",
+      "mcp__1inch-business__product_api",
+      "mcp__1inch-business__swap",
+      "mcp__1inch-business__walletconnect"
+    ],
+    "deny": []
+  }
+}

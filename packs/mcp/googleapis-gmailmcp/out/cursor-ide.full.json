@@ -1,0 +1,23 @@
+{
+  "mcpAllowlist": [
+    "googleapis-gmailmcp:create_draft",
+    "googleapis-gmailmcp:create_filter",
+    "googleapis-gmailmcp:create_label",
+    "googleapis-gmailmcp:get_draft",
+    "googleapis-gmailmcp:get_message",
+    "googleapis-gmailmcp:get_thread",
+    "googleapis-gmailmcp:label_message",
+    "googleapis-gmailmcp:label_thread",
+    "googleapis-gmailmcp:list_drafts",
+    "googleapis-gmailmcp:list_filters",
+    "googleapis-gmailmcp:list_labels",
+    "googleapis-gmailmcp:search_threads",
+    "googleapis-gmailmcp:unmark_message_spam",
+    "googleapis-gmailmcp:unmark_thread_spam",
+    "googleapis-gmailmcp:untrash_message",
+    "googleapis-gmailmcp:untrash_thread",
+    "googleapis-gmailmcp:update_draft",
+    "googleapis-gmailmcp:update_label",
+    "googleapis-gmailmcp:update_message_labels"
+  ]
+}

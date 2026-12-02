@@ -1,0 +1,38 @@
+# Stripe MCP server (Stripe, hosted at mcp.stripe.com; the server code is not public; OAuth or an agent API key).
+# The npm package @stripe/mcp (0.3.4, deprecated by Stripe) is only a local proxy: its dist/index.js forwards every
+# message to mcp.stripe.com, so it serves the same tools. Earlier @stripe/mcp releases are not covered by this pack.
+# Tool list taken from Stripe's published tool reference (docs.stripe.com/mcp, the Tools table and the Supported API
+# methods list, read on 2026-12-01; the page shows no date): 16 tools. No live tools/list was captured, because that
+# needs a Stripe login. Every class below follows what the tool descriptions and the supported API methods say.
+# stripe_api_read and stripe_api_write reach the Stripe API methods on that list: GET methods through stripe_api_read,
+# every POST, PATCH, PUT and DELETE method through stripe_api_write. Stripe asks a person to confirm some of these in the
+# Dashboard (refunds, send_money, transfer_money, convert_currency); this pack does not assume it.
+# Preview tools (Analytics, Stripe Directory, Treasury) are only listed for accounts with that preview: tagged optional.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: stripe
+kind: mcp
+name: "Stripe"
+homepage: https://docs.stripe.com/mcp
+server:
+  distributions:
+    - { type: "remote", url: "https://mcp.stripe.com" }
+    - { type: "npm", package: "@stripe/mcp", versions: ">=0.3.4 <1.0.0" }
+status: checked
+checked_against: "Stripe MCP tool reference, docs.stripe.com/mcp (Tools and Supported API methods), read 2026-12-01"
+tools:
+  atlas_company_formation: { class: write, notes: "Prepares or resumes a Stripe Atlas application to form a company; paying, signing and submitting happen in the Dashboard.", source: assisted }
+  convert_currency: { class: egress, tags: [optional, moves-money], notes: "Converts funds between currencies in a Treasury account; the exchange cannot be undone.", source: assisted }
+  get_balance_summary: { class: read, tags: [optional], source: assisted }
+  get_stripe_account_info: { class: read, source: assisted }
+  search_stripe_documentation: { class: read, source: assisted }
+  send_money: { class: egress, tags: [optional, moves-money], notes: "Sends money from a Treasury account to a recipient outside your account.", source: assisted }
+  send_stripe_feedback: { class: egress, tags: [sends-message], notes: "Sends free text to Stripe, which could carry account data out.", source: assisted }
+  setup_recipient: { class: write, tags: [optional], notes: "Adds a recipient (with bank details) that send_money can later pay; it moves no money itself.", source: assisted }
+  stripe_analytics: { class: read, tags: [optional], notes: "Finds metrics and reports and runs read-only analytics queries.", source: assisted }
+  stripe_api_details: { class: read, source: assisted }
+  stripe_api_read: { class: read, notes: "Calls any supported Stripe GET method: customers, payments, invoices, payouts, Issuing cards and balances.", source: assisted }
+  stripe_api_search: { class: read, source: assisted }
+  stripe_api_write: { class: privilege, tags: [moves-money], notes: "Calls any supported Stripe POST, PATCH, PUT or DELETE method: creates refunds (moves money), cancels subscriptions, voids invoices, deletes coupons, creates payment links and webhook endpoints or event destinations (send events to any URL), and creates customer portal sessions, links that let whoever holds them manage a customer's billing.", source: assisted }
+  stripe_directory_search: { class: read, tags: [optional], source: assisted }
+  stripe_implementation_planner: { class: read, notes: "Guides the user through Stripe products; it changes nothing in the account.", source: assisted }
+  transfer_money: { class: egress, tags: [optional, moves-money], notes: "Moves money between supported Stripe balances.", source: assisted }

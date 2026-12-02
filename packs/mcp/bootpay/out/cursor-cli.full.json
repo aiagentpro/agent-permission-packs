@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(bootpay:detect_project_stack)",
+      "Mcp(bootpay:get_auth_status)",
+      "Mcp(bootpay:get_cs_guide)",
+      "Mcp(bootpay:get_csp_allowlist)",
+      "Mcp(bootpay:get_doc)",
+      "Mcp(bootpay:get_integration_context)",
+      "Mcp(bootpay:get_payment_settings)",
+      "Mcp(bootpay:get_sdk_versions)",
+      "Mcp(bootpay:get_seller)",
+      "Mcp(bootpay:get_setup_checklist)",
+      "Mcp(bootpay:get_troubleshooting)",
+      "Mcp(bootpay:get_widget)",
+      "Mcp(bootpay:get_widget_default_styles)",
+      "Mcp(bootpay:list_api_scopes)",
+      "Mcp(bootpay:list_docs)",
+      "Mcp(bootpay:list_keychains)",
+      "Mcp(bootpay:list_projects)",
+      "Mcp(bootpay:list_toolsets)",
+      "Mcp(bootpay:list_widgets)",
+      "Mcp(bootpay:logout)",
+      "Mcp(bootpay:search_docs)",
+      "Mcp(bootpay:search_sellers)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "mcpAllowlist": [
+    "killbottleneck:add_nodes",
+    "killbottleneck:create_calendar",
+    "killbottleneck:create_event",
+    "killbottleneck:create_events",
+    "killbottleneck:create_map",
+    "killbottleneck:create_page",
+    "killbottleneck:create_reminder",
+    "killbottleneck:create_rule",
+    "killbottleneck:generate_image",
+    "killbottleneck:get_map",
+    "killbottleneck:get_org_structure",
+    "killbottleneck:get_page",
+    "killbottleneck:get_portfolio",
+    "killbottleneck:list_calendars",
+    "killbottleneck:list_events",
+    "killbottleneck:list_maps",
+    "killbottleneck:list_pages",
+    "killbottleneck:list_people",
+    "killbottleneck:list_rule_runs",
+    "killbottleneck:list_rule_templates",
+    "killbottleneck:list_rules",
+    "killbottleneck:save_rule_template",
+    "killbottleneck:share_page",
+    "killbottleneck:update_event",
+    "killbottleneck:update_map",
+    "killbottleneck:update_node",
+    "killbottleneck:update_page",
+    "killbottleneck:update_rule",
+    "killbottleneck:who_is_away"
+  ]
+}

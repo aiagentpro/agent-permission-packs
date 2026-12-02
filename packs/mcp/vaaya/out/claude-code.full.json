@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__vaaya__logout",
+      "mcp__vaaya__reauthorize"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

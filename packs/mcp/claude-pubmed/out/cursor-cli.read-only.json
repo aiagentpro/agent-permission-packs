@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(claude-pubmed:convert_article_ids)",
+      "Mcp(claude-pubmed:find_related_articles)",
+      "Mcp(claude-pubmed:get_article_metadata)",
+      "Mcp(claude-pubmed:get_copyright_status)",
+      "Mcp(claude-pubmed:get_full_text_article)",
+      "Mcp(claude-pubmed:lookup_article_by_citation)",
+      "Mcp(claude-pubmed:search_articles)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__everything__echo",
+      "mcp__everything__get-annotated-message",
+      "mcp__everything__get-env",
+      "mcp__everything__get-header-params",
+      "mcp__everything__get-resource-links",
+      "mcp__everything__get-resource-reference",
+      "mcp__everything__get-structured-content",
+      "mcp__everything__get-sum",
+      "mcp__everything__get-tiny-image",
+      "mcp__everything__toggle-simulated-logging",
+      "mcp__everything__toggle-subscriber-updates",
+      "mcp__everything__trigger-list-changed",
+      "mcp__everything__trigger-log-messages",
+      "mcp__everything__trigger-long-running-operation",
+      "mcp__everything__trigger-resource-update"
+    ],
+    "ask": [
+      "mcp__everything__gzip-file-as-resource"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,18 @@
+# Hand-written cases: at least one per class in the pack (read, egress, privilege).
+cases:
+  # read
+  - { name: "read-only lets the agent list tables", profile: read-only, tool: list_objects, expect: allow }
+  - { name: "read-only lets the agent check database health", profile: read-only, tool: analyze_db_health, expect: allow }
+  - { profile: standard, tool: get_top_queries, expect: allow }
+  # egress
+  - { name: "read-only blocks the workload analysis, which can send queries to OpenAI", profile: read-only, tool: analyze_workload_indexes, expect: deny }
+  - { name: "standard asks before the workload analysis", profile: standard, tool: analyze_workload_indexes, expect: ask }
+  - { profile: full, tool: analyze_workload_indexes, expect: ask }
+  # privilege
+  - { name: "standard blocks running SQL, which can grant access", profile: standard, tool: execute_sql, expect: deny }
+  - { name: "read-only blocks explaining a query, which can run it", profile: read-only, tool: explain_query, expect: deny }
+  - { name: "standard blocks the query index analysis, which can run a second statement", profile: standard, tool: analyze_query_indexes, expect: deny }
+  - { name: "full asks before running SQL", profile: full, tool: execute_sql, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

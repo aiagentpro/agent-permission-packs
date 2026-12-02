@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__crystaldba-postgres__analyze_db_health",
+      "mcp__crystaldba-postgres__get_object_details",
+      "mcp__crystaldba-postgres__get_top_queries",
+      "mcp__crystaldba-postgres__list_objects",
+      "mcp__crystaldba-postgres__list_schemas"
+    ],
+    "ask": [
+      "mcp__crystaldba-postgres__analyze_workload_indexes"
+    ],
+    "deny": [
+      "mcp__crystaldba-postgres__analyze_query_indexes",
+      "mcp__crystaldba-postgres__execute_sql",
+      "mcp__crystaldba-postgres__explain_query"
+    ]
+  }
+}

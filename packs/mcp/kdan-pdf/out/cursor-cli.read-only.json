@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(kdan-pdf:check_upload_status)",
+      "Mcp(kdan-pdf:compare_pdfs)",
+      "Mcp(kdan-pdf:get_latest_comparison)",
+      "Mcp(kdan-pdf:get_pdf_info)",
+      "Mcp(kdan-pdf:get_pdf_page_images)",
+      "Mcp(kdan-pdf:get_pdf_status)",
+      "Mcp(kdan-pdf:list_redactable_line_text)",
+      "Mcp(kdan-pdf:view_pdf)"
+    ],
+    "deny": [
+      "Mcp(kdan-pdf:batch_upload_pdf)",
+      "Mcp(kdan-pdf:change_password)",
+      "Mcp(kdan-pdf:compress_pdf)",
+      "Mcp(kdan-pdf:create_upload_page)",
+      "Mcp(kdan-pdf:delete_pdf_page)",
+      "Mcp(kdan-pdf:redact_by_text_range)",
+      "Mcp(kdan-pdf:set_password)",
+      "Mcp(kdan-pdf:upload_pdf)"
+    ]
+  }
+}

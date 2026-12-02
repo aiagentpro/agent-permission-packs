@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(serkan-ozal-driflyte:list-topics)",
+      "Mcp(serkan-ozal-driflyte:search)"
+    ]
+  }
+}

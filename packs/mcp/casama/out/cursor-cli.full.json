@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(casama:check_plugin)",
+      "Mcp(casama:gallery_search)",
+      "Mcp(casama:get_api_operation)",
+      "Mcp(casama:get_domain)",
+      "Mcp(casama:get_run)",
+      "Mcp(casama:list_approvals)",
+      "Mcp(casama:list_bots)",
+      "Mcp(casama:list_doc_pages)",
+      "Mcp(casama:list_domains)",
+      "Mcp(casama:list_packs)",
+      "Mcp(casama:list_routines)",
+      "Mcp(casama:list_sites)",
+      "Mcp(casama:list_workspaces)",
+      "Mcp(casama:preview_pack)",
+      "Mcp(casama:react_to_message)",
+      "Mcp(casama:read_doc)",
+      "Mcp(casama:search_docs)",
+      "Mcp(casama:search_domains)",
+      "Mcp(casama:what_needs_me)"
+    ],
+    "deny": []
+  }
+}

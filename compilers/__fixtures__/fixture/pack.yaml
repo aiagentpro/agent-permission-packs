@@ -1,0 +1,21 @@
+# Fixture used by every compiler's golden tests. Covers all five classes and a constraint.
+id: fixture
+kind: mcp
+server:
+  distributions:
+    - { type: npm, package: "@example/fixture-mcp", versions: ">=1.0.0 <2.0.0" }
+status: verified
+verified_by: [octocat]
+tools:
+  get_item: { class: read }
+  search_items: { class: read }
+  create_item: { class: write }
+  update_item: { class: write }
+  delete_item: { class: destructive }
+  push_changes: { class: destructive }
+  add_member: { class: privilege }
+  send_message: { class: egress, tags: [sends-message] }
+constraints:
+  push_changes:
+    branch: { not_in: [main, master, "release/*"] }
+    requires: gateway-inspection

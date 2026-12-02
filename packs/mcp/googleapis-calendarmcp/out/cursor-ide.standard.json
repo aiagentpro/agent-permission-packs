@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "googleapis-calendarmcp:get_event",
+    "googleapis-calendarmcp:list_calendars",
+    "googleapis-calendarmcp:list_events",
+    "googleapis-calendarmcp:search_events",
+    "googleapis-calendarmcp:suggest_time"
+  ]
+}

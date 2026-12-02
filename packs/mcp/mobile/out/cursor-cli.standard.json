@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(mobile:get_more_tools)",
+      "Mcp(mobile:mobile_get_crash)",
+      "Mcp(mobile:mobile_get_device_logs)",
+      "Mcp(mobile:mobile_get_foreground_app)",
+      "Mcp(mobile:mobile_get_orientation)",
+      "Mcp(mobile:mobile_get_screen_size)",
+      "Mcp(mobile:mobile_list_apps)",
+      "Mcp(mobile:mobile_list_available_devices)",
+      "Mcp(mobile:mobile_list_crashes)",
+      "Mcp(mobile:mobile_list_elements_on_screen)",
+      "Mcp(mobile:mobile_list_remote_devices)",
+      "Mcp(mobile:mobile_take_screenshot)"
+    ],
+    "deny": [
+      "Mcp(mobile:mobile_batch_commands)",
+      "Mcp(mobile:mobile_clear_app_data)",
+      "Mcp(mobile:mobile_release_remote_device)",
+      "Mcp(mobile:mobile_terminate_app)",
+      "Mcp(mobile:mobile_uninstall_app)"
+    ]
+  }
+}

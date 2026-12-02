@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "exa-3:web_fetch_exa",
+    "exa-3:web_search_exa"
+  ]
+}

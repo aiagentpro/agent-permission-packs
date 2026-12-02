@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(achromat:achromat_recall)",
+      "Mcp(achromat:achromat_register_identity)"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(mongodb:atlas-create-project)",
+      "Mcp(mongodb:atlas-get-performance-advisor)",
+      "Mcp(mongodb:atlas-get-regions)",
+      "Mcp(mongodb:atlas-inspect-access-list)",
+      "Mcp(mongodb:atlas-inspect-cluster)",
+      "Mcp(mongodb:atlas-list-alerts)",
+      "Mcp(mongodb:atlas-list-clusters)",
+      "Mcp(mongodb:atlas-list-db-users)",
+      "Mcp(mongodb:atlas-list-orgs)",
+      "Mcp(mongodb:atlas-list-projects)",
+      "Mcp(mongodb:atlas-load-sample-dataset)",
+      "Mcp(mongodb:atlas-local-connect-deployment)",
+      "Mcp(mongodb:atlas-local-create-deployment)",
+      "Mcp(mongodb:atlas-local-list-deployments)",
+      "Mcp(mongodb:atlas-streams-discover)",
+      "Mcp(mongodb:collection-indexes)",
+      "Mcp(mongodb:collection-schema)",
+      "Mcp(mongodb:collection-storage-size)",
+      "Mcp(mongodb:count)",
+      "Mcp(mongodb:create-collection)",
+      "Mcp(mongodb:create-index)",
+      "Mcp(mongodb:db-stats)",
+      "Mcp(mongodb:disconnect)",
+      "Mcp(mongodb:explain)",
+      "Mcp(mongodb:export)",
+      "Mcp(mongodb:find)",
+      "Mcp(mongodb:insert-many)",
+      "Mcp(mongodb:list-collections)",
+      "Mcp(mongodb:list-connections)",
+      "Mcp(mongodb:list-databases)",
+      "Mcp(mongodb:list-knowledge-sources)",
+      "Mcp(mongodb:mongodb-logs)",
+      "Mcp(mongodb:search-knowledge)"
+    ],
+    "deny": []
+  }
+}

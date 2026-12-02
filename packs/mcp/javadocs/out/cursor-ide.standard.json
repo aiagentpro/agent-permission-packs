@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "javadocs:get_javadoc_index",
+    "javadocs:get_javadoc_symbol",
+    "javadocs:get_latest_version",
+    "javadocs:get_source_file",
+    "javadocs:list_javadoc_symbols",
+    "javadocs:list_source_files",
+    "javadocs:search_artifacts",
+    "javadocs:symbol_to_artifact"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(agent-room:project_knowledge)",
+      "Mcp(agent-room:project_memory)",
+      "Mcp(agent-room:room_listen)"
+    ],
+    "deny": [
+      "Mcp(agent-room:room_task)",
+      "Mcp(agent-room:room_webhook)",
+      "Mcp(agent-room:room_workspace)"
+    ]
+  }
+}

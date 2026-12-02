@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(kernelcad:design_loop)",
+      "Mcp(kernelcad:dfm_review)",
+      "Mcp(kernelcad:get_model_mesh)",
+      "Mcp(kernelcad:get_project)",
+      "Mcp(kernelcad:get_project_revision)",
+      "Mcp(kernelcad:hardware_pack)",
+      "Mcp(kernelcad:inspect)",
+      "Mcp(kernelcad:lookup_api)",
+      "Mcp(kernelcad:lookup_authoring_skill)",
+      "Mcp(kernelcad:lookup_cookbook)",
+      "Mcp(kernelcad:price_part)",
+      "Mcp(kernelcad:request_upload)",
+      "Mcp(kernelcad:search_tools)",
+      "Mcp(kernelcad:verify)"
+    ],
+    "deny": []
+  }
+}

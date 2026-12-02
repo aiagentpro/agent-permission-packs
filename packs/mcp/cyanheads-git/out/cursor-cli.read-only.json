@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cyanheads-git:git_blame)",
+      "Mcp(cyanheads-git:git_changelog_analyze)",
+      "Mcp(cyanheads-git:git_diff)",
+      "Mcp(cyanheads-git:git_log)",
+      "Mcp(cyanheads-git:git_reflog)",
+      "Mcp(cyanheads-git:git_show)",
+      "Mcp(cyanheads-git:git_status)",
+      "Mcp(cyanheads-git:git_wrapup_instructions)"
+    ],
+    "deny": [
+      "Mcp(cyanheads-git:git_add)",
+      "Mcp(cyanheads-git:git_branch)",
+      "Mcp(cyanheads-git:git_checkout)",
+      "Mcp(cyanheads-git:git_cherry_pick)",
+      "Mcp(cyanheads-git:git_clean)",
+      "Mcp(cyanheads-git:git_clear_working_dir)",
+      "Mcp(cyanheads-git:git_clone)",
+      "Mcp(cyanheads-git:git_commit)",
+      "Mcp(cyanheads-git:git_fetch)",
+      "Mcp(cyanheads-git:git_init)",
+      "Mcp(cyanheads-git:git_merge)",
+      "Mcp(cyanheads-git:git_pull)",
+      "Mcp(cyanheads-git:git_push)",
+      "Mcp(cyanheads-git:git_rebase)",
+      "Mcp(cyanheads-git:git_remote)",
+      "Mcp(cyanheads-git:git_reset)",
+      "Mcp(cyanheads-git:git_set_working_dir)",
+      "Mcp(cyanheads-git:git_stash)",
+      "Mcp(cyanheads-git:git_tag)",
+      "Mcp(cyanheads-git:git_worktree)"
+    ]
+  }
+}

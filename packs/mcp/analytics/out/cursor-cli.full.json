@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(analytics:about)",
+      "Mcp(analytics:account_link)",
+      "Mcp(analytics:adjust_estimate)",
+      "Mcp(analytics:agent_advisor)",
+      "Mcp(analytics:ask_library)",
+      "Mcp(analytics:build_status)",
+      "Mcp(analytics:check_tool_fit)",
+      "Mcp(analytics:datasets_list)",
+      "Mcp(analytics:datasets_upload)",
+      "Mcp(analytics:discover_tools)",
+      "Mcp(analytics:find_precedent)",
+      "Mcp(analytics:my_objects)",
+      "Mcp(analytics:package_status)",
+      "Mcp(analytics:path_answer)",
+      "Mcp(analytics:path_bespoke)",
+      "Mcp(analytics:path_estimate)",
+      "Mcp(analytics:path_rerun)",
+      "Mcp(analytics:path_resolver)",
+      "Mcp(analytics:path_reuse)",
+      "Mcp(analytics:path_tool_run)",
+      "Mcp(analytics:report_cards)",
+      "Mcp(analytics:reports_list)",
+      "Mcp(analytics:reports_view)",
+      "Mcp(analytics:review_estimate)",
+      "Mcp(analytics:tools_schema)",
+      "Mcp(analytics:warehouse)"
+    ],
+    "deny": []
+  }
+}

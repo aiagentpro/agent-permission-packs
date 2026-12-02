@@ -1,0 +1,32 @@
+# Google Drive MCP server (Google, hosted at drivemcp.googleapis.com; the server code is not public; OAuth sign-in).
+# Drafted from server ESF; tool list re-checked against the Drive MCP docs
+# (developers.google.com/workspace/drive/api/guides/configure-mcp-server and api/reference/mcp) and a live tools/list
+# of /mcp/v1 on 2026-11-30: the same 15 tools. Every class below matches what the tool descriptions and arguments say,
+# not only the annotations. No tool adds or removes a sharing permission directly; update_file changes sharing settings.
+# The /mcp/v1self endpoint serves 12 of these tools (no list_shared_drives, request_access or upload_file_revision).
+# On /mcp/v1 Google may also ask the user to approve updates and trashing (form elicitation); this pack does not assume it.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: googleapis-drivemcp
+kind: mcp
+name: "Google Drive"
+server:
+  distributions:
+    - { type: "remote", url: "https://drivemcp.googleapis.com/mcp/v1" }
+status: checked
+checked_against: "2026-11-30 Drive MCP docs (developers.google.com/workspace/drive/api/guides/configure-mcp-server, api/reference/mcp) and a live tools/list"
+tools:
+  copy_file: { class: write, notes: "Makes a copy in My Drive or a chosen folder; the copy gets the access of the folder it lands in.", source: assisted }
+  create_file: { class: write, notes: "Creates or uploads a file or folder; it gets the access of the folder it lands in.", source: assisted }
+  download_file_content: { class: read, notes: "Returns the file's bytes to the agent as base64; it saves nothing locally.", source: assisted }
+  get_file_metadata: { class: read, source: assisted }
+  get_file_permissions: { class: read, source: assisted }
+  get_shared_drive_metadata: { class: read, source: assisted }
+  list_file_revisions: { class: read, source: assisted }
+  list_recent_files: { class: read, source: assisted }
+  list_shared_drives: { class: read, source: assisted }
+  read_file_content: { class: read, source: assisted }
+  request_access: { class: egress, tags: [sends-message], notes: "Sends an access request, with an optional message, to the file's owner; it grants nothing by itself.", source: assisted }
+  search_files: { class: read, source: assisted }
+  trash_file: { class: destructive, notes: "Moves the file to the trash; it can be restored until the trash is emptied.", source: assisted }
+  update_file: { class: privilege, notes: "Besides renaming, moving and locking, it can turn off inherited permissions, let editors share (writersCanShare) and change download restrictions; moving a file also changes who can see it.", source: assisted }
+  upload_file_revision: { class: destructive, notes: "Replaces the content of an existing (non-Google) file with a new revision.", source: assisted }

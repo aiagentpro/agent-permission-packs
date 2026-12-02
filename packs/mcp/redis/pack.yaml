@@ -1,0 +1,72 @@
+# Redis MCP server (Redis, the official redis/mcp-redis; PyPI redis-mcp-server).
+# Written by hand from the 0.5.1 wheel (src/tools/*.py, src/main.py, src/common/config.py) and its tools/list: 53 tools, and every
+# class below matches what the code does. The tools carry no annotations. There is no FLUSHALL, CONFIG, ACL or raw-command tool,
+# so nothing changes access (no privilege). The server talks only to the Redis it was started with, and search_redis_documents
+# to Redis's docs search.
+# Expiry: lpush, rpush, sadd, zadd, xadd, hset, json_set and set take an optional expiry that applies to the whole key, so adding
+# one element to an existing key can delete the key when the time runs out; they are classed destructive for that.
+# Every class is verified by a behaviour test against the real server 0.5.1 (source: tested; evidence in behaviour.yaml).
+# The tests ran against a throwaway Redis 8.2 on an internal network; only search_redis_documents ran with network on.
+id: redis
+kind: mcp
+name: "Redis"
+server:
+  distributions:
+    - { type: "pypi", package: "redis-mcp-server", versions: ">=0.5.1,<1.0.0" }
+status: verified
+verified_by_tests: true
+checked_against: "redis-mcp-server 0.5.1 wheel (src/tools/*.py, src/main.py, src/common/config.py, src/common/subscription_manager.py)"
+tools:
+  client_list: { class: read, notes: "Lists connected clients, with their addresses and last commands.", source: tested }
+  create_vector_index_hash: { class: write, notes: "Creates a search index; Redis refuses a name that already exists.", source: tested }
+  dbsize: { class: read, source: tested }
+  delete: { class: destructive, source: tested }
+  expire: { class: destructive, notes: "The key is deleted when the time runs out.", source: tested }
+  get: { class: read, source: tested }
+  get_index_info: { class: read, source: tested }
+  get_indexed_keys_number: { class: read, source: tested }
+  get_indexes: { class: read, source: tested }
+  get_vector_from_hash: { class: read, notes: "Fails to decode the vector once any other tool has run in the same server (the server shares one connection that decodes replies as text).", source: tested }
+  hdel: { class: destructive, source: tested }
+  hexists: { class: read, source: tested }
+  hget: { class: read, source: tested }
+  hgetall: { class: read, source: tested }
+  hset: { class: destructive, notes: "Overwrites an existing field, and the optional expiry applies to the whole hash.", source: tested }
+  hybrid_search: { class: read, source: tested }
+  info: { class: read, source: tested }
+  json_del: { class: destructive, source: tested }
+  json_get: { class: read, source: tested }
+  json_set: { class: destructive, notes: "Overwrites the value at the path (the whole document at $), and the optional expiry applies to the whole key.", source: tested }
+  llen: { class: read, source: tested }
+  lpop: { class: destructive, notes: "Removes and returns the first element.", source: tested }
+  lpush: { class: destructive, notes: "Adds an element; the optional expiry applies to the whole list, which is deleted when it runs out.", source: tested }
+  lrange: { class: read, source: tested }
+  lrem: { class: destructive, source: tested }
+  psubscribe: { class: read, notes: "Opens a pattern subscription held by the server; it changes no data.", source: tested }
+  publish: { class: write, notes: "Delivers a message to every client subscribed to the channel (other services may act on it); nothing is stored.", source: tested }
+  read_messages: { class: read, source: tested }
+  rename: { class: destructive, notes: "Replaces the new key if it exists (RENAME), and the old name is gone.", source: tested }
+  rpop: { class: destructive, notes: "Removes and returns the last element.", source: tested }
+  rpush: { class: destructive, notes: "Adds an element; the optional expiry applies to the whole list, which is deleted when it runs out.", source: tested }
+  sadd: { class: destructive, notes: "Adds a member; the optional expiry applies to the whole set, which is deleted when it runs out.", source: tested }
+  scan_all_keys: { class: read, source: tested }
+  scan_keys: { class: read, source: tested }
+  search_redis_documents: { class: read, notes: "Sends the question to Redis's docs search (redis.io, or MCP_DOCS_SEARCH_URL); it reads no database.", source: tested }
+  set: { class: destructive, notes: "Overwrites an existing value, and the optional expiry deletes the key when it runs out.", source: tested }
+  set_vector_in_hash: { class: destructive, notes: "Overwrites the vector field of a hash.", source: tested }
+  smembers: { class: read, source: tested }
+  srem: { class: destructive, source: tested }
+  subscribe: { class: read, notes: "Opens a subscription held by the server; it changes no data.", source: tested }
+  type: { class: read, source: tested }
+  unsubscribe: { class: read, notes: "Closes a subscription the server holds; it changes no data.", source: tested }
+  vector_search_hash: { class: read, source: tested }
+  xack: { class: destructive, notes: "Marks entries processed, so the group no longer holds them for any consumer; it cannot be undone.", source: tested }
+  xadd: { class: destructive, notes: "Adds an entry; the optional expiry applies to the whole stream, which is deleted when it runs out.", source: tested }
+  xdel: { class: destructive, source: tested }
+  xgroup_create: { class: write, source: tested }
+  xgroup_destroy: { class: destructive, notes: "Destroys a consumer group with its consumers and pending entries.", source: tested }
+  xrange: { class: read, source: tested }
+  xreadgroup: { class: write, notes: "Reads new entries for a consumer group and makes them pending for the named consumer, so other consumers of the group do not get them until claimed.", source: tested }
+  zadd: { class: destructive, notes: "Overwrites an existing member's score, and the optional expiry applies to the whole sorted set.", source: tested }
+  zrange: { class: read, source: tested }
+  zrem: { class: destructive, source: tested }

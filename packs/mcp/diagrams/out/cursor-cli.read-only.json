@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(diagrams:create_diagram)"
+    ],
+    "deny": []
+  }
+}

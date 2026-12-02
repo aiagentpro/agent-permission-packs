@@ -1,0 +1,20 @@
+{
+  "mcpAllowlist": [
+    "korotovsky-slack:attachment_get_data",
+    "korotovsky-slack:channels_list",
+    "korotovsky-slack:channels_me",
+    "korotovsky-slack:conversations_history",
+    "korotovsky-slack:conversations_join",
+    "korotovsky-slack:conversations_mark",
+    "korotovsky-slack:conversations_replies",
+    "korotovsky-slack:conversations_search_messages",
+    "korotovsky-slack:conversations_unreads",
+    "korotovsky-slack:reactions_add",
+    "korotovsky-slack:reactions_remove",
+    "korotovsky-slack:saved_list",
+    "korotovsky-slack:saved_update",
+    "korotovsky-slack:usergroups_create",
+    "korotovsky-slack:usergroups_list",
+    "korotovsky-slack:users_search"
+  ]
+}

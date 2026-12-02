@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "sqlite:append_insight",
+    "sqlite:create_table",
+    "sqlite:describe_table",
+    "sqlite:list_tables",
+    "sqlite:read_query"
+  ]
+}

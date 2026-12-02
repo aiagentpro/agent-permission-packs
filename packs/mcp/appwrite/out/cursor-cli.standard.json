@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(appwrite:appwrite_call_tool)",
+      "Mcp(appwrite:appwrite_get_context)",
+      "Mcp(appwrite:appwrite_get_zero_project)",
+      "Mcp(appwrite:appwrite_search_tools)"
+    ],
+    "deny": [
+      "Mcp(appwrite:appwrite_call_write_tool)"
+    ]
+  }
+}

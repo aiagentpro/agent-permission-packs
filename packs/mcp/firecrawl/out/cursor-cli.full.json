@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(firecrawl:alexandria_library_search)",
+      "Mcp(firecrawl:firecrawl_agent_status)",
+      "Mcp(firecrawl:firecrawl_check_crawl_status)",
+      "Mcp(firecrawl:firecrawl_credit_usage)",
+      "Mcp(firecrawl:firecrawl_developer_search)",
+      "Mcp(firecrawl:firecrawl_extract)",
+      "Mcp(firecrawl:firecrawl_feedback)",
+      "Mcp(firecrawl:firecrawl_find_tools)",
+      "Mcp(firecrawl:firecrawl_gov_search)",
+      "Mcp(firecrawl:firecrawl_interact_stop)",
+      "Mcp(firecrawl:firecrawl_monitor_check)",
+      "Mcp(firecrawl:firecrawl_monitor_checks)",
+      "Mcp(firecrawl:firecrawl_monitor_get)",
+      "Mcp(firecrawl:firecrawl_monitor_list)",
+      "Mcp(firecrawl:firecrawl_research_inspect_paper)",
+      "Mcp(firecrawl:firecrawl_research_lookup_protein)",
+      "Mcp(firecrawl:firecrawl_research_read_paper)",
+      "Mcp(firecrawl:firecrawl_research_related_papers)",
+      "Mcp(firecrawl:firecrawl_research_search_github)",
+      "Mcp(firecrawl:firecrawl_research_search_papers)",
+      "Mcp(firecrawl:firecrawl_search_feedback)"
+    ],
+    "deny": []
+  }
+}

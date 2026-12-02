@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "druid:getCompactionConfig",
+    "druid:getCompactionStatus",
+    "druid:getDatasources",
+    "druid:getLookups",
+    "druid:getRetentionRules",
+    "druid:getSegmentLoadQueue",
+    "druid:getSegments",
+    "druid:getSupervisors",
+    "druid:getTaskDetails",
+    "druid:getTasks",
+    "druid:queryDruidSql"
+  ]
+}

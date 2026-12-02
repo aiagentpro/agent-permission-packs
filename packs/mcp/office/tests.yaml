@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: export_document, expect: allow }
+  - { profile: read-only, tool: create_document, expect: deny }
+  - { profile: read-only, tool: sign_out, expect: deny }
+  - { profile: read-only, tool: open_document, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

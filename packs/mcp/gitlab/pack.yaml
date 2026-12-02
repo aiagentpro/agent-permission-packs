@@ -1,0 +1,329 @@
+# GitLab MCP server (@zereight/mcp-gitlab, zereight/gitlab-mcp), the most installed GitLab MCP server.
+# Tool list taken from a live tools/list of 3.1.0 in the draft sandbox (placeholder token, no network): 40 tools by
+# default (the core toolset plus the discover_tools and help meta tools) and 291 with every toolset on
+# (GITLAB_TOOLSETS naming every toolset, api included, plus GITLAB_TOOLS for execute_graphql, which is in no toolset).
+# The 251 tools outside the default list are tagged optional: they appear with GITLAB_TOOLSETS, GITLAB_TOOLS, or when an
+# agent calls discover_tools to turn a toolset on for the session. gitlab_api_request (the api toolset) appears only when
+# api is named explicitly; it sends any REST call and bypasses the server's own tool filters.
+# Every class was checked against the 3.1.0 source (index.ts tool handlers, tools/registry.ts toolsets and the server's own
+# readOnlyTools and deleteTools sets, tools/gitlab-api-request.ts, tools/snippets.ts, tools/webhooks.ts, tools/variables.ts,
+# tools/wiki.ts, tools/tags.ts, tools/milestones.ts, tools/labels.ts, tools/todos.ts, tools/dependency-proxy.ts,
+# schemas.ts), not only its annotations: the server marks every non-read tool destructive, so creates and edits that can be
+# undone are write here. Pipeline runs (create, retry, play, trigger, schedules) are destructive because pipelines deploy;
+# branch and tag protection, trigger tokens, schedule ownership, project visibility and the GraphQL and REST catch-alls are
+# privilege; public snippets, webhooks to any URL and uploads of local files are egress.
+# Not behaviour-tested: a local GitLab instance needs about 4 GB of memory, and gitlab.com needs an account and token.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: gitlab
+kind: mcp
+name: "gitlab-mcp"
+server:
+  distributions:
+    - { type: "npm", package: "@zereight/mcp-gitlab", versions: ">=3.1.0 <4.0.0" }
+status: checked
+checked_against: "@zereight/mcp-gitlab 3.1.0: live tools/list with every toolset on, and the source (index.ts tool handlers, tools/registry.ts toolsets with readOnlyTools and deleteTools, tools/gitlab-api-request.ts, tools/snippets.ts, tools/webhooks.ts, tools/variables.ts, tools/wiki.ts, tools/tags.ts, tools/milestones.ts, tools/labels.ts, tools/todos.ts, tools/dependency-proxy.ts, schemas.ts)"
+tools:
+  approve_deployment: { class: destructive, tags: [optional], notes: "Approves or rejects a deployment to a protected environment; an approval lets it go live.", source: assisted }
+  approve_merge_request: { class: write, tags: [optional], notes: "Records your approval; it does not merge.", source: assisted }
+  bulk_publish_draft_notes: { class: write, tags: [optional], notes: "Publishes all draft notes; can also set your reviewer state, such as approved.", source: assisted }
+  cancel_pipeline: { class: destructive, tags: [optional], source: assisted }
+  cancel_pipeline_job: { class: destructive, tags: [optional], source: assisted }
+  confirm_vulnerability: { class: write, tags: [optional], source: assisted }
+  convert_work_item_type: { class: write, tags: [optional], source: assisted }
+  create_branch: { class: write, tags: [optional], source: assisted }
+  create_commit_status: { class: write, tags: [optional], notes: "Sets or overwrites a commit's external status, which merge checks can rely on.", source: assisted }
+  create_deployment: { class: write, tags: [optional], notes: "Records a deployment; it does not run one.", source: assisted }
+  create_draft_note: { class: write, tags: [optional], source: assisted }
+  create_group: { class: write, tags: [optional], source: assisted }
+  create_group_iteration: { class: write, tags: [optional], source: assisted }
+  create_group_iteration_cadence: { class: write, tags: [optional], source: assisted }
+  create_group_milestone: { class: write, tags: [optional], source: assisted }
+  create_group_variable: { class: destructive, tags: [optional], notes: "Adds a CI/CD variable every project in the group runs with.", source: assisted }
+  create_group_wiki_page: { class: write, tags: [optional], source: assisted }
+  create_issue: { class: write, source: assisted }
+  create_issue_emoji_reaction: { class: write, tags: [optional], source: assisted }
+  create_issue_link: { class: write, tags: [optional], source: assisted }
+  create_issue_note: { class: write, source: assisted }
+  create_issue_note_emoji_reaction: { class: write, tags: [optional], source: assisted }
+  create_label: { class: write, tags: [optional], source: assisted }
+  create_merge_request: { class: write, source: assisted }
+  create_merge_request_discussion_note: { class: write, tags: [optional], source: assisted }
+  create_merge_request_emoji_reaction: { class: write, tags: [optional], source: assisted }
+  create_merge_request_note: { class: write, tags: [optional], source: assisted }
+  create_merge_request_note_emoji_reaction: { class: write, tags: [optional], source: assisted }
+  create_merge_request_thread: { class: write, source: assisted }
+  create_milestone: { class: write, tags: [optional], source: assisted }
+  create_note: { class: write, tags: [optional], source: assisted }
+  create_or_update_file: { class: destructive, tags: [optional], notes: "Commits straight to any branch, including the default branch, replacing the file's content.", source: assisted }
+  create_pipeline: { class: destructive, tags: [optional], notes: "Runs CI/CD on a branch or tag; pipelines can deploy.", source: assisted }
+  create_pipeline_schedule: { class: destructive, tags: [optional], notes: "Schedules pipelines to run on their own, as you, on a cron.", source: assisted }
+  create_pipeline_schedule_variable: { class: destructive, tags: [optional], notes: "Sets a variable scheduled pipelines run with.", source: assisted }
+  create_pipeline_trigger: { class: privilege, tags: [optional], notes: "Creates a trigger token that lets anyone holding it start pipelines.", source: assisted }
+  create_project_variable: { class: destructive, tags: [optional], notes: "Adds a CI/CD variable every later pipeline runs with; variables often hold secrets.", source: assisted }
+  create_release: { class: write, tags: [optional], notes: "Creates a release (and its tag when the tag does not exist yet).", source: assisted }
+  create_release_evidence: { class: write, tags: [optional], source: assisted }
+  create_repository: { class: write, tags: [optional], source: assisted }
+  create_snippet: { class: egress, tags: [optional, publishes], notes: "Snippets can be public (visibility), so this can publish code or secrets outside the project.", source: assisted }
+  create_tag: { class: write, tags: [optional], source: assisted }
+  create_timeline_event: { class: write, tags: [optional], source: assisted }
+  create_webhook: { class: egress, tags: [optional], notes: "Sends the project's or group's events (code pushes, issues, merge requests) to any URL.", source: assisted }
+  create_wiki_page: { class: write, tags: [optional], source: assisted }
+  create_work_item: { class: write, tags: [optional], source: assisted }
+  create_work_item_emoji_reaction: { class: write, tags: [optional], source: assisted }
+  create_work_item_note: { class: write, tags: [optional], source: assisted }
+  create_work_item_note_emoji_reaction: { class: write, tags: [optional], source: assisted }
+  delete_branch: { class: destructive, tags: [optional], source: assisted }
+  delete_deployment: { class: destructive, tags: [optional], source: assisted }
+  delete_draft_note: { class: destructive, tags: [optional], source: assisted }
+  delete_environment: { class: destructive, tags: [optional], source: assisted }
+  delete_group_iteration: { class: destructive, tags: [optional], source: assisted }
+  delete_group_iteration_cadence: { class: destructive, tags: [optional], source: assisted }
+  delete_group_milestone: { class: destructive, tags: [optional], source: assisted }
+  delete_group_variable: { class: destructive, tags: [optional], source: assisted }
+  delete_group_wiki_page: { class: destructive, tags: [optional], source: assisted }
+  delete_issue: { class: destructive, tags: [optional], source: assisted }
+  delete_issue_emoji_reaction: { class: destructive, tags: [optional], source: assisted }
+  delete_issue_link: { class: destructive, tags: [optional], source: assisted }
+  delete_issue_note_emoji_reaction: { class: destructive, tags: [optional], source: assisted }
+  delete_label: { class: destructive, tags: [optional], notes: "Removes the label from every issue and merge request.", source: assisted }
+  delete_merge_request_discussion_note: { class: destructive, tags: [optional], source: assisted }
+  delete_merge_request_emoji_reaction: { class: destructive, tags: [optional], source: assisted }
+  delete_merge_request_note: { class: destructive, tags: [optional], source: assisted }
+  delete_merge_request_note_emoji_reaction: { class: destructive, tags: [optional], source: assisted }
+  delete_milestone: { class: destructive, tags: [optional], source: assisted }
+  delete_pipeline: { class: destructive, tags: [optional], source: assisted }
+  delete_pipeline_schedule: { class: destructive, tags: [optional], source: assisted }
+  delete_pipeline_schedule_variable: { class: destructive, tags: [optional], source: assisted }
+  delete_pipeline_trigger: { class: privilege, tags: [optional], notes: "Revokes a trigger token, cutting off whatever uses it.", source: assisted }
+  delete_project_variable: { class: destructive, tags: [optional], source: assisted }
+  delete_release: { class: destructive, tags: [optional], source: assisted }
+  delete_review_app_environments: { class: destructive, tags: [optional], notes: "Schedules deletion of stopped review-app environments when dry_run is false.", source: assisted }
+  delete_snippet: { class: destructive, tags: [optional], source: assisted }
+  delete_tag: { class: destructive, tags: [optional], source: assisted }
+  delete_webhook: { class: destructive, tags: [optional], source: assisted }
+  delete_wiki_page: { class: destructive, tags: [optional], source: assisted }
+  delete_work_item_emoji_reaction: { class: destructive, tags: [optional], source: assisted }
+  delete_work_item_note_emoji_reaction: { class: destructive, tags: [optional], source: assisted }
+  discover_tools: { class: read, notes: "Lists toolsets or turns one on for the session; it changes nothing in GitLab.", source: assisted }
+  dismiss_vulnerability: { class: destructive, tags: [optional], notes: "Hides a security finding from reports and merge request widgets.", source: assisted }
+  download_attachment: { class: write, tags: [optional], notes: "Saves an uploaded file as a new file under the download folder; it never replaces a file.", source: assisted }
+  download_job_artifacts: { class: write, tags: [optional], notes: "Saves a job's artifact archive as a new file under the download folder; it never replaces a file.", source: assisted }
+  download_release_asset: { class: read, tags: [optional], notes: "Returns the asset's content; nothing is saved to disk.", source: assisted }
+  edit_group_milestone: { class: write, tags: [optional], source: assisted }
+  edit_milestone: { class: write, tags: [optional], source: assisted }
+  erase_pipeline_job: { class: destructive, tags: [optional], notes: "Deletes a job's log and artifacts.", source: assisted }
+  execute_graphql: { class: privilege, tags: [optional], notes: "Sends any GraphQL query or mutation, including ones that change members and access.", source: assisted }
+  fork_repository: { class: write, tags: [optional], source: assisted }
+  get_branch: { class: read, source: assisted }
+  get_branch_diffs: { class: read, tags: [optional], source: assisted }
+  get_ci_catalog_resource: { class: read, tags: [optional], source: assisted }
+  get_commit: { class: read, source: assisted }
+  get_commit_diff: { class: read, source: assisted }
+  get_dependency_proxy_settings: { class: read, tags: [optional], source: assisted }
+  get_deployment: { class: read, tags: [optional], source: assisted }
+  get_draft_note: { class: read, tags: [optional], source: assisted }
+  get_environment: { class: read, tags: [optional], source: assisted }
+  get_file_blame: { class: read, source: assisted }
+  get_file_contents: { class: read, source: assisted }
+  get_group_iteration: { class: read, tags: [optional], source: assisted }
+  get_group_milestone: { class: read, tags: [optional], source: assisted }
+  get_group_milestone_burndown_events: { class: read, tags: [optional], source: assisted }
+  get_group_milestone_issue: { class: read, tags: [optional], source: assisted }
+  get_group_milestone_merge_requests: { class: read, tags: [optional], source: assisted }
+  get_group_variable: { class: read, tags: [optional], source: assisted }
+  get_group_wiki_page: { class: read, tags: [optional], source: assisted }
+  get_issue: { class: read, source: assisted }
+  get_issue_link: { class: read, tags: [optional], source: assisted }
+  get_job_artifact_file: { class: read, tags: [optional], source: assisted }
+  get_label: { class: read, tags: [optional], source: assisted }
+  get_merge_request: { class: read, source: assisted }
+  get_merge_request_approval_state: { class: read, source: assisted }
+  get_merge_request_conflicts: { class: read, tags: [optional], source: assisted }
+  get_merge_request_diffs: { class: read, source: assisted }
+  get_merge_request_discussion: { class: read, source: assisted }
+  get_merge_request_file_diff: { class: read, source: assisted }
+  get_merge_request_note: { class: read, source: assisted }
+  get_merge_request_notes: { class: read, source: assisted }
+  get_merge_request_version: { class: read, tags: [optional], source: assisted }
+  get_milestone: { class: read, tags: [optional], source: assisted }
+  get_milestone_burndown_events: { class: read, tags: [optional], source: assisted }
+  get_milestone_issue: { class: read, tags: [optional], source: assisted }
+  get_milestone_merge_requests: { class: read, tags: [optional], source: assisted }
+  get_namespace: { class: read, tags: [optional], source: assisted }
+  get_pipeline: { class: read, tags: [optional], source: assisted }
+  get_pipeline_job: { class: read, tags: [optional], source: assisted }
+  get_pipeline_job_output: { class: read, tags: [optional], source: assisted }
+  get_pipeline_schedule: { class: read, tags: [optional], source: assisted }
+  get_pipeline_schedule_variable: { class: read, tags: [optional], source: assisted }
+  get_pipeline_test_report: { class: read, tags: [optional], source: assisted }
+  get_pipeline_test_report_summary: { class: read, tags: [optional], source: assisted }
+  get_pipeline_trigger: { class: read, tags: [optional], source: assisted }
+  get_pipeline_variables: { class: read, tags: [optional], source: assisted }
+  get_project: { class: read, source: assisted }
+  get_project_events: { class: read, tags: [optional], source: assisted }
+  get_project_variable: { class: read, tags: [optional], source: assisted }
+  get_protected_branch: { class: read, tags: [optional], source: assisted }
+  get_protected_tag: { class: read, tags: [optional], source: assisted }
+  get_release: { class: read, tags: [optional], source: assisted }
+  get_repository_tree: { class: read, source: assisted }
+  get_runner: { class: read, tags: [optional], source: assisted }
+  get_snippet: { class: read, tags: [optional], source: assisted }
+  get_tag: { class: read, tags: [optional], source: assisted }
+  get_tag_signature: { class: read, tags: [optional], source: assisted }
+  get_timeline_events: { class: read, tags: [optional], source: assisted }
+  get_user: { class: read, tags: [optional], source: assisted }
+  get_users: { class: read, tags: [optional], source: assisted }
+  get_vulnerability: { class: read, tags: [optional], source: assisted }
+  get_webhook_event: { class: read, tags: [optional], source: assisted }
+  get_wiki_page: { class: read, tags: [optional], source: assisted }
+  get_work_item: { class: read, tags: [optional], source: assisted }
+  gitlab_api_request: { class: privilege, tags: [optional], notes: "Sends any REST request (GET, POST, PUT, PATCH, DELETE) to the GitLab API, bypassing the server's own tool filters.", source: assisted }
+  health_check: { class: read, source: assisted }
+  help: { class: read, source: assisted }
+  list_branches: { class: read, source: assisted }
+  list_ci_catalog_resources: { class: read, tags: [optional], source: assisted }
+  list_commit_statuses: { class: read, tags: [optional], source: assisted }
+  list_commits: { class: read, source: assisted }
+  list_custom_field_definitions: { class: read, tags: [optional], source: assisted }
+  list_dependency_proxy_blobs: { class: read, tags: [optional], source: assisted }
+  list_deployment_merge_requests: { class: read, tags: [optional], source: assisted }
+  list_deployments: { class: read, tags: [optional], source: assisted }
+  list_draft_notes: { class: read, tags: [optional], source: assisted }
+  list_environments: { class: read, tags: [optional], source: assisted }
+  list_events: { class: read, tags: [optional], source: assisted }
+  list_group_iteration_cadences: { class: read, tags: [optional], source: assisted }
+  list_group_iterations: { class: read, tags: [optional], source: assisted }
+  list_group_members: { class: read, tags: [optional], source: assisted }
+  list_group_merge_requests: { class: read, tags: [optional], source: assisted }
+  list_group_milestones: { class: read, tags: [optional], source: assisted }
+  list_group_projects: { class: read, tags: [optional], source: assisted }
+  list_group_variables: { class: read, tags: [optional], source: assisted }
+  list_group_wiki_pages: { class: read, tags: [optional], source: assisted }
+  list_issue_discussions: { class: read, source: assisted }
+  list_issue_emoji_reactions: { class: read, tags: [optional], source: assisted }
+  list_issue_label_events: { class: read, tags: [optional], source: assisted }
+  list_issue_links: { class: read, tags: [optional], source: assisted }
+  list_issue_note_emoji_reactions: { class: read, tags: [optional], source: assisted }
+  list_issue_state_events: { class: read, tags: [optional], source: assisted }
+  list_issues: { class: read, source: assisted }
+  list_job_artifacts: { class: read, tags: [optional], source: assisted }
+  list_labels: { class: read, source: assisted }
+  list_merge_request_changed_files: { class: read, source: assisted }
+  list_merge_request_diffs: { class: read, source: assisted }
+  list_merge_request_emoji_reactions: { class: read, tags: [optional], source: assisted }
+  list_merge_request_note_emoji_reactions: { class: read, tags: [optional], source: assisted }
+  list_merge_request_pipelines: { class: read, tags: [optional], source: assisted }
+  list_merge_request_versions: { class: read, tags: [optional], source: assisted }
+  list_merge_requests: { class: read, source: assisted }
+  list_milestones: { class: read, tags: [optional], source: assisted }
+  list_namespaces: { class: read, tags: [optional], source: assisted }
+  list_pipeline_jobs: { class: read, tags: [optional], source: assisted }
+  list_pipeline_schedule_pipelines: { class: read, tags: [optional], source: assisted }
+  list_pipeline_schedules: { class: read, tags: [optional], source: assisted }
+  list_pipeline_trigger_jobs: { class: read, tags: [optional], source: assisted }
+  list_pipeline_triggers: { class: read, tags: [optional], source: assisted }
+  list_pipelines: { class: read, tags: [optional], source: assisted }
+  list_project_iterations: { class: read, tags: [optional], source: assisted }
+  list_project_members: { class: read, source: assisted }
+  list_project_runners: { class: read, tags: [optional], source: assisted }
+  list_project_variables: { class: read, tags: [optional], source: assisted }
+  list_project_vulnerabilities: { class: read, tags: [optional], source: assisted }
+  list_projects: { class: read, source: assisted }
+  list_protected_branches: { class: read, tags: [optional], source: assisted }
+  list_protected_tags: { class: read, tags: [optional], source: assisted }
+  list_releases: { class: read, tags: [optional], source: assisted }
+  list_snippets: { class: read, tags: [optional], source: assisted }
+  list_tags: { class: read, tags: [optional], source: assisted }
+  list_todos: { class: read, tags: [optional], source: assisted }
+  list_webhook_events: { class: read, tags: [optional], source: assisted }
+  list_webhooks: { class: read, tags: [optional], source: assisted }
+  list_wiki_pages: { class: read, tags: [optional], source: assisted }
+  list_work_item_emoji_reactions: { class: read, tags: [optional], source: assisted }
+  list_work_item_note_emoji_reactions: { class: read, tags: [optional], source: assisted }
+  list_work_item_notes: { class: read, tags: [optional], source: assisted }
+  list_work_item_statuses: { class: read, tags: [optional], source: assisted }
+  list_work_items: { class: read, tags: [optional], source: assisted }
+  mark_all_todos_done: { class: write, tags: [optional], source: assisted }
+  mark_todo_done: { class: write, tags: [optional], source: assisted }
+  merge_merge_request: { class: destructive, tags: [optional], source: assisted }
+  move_work_item: { class: destructive, tags: [optional], notes: "Moves the item to another project (GitLab issueMove): the original is closed and its content can land in a project with wider visibility.", source: assisted }
+  mr_discussions: { class: read, source: assisted }
+  my_issues: { class: read, source: assisted }
+  orbit_get_schema: { class: read, tags: [optional], source: assisted }
+  orbit_get_status: { class: read, tags: [optional], source: assisted }
+  orbit_list_tools: { class: read, tags: [optional], source: assisted }
+  orbit_query: { class: read, tags: [optional], source: assisted }
+  play_pipeline_job: { class: destructive, tags: [optional], notes: "Runs a manual job, typically a deploy step.", source: assisted }
+  play_pipeline_jobs: { class: destructive, tags: [optional], notes: "Runs several manual jobs, typically deploy steps.", source: assisted }
+  play_pipeline_schedule: { class: destructive, tags: [optional], notes: "Runs a scheduled pipeline now; pipelines can deploy.", source: assisted }
+  promote_milestone: { class: destructive, tags: [optional], notes: "Turns a project milestone into a group milestone, merging same-named milestones; it cannot be undone.", source: assisted }
+  protect_branch: { class: privilege, tags: [optional], notes: "Sets who may push to, merge into and unprotect a branch.", source: assisted }
+  protect_tag: { class: privilege, tags: [optional], notes: "Sets who may create tags matching a name or wildcard; protected CI/CD variables reach those tag pipelines.", source: assisted }
+  publish_draft_note: { class: write, tags: [optional], source: assisted }
+  purge_dependency_proxy_cache: { class: destructive, tags: [optional], source: assisted }
+  push_files: { class: destructive, tags: [optional], notes: "Commits several files to any branch in one call; file actions include delete and move.", source: assisted }
+  rebase_merge_request: { class: destructive, tags: [optional], notes: "Rebases the source branch onto the target and force-pushes it.", source: assisted }
+  reorder_issue: { class: write, tags: [optional], source: assisted }
+  resolve_merge_request_thread: { class: write, source: assisted }
+  retry_pipeline: { class: destructive, tags: [optional], notes: "Runs a pipeline's failed jobs again; pipelines can deploy.", source: assisted }
+  retry_pipeline_job: { class: destructive, tags: [optional], notes: "Runs a job again; jobs can deploy.", source: assisted }
+  search_code: { class: read, tags: [optional], source: assisted }
+  search_group_code: { class: read, tags: [optional], source: assisted }
+  search_project_code: { class: read, tags: [optional], source: assisted }
+  search_repositories: { class: read, source: assisted }
+  stop_environment: { class: destructive, tags: [optional], notes: "Stops an environment, which runs its on_stop job (often a teardown).", source: assisted }
+  stop_stale_environments: { class: destructive, tags: [optional], notes: "Stops every environment not updated since a date, running their on_stop jobs.", source: assisted }
+  take_ownership_pipeline_schedule: { class: privilege, tags: [optional], notes: "Makes you the schedule's owner, so its pipelines run with your permissions.", source: assisted }
+  trigger_pipeline: { class: destructive, tags: [optional], notes: "Runs a pipeline with a trigger token; pipelines can deploy.", source: assisted }
+  unapprove_merge_request: { class: write, tags: [optional], source: assisted }
+  unprotect_branch: { class: privilege, tags: [optional], notes: "Removes a branch protection rule, so anyone with Developer access can push or force push.", source: assisted }
+  unprotect_tag: { class: privilege, tags: [optional], notes: "Removes tag protection, so anyone with Developer access can create matching tags.", source: assisted }
+  update_default_branch: { class: destructive, tags: [optional], notes: "Changes the branch new merge requests target and that clones check out.", source: assisted }
+  update_dependency_proxy_settings: { class: destructive, tags: [optional], notes: "Turns the group's dependency proxy on or off and replaces its Docker Hub credentials.", source: assisted }
+  update_deployment: { class: write, tags: [optional], notes: "Changes a deployment record's status.", source: assisted }
+  update_draft_note: { class: write, tags: [optional], source: assisted }
+  update_environment: { class: write, tags: [optional], source: assisted }
+  update_file_patch: { class: destructive, tags: [optional], notes: "Commits a patch straight to any branch, including the default branch.", source: assisted }
+  update_group_iteration: { class: write, tags: [optional], source: assisted }
+  update_group_iteration_cadence: { class: write, tags: [optional], source: assisted }
+  update_group_variable: { class: destructive, tags: [optional], notes: "Overwrites a group CI/CD variable's value; the old value is not kept.", source: assisted }
+  update_group_wiki_page: { class: write, tags: [optional], source: assisted }
+  update_issue: { class: write, notes: "Edits, closes or reopens an issue; can also clear its confidential flag.", source: assisted }
+  update_issue_description_patch: { class: write, source: assisted }
+  update_issue_note: { class: write, tags: [optional], source: assisted }
+  update_label: { class: write, tags: [optional], source: assisted }
+  update_merge_request: { class: write, notes: "Edits, closes or reopens a merge request, including its target branch.", source: assisted }
+  update_merge_request_discussion_note: { class: write, tags: [optional], source: assisted }
+  update_merge_request_note: { class: write, tags: [optional], source: assisted }
+  update_pipeline_metadata: { class: write, tags: [optional], notes: "Renames a pipeline.", source: assisted }
+  update_pipeline_schedule: { class: destructive, tags: [optional], notes: "Changes a schedule's ref, cron or inputs, which changes what runs unattended.", source: assisted }
+  update_pipeline_schedule_variable: { class: destructive, tags: [optional], notes: "Overwrites a variable scheduled pipelines run with.", source: assisted }
+  update_pipeline_trigger: { class: write, tags: [optional], notes: "Changes only the trigger's description.", source: assisted }
+  update_project: { class: privilege, tags: [optional], notes: "Changes project settings including visibility (private to public) and feature access levels.", source: assisted }
+  update_project_variable: { class: destructive, tags: [optional], notes: "Overwrites a CI/CD variable's value; the old value is not kept.", source: assisted }
+  update_protected_branch: { class: privilege, tags: [optional], notes: "Changes who may push, merge or force push to a protected branch.", source: assisted }
+  update_release: { class: write, tags: [optional], source: assisted }
+  update_snippet: { class: destructive, tags: [optional], notes: "Can delete or replace a snippet's files, and make a private snippet public.", source: assisted }
+  update_webhook: { class: egress, tags: [optional], notes: "Can point an existing webhook at any URL.", source: assisted }
+  update_wiki_page: { class: write, tags: [optional], source: assisted }
+  update_work_item: { class: write, tags: [optional], source: assisted }
+  upload_markdown: { class: egress, tags: [optional], notes: "Uploads a file from the server's working folder to GitLab, where anyone with the link can fetch it in a public project.", source: assisted }
+  validate_ci_lint: { class: read, tags: [optional], notes: "Validates CI YAML; GitLab's lint API runs no jobs and creates no pipeline, even with dry_run.", source: assisted }
+  validate_project_ci_lint: { class: read, tags: [optional], notes: "GET of the project's lint endpoint; nothing is created.", source: assisted }
+  verify_namespace: { class: read, tags: [optional], source: assisted }
+  wait_for_job: { class: read, tags: [optional], notes: "Polls a job until it finishes.", source: assisted }
+  wait_for_pipeline: { class: read, tags: [optional], notes: "Polls a pipeline until it finishes.", source: assisted }
+  whoami: { class: read, source: assisted }
+constraints:
+  create_or_update_file:
+    branch: { not_in: [main, master] }
+    requires: gateway-inspection
+  update_file_patch:
+    branch: { not_in: [main, master] }
+    requires: gateway-inspection
+  push_files:
+    branch: { not_in: [main, master] }
+    requires: gateway-inspection
+  delete_branch:
+    branch_name: { not_in: [main, master] }
+    requires: gateway-inspection

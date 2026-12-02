@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cartai__cancel_checkout",
+      "mcp__cartai__create_checkout",
+      "mcp__cartai__create_credential_session",
+      "mcp__cartai__create_payment_session",
+      "mcp__cartai__create_search_checkout",
+      "mcp__cartai__get_checkout",
+      "mcp__cartai__get_checkout_estimates",
+      "mcp__cartai__get_payment_credentials",
+      "mcp__cartai__get_product_details",
+      "mcp__cartai__get_status_history",
+      "mcp__cartai__search_products"
+    ],
+    "ask": [
+      "mcp__cartai__delete_payment_session",
+      "mcp__cartai__send_interactive_inputs"
+    ],
+    "deny": []
+  }
+}

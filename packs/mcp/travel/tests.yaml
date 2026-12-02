@@ -1,0 +1,6 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: create_booking_intent, expect: allow }
+  - { profile: read-only, tool: preview_booking_change, expect: deny }
+  - { profile: read-only, tool: cancel_booking, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

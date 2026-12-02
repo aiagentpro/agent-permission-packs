@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(reverie:create_connection)",
+      "Mcp(reverie:create_memory)",
+      "Mcp(reverie:dream)",
+      "Mcp(reverie:get_guidance)",
+      "Mcp(reverie:list_memory_labels)",
+      "Mcp(reverie:memory_stats)",
+      "Mcp(reverie:query_memories)",
+      "Mcp(reverie:search_memories)",
+      "Mcp(reverie:update_connection)",
+      "Mcp(reverie:update_memory)"
+    ],
+    "deny": []
+  }
+}

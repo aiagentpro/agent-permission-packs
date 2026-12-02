@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__killmyidea__get_stats"
+    ],
+    "ask": [
+      "mcp__killmyidea__judge_idea"
+    ],
+    "deny": []
+  }
+}

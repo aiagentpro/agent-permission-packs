@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__chord-intelligence__analyze_chord",
+      "mcp__chord-intelligence__conduct_band",
+      "mcp__chord-intelligence__generate_voicing",
+      "mcp__chord-intelligence__reharmonize",
+      "mcp__chord-intelligence__resolve_chord"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

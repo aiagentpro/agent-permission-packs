@@ -1,0 +1,32 @@
+# Postgres MCP Pro (Crystal DBA, crystaldba/postgres-mcp; PyPI postgres-mcp and the Docker image crystaldba/postgres-mcp).
+# Written by hand from the 0.3.0 source (the PyPI wheel; the 0.3.0 Docker image holds the same files): its 9 tools, and every
+# class below matches what the code does. The tools carry no annotations.
+# Classed for the default --access-mode=unrestricted. There, every SQL text is run as given with the connecting user's rights
+# and committed, and psycopg runs several statements in one text, so explain_query and analyze_query_indexes reach the same
+# arbitrary SQL as execute_sql. With --access-mode=restricted the server parses each text, allows only read statements and
+# runs them in a read-only transaction; that is a useful second layer, but this pack does not assume it.
+# Method "llm" of the two index tools sends queries and plans to the OpenAI API (OPENAI_API_KEY, OPENAI_BASE_URL).
+# The PyPI package pins pglast 7.2.0, which pip can no longer install for Python 3.12; the Docker image is the working install.
+# Every class is verified by a behaviour test against the real server 0.3.0 (source: tested; evidence in behaviour.yaml).
+# The tests ran the Docker image against a throwaway database on an internal network; only the egress test of
+# analyze_workload_indexes had a way out, to the test's probe standing in for the OpenAI API.
+id: crystaldba-postgres
+kind: mcp
+name: "Postgres MCP Pro"
+server:
+  distributions:
+    - { type: "docker", image: "crystaldba/postgres-mcp", versions: ">=0.3.0 <1.0.0" }
+    - { type: "pypi", package: "postgres-mcp", versions: ">=0.3.0,<1.0.0" }
+status: verified
+verified_by_tests: true
+checked_against: "postgres-mcp 0.3.0 wheel (postgres_mcp/server.py, sql/sql_driver.py, sql/safe_sql.py, explain/explain_plan.py, index/index_opt_base.py, index/llm_opt.py)"
+tools:
+  analyze_db_health: { class: read, notes: "Runs fixed catalog queries for index, connection, vacuum, sequence, replication, buffer and constraint health.", source: tested }
+  analyze_query_indexes: { class: privilege, notes: "Checks only that each text starts with a SELECT, then runs the whole text inside an EXPLAIN, so a second statement such as GRANT runs too and is committed (privilege, its most severe effect). Method llm also sends the queries to the OpenAI API.", source: tested }
+  analyze_workload_indexes: { class: egress, notes: "Reads the slowest queries from pg_stat_statements and tries hypothetical indexes (hypopg), which change nothing. Method llm sends those queries and their plans to the OpenAI API (or whatever OPENAI_BASE_URL names).", source: tested }
+  execute_sql: { class: privilege, notes: "Runs any SQL as the connecting user and commits it: it can delete or drop data and GRANT access (privilege, its most severe effect). In restricted mode it runs read statements only.", source: tested }
+  explain_query: { class: privilege, notes: "With analyze=true, EXPLAIN ANALYZE runs the statement, so a DELETE deletes; and text after the first statement runs as given, so a GRANT grants (privilege, its most severe effect).", source: tested }
+  get_object_details: { class: read, source: tested }
+  get_top_queries: { class: read, notes: "Reads pg_stat_statements, which holds the text of other users' queries.", source: tested }
+  list_objects: { class: read, source: tested }
+  list_schemas: { class: read, source: tested }

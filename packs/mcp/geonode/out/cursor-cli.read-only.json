@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(geonode:batch_status)",
+      "Mcp(geonode:crawl_status)",
+      "Mcp(geonode:extract)",
+      "Mcp(geonode:job)",
+      "Mcp(geonode:jobs)",
+      "Mcp(geonode:map)",
+      "Mcp(geonode:map_job)",
+      "Mcp(geonode:map_jobs)",
+      "Mcp(geonode:search)",
+      "Mcp(geonode:search_job)",
+      "Mcp(geonode:search_jobs)",
+      "Mcp(geonode:statistics)"
+    ],
+    "deny": [
+      "Mcp(geonode:batch)",
+      "Mcp(geonode:cancel_batch)",
+      "Mcp(geonode:cancel_crawl)",
+      "Mcp(geonode:crawl)"
+    ]
+  }
+}

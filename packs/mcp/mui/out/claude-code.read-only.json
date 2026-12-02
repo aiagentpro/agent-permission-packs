@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "mcp__mui__fetchDocs",
+      "mcp__mui__generateReactCode"
+    ]
+  }
+}

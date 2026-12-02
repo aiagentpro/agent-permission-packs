@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__aetherya__aetherya_estimate",
+      "mcp__aetherya__aetherya_get_audit_result",
+      "mcp__aetherya__aetherya_get_result",
+      "mcp__aetherya__aetherya_list_audiences",
+      "mcp__aetherya__aetherya_list_capabilities",
+      "mcp__aetherya__aetherya_list_intake_files",
+      "mcp__aetherya__aetherya_list_runs",
+      "mcp__aetherya__aetherya_verify_prediction"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__aetherya__aetherya_ask_audience",
+      "mcp__aetherya__aetherya_audit_site",
+      "mcp__aetherya__aetherya_cancel",
+      "mcp__aetherya__aetherya_compare_creatives",
+      "mcp__aetherya__aetherya_confirm_study",
+      "mcp__aetherya__aetherya_create_audience",
+      "mcp__aetherya__aetherya_create_intake_link",
+      "mcp__aetherya__aetherya_get_brief",
+      "mcp__aetherya__aetherya_plan_study",
+      "mcp__aetherya__aetherya_pretest_report",
+      "mcp__aetherya__aetherya_pretest_video",
+      "mcp__aetherya__aetherya_read",
+      "mcp__aetherya__aetherya_record_outcome",
+      "mcp__aetherya__aetherya_run_study",
+      "mcp__aetherya__aetherya_seal_prediction",
+      "mcp__aetherya__aetherya_share_result",
+      "mcp__aetherya__aetherya_simulate_post",
+      "mcp__aetherya__aetherya_test_copy",
+      "mcp__aetherya__aetherya_test_flow"
+    ]
+  }
+}

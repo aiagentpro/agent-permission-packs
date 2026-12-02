@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "cartai:cancel_checkout",
+    "cartai:create_checkout",
+    "cartai:create_credential_session",
+    "cartai:create_payment_session",
+    "cartai:create_search_checkout",
+    "cartai:get_checkout",
+    "cartai:get_checkout_estimates",
+    "cartai:get_payment_credentials",
+    "cartai:get_product_details",
+    "cartai:get_status_history",
+    "cartai:search_products"
+  ]
+}

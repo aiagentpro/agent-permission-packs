@@ -1,0 +1,91 @@
+{
+  "generated_from": {
+    "seed": "2026-11-30",
+    "servers_in_seed": 500
+  },
+  "definitions": {
+    "dangerous": "at least one tool classed destructive or privilege",
+    "no_safe_default": "dangerous, and the server has no built-in read-only mode or opt-in flag. Checked by hand in the docs of the 20 highest-ranked dangerous servers (config/finding.yaml lists what was found, with sources); assumed absent for the rest, so the share is an upper bound",
+    "classes": "for automatic drafts, from the server's MCP annotations (MCP spec defaults), then name heuristics that only raise a class; tools without annotations default to write. Checked and verified packs use their reviewed classes",
+    "servers": "one per pack: seed entries that resolve to the same pack (a package and its hosted URL) count once",
+    "annotatedToolShare": "share of tools in automatic drafts whose class came from the server's own annotations (checked and verified packs no longer record this)",
+    "readOnlyHintShare": "share of tools in automatic drafts that the server annotates readOnlyHint",
+    "hand_check": "a random sample of automatic drafts only",
+    "caveat": "Drafts are automatic. draft_vs_behaviour_tests measures them against classes confirmed on the real servers (tooLoose: the draft was milder than the truth); the hand-check sample measures them against a person."
+  },
+  "servers": 166,
+  "dangerousShare": 38,
+  "noSafeDefaultShare": 36.1,
+  "safeDefaultServers": 3,
+  "verifiedInstallCoverage": 73.3,
+  "privilegeShare": 6.6,
+  "annotatedToolShare": 65.4,
+  "readOnlyHintShare": 39.9,
+  "tools": 4101,
+  "failedToStart": 329,
+  "topPrivilegeTools": [
+    [
+      "create_team",
+      2
+    ],
+    [
+      "add_team_member",
+      1
+    ],
+    [
+      "add_team_to_project",
+      1
+    ],
+    [
+      "anyforge_create_key_result",
+      1
+    ],
+    [
+      "anyforge_set_initiative_key_results",
+      1
+    ],
+    [
+      "anyforge_set_program_access",
+      1
+    ],
+    [
+      "anyforge_set_program_architecture_approval_policy",
+      1
+    ],
+    [
+      "anyforge_set_program_request_key_results",
+      1
+    ],
+    [
+      "anyforge_update_key_result",
+      1
+    ],
+    [
+      "apply_migration",
+      1
+    ]
+  ],
+  "safe_defaults": {
+    "supabase": {
+      "how": "read_only=true (hosted URL) or the readOnly option",
+      "source": "https://github.com/supabase-community/supabase-mcp#readme"
+    },
+    "filesystem": {
+      "how": "--read-only flag (serves only the read tools)",
+      "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem#read-only-mode"
+    },
+    "github": {
+      "how": "--read-only flag or GITHUB_READ_ONLY, X-MCP-Readonly header on the hosted server",
+      "source": "https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md"
+    }
+  },
+  "hand_check": "not done yet: fill the human column in analysis/out/hand-check.csv and rerun",
+  "draft_vs_behaviour_tests": {
+    "tools": 160,
+    "agreement": 63.8,
+    "tooStrict": 26,
+    "tooLoose": 32,
+    "servers": 15,
+    "missedDestructive": 26
+  }
+}

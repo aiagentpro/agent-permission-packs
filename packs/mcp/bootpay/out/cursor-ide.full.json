@@ -1,0 +1,26 @@
+{
+  "mcpAllowlist": [
+    "bootpay:detect_project_stack",
+    "bootpay:get_auth_status",
+    "bootpay:get_cs_guide",
+    "bootpay:get_csp_allowlist",
+    "bootpay:get_doc",
+    "bootpay:get_integration_context",
+    "bootpay:get_payment_settings",
+    "bootpay:get_sdk_versions",
+    "bootpay:get_seller",
+    "bootpay:get_setup_checklist",
+    "bootpay:get_troubleshooting",
+    "bootpay:get_widget",
+    "bootpay:get_widget_default_styles",
+    "bootpay:list_api_scopes",
+    "bootpay:list_docs",
+    "bootpay:list_keychains",
+    "bootpay:list_projects",
+    "bootpay:list_toolsets",
+    "bootpay:list_widgets",
+    "bootpay:logout",
+    "bootpay:search_docs",
+    "bootpay:search_sellers"
+  ]
+}

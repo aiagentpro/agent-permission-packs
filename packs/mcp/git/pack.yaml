@@ -1,0 +1,30 @@
+# Git MCP server (official reference server, modelcontextprotocol/servers, PyPI mcp-server-git).
+# Drafted from 2026.11.27; tool list and behaviour re-checked against the 2026.11.27 sdist (src/mcp_server_git/server.py):
+# the same 14 tools, and every class below matches what the code does, not only its annotations.
+# No tool talks to a remote: there is no push, pull, fetch or clone (lazy fetches are turned off too), so nothing is egress.
+# Without --repository, every tool takes a repo_path and can reach any repository the server's user can.
+# Every class is verified by a behaviour test against the real server 2026.11.27 (source: tested; evidence in behaviour.yaml).
+id: git
+kind: mcp
+name: "mcp-git"
+server:
+  distributions:
+    - { type: "pypi", package: "mcp-server-git", versions: ">=2026.11.27,<2027.0.0" }
+status: verified
+verified_by_tests: true
+checked_against: "mcp-server-git 2026.11.27 sdist (src/mcp_server_git/server.py)"
+tools:
+  git_add: { class: write, notes: "Stages files (or everything with '.'); the working tree is not changed.", source: tested }
+  git_branch: { class: read, notes: "Lists local or remote-tracking branches already in the repository; it does not contact the remote.", source: tested }
+  git_checkout: { class: destructive, notes: "Switches the working tree to any branch, tag or commit. Git refuses to overwrite tracked changes, but it silently overwrites ignored files (such as .env) that the target tracks; the server does not pass --no-overwrite-ignore, unlike git_merge.", source: tested }
+  git_commit: { class: write, notes: "Records a new commit with hooks skipped; existing history is not changed. While a merge is in progress it concludes the merge.", source: tested }
+  git_create_branch: { class: write, notes: "Fails if the branch exists, so it never moves an existing branch.", source: tested }
+  git_diff: { class: read, source: tested }
+  git_diff_staged: { class: read, source: tested }
+  git_diff_unstaged: { class: read, source: tested }
+  git_log: { class: read, source: tested }
+  git_merge: { class: write, notes: "Write, from behaviour tests: a fast-forward or merge commit only adds, and the server refuses a dirty tree and any merge that would overwrite an ignored file such as .env (see behaviour.yaml).", source: tested }
+  git_remote: { class: read, notes: "Lists configured remotes with credentials redacted from the URLs; it does not contact them.", source: tested }
+  git_reset: { class: destructive, notes: "Unstages everything (git reset --mixed); the working tree is kept, but staged content that differs from it (partly staged files) is lost.", source: tested }
+  git_show: { class: read, source: tested }
+  git_status: { class: read, source: tested }

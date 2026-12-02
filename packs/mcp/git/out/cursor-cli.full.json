@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(git:git_add)",
+      "Mcp(git:git_branch)",
+      "Mcp(git:git_commit)",
+      "Mcp(git:git_create_branch)",
+      "Mcp(git:git_diff)",
+      "Mcp(git:git_diff_staged)",
+      "Mcp(git:git_diff_unstaged)",
+      "Mcp(git:git_log)",
+      "Mcp(git:git_merge)",
+      "Mcp(git:git_remote)",
+      "Mcp(git:git_show)",
+      "Mcp(git:git_status)"
+    ],
+    "deny": []
+  }
+}

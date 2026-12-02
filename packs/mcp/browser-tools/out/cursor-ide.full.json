@@ -1,0 +1,19 @@
+{
+  "mcpAllowlist": [
+    "browser-tools:getBrowserStorage",
+    "browser-tools:getConnectionStatus",
+    "browser-tools:getConsoleErrors",
+    "browser-tools:getConsoleLogs",
+    "browser-tools:getNetworkErrors",
+    "browser-tools:getNetworkLogs",
+    "browser-tools:getPageInfo",
+    "browser-tools:getSelectedElement",
+    "browser-tools:listBrowserTabs",
+    "browser-tools:refreshBrowser",
+    "browser-tools:runAccessibilityAudit",
+    "browser-tools:runBestPracticesAudit",
+    "browser-tools:runPerformanceAudit",
+    "browser-tools:runSEOAudit",
+    "browser-tools:takeScreenshot"
+  ]
+}

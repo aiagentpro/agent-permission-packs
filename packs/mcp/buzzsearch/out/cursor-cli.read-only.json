@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(buzzsearch:get_balance)",
+      "Mcp(buzzsearch:get_comments)",
+      "Mcp(buzzsearch:get_quotes)",
+      "Mcp(buzzsearch:get_search)",
+      "Mcp(buzzsearch:get_sources)",
+      "Mcp(buzzsearch:list_searches)"
+    ],
+    "deny": [
+      "Mcp(buzzsearch:ask)",
+      "Mcp(buzzsearch:generate_hooks)",
+      "Mcp(buzzsearch:search)"
+    ]
+  }
+}

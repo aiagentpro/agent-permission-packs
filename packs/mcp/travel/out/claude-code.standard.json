@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__travel__create_booking_intent",
+      "mcp__travel__get_capabilities",
+      "mcp__travel__get_updates",
+      "mcp__travel__search_activities",
+      "mcp__travel__search_dining",
+      "mcp__travel__search_events",
+      "mcp__travel__search_flights",
+      "mcp__travel__search_hotels"
+    ],
+    "ask": [
+      "mcp__travel__preview_booking_change"
+    ],
+    "deny": [
+      "mcp__travel__cancel_booking",
+      "mcp__travel__message_autonomad",
+      "mcp__travel__request_booking_change"
+    ]
+  }
+}

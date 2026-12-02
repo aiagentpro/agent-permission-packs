@@ -1,0 +1,21 @@
+# Hand-written cases: at least one per class in the pack (read, egress, destructive, privilege).
+cases:
+  # read
+  - { name: "read-only lets the agent search the Hub", profile: read-only, tool: hub_repo_search, expect: allow }
+  - { name: "read-only lets the agent read Hub files", profile: read-only, tool: hf_fs, expect: allow }
+  - { profile: standard, tool: hub_repo_details, expect: allow }
+  - { profile: full, tool: hf_whoami, expect: allow }
+  # egress
+  - { name: "read-only blocks creating a repository", profile: read-only, tool: create_repo, expect: deny }
+  - { name: "standard asks before invoking a Space", profile: standard, tool: dynamic_space, expect: ask }
+  - { profile: full, tool: create_repo, expect: ask }
+  # destructive
+  - { name: "standard blocks writing or removing repository files", profile: standard, tool: hf_fs_write, expect: deny }
+  - { profile: full, tool: hf_sandbox, expect: ask }
+  - { profile: read-only, tool: hf_sandbox_fs, expect: deny }
+  # privilege
+  - { name: "standard blocks running jobs that can hold the user's token", profile: standard, tool: hf_jobs, expect: deny }
+  - { name: "full asks before running a command in a sandbox", profile: full, tool: hf_sandbox_exec, expect: ask }
+  # tools the server adds later, including Gradio Space tools a user picks in their settings
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

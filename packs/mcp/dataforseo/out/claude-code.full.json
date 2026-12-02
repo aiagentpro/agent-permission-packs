@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__dataforseo__docs_index",
+      "mcp__dataforseo__docs_list_sections",
+      "mcp__dataforseo__docs_search"
+    ],
+    "ask": [
+      "mcp__dataforseo__api_request"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "docs:current_release",
+    "docs:list_docs",
+    "docs:read_docs",
+    "docs:search_docs"
+  ]
+}

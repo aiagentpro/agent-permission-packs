@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(perplexity:perplexity_ask)",
+      "Mcp(perplexity:perplexity_search)"
+    ],
+    "deny": [
+      "Mcp(perplexity:perplexity_context)",
+      "Mcp(perplexity:perplexity_reason)",
+      "Mcp(perplexity:perplexity_research)"
+    ]
+  }
+}

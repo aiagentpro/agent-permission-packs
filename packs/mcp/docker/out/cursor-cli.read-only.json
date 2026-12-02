@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(docker:fetch_container_logs)",
+      "Mcp(docker:list_containers)",
+      "Mcp(docker:list_images)",
+      "Mcp(docker:list_networks)",
+      "Mcp(docker:list_volumes)"
+    ],
+    "deny": [
+      "Mcp(docker:build_image)",
+      "Mcp(docker:create_container)",
+      "Mcp(docker:create_network)",
+      "Mcp(docker:create_volume)",
+      "Mcp(docker:pull_image)",
+      "Mcp(docker:push_image)",
+      "Mcp(docker:recreate_container)",
+      "Mcp(docker:remove_container)",
+      "Mcp(docker:remove_image)",
+      "Mcp(docker:remove_network)",
+      "Mcp(docker:remove_volume)",
+      "Mcp(docker:run_container)",
+      "Mcp(docker:start_container)",
+      "Mcp(docker:stop_container)"
+    ]
+  }
+}

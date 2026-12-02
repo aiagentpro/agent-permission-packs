@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 coverage/
 *.log
@@ -7,3 +7,7 @@ coverage/
 .env.*
 !.env.example
 *.bak
+.tools/
+parity-report.json
+drift-results.json
+drift-issues/

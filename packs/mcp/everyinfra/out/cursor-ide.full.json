@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "everyinfra:everyinfra_call_api",
+    "everyinfra:everyinfra_chat",
+    "everyinfra:everyinfra_create_ticket",
+    "everyinfra:everyinfra_get_account",
+    "everyinfra:everyinfra_get_job",
+    "everyinfra:everyinfra_get_ticket",
+    "everyinfra:everyinfra_get_topup_link",
+    "everyinfra:everyinfra_list_capabilities",
+    "everyinfra:everyinfra_list_captcha_types",
+    "everyinfra:everyinfra_list_requests",
+    "everyinfra:everyinfra_search",
+    "everyinfra:everyinfra_solve_captcha"
+  ]
+}

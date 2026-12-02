@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "nuxt:get-changelog",
+    "nuxt:get-deploy-provider",
+    "nuxt:get-documentation-page",
+    "nuxt:get-getting-started-guide",
+    "nuxt:get-module",
+    "nuxt:get-nuxter",
+    "nuxt:list-blog-posts",
+    "nuxt:list-deploy-providers",
+    "nuxt:list-documentation-pages",
+    "nuxt:list-modules",
+    "nuxt:list-nuxters",
+    "nuxt:search-documentation"
+  ]
+}

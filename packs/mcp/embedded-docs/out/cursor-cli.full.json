@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(embedded-docs:get_context)",
+      "Mcp(embedded-docs:request_document)",
+      "Mcp(embedded-docs:search_docs)"
+    ],
+    "deny": []
+  }
+}

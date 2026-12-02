@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "datasignals-lab-events:check_setup",
+    "datasignals-lab-events:company_events",
+    "datasignals-lab-events:feed_health",
+    "datasignals-lab-events:get_event",
+    "datasignals-lab-events:list_event_types",
+    "datasignals-lab-events:search_events",
+    "datasignals-lab-events:usage"
+  ]
+}

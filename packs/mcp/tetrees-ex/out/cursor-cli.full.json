@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(tetrees-ex:accept_ai_pack_growth)",
+      "Mcp(tetrees-ex:accept_ai_pack_terms)",
+      "Mcp(tetrees-ex:acquire_free_ai_pack)",
+      "Mcp(tetrees-ex:create_ai_pack_draft)",
+      "Mcp(tetrees-ex:download_ai_pack)",
+      "Mcp(tetrees-ex:get_ai_pack_private_report)",
+      "Mcp(tetrees-ex:get_ai_pack_report)",
+      "Mcp(tetrees-ex:get_ai_pack_runtime_profile)",
+      "Mcp(tetrees-ex:get_ai_pack_submission_readiness)",
+      "Mcp(tetrees-ex:list_agent_models)",
+      "Mcp(tetrees-ex:list_ai_pack_growth)",
+      "Mcp(tetrees-ex:list_owned_ai_packs)",
+      "Mcp(tetrees-ex:prepare_local_ai_pack_run)",
+      "Mcp(tetrees-ex:propose_ai_pack_growth)",
+      "Mcp(tetrees-ex:quote_agent_run)",
+      "Mcp(tetrees-ex:quote_ai_pack_audition)",
+      "Mcp(tetrees-ex:run_ai_pack_audition)",
+      "Mcp(tetrees-ex:search_ai_packs)",
+      "Mcp(tetrees-ex:select_ai_pack_growth_version)",
+      "Mcp(tetrees-ex:submit_ai_pack_for_audition)",
+      "Mcp(tetrees-ex:update_ai_pack_draft)",
+      "Mcp(tetrees-ex:upload_ai_pack)",
+      "Mcp(tetrees-ex:upload_ai_pack_image)"
+    ],
+    "deny": []
+  }
+}

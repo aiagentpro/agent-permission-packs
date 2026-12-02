@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "tetrees-ex:get_ai_pack_private_report",
+    "tetrees-ex:get_ai_pack_report",
+    "tetrees-ex:get_ai_pack_runtime_profile",
+    "tetrees-ex:get_ai_pack_submission_readiness",
+    "tetrees-ex:list_agent_models",
+    "tetrees-ex:list_ai_pack_growth",
+    "tetrees-ex:list_owned_ai_packs",
+    "tetrees-ex:prepare_local_ai_pack_run",
+    "tetrees-ex:quote_agent_run",
+    "tetrees-ex:quote_ai_pack_audition",
+    "tetrees-ex:search_ai_packs"
+  ]
+}

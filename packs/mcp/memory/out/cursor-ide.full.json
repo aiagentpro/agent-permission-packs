@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "memory:add_observations",
+    "memory:create_entities",
+    "memory:create_relations",
+    "memory:open_nodes",
+    "memory:read_graph",
+    "memory:search_nodes"
+  ]
+}

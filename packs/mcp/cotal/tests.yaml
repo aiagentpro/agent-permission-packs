@@ -1,0 +1,6 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: cotal_list_my_posts, expect: allow }
+  - { profile: read-only, tool: cotal_join_waitlist, expect: deny }
+  - { profile: read-only, tool: cotal_draft_post, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

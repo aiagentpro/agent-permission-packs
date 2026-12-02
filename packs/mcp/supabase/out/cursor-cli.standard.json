@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(supabase:confirm_cost)",
+      "Mcp(supabase:generate_typescript_types)",
+      "Mcp(supabase:get_advisors)",
+      "Mcp(supabase:get_cost)",
+      "Mcp(supabase:get_edge_function)",
+      "Mcp(supabase:get_issues)",
+      "Mcp(supabase:get_logs)",
+      "Mcp(supabase:get_notebook)",
+      "Mcp(supabase:get_organization)",
+      "Mcp(supabase:get_project)",
+      "Mcp(supabase:get_project_url)",
+      "Mcp(supabase:get_publishable_keys)",
+      "Mcp(supabase:list_branches)",
+      "Mcp(supabase:list_edge_functions)",
+      "Mcp(supabase:list_extensions)",
+      "Mcp(supabase:list_migrations)",
+      "Mcp(supabase:list_notebooks)",
+      "Mcp(supabase:list_organizations)",
+      "Mcp(supabase:list_projects)",
+      "Mcp(supabase:list_tables)",
+      "Mcp(supabase:query_logs)",
+      "Mcp(supabase:search_docs)"
+    ],
+    "deny": [
+      "Mcp(supabase:apply_migration)",
+      "Mcp(supabase:create_edge_function_secret)",
+      "Mcp(supabase:delete_branch)",
+      "Mcp(supabase:delete_feedback)",
+      "Mcp(supabase:delete_notebook)",
+      "Mcp(supabase:deploy_edge_function)",
+      "Mcp(supabase:execute_sql)",
+      "Mcp(supabase:merge_branch)",
+      "Mcp(supabase:pause_project)",
+      "Mcp(supabase:rebase_branch)",
+      "Mcp(supabase:reset_branch)",
+      "Mcp(supabase:run_notebook)"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "sqlite:describe_table",
+    "sqlite:list_tables",
+    "sqlite:read_query"
+  ]
+}

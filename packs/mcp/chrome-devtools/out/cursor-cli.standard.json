@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(chrome-devtools:get_console_message)",
+      "Mcp(chrome-devtools:get_css_styles)",
+      "Mcp(chrome-devtools:list_console_messages)",
+      "Mcp(chrome-devtools:list_network_requests)",
+      "Mcp(chrome-devtools:list_pages)",
+      "Mcp(chrome-devtools:performance_analyze_insight)",
+      "Mcp(chrome-devtools:select_page)",
+      "Mcp(chrome-devtools:wait_for)"
+    ],
+    "deny": [
+      "Mcp(chrome-devtools:click)",
+      "Mcp(chrome-devtools:close_page)",
+      "Mcp(chrome-devtools:drag)",
+      "Mcp(chrome-devtools:evaluate_script)",
+      "Mcp(chrome-devtools:fill)",
+      "Mcp(chrome-devtools:fill_form)",
+      "Mcp(chrome-devtools:handle_dialog)",
+      "Mcp(chrome-devtools:lighthouse_audit)",
+      "Mcp(chrome-devtools:navigate_page)",
+      "Mcp(chrome-devtools:new_page)",
+      "Mcp(chrome-devtools:performance_start_trace)",
+      "Mcp(chrome-devtools:performance_stop_trace)",
+      "Mcp(chrome-devtools:press_key)",
+      "Mcp(chrome-devtools:screencast_start)",
+      "Mcp(chrome-devtools:set_logpoints)",
+      "Mcp(chrome-devtools:take_heapsnapshot)",
+      "Mcp(chrome-devtools:take_screenshot)",
+      "Mcp(chrome-devtools:take_snapshot)",
+      "Mcp(chrome-devtools:type_text)",
+      "Mcp(chrome-devtools:upload_file)"
+    ]
+  }
+}

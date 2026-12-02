@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(travel:create_booking_intent)",
+      "Mcp(travel:get_capabilities)",
+      "Mcp(travel:get_updates)",
+      "Mcp(travel:preview_booking_change)",
+      "Mcp(travel:search_activities)",
+      "Mcp(travel:search_dining)",
+      "Mcp(travel:search_events)",
+      "Mcp(travel:search_flights)",
+      "Mcp(travel:search_hotels)"
+    ],
+    "deny": []
+  }
+}

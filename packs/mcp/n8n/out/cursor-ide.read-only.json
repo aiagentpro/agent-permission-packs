@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "n8n:get_node",
+    "n8n:get_template",
+    "n8n:search_nodes",
+    "n8n:search_templates",
+    "n8n:tools_documentation",
+    "n8n:validate_node",
+    "n8n:validate_workflow"
+  ]
+}

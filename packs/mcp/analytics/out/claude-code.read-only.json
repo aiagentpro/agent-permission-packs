@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__analytics__about",
+      "mcp__analytics__account_link",
+      "mcp__analytics__agent_advisor",
+      "mcp__analytics__ask_library",
+      "mcp__analytics__build_status",
+      "mcp__analytics__check_tool_fit",
+      "mcp__analytics__datasets_list",
+      "mcp__analytics__discover_tools",
+      "mcp__analytics__find_precedent",
+      "mcp__analytics__my_objects",
+      "mcp__analytics__package_status",
+      "mcp__analytics__path_answer",
+      "mcp__analytics__path_resolver",
+      "mcp__analytics__path_reuse",
+      "mcp__analytics__report_cards",
+      "mcp__analytics__reports_list",
+      "mcp__analytics__reports_view",
+      "mcp__analytics__review_estimate",
+      "mcp__analytics__tools_schema",
+      "mcp__analytics__warehouse"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__analytics__adjust_estimate",
+      "mcp__analytics__datasets_upload",
+      "mcp__analytics__path_bespoke",
+      "mcp__analytics__path_estimate",
+      "mcp__analytics__path_rerun",
+      "mcp__analytics__path_tool_run",
+      "mcp__analytics__schedules"
+    ]
+  }
+}

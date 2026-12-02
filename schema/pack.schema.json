@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aiagentpro/agent-permission-packs/schema/pack.schema.json",
+  "title": "agent-permission-packs pack",
+  "description": "Risk classes for every action of one tool, and the profiles that map classes to allow, ask or deny.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "server", "status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+    "kind": { "enum": ["mcp", "cli"] },
+    "name": { "type": "string", "minLength": 1 },
+    "homepage": { "type": "string", "pattern": "^https://" },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distributions"],
+      "properties": {
+        "distributions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/distribution" }
+        }
+      }
+    },
+    "status": { "enum": ["draft", "checked", "verified"] },
+    "checked_against": { "type": "string", "minLength": 10 },
+    "verified_by": { "type": "array", "items": { "$ref": "#/$defs/handle" }, "uniqueItems": true },
+    "verified_by_author": { "type": "boolean" },
+    "verified_by_tests": { "type": "boolean" },
+    "tools": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/toolName" },
+      "additionalProperties": { "$ref": "#/$defs/action" }
+    },
+    "commands": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/commandPrefix" },
+      "additionalProperties": { "$ref": "#/$defs/action" }
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read-only", "standard", "full"],
+      "properties": {
+        "read-only": { "$ref": "#/$defs/profile" },
+        "standard": { "$ref": "#/$defs/profile" },
+        "full": { "$ref": "#/$defs/profile" }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/toolName" },
+      "additionalProperties": { "$ref": "#/$defs/constraint" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "mcp" } } },
+      "then": { "required": ["tools"], "not": { "required": ["commands"] } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "cli" } } },
+      "then": { "required": ["commands"], "not": { "required": ["tools"] } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "checked" } } },
+      "then": { "required": ["checked_against"] }
+    },
+    {
+      "if": { "properties": { "status": { "const": "verified" } } },
+      "then": {
+        "anyOf": [
+          {
+            "required": ["verified_by"],
+            "properties": { "verified_by": { "type": "array", "minItems": 1 } }
+          },
+          {
+            "required": ["verified_by_tests"],
+            "properties": { "verified_by_tests": { "const": true } }
+          }
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "handle": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$" },
+    "toolName": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$" },
+    "commandPrefix": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*( [A-Za-z0-9_.:=-]+)*( \\*)?$"
+    },
+    "riskClass": { "enum": ["read", "write", "destructive", "privilege", "egress"] },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class"],
+      "properties": {
+        "class": { "$ref": "#/$defs/riskClass" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "uniqueItems": true
+        },
+        "notes": { "type": "string" },
+        "source": {
+          "enum": [
+            "human",
+            "tested",
+            "assisted",
+            "annotation",
+            "heuristic",
+            "default",
+            "drift",
+            "tools-json"
+          ]
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allow": { "type": "array", "items": { "$ref": "#/$defs/riskClass" }, "uniqueItems": true },
+        "ask": { "type": "array", "items": { "$ref": "#/$defs/riskClass" }, "uniqueItems": true },
+        "deny": { "type": "array", "items": { "$ref": "#/$defs/riskClass" }, "uniqueItems": true }
+      }
+    },
+    "argRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "in": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "not_in": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "matches": { "type": "string", "minLength": 1 }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "required": ["requires"],
+      "properties": { "requires": { "const": "gateway-inspection" } },
+      "propertyNames": { "pattern": "^(requires|[A-Za-z_][A-Za-z0-9_.-]*)$" },
+      "additionalProperties": { "$ref": "#/$defs/argRule" },
+      "minProperties": 2
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["npm", "pypi", "docker", "binary", "remote"] },
+        "package": { "type": "string", "minLength": 1 },
+        "image": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "repo": { "type": "string", "pattern": "^https://" },
+        "command": { "type": "string", "minLength": 1 },
+        "args": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Extra arguments used when starting the server for drafting and drift checks, such as an allowed folder."
+        },
+        "versions": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "enum": ["npm", "pypi"] } } },
+          "then": { "required": ["package", "versions"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "docker" } } },
+          "then": { "required": ["image", "versions"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "binary" } } },
+          "then": { "required": ["repo", "versions"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "remote" } } },
+          "then": { "required": ["url"], "not": { "required": ["versions"] } }
+        }
+      ]
+    }
+  }
+}

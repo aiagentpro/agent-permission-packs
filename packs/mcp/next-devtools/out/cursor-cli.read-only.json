@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(next-devtools:browser_eval)",
+      "Mcp(next-devtools:nextjs_docs)",
+      "Mcp(next-devtools:nextjs_index)"
+    ],
+    "deny": [
+      "Mcp(next-devtools:nextjs_call)"
+    ]
+  }
+}

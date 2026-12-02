@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: docs_query, expect: allow }
+  - { profile: read-only, tool: add_config_row, expect: deny }
+  - { profile: read-only, tool: approve_merge_request, expect: deny }
+  - { profile: read-only, tool: create_oauth_url, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

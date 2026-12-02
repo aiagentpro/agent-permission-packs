@@ -1,0 +1,23 @@
+{
+  "mcpAllowlist": [
+    "bourdon:compile_codex_turn",
+    "bourdon:compile_turn",
+    "bourdon:describe_caller",
+    "bourdon:explain_memory_change",
+    "bourdon:export_agents",
+    "bourdon:find_entity",
+    "bourdon:get_cross_agent_summary",
+    "bourdon:get_deeper_context",
+    "bourdon:get_skill",
+    "bourdon:list_agents",
+    "bourdon:list_memory_versions",
+    "bourdon:list_notes",
+    "bourdon:list_recent_work",
+    "bourdon:list_skills",
+    "bourdon:list_workstreams",
+    "bourdon:prepare_recognition_context",
+    "bourdon:query_agent_memory",
+    "bourdon:search_federation",
+    "bourdon:trace_entity"
+  ]
+}

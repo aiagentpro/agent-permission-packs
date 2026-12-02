@@ -1,0 +1,5 @@
+{
+  "mcpAllowlist": [
+    "playwright:browser_wait_for"
+  ]
+}

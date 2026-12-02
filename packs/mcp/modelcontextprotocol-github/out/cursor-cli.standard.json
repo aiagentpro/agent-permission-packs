@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(modelcontextprotocol-github:merge_pull_request)"
+    ]
+  }
+}

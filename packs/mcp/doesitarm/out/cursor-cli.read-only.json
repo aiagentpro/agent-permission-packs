@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(doesitarm:check_apps)",
+      "Mcp(doesitarm:check_inventory)",
+      "Mcp(doesitarm:get_app)",
+      "Mcp(doesitarm:list_by_category)",
+      "Mcp(doesitarm:list_categories)",
+      "Mcp(doesitarm:list_devices)",
+      "Mcp(doesitarm:recent_updates)",
+      "Mcp(doesitarm:search_apps)"
+    ],
+    "deny": []
+  }
+}

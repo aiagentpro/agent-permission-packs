@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: get_draft, expect: allow }
+  - { profile: read-only, tool: create_draft, expect: deny }
+  - { profile: read-only, tool: apply_sensitive_message_label, expect: deny }
+  - { profile: read-only, tool: forward, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

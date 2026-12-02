@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(svelte:get-documentation)",
+      "Mcp(svelte:list-sections)",
+      "Mcp(svelte:playground-link)",
+      "Mcp(svelte:svelte-autofixer)"
+    ],
+    "deny": []
+  }
+}

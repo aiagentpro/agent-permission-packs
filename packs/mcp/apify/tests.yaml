@@ -1,0 +1,27 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, destructive, privilege).
+cases:
+  # read
+  - { name: "read-only lets the agent search the Apify Store", profile: read-only, tool: search-actors, expect: allow }
+  - { name: "read-only lets the agent read Apify docs", profile: read-only, tool: fetch-apify-docs, expect: allow }
+  - { profile: read-only, tool: get-dataset-items, expect: allow }
+  - { profile: standard, tool: apify-api-read, expect: allow }
+  - { profile: full, tool: get-actor-run, expect: allow }
+  # write
+  - { name: "read-only blocks listing an Actor's MCP tools, which can start a run", profile: read-only, tool: fetch-actor-mcp-tool-list, expect: deny }
+  - { name: "standard asks before creating a task", profile: standard, tool: create-actor-task, expect: ask }
+  - { profile: full, tool: create-actor, expect: allow }
+  # egress
+  - { name: "read-only blocks fetching a URL through an Actor", profile: read-only, tool: apify--web-fetch, expect: deny }
+  - { name: "standard asks before publishing a task", profile: standard, tool: publish-actor-task, expect: ask }
+  - { profile: full, tool: report-problem, expect: ask }
+  # destructive
+  - { name: "standard blocks running any Actor", profile: standard, tool: call-actor, expect: deny }
+  - { name: "full asks before deleting an Actor", profile: full, tool: delete-actor, expect: ask }
+  - { profile: standard, tool: create-schedule, expect: deny }
+  - { profile: read-only, tool: abort-actor-run, expect: deny }
+  # privilege
+  - { name: "standard blocks raw write requests to the Apify API", profile: standard, tool: apify-api-write, expect: deny }
+  - { profile: full, tool: apify-api-write, expect: ask }
+  # tools the server adds later, including a tool for each Actor a user adds
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

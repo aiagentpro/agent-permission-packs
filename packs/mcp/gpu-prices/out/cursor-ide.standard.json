@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "gpu-prices:get_gpu",
+    "gpu-prices:list_gpus",
+    "gpu-prices:list_providers",
+    "gpu-prices:search_gpu_offers"
+  ]
+}

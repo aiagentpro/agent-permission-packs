@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "next-devtools:browser_eval",
+    "next-devtools:nextjs_docs",
+    "next-devtools:nextjs_index"
+  ]
+}

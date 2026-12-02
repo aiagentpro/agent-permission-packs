@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(certscore:certscore_explain_finding)",
+      "Mcp(certscore:certscore_export_findings)",
+      "Mcp(certscore:certscore_get_connection_status)",
+      "Mcp(certscore:certscore_get_evidence)",
+      "Mcp(certscore:certscore_get_latest_domain_pre_consent_cookies_trackers)",
+      "Mcp(certscore:certscore_get_latest_domain_scan)",
+      "Mcp(certscore:certscore_get_pre_consent_cookies_trackers)",
+      "Mcp(certscore:certscore_get_report)",
+      "Mcp(certscore:certscore_get_report_evidence_page)",
+      "Mcp(certscore:certscore_get_scan)",
+      "Mcp(certscore:certscore_get_scan_bundle)",
+      "Mcp(certscore:certscore_get_scan_status)",
+      "Mcp(certscore:certscore_list_findings)"
+    ],
+    "deny": [
+      "Mcp(certscore:certscore_scan_site)"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "docfork-2:fetch_doc",
+    "docfork-2:search_docs"
+  ]
+}

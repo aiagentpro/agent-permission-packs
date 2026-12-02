@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "dataforseo:docs_index",
+    "dataforseo:docs_list_sections",
+    "dataforseo:docs_search"
+  ]
+}

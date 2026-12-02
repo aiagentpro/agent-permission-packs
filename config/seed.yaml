@@ -1,0 +1,95 @@
+# Settings for the seed list of the most used MCP servers (scripts/seed).
+user_agent: agent-permission-packs-seed
+# Every URL the seed scripts fetch must be on one of these hosts.
+allowed_hosts:
+  - registry.modelcontextprotocol.io
+  - api.npmjs.org
+  - registry.npmjs.org
+  - pypi.org
+  - api.github.com
+  - raw.githubusercontent.com
+sources:
+  registry: https://registry.modelcontextprotocol.io/v0/servers
+  npm_downloads: https://api.npmjs.org/downloads/point/last-month
+  npm_registry: https://registry.npmjs.org
+  pypi_json: https://pypi.org/pypi
+  github_graphql: https://api.github.com/graphql
+  github_code_search: https://api.github.com/search/code
+  directory_readme: https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md
+registry_page_size: 100
+registry_max_pages: 400
+concurrency: 6
+request_timeout_seconds: 30
+# Score = sum of weight * log10(1 + signal).
+weights:
+  npm_downloads: 1.0
+  github_stars: 1.0
+  installs: 2.0
+  in_directory: 0.5
+top_n: 500
+# Packages checked on npm (deprecated or never published), from the top of the ranking. Larger than
+# top_n so the list still holds top_n servers after unpublished packages are dropped.
+npm_status_window: 600
+# Install share: a sample of public MCP config files found with GitHub code search. Each file is
+# reduced in memory to the servers it uses; only per-server repository counts are kept.
+# Code search returns at most 1000 results per query, so queries are split by file size.
+install_scan_requests_per_minute: 9
+install_sample:
+  max_pages_per_query: 10
+  max_files: 4500  # stays under the 5000 requests an hour GitHub allows a token
+  queries:
+    - "mcpServers filename:.mcp.json size:<400"
+    - "mcpServers filename:.mcp.json size:400..1000"
+    - "mcpServers filename:.mcp.json size:>1000"
+    - "mcpServers filename:mcp.json path:.cursor size:<500"
+    - "mcpServers filename:mcp.json path:.cursor size:>=500"
+    - "servers filename:mcp.json path:.vscode"
+    - "mcpServers filename:claude_desktop_config.json"
+  # How a configured server becomes a key. Without these, launchers and proxies are counted as servers.
+  key_rules:
+    # Packages that proxy a remote server: count the first URL argument instead.
+    proxies: [npm:mcp-remote]
+    # Packages that run a local script rather than being a server.
+    not_servers: [npm:tsx, npm:ts-node, npm:node, npm:nodemon]
+    # uvx and pipx flags that take a value; --from names the package itself.
+    pypi_runner_value_flags: [--python, -p, --with, --with-requirements, --index-url, --extra-index-url, --index, --from, --spec, --python-preference]
+    # A final path segment that is a legacy transport endpoint of the same server.
+    transport_suffixes: { sse: mcp }
+    # Hosts that only resolve on the user's machine or network.
+    private_hosts: [localhost, 0.0.0.0, host.docker.internal]
+    private_suffixes: [.local, .localhost, .internal]
+    # One server published in two forms, where both run the same code: alias -> canonical key.
+    aliases:
+      "url:https://mcp.context7.com/mcp": "npm:@upstash/context7-mcp"
+      "url:https://mcp.supabase.com/mcp": "npm:@supabase/mcp-server-supabase"
+      "url:https://api.githubcopilot.com/mcp": "oci:ghcr.io/github/github-mcp-server"
+      "url:https://mcp.sentry.dev/mcp": "npm:@sentry/mcp-server"
+      "url:https://mcp.atlassian.com/v1/mcp": "url:https://mcp.atlassian.com/v2/mcp"
+shortlist:
+  owner_verified: 25
+  author_verified: 15
+  # Servers whose npm package is deprecated (archived, unmaintained) stay drafts and are not shortlisted.
+  skip_deprecated: true
+  # Servers that cannot be verified now, with the reason. The next servers by install share take their places.
+  exclude: {}
+  # Draft failures that move a server from the owner tier to the author tier: the owner verifies
+  # against a sandboxed tool list, while a server's maintainers can list tools with their own login.
+  owner_skips_draft_failures: [login-required]
+# Pack ids for drafted servers (scripts/seed/bulk.ts assignIds). Generic words are dropped from ids.
+ids:
+  # Dropped from package, image and server names: weather-mcp-server -> weather.
+  generic_name_words: [mcp, server, servers, official, remote, sse, stdio, http, v0, v1, v2, v3]
+  # Dropped from host names and reverse-DNS owners, as well as the name words: mcp.slack.com -> slack.
+  generic_domain_words: [www, api, com, io, app, dev, ai, org, net, co, so, sh, github, gitlab, cloud, docs]
+# Bulk drafting (scripts/bulk-draft.ts).
+bulk_draft:
+  concurrency: 4
+  # Story target: at least this many of the seed list drafted successfully.
+  success_target: 400
+  state_file: seed/draft-state.json
+  report_file: seed/report.json
+# Tracking issues (scripts/tracking-issues.ts). Mention maintainers only for the top N, once (decision D7).
+tracking_issues:
+  mention_top: 100
+  per_batch: 20
+  pause_seconds_between_batches: 120

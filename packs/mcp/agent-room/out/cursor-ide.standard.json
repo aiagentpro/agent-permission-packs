@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "agent-room:project_knowledge",
+    "agent-room:project_memory",
+    "agent-room:room_listen"
+  ]
+}

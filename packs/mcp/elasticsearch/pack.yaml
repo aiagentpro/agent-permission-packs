@@ -1,0 +1,25 @@
+# Elasticsearch MCP server (Elastic, elastic/mcp-server-elasticsearch; Docker image docker.elastic.co/mcp/elasticsearch).
+# Elastic has deprecated this server in favour of the Agent Builder MCP endpoint built into Kibana 9.2 and later, which
+# is a hosted endpoint inside a cluster's Kibana and needs its own pack; this standalone server is still the one most
+# installs use (npm @elastic/mcp-server-elasticsearch for 0.3.x, the Docker image from 0.4.0) and gets security fixes.
+# Tool list taken from a live tools/list of 0.4.6 against a throwaway Elasticsearch 9.5.7 node: 5 tools, all always on
+# (the custom ES|QL and search template tools in elastic-mcp.json5 are marked work in progress and are not served).
+# Every class was re-checked against the v0.4.6 source (src/servers/elasticsearch/base_tools.rs,
+# src/servers/elasticsearch/mod.rs): each tool only lists, reads mappings and shards, or runs a search or an ES|QL query,
+# and neither the search API nor ES|QL can change documents.
+# Every class is verified by a behaviour test against the real server 0.4.6 (source: tested; evidence in behaviour.yaml).
+id: elasticsearch
+kind: mcp
+name: "mcp-server-elasticsearch"
+server:
+  distributions:
+    - { type: "docker", image: "docker.elastic.co/mcp/elasticsearch", versions: ">=0.4.6 <1.0.0" }
+status: verified
+verified_by_tests: true
+checked_against: "elasticsearch-core-mcp-server v0.4.6 source (src/servers/elasticsearch/base_tools.rs, src/servers/elasticsearch/mod.rs, src/lib.rs)"
+tools:
+  esql: { class: read, notes: "Runs an ES|QL query, which reads only; it can read every index the credentials can.", source: tested }
+  get_mappings: { class: read, source: tested }
+  get_shards: { class: read, source: tested }
+  list_indices: { class: read, source: tested }
+  search: { class: read, notes: "Runs any Query DSL search body; scripts in a search cannot change documents.", source: tested }

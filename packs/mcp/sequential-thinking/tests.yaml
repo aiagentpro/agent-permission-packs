@@ -1,0 +1,9 @@
+# Hand-written cases: at least one per class in the pack (read).
+cases:
+  # read
+  - { name: "read-only allows recording a thought", profile: read-only, tool: sequentialthinking, expect: allow }
+  - { profile: standard, tool: sequentialthinking, expect: allow }
+  - { profile: full, tool: sequentialthinking, expect: allow }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

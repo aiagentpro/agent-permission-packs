@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(shadcn:get_add_command_for_items)",
+      "Mcp(shadcn:get_audit_checklist)",
+      "Mcp(shadcn:get_project_registries)"
+    ],
+    "deny": [
+      "Mcp(shadcn:get_item_examples_from_registries)",
+      "Mcp(shadcn:list_items_in_registries)",
+      "Mcp(shadcn:search_items_in_registries)",
+      "Mcp(shadcn:view_items_in_registries)"
+    ]
+  }
+}

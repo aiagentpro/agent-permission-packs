@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(sosumi:fetchAppleDocumentation)",
+      "Mcp(sosumi:fetchAppleVideoTranscript)",
+      "Mcp(sosumi:fetchExternalDocumentation)",
+      "Mcp(sosumi:searchAppleDocumentation)"
+    ],
+    "deny": []
+  }
+}

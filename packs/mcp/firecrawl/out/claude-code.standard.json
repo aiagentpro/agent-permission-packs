@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__firecrawl__alexandria_library_search",
+      "mcp__firecrawl__firecrawl_agent_status",
+      "mcp__firecrawl__firecrawl_check_crawl_status",
+      "mcp__firecrawl__firecrawl_credit_usage",
+      "mcp__firecrawl__firecrawl_developer_search",
+      "mcp__firecrawl__firecrawl_extract",
+      "mcp__firecrawl__firecrawl_find_tools",
+      "mcp__firecrawl__firecrawl_gov_search",
+      "mcp__firecrawl__firecrawl_monitor_check",
+      "mcp__firecrawl__firecrawl_monitor_checks",
+      "mcp__firecrawl__firecrawl_monitor_get",
+      "mcp__firecrawl__firecrawl_monitor_list",
+      "mcp__firecrawl__firecrawl_research_inspect_paper",
+      "mcp__firecrawl__firecrawl_research_lookup_protein",
+      "mcp__firecrawl__firecrawl_research_read_paper",
+      "mcp__firecrawl__firecrawl_research_related_papers",
+      "mcp__firecrawl__firecrawl_research_search_github",
+      "mcp__firecrawl__firecrawl_research_search_papers"
+    ],
+    "ask": [
+      "mcp__firecrawl__alexandria_library_read",
+      "mcp__firecrawl__firecrawl_agent",
+      "mcp__firecrawl__firecrawl_crawl",
+      "mcp__firecrawl__firecrawl_feedback",
+      "mcp__firecrawl__firecrawl_interact_stop",
+      "mcp__firecrawl__firecrawl_map",
+      "mcp__firecrawl__firecrawl_monitor_create",
+      "mcp__firecrawl__firecrawl_monitor_run",
+      "mcp__firecrawl__firecrawl_parse",
+      "mcp__firecrawl__firecrawl_scrape",
+      "mcp__firecrawl__firecrawl_search",
+      "mcp__firecrawl__firecrawl_search_feedback",
+      "mcp__firecrawl__jobs_search",
+      "mcp__firecrawl__people_company_enrich",
+      "mcp__firecrawl__people_company_search"
+    ],
+    "deny": [
+      "mcp__firecrawl__firecrawl_interact",
+      "mcp__firecrawl__firecrawl_monitor_delete",
+      "mcp__firecrawl__firecrawl_monitor_update",
+      "mcp__firecrawl__firecrawl_save_skill"
+    ]
+  }
+}
