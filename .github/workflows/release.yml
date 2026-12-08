@@ -39,7 +39,9 @@ jobs:
   publish:
     needs: check
     runs-on: ubuntu-latest
-    # The npm environment holds NPM_TOKEN and requires a maintainer's approval.
+    # npm trusted publishing: npm accepts this job's GitHub OIDC token (id-token: write), so no npm
+    # token is stored anywhere. The package's trusted publisher on npmjs.com names this repository,
+    # release.yml and the npm environment, which can require a maintainer's approval.
     environment: npm
     permissions:
       contents: read
@@ -51,15 +53,20 @@ jobs:
       - uses: actions/setup-node@v4.4.0
         with:
           node-version: 20
-          registry-url: https://registry.npmjs.org
+      - name: Use an npm that supports trusted publishing
+        run: npm install -g npm@11.6.2
       - run: npm ci
       - name: Publish to npm
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           PRERELEASE: ${{ needs.check.outputs.prerelease }}
         run: |
-          if [ "$PRERELEASE" = "true" ]; then npm publish --dry-run --provenance --access public
-          else npm publish --provenance --access public; fi
+          if [ "$PRERELEASE" = "true" ]; then npm publish --dry-run --access public; exit 0; fi
+          v=$(node -p "require('./package.json').version")
+          # A version already on npm (such as the first one, published by hand) is not published again.
+          if npm view "agent-permission-packs@$v" version >/dev/null 2>&1; then
+            echo "agent-permission-packs@$v is already on npm; skipping publish."; exit 0
+          fi
+          npm publish --provenance --access public
 
   site:
     needs: publish
