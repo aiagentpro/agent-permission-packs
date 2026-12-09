@@ -1,0 +1,13 @@
+{
+  "mcpAllowlist": [
+    "fojin:cite",
+    "fojin:commentaries",
+    "fojin:get_parallels",
+    "fojin:lookup_dictionary",
+    "fojin:lookup_entity",
+    "fojin:read_passage",
+    "fojin:resolve_urn",
+    "fojin:search_corpus",
+    "fojin:verify_quote"
+  ]
+}

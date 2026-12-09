@@ -1,0 +1,9 @@
+# Hand-written cases: at least one per class in the pack (privilege only: the one tool runs any SQL).
+cases:
+  # privilege
+  - { name: "read-only blocks query, which can escape its read-only transaction", profile: read-only, tool: query, expect: deny }
+  - { name: "standard blocks query, which can grant access", profile: standard, tool: query, expect: deny }
+  - { name: "full asks before running query", profile: full, tool: query, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

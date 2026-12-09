@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "perplexity:perplexity_ask",
+    "perplexity:perplexity_search"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__javadocs__get_javadoc_index",
+      "mcp__javadocs__get_javadoc_symbol",
+      "mcp__javadocs__get_latest_version",
+      "mcp__javadocs__get_source_file",
+      "mcp__javadocs__list_javadoc_symbols",
+      "mcp__javadocs__list_source_files",
+      "mcp__javadocs__search_artifacts",
+      "mcp__javadocs__symbol_to_artifact"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

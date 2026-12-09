@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "puppeteer:puppeteer_click",
+    "puppeteer:puppeteer_evaluate",
+    "puppeteer:puppeteer_fill",
+    "puppeteer:puppeteer_hover",
+    "puppeteer:puppeteer_navigate",
+    "puppeteer:puppeteer_screenshot",
+    "puppeteer:puppeteer_select"
+  ]
+}

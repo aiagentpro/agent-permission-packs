@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(memory:add_observations)",
+      "Mcp(memory:create_entities)",
+      "Mcp(memory:create_relations)",
+      "Mcp(memory:open_nodes)",
+      "Mcp(memory:read_graph)",
+      "Mcp(memory:search_nodes)"
+    ],
+    "deny": []
+  }
+}

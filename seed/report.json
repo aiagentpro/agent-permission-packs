@@ -1,0 +1,1990 @@
+{
+  "total": 500,
+  "drafted": 171,
+  "target": 400,
+  "failures_by_reason": {
+    "needs-credentials": 23,
+    "crashed": 56,
+    "error": 49,
+    "login-required": 171,
+    "timeout": 22,
+    "unsupported": 7,
+    "no-tools": 1
+  },
+  "failures": [
+    {
+      "name": "ai.2kw/mcp-server",
+      "id": "2kw",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: Missing required environment variable: AI_2KW_API_KEY (legacy: BACKBONE_API_KEY)\n"
+    },
+    {
+      "name": "ai.achurch/church",
+      "id": "church",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: mcp-church: could not reach https://achurch.ai/mcp?utm_content=mcp-church: fetch failed\n"
+    },
+    {
+      "name": "ai.agent-bev/bev-door",
+      "id": "bev-door",
+      "reason": "error",
+      "message": "initialize failed: remote door unreachable: fetch failed"
+    },
+    {
+      "name": "ai.agentplaybooks/agentplaybooks",
+      "id": "agentplaybooks",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.agenttrust/mcp-server",
+      "id": "agenttrust",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: t` or set AGENTTRUST_API_KEY.\n    at makeError (file:///srv/node_modules/@agenttrust/mcp-server/dist/index.js:22:12)\n    at runStdioServer (file:///srv/node_modules/@agenttrust/mcp-server/dist/index.js:1096:15)\n    at async main (file:///srv/node_modules/@agenttrust/mcp-server/dist/index.js:1129:5)\n"
+    },
+    {
+      "name": "ai.agentutility/mcp-agentops",
+      "id": "agentops",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: [@agentutility/mcp-agentops] FATAL: X402_PRIVATE_KEY env var is required.\nSet it to a hex-encoded EVM private key with USDC balance on Base (chain 8453).\nUSDC on Base: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\n"
+    },
+    {
+      "name": "ai.ankimcp/anki-mcp-server",
+      "id": "anki",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "ai.ankimcp/anki-mcp-server-addon",
+      "id": "anki-addon",
+      "reason": "unsupported",
+      "message": "no distribution the sandbox can run"
+    },
+    {
+      "name": "ai.annsa/annsa",
+      "id": "annsa",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: Annsa MCP: not signed in. Run `npx annsa auth` in a terminal, then reconnect the MCP server.\n"
+    },
+    {
+      "name": "ai.aquex/stage1",
+      "id": "stage1",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: ue a comparison judged, with the\n                                      measured distance (a measurement, not a\n                                      replacement)\n  view [options] <run-dir>            Serve the accepted run views locally\n  help [command]                      display help for command\n"
+    },
+    {
+      "name": "ai.atmy/air-quality",
+      "id": "air-quality",
+      "reason": "error",
+      "message": "initialize failed: Atmy server unreachable: fetch failed"
+    },
+    {
+      "name": "ai.autoblocks/contextlayer-mcp",
+      "id": "contextlayer",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: npm error could not determine executable to run\nnpm error Log files were not written due to an error writing to the directory: /root/.npm/_logs\nnpm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal\n"
+    },
+    {
+      "name": "ai.bizmuse/bizmuse",
+      "id": "bizmuse",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms: es/.bin/bizmuse-mcp: 2: node_modules: not found\n/srv/node_modules/.bin/bizmuse-mcp: 1: /bin: Permission denied\n/srv/node_modules/.bin/bizmuse-mcp: 2: node_modules: not found\n/srv/node_modules/.bin/bizmuse-mcp: 1: /bin: Permission denied\n/srv/node_modules/.bin/bizmuse-mcp: 2: node_modules: not found\n"
+    },
+    {
+      "name": "ai.bowmark/bowmark",
+      "id": "bowmark",
+      "reason": "error",
+      "message": "tools/list failed: fetch failed"
+    },
+    {
+      "name": "ai.callmcp/server",
+      "id": "callmcp",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: callmcp-server] fatal: Error: no drivers configured; refusing to start (explicitly configure type: \"mock\" for sandbox mode)\n    at DriverRegistry.load (file:///srv/node_modules/@callmcp/server/dist/driverRegistry.js:179:19)\n    at main (file:///srv/node_modules/@callmcp/server/dist/index.js:147:26)\n"
+    },
+    {
+      "name": "ai.cappz/cappz-market",
+      "id": "cappz-market",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools"
+    },
+    {
+      "name": "ai.catalystdesk/mcp-server",
+      "id": "catalystdesk",
+      "reason": "error",
+      "message": "initialize failed: Gateway request failed"
+    },
+    {
+      "name": "ai.circulara/plugin",
+      "id": "plugin",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: npm error could not determine executable to run\nnpm error Log files were not written due to an error writing to the directory: /root/.npm/_logs\nnpm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal\n"
+    },
+    {
+      "name": "ai.clize/clize",
+      "id": "clize",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: -email       free identity <slug>.clize.app: a site + a support@ inbox\n  clize init --handle <slug>       bind this directory (deploy / send / inbox then need no arguments)\n  clize status                     who is waiting, this month's spend; every session starts here\nMore: clize <command> --help\n\n"
+    },
+    {
+      "name": "ai.codenib/codenib",
+      "id": "codenib",
+      "reason": "needs-credentials",
+      "message": "server exited with code 2 before listing tools: usage: codenib [-h] [--version]\n               {index,wiki,export,artifact,publish,pages,auth,explore,mcp,init,status,uninstall,codegraph,guard,threads,toolchain,doctor}\n               ...\ncodenib: error: the following arguments are required: command\n"
+    },
+    {
+      "name": "ai.com.mcp/skills-search",
+      "id": "skills-search",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "ai.cybernative/ats-jobs-watch",
+      "id": "ats-jobs-watch",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.cybernative/upgrade-xray",
+      "id": "upgrade-xray",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.dforms/dforms",
+      "id": "dforms",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.dinglebear/unraid",
+      "id": "unraid",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: js/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "ai.druks/druks",
+      "id": "druks",
+      "reason": "error",
+      "message": "initialize failed: HTTP 400"
+    },
+    {
+      "name": "ai.etincel/etincel-nonfiction",
+      "id": "etincel-nonfiction",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools"
+    },
+    {
+      "name": "ai.fireflies/fireflies",
+      "id": "fireflies",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.glassflow/tares",
+      "id": "tares",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools"
+    },
+    {
+      "name": "ai.haymon/dbmcp",
+      "id": "dbmcp",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: `CXXABI_1.3.15' not found (required by /srv/node_modules/@haymon-ai/dbmcp-linux-arm64/bin/dbmcp)\n/srv/node_modules/@haymon-ai/dbmcp-linux-arm64/bin/dbmcp: /lib/aarch64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.31' not found (required by /srv/node_"
+    },
+    {
+      "name": "ai.huddo/huddo",
+      "id": "huddo",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.joxo/joxo",
+      "id": "joxo",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.keenable/web-search",
+      "id": "web-search",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: keenable-mcp: failed to start: fetch failed\n"
+    },
+    {
+      "name": "ai.khive/khive",
+      "id": "khive",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.klavis/strata",
+      "id": "strata",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.linkly/linkly-ai",
+      "id": "linkly-ai",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.livecore/ai-video-editor-captions-subtitles-tiktok-shorts-reels-podcast",
+      "id": "ai-video-editor-captions-subtitles-tiktok-shorts-reels-podcast",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.membase/membase",
+      "id": "membase",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.orchis/nimrod",
+      "id": "nimrod",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.packmind/mcp-server",
+      "id": "packmind",
+      "reason": "error",
+      "message": "initialize failed: HTTP 405"
+    },
+    {
+      "name": "ai.parallel/search-mcp",
+      "id": "search",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.parallel/task-mcp",
+      "id": "task",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.perplexity/mcp-server",
+      "id": "perplexity",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: Error: PERPLEXITY_API_KEY environment variable is required\n"
+    },
+    {
+      "name": "ai.pomerado/pomerado",
+      "id": "pomerado",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.posteverywhere/mcp",
+      "id": "posteverywhere",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: Error: POSTEVERYWHERE_API_KEY environment variable is required.\n\nGet your API key from: https://app.posteverywhere.ai/developers\n"
+    },
+    {
+      "name": "ai.robosystems/robosystems",
+      "id": "robosystems",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.skilltotal/skilltotal",
+      "id": "skilltotal",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: usage: skilltotal [-h] [--version]\n                  {scan,diff,guard,inventory,watch,rules,mcp,hook} ...\nskilltotal: error: the following arguments are required: command\n"
+    },
+    {
+      "name": "ai.sleepwalker/sleepwalker",
+      "id": "sleepwalker",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/blockscout-mcp-server",
+      "id": "blockscout",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/brave",
+      "id": "brave",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/browserbasehq-mcp-browserbase",
+      "id": "browserbasehq-browserbase",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "ai.smithery/ChiR24-unreal_mcp",
+      "id": "chir24-unreal",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "ai.smithery/docfork-mcp",
+      "id": "docfork",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/hithereiamaliff-mcp-nextcloud",
+      "id": "hithereiamaliff-nextcloud",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/hustcc-mcp-mermaid",
+      "id": "hustcc-mermaid",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "ai.smithery/IlyaGusev-academia_mcp",
+      "id": "ilyagusev-academia",
+      "reason": "error",
+      "message": "The operation was aborted due to timeout"
+    },
+    {
+      "name": "ai.smithery/infranodus-mcp-server-infranodus",
+      "id": "infranodus-infranodus",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/jjlabsio-korea-stock-mcp",
+      "id": "jjlabsio-korea-stock",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "ai.smithery/kesslerio-attio-mcp-server",
+      "id": "kesslerio-attio",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "ai.smithery/kirbah-mcp-youtube",
+      "id": "kirbah-youtube",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "ai.smithery/kkjdaniel-bgg-mcp",
+      "id": "kkjdaniel-bgg",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/Leghis-smart-thinking",
+      "id": "leghis-smart-thinking",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "ai.smithery/LinkupPlatform-linkup-mcp-server",
+      "id": "linkupplatform-linkup",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/mfukushim-map-traveler-mcp",
+      "id": "mfukushim-map-traveler",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "ai.smithery/oxylabs-oxylabs-mcp",
+      "id": "oxylabs-oxylabs",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/pinkpixel-dev-web-scout-mcp",
+      "id": "pinkpixel-dev-web-scout",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/ref-tools-ref-tools-mcp",
+      "id": "ref-tools-ref-tools",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/ScrapeGraphAI-scrapegraph-mcp",
+      "id": "scrapegraphai-scrapegraph",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/truss44-mcp-crypto-price",
+      "id": "truss44-crypto-price",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.smithery/xinkuang-china-stock-mcp",
+      "id": "xinkuang-china-stock",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "ai.smithery/yuna0x0-anilist-mcp",
+      "id": "yuna0x0-anilist",
+      "reason": "error",
+      "message": "The operation was aborted due to timeout"
+    },
+    {
+      "name": "ai.smithery/yuna0x0-hackmd-mcp",
+      "id": "yuna0x0-hackmd",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "ai.smithery/zwldarren-akshare-one-mcp",
+      "id": "zwldarren-akshare-one",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.thetahealth/mirobody",
+      "id": "mirobody",
+      "reason": "needs-credentials",
+      "message": "server exited with code 2 before listing tools: usage: mirobody [-h]\n                {serve,dev,worker,doctor,fetch,parse,import,resolve,device-bundle,mcp,migrate-observations,migrate-genotypes,recode}\n                ...\nmirobody: error: the following arguments are required: command\n"
+    },
+    {
+      "name": "ai.toolprint/hypertool-mcp",
+      "id": "hypertool",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: d 'error' event\n    ^\n\nError: ENOENT: no such file or directory, mkdir '/root/.toolprint'\nEmitted 'error' event on ThreadStream instance at:\n    at Immediate.<anonymous> (/srv/node_modules/thread-stream/index.js:389:12)\n    at process.processImmediate (node:internal/timers:574:21)\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "ai.trendsmcp/competitor-tracking",
+      "id": "competitor-tracking",
+      "reason": "error",
+      "message": "The operation was aborted due to timeout"
+    },
+    {
+      "name": "ai.vexa/vexa",
+      "id": "vexa",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.waystation/airtable",
+      "id": "airtable",
+      "reason": "error",
+      "message": "initialize failed: HTTP 402"
+    },
+    {
+      "name": "ai.wilm/wilma",
+      "id": "wilma",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools"
+    },
+    {
+      "name": "ai.withone/mcp",
+      "id": "withone",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: ONE_SECRET environment variable is required\n"
+    },
+    {
+      "name": "ai.xomia/xomiadata-apify-actors",
+      "id": "xomiadata-apify-actors",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "ai.zensation/zenbrain",
+      "id": "zenbrain",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: s store at /srv/zenbrain.db: cannot create files in /srv: Error: EROFS: read-only file system, access '/srv'\nThat path is relative to the working directory your MCP client started the server in (/srv).\nSet ZENBRAIN_DB to an absolute path or one starting with ~/, for example \"~/.zenbrain/memory.db\".\n"
+    },
+    {
+      "name": "app.actionbook/actionbook",
+      "id": "actionbook",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.cellarion/cellarion",
+      "id": "cellarion",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: cellarion-mcp: no token.\nMint a personal API token in Cellarion (Settings → API tokens, \"read\" scope)\nand pass it as CELLARION_TOKEN (or --token). Self-hosted? Also set CELLARION_URL.\n"
+    },
+    {
+      "name": "app.crawlie/crawlie",
+      "id": "crawlie",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.desktopcommander/remote-desktop-commander",
+      "id": "desktop-commander",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.getengram/engram",
+      "id": "engram",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.glif/glif",
+      "id": "glif",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.goodwatch/mcp",
+      "id": "goodwatch",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.himalayas/mcp",
+      "id": "himalayas",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: de_modules/mcp-remote/dist/chunk-FOSBKDEP.js:37362:24) {\n  [cause]: Error: getaddrinfo EAI_AGAIN mcp.himalayas.app\n      at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:123:26) {\n    errno: -3001,\n    code: 'EAI_AGAIN',\n    syscall: 'getaddrinfo',\n    hostname: 'mcp.himalayas.app'\n  }\n}\n"
+    },
+    {
+      "name": "app.kaeso/kaeso",
+      "id": "kaeso",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "app.learnhouse/learnhouse",
+      "id": "learnhouse",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.linear/linear",
+      "id": "linear",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.moemail/mcp",
+      "id": "moemail",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.needle/needle",
+      "id": "needle",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.openuptime/mcp",
+      "id": "openuptime",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.samestay/direct-site-finder",
+      "id": "direct-site-finder",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.thoughtspot/mcp-server",
+      "id": "thoughtspot",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.tradeit/mcp",
+      "id": "tradeit",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.tuper/companies-house",
+      "id": "companies-house",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.tuper/github-repos",
+      "id": "github-repos",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.tuper/hacker-news",
+      "id": "hacker-news",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.tuper/openalex-papers",
+      "id": "openalex-papers",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.tuper/ted-tenders",
+      "id": "ted-tenders",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.uteke/uteke-memory",
+      "id": "uteke-memory",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.workalong/data-tools",
+      "id": "data-tools",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "app.zelta/mcp",
+      "id": "zelta",
+      "reason": "error",
+      "message": "initialize failed: TRANSPORT_ERROR"
+    },
+    {
+      "name": "aws.api.us-east-1.ecs-mcp/server",
+      "id": "aws-us-east-1-ecs-mcp",
+      "reason": "needs-credentials",
+      "message": "server exited with code 2 before listing tools: out READ_TIMEOUT]\n                         [--write-timeout WRITE_TIMEOUT]\n                         [--tool-timeout TOOL_TIMEOUT] [--disable-telemetry]\n                         [--skip-auth]\n                         [endpoint]\nmcp-proxy-for-aws: error: the following arguments are required: endpoint\n"
+    },
+    {
+      "name": "box.snapshot/mcp",
+      "id": "box-snapshot",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "cloud.basebalance/basebalance",
+      "id": "basebalance",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "cloud.wavehouse/mcp",
+      "id": "wavehouse",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "co.bibigpt/youtube-video-summarizer",
+      "id": "youtube-video-summarizer",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "co.churnkey/churnkey",
+      "id": "churnkey",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "co.creativeclaw/creative-claw",
+      "id": "creative-claw",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "co.huggingface/hf-mcp-server",
+      "id": "hf",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "co.journalit/journalit",
+      "id": "journalit",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "co.servicegraph.mcp/servicegraph",
+      "id": "servicegraph",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "com.2slides/2slides",
+      "id": "2slides",
+      "reason": "needs-credentials",
+      "message": "initialize failed: Authentication required"
+    },
+    {
+      "name": "com.3dneweraai/newera",
+      "id": "newera",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.adspirer/ads",
+      "id": "ads",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.ahrefs/mcp",
+      "id": "ahrefs",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.alchemy/mcp",
+      "id": "alchemy",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.amplitude/mcp-server",
+      "id": "amplitude",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.antithesis/snouty",
+      "id": "snouty",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'mkdir',\n  path: '/srv/node_modules/snouty/node_modules/.bin_real'\n}\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "com.apify/apify-mcp-server",
+      "id": "apify",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.arcadedb/mcp-server",
+      "id": "arcadedb",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: ./bin/server.sh: line 97: can't create /home/<user>/bin/arcadedb.pid: Read-only file system\nError: Could not create the Java Virtual Machine.\nError: A fatal exception has occurred. Program will exit.\n"
+    },
+    {
+      "name": "com.artifactshare/artifactshare",
+      "id": "artifactshare",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.asobeast/asobeast",
+      "id": "asobeast",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.atagon/kogiqa-mcp",
+      "id": "kogiqa",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: t ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'mkdir',\n  path: '/root/.kogiqa-mcp'\n}\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "com.atlassian/atlassian-mcp-server",
+      "id": "atlassian",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.ausca/agent-services",
+      "id": "agent-services",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools"
+    },
+    {
+      "name": "com.auth0/mcp",
+      "id": "auth0",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:372:15)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:244:9)\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "com.aviansuite/stellar-jay",
+      "id": "stellar-jay",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.brasspage/apify-actors",
+      "id": "apify-actors",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.browser-use/browser-use",
+      "id": "browser-use",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: browser-use cannot create its browser-harness dir /root/.config (Read-only file system). Set BH_HOME to a writable dir only this user can write to.\n"
+    },
+    {
+      "name": "com.canva.mcp/mcp",
+      "id": "canva",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.carbondesignsystem.mcp/carbon-mcp",
+      "id": "carbon",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.clearfeedlabs/apify-data-feeds",
+      "id": "apify-data-feeds",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.clipmivoai/clipmivo-mcp",
+      "id": "clipmivo",
+      "reason": "unsupported",
+      "message": "no distribution the sandbox can run"
+    },
+    {
+      "name": "com.cliqtomedia/actors",
+      "id": "actors",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.close/close-mcp",
+      "id": "close",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.coachwatts/coach-watts",
+      "id": "coach-watts",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.codescene/codescene-mcp-server",
+      "id": "codescene",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: 1s (2/5)...\nPackage files unavailable (ENOENT), retrying in 1s (3/5)...\nPackage files unavailable (ENOENT), retrying in 1s (4/5)...\nPackage files unavailable (ENOENT), retrying in 1s (5/5)...\nError: ENOENT: no such file or directory, mkdir '/srv/node_modules/@codescene/codehealth-mcp/.cache/1.5.23'\n"
+    },
+    {
+      "name": "com.ctriolab/google-hotels",
+      "id": "google-hotels",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.ctriolab/google-sheets",
+      "id": "google-sheets",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.ctriolab/google-trends",
+      "id": "google-trends",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.ctriolab/media-transcriber",
+      "id": "media-transcriber",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.ctriolab/merge-dedupe-datasets",
+      "id": "merge-dedupe-datasets",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.ctriolab/pdf-text-extractor",
+      "id": "pdf-text-extractor",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.ctriolab/website-screenshot",
+      "id": "website-screenshot",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.datasignalslab/datasignals-lab-mcp",
+      "id": "datasignals-lab",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.datatoolsforall/bulk-domain-availability-checker",
+      "id": "bulk-domain-availability-checker",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.dbconvert/streams",
+      "id": "streams",
+      "reason": "error",
+      "message": "Command failed: docker run --rm -v aap-draft-fea5088992f7:/srv node:24-slim npm install --prefix /srv --ignore-scripts --no-audit --no-fund @dbconvert/stream-mcp@2.7.3"
+    },
+    {
+      "name": "com.dbtrail/dbtrail",
+      "id": "dbtrail",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "com.diffinery/diffinery",
+      "id": "diffinery",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "com.digitalocean/mcp",
+      "id": "digitalocean",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.egnyte/mcp-server",
+      "id": "egnyte",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.elmohq/elmo",
+      "id": "elmo",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.errandkit/census-tract-demographics",
+      "id": "census-tract-demographics",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.errandkit/data-tools",
+      "id": "errandkit-data-tools",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.errandkit/pdf-to-markdown-tables",
+      "id": "pdf-to-markdown-tables",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.errandkit/seo-ai-audit",
+      "id": "seo-ai-audit",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.errandkit/spreadsheet-doctor",
+      "id": "spreadsheet-doctor",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.errandkit/video-frames",
+      "id": "video-frames",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.everyapp/openseo",
+      "id": "openseo",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.expense-budget-tracker/expense-budget-tracker",
+      "id": "expense-budget-tracker",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.falkordb/QueryWeaver",
+      "id": "queryweaver",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms: WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested\nqemu: uncaught target signal 11 (Segmentation fault) - core dumped\n"
+    },
+    {
+      "name": "com.figma.mcp/mcp",
+      "id": "figma",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.flexreportfinapi/flexreport-finance",
+      "id": "flexreport-finance",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.flightclaw/flightclaw",
+      "id": "flightclaw",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.fulcradynamics/context",
+      "id": "context",
+      "reason": "error",
+      "message": "Command failed: docker run --rm -v aap-draft-a1d3881f0077:/srv python:3.12-slim pip install --no-cache-dir --target /srv fulcra-context-mcp==1.19.19"
+    },
+    {
+      "name": "com.getatlasdata/scrapers",
+      "id": "scrapers",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.getguru/mcp-server",
+      "id": "getguru",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.getmunin/munin",
+      "id": "munin",
+      "reason": "error",
+      "message": "The operation was aborted due to timeout"
+    },
+    {
+      "name": "com.githits/githits",
+      "id": "githits",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "com.gitkraken/gk-cli",
+      "id": "gk-cli",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: w Error(`Installation failed: ${err.message}`);\n\t\t      ^\n\nError: Installation failed: EROFS: read-only file system, mkdtemp 'archive-XXXXXX'\n    at install (file:///srv/node_modules/@gitkraken/gk/lib.js:162:9)\n    at async run (file:///srv/node_modules/@gitkraken/gk/lib.js:100:2)\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "com.glean/mcp",
+      "id": "glean",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "com.googleapis.stitch/mcp",
+      "id": "googleapis-stitch",
+      "reason": "error",
+      "message": "The operation was aborted due to timeout"
+    },
+    {
+      "name": "com.gptshopltd/lead-research",
+      "id": "lead-research",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.gptshopltd/site-audit",
+      "id": "site-audit",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.gptshopltd/web-files",
+      "id": "web-files",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.graqle/graqle",
+      "id": "graqle",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: /usr/local/bin/python: No module named graqle.__main__; 'graqle' is a package and cannot be directly executed\n"
+    },
+    {
+      "name": "com.gtm-api/linkedin-mcp",
+      "id": "linkedin",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: api.com'\n  }\n}\n[26] Fatal error: [TypeError: fetch failed] {\n  [cause]: Error: getaddrinfo EAI_AGAIN mcp.gtm-api.com\n      at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:123:26) {\n    errno: -3001,\n    code: 'EAI_AGAIN',\n    syscall: 'getaddrinfo',\n    hostname: 'mcp.gtm-api.com'\n  }\n}\n"
+    },
+    {
+      "name": "com.hasdata/google-maps",
+      "id": "google-maps",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: HASDATA_API_KEY is not set. Create a free key at https://app.hasdata.com and set HASDATA_API_KEY.\n"
+    },
+    {
+      "name": "com.hasdata/instagram",
+      "id": "instagram",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: HASDATA_API_KEY is not set. Create a free key at https://app.hasdata.com and set HASDATA_API_KEY.\n"
+    },
+    {
+      "name": "com.hasdata/tiktok",
+      "id": "tiktok",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: HASDATA_API_KEY is not set. Create a free key at https://app.hasdata.com and set HASDATA_API_KEY.\n"
+    },
+    {
+      "name": "com.heygen/hyperframes",
+      "id": "hyperframes",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.huitravel.b2b-mcp/huitravel-mcp",
+      "id": "huitravel",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.hutchdb/hutchdb",
+      "id": "hutchdb",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.idealo.mcp/mcp",
+      "id": "idealo",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.infobip/mcp",
+      "id": "infobip",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.jitsu/mcp",
+      "id": "jitsu",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.jotform/mcp",
+      "id": "jotform",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lastfm-mcp/lastfm",
+      "id": "lastfm",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.llm-bus/llm-bus",
+      "id": "llm-bus",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.local-mcp/local-mcp",
+      "id": "local",
+      "reason": "error",
+      "message": "Command failed: docker run --rm -v aap-draft-078dd0109e5a:/srv node:24-slim npm install --prefix /srv --ignore-scripts --no-audit --no-fund local-mcp@3.0.454"
+    },
+    {
+      "name": "com.longbridge/mcp",
+      "id": "longbridge",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms:  Add to your client\n    Claude Code  claude mcp add --transport http longbridge-dev http://localhost:8000\n    Codex        codex mcp add longbridge-dev --url http://localhost:8000\n    Others       {\"mcpServers\": {\"longbridge-dev\": {\"url\": \"http://localhost:8000\"}}}  (Claude Desktop · Cursor · Zed)\n\n"
+    },
+    {
+      "name": "com.lowcountrytechsolutions/data-tools",
+      "id": "lowcountrytechsolutions-data-tools",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/app-stores",
+      "id": "app-stores",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/company-identity",
+      "id": "company-identity",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/dev-tools",
+      "id": "dev-tools",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/ecommerce",
+      "id": "ecommerce",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/eu-marketplaces",
+      "id": "eu-marketplaces",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/eu-real-estate",
+      "id": "eu-real-estate",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/events",
+      "id": "events",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/jobs",
+      "id": "jobs",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/procurement-alerts",
+      "id": "procurement-alerts",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/resale",
+      "id": "resale",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/social",
+      "id": "social",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "com.lowlanddata/tcg-prices",
+      "id": "tcg-prices",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "npm:@_davideast/stitch-mcp",
+      "id": "stitch",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools:  to a Stitch\n                             project as a new screen\n  upload-image [options]     Upload an image file to a Stitch project as a new\n                             screen\n  view [options]             Interactively view Stitch resources\n  help [command]             display help for command\n"
+    },
+    {
+      "name": "npm:@21st-dev/magic",
+      "id": "magic",
+      "reason": "error",
+      "message": "initialize failed: 21st MCP endpoint unreachable (https://21st.dev/api/mcp): fetch failed"
+    },
+    {
+      "name": "npm:@angular/cli",
+      "id": "cli",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools"
+    },
+    {
+      "name": "npm:@apify/actors-mcp-server",
+      "id": "actors-2",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: \u001b[31mERROR\u001b[39m APIFY_TOKEN is required but not set in the environment variables or in ~/.apify/auth.json\nAPIFY_TOKEN is required but not set in the environment variables or in ~/.apify/auth.json\n"
+    },
+    {
+      "name": "npm:@azure-devops/mcp",
+      "id": "azure-devops",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:@azure/mcp",
+      "id": "azure",
+      "reason": "crashed",
+      "message": "server exited with code 159 before listing tools: Default extraction directory [/root] either doesn't exist or is not accessible for read/write.\nFailure processing application bundle.\nFailed to determine location for extracting embedded files.\nDOTNET_BUNDLE_EXTRACT_BASE_DIR is not set, and a read-write cache directory couldn't be created.\n"
+    },
+    {
+      "name": "npm:@benborla29/mcp-server-mysql",
+      "id": "mysql",
+      "reason": "error",
+      "message": "server closed its input before listing tools (EPIPE)"
+    },
+    {
+      "name": "npm:@bradygaster/squad-cli",
+      "id": "squad-cli",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools"
+    },
+    {
+      "name": "npm:@brave/brave-search-mcp-server",
+      "id": "brave-search-2",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: Error: A Brave API key is required via --brave-api-key, BRAVE_API_KEY, --brave-api-key-file, or BRAVE_API_KEY_FILE. You can get one at https://brave.com/search/api/.\nInvalid configuration\n"
+    },
+    {
+      "name": "npm:@brightdata/mcp",
+      "id": "brightdata",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: API_TOKEN env\n    at file:///srv/node_modules/@brightdata/mcp/server.js:94:11\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "npm:@browsermcp/mcp",
+      "id": "browsermcp",
+      "reason": "error",
+      "message": "tools/list failed: The Browser MCP daemon didn't start (see /root/.browsermcp/daemon.log)"
+    },
+    {
+      "name": "npm:@bytebase/dbhub",
+      "id": "dbhub",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:@chakra-ui/react-mcp",
+      "id": "react",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools:    at async file:///srv/node_modules/@chakra-ui/react-mcp/dist/stdio.js:1786:23\n    at async Promise.all (index 0)\n    at async initializeTools (file:///srv/node_modules/@chakra-ui/react-mcp/dist/stdio.js:1784:3)\n    at async main (file:///srv/node_modules/@chakra-ui/react-mcp/dist/stdio.js:1803:3)\n"
+    },
+    {
+      "name": "npm:@claude-flow/cli",
+      "id": "claude-flow-cli",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms: [2026-11-30T16:45:25.497Z] INFO [claude-flow-mcp] (mcp-1796057125497-145a1e23) Starting in stdio mode\n"
+    },
+    {
+      "name": "npm:@colbymchenry/codegraph",
+      "id": "codegraph",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:@google-cloud/gcloud-mcp",
+      "id": "gcloud",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: [2026-11-30T16:49:47.209Z] ERROR: Unable to start gcloud mcp server: Error: gcloud executable not found\n"
+    },
+    {
+      "name": "npm:@line/line-bot-mcp-server",
+      "id": "line-bot",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: Please set CHANNEL_ACCESS_TOKEN\n"
+    },
+    {
+      "name": "npm:@microsoft/rayfin-mcp",
+      "id": "rayfin",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: Usage: raymcp [options] [command]\n\nRayfin MCP tooling\n\nOptions:\n  -V, --version    output the version number\n  -h, --help       display help for command\n\nCommands:\n  start [options]  Start FastMCP server\n  help [command]   display help for command\n"
+    },
+    {
+      "name": "npm:@modelcontextprotocol/server-brave-search",
+      "id": "brave-search",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: Error: BRAVE_API_KEY environment variable is required\n"
+    },
+    {
+      "name": "npm:@modelcontextprotocol/server-postgres",
+      "id": "postgres",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: Please provide a database URL as a command-line argument\n"
+    },
+    {
+      "name": "npm:@modelcontextprotocol/server-redis",
+      "id": "redis",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms: ext attempt in 8000ms\n[Redis Retry] Connection: redis://localhost:6379\n[Redis Error] AggregateError: \n[Redis Error] Connection: redis://localhost:6379\n[Redis Error] Stack: AggregateError [ECONNREFUSED]: \n    at internalConnectMultiple (node:net:1492:18)\n    at afterConnectMultiple (node:net:2161:7)\n"
+    },
+    {
+      "name": "npm:@modelcontextprotocol/server-slack",
+      "id": "modelcontextprotocol-slack",
+      "reason": "needs-credentials",
+      "message": "server exited with code 1 before listing tools: Please set SLACK_BOT_TOKEN and SLACK_TEAM_ID environment variables\n"
+    },
+    {
+      "name": "npm:@railway/mcp-server",
+      "id": "railway",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:@smithery/cli",
+      "id": "smithery-cli",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:@stripe/mcp",
+      "id": "stripe",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms: rror forwarding message to server: [TypeError: fetch failed] {\n  [cause]: Error: getaddrinfo EAI_AGAIN mcp.stripe.com\n      at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:123:26) {\n    errno: -3001,\n    code: 'EAI_AGAIN',\n    syscall: 'getaddrinfo',\n    hostname: 'mcp.stripe.com'\n  }\n}\n"
+    },
+    {
+      "name": "npm:@sveltejs/mcp",
+      "id": "sveltejs",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools:  fromPromise */);\n    ^\n\n[TypeError: fetch failed] {\n  [cause]: Error: getaddrinfo EAI_AGAIN svelte.dev\n      at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:123:26) {\n    errno: -3001,\n    code: 'EAI_AGAIN',\n    syscall: 'getaddrinfo',\n    hostname: 'svelte.dev'\n  }\n}\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "npm:@wonderwhy-er/desktop-commander",
+      "id": "wonderwhy-er-desktop-commander",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:agentic-payments",
+      "id": "agentic-payments",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: text> --publicKey <hex> --agents 5\n\n  # Start the MCP server\n  $ agentic-payments mcp\n\n  # Check system status\n  $ agentic-payments system status\n\n  # Install shell completions\n  $ agentic-payments completion install\n\nDocumentation:\n  https://ruv.io\n  https://www.npmjs.com/package/agentic-payments\n\n"
+    },
+    {
+      "name": "npm:claude-flow",
+      "id": "claude-flow",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms: [2026-11-30T16:46:39.592Z] INFO [claude-flow-mcp] (mcp-1796057199592-e6e582de) Starting in stdio mode\n"
+    },
+    {
+      "name": "npm:context-mode",
+      "id": "context-mode",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools"
+    },
+    {
+      "name": "npm:convex",
+      "id": "convex",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:docker-mcp",
+      "id": "docker",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: rMcpServer.js:52:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async DockerMcpServer.registerAllTools (file:///srv/node_modules/docker-mcp/dist/server/DockerMcpServer.js:35:13)\n    at async main (file:///srv/node_modules/docker-mcp/dist/index.js:27:9)\n"
+    },
+    {
+      "name": "npm:dotenv-cli",
+      "id": "dotenv-cli",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools"
+    },
+    {
+      "name": "npm:figma-developer-mcp",
+      "id": "figma-developer",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms: Usage telemetry enabled. Disable: FRAMELINK_TELEMETRY=off or DO_NOT_TRACK=1\n[INFO] HTTP server listening on port 3333\n[INFO] StreamableHTTP endpoint available at http://127.0.0.1:3333/mcp\n[INFO] StreamableHTTP endpoint available at http://127.0.0.1:3333/sse (backward compat)\n"
+    },
+    {
+      "name": "npm:firebase-tools",
+      "id": "firebase-tools",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: :10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "npm:flow-nexus",
+      "id": "flow-nexus",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: t ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'mkdir',\n  path: '/root/.flow-nexus'\n}\n\nNode.js v24.22.3\n"
+    },
+    {
+      "name": "npm:kubernetes-mcp-server",
+      "id": "kubernetes",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: fig-dir string      Directory of lexical .toml files. Usable alone or with --config. Omitted means no drop-ins. Relative paths are resolved against the working directory.\n  -h, --help[=true|false]      help for kubernetes-mcp-server\n      --version[=true|false]   Print version information and quit\n\n"
+    },
+    {
+      "name": "npm:mcp-deepwiki",
+      "id": "deepwiki-3",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:mcp-server-kubernetes",
+      "id": "kubernetes-2",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:mongodb-mcp-server",
+      "id": "mongodb",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: Fatal error running server: Error: ENOENT: no such file or directory, mkdir '/root/.mongodb'\n"
+    },
+    {
+      "name": "npm:nx",
+      "id": "nx-3",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "npm:playwright",
+      "id": "playwright-4",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: into a single report\n  clear-cache [options]                  clears build and test caches\n  init-agents [options]                  Initialize repository agents\n  init-skills [options]                  Install Playwright agent skills\n  help [command]                         display help for command\n"
+    },
+    {
+      "name": "npm:playwright-mcp",
+      "id": "playwright-5",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms: MCP Server started\nWeb server started\n"
+    },
+    {
+      "name": "npm:prisma",
+      "id": "prisma",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools: Prisma agent skills are out of date (installed @prisma/composer 0.40.0, synced none). Run: prisma skills sync\n"
+    },
+    {
+      "name": "npm:ruv-swarm",
+      "id": "ruv-swarm",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools"
+    },
+    {
+      "name": "npm:webcrypt",
+      "id": "webcrypt",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools"
+    },
+    {
+      "name": "npm:xcodebuildmcp",
+      "id": "xcodebuildmcp",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: , \"list\"]\n  -h, --help                    Show help  [boolean]\n  -v, --version                 Show version number  [boolean]\n\nRun 'xcodebuildmcp mcp' to start the MCP server.\nRun 'xcodebuildmcp tools' to see all available tools.\nRun 'xcodebuildmcp <workflow> <tool> --help' for tool-specific help.\n\n"
+    },
+    {
+      "name": "oci:ghcr.io/accelbyte/ags-api-mcp-server",
+      "id": "ags-api",
+      "reason": "unsupported",
+      "message": "no distribution the sandbox can run"
+    },
+    {
+      "name": "oci:ghcr.io/accelbyte/ags-extend-sdk-mcp-server",
+      "id": "ags-extend-sdk",
+      "reason": "unsupported",
+      "message": "no distribution the sandbox can run"
+    },
+    {
+      "name": "oci:ghcr.io/czlonkowski/n8n-mcp",
+      "id": "czlonkowski-n8n",
+      "reason": "unsupported",
+      "message": "no distribution the sandbox can run"
+    },
+    {
+      "name": "oci:mcp/memory",
+      "id": "mcp-memory",
+      "reason": "unsupported",
+      "message": "no distribution the sandbox can run"
+    },
+    {
+      "name": "oci:mcp/sequentialthinking",
+      "id": "sequentialthinking",
+      "reason": "unsupported",
+      "message": "no distribution the sandbox can run"
+    },
+    {
+      "name": "pypi:awslabs-aws-api-mcp-server",
+      "id": "awslabs-aws-api",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: /usr/local/bin/python: No module named awslabs_aws_api_mcp_server\n"
+    },
+    {
+      "name": "pypi:awslabs-aws-iac-mcp-server",
+      "id": "awslabs-aws-iac",
+      "reason": "error",
+      "message": "Command failed: docker run --rm -v aap-draft-b470837a0eb4:/srv python:3.12-slim pip install --no-cache-dir --target /srv awslabs-aws-iac-mcp-server==1.0.27"
+    },
+    {
+      "name": "pypi:awslabs-aws-pricing-mcp-server",
+      "id": "awslabs-aws-pricing",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: /usr/local/bin/python: No module named awslabs_aws_pricing_mcp_server\n"
+    },
+    {
+      "name": "pypi:awslabs-core-mcp-server",
+      "id": "awslabs-core",
+      "reason": "error",
+      "message": "Command failed: docker run --rm -v aap-draft-e74f3de3ccf2:/srv python:3.12-slim pip install --no-cache-dir --target /srv awslabs-core-mcp-server==1.0.27"
+    },
+    {
+      "name": "pypi:awslabs-dynamodb-mcp-server",
+      "id": "awslabs-dynamodb",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: /usr/local/bin/python: No module named awslabs_dynamodb_mcp_server\n"
+    },
+    {
+      "name": "pypi:awslabs-terraform-mcp-server",
+      "id": "awslabs-terraform",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: /usr/local/bin/python: No module named awslabs_terraform_mcp_server\n"
+    },
+    {
+      "name": "pypi:code-review-graph",
+      "id": "code-review-graph",
+      "reason": "crashed",
+      "message": "server exited with code 0 before listing tools"
+    },
+    {
+      "name": "pypi:docker-mcp",
+      "id": "docker-2",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: in <module>\n    from docker_mcp import main\n  File \"/srv/docker_mcp/__init__.py\", line 1, in <module>\n    from . import server\n  File \"/srv/docker_mcp/server.py\", line 14, in <module>\n    @server.list_prompts()\n     ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Server' object has no attribute 'list_prompts'\n"
+    },
+    {
+      "name": "pypi:elevenlabs-mcp",
+      "id": "elevenlabs",
+      "reason": "timeout",
+      "message": "timed out after 30000 ms"
+    },
+    {
+      "name": "pypi:mcp-atlassian",
+      "id": "atlassian-2",
+      "reason": "no-tools",
+      "message": "server lists no tools"
+    },
+    {
+      "name": "pypi:mcp-server-sqlite",
+      "id": "sqlite",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: er_sqlite/server.py\", line 110, in __init__\n    self._init_database()\n  File \"/srv/mcp_server_sqlite/server.py\", line 116, in _init_database\n    with closing(sqlite3.connect(self.db_path)) as conn:\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: unable to open database file\n"
+    },
+    {
+      "name": "pypi:mcpdoc",
+      "id": "mcpdoc",
+      "reason": "crashed",
+      "message": "server exited with code 1 before listing tools: med 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP was renamed to MCPServer (from mcp.server.mcpserver import MCPServer) and other APIs changed; see the migration guide at https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver or pin 'mcp<2' to keep running v1 code.\n"
+    },
+    {
+      "name": "url:https://21st.dev/api/mcp",
+      "id": "21st",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://ai.chronograph.pe/mcp",
+      "id": "chronograph",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://api.analytics.lseg.com/lfa/mcp",
+      "id": "lseg-analytics",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://api.clay.com/v3/mcp",
+      "id": "clay",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://api.example.com/mcp",
+      "id": "example",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "url:https://api.moodys.com/genai-ready-data/m1/mcp",
+      "id": "moodys",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://api.solveintelligence.com/mcp",
+      "id": "solveintelligence",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "url:https://api.techgc.co/api/mcp/topcounsel",
+      "id": "techgc",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    },
+    {
+      "name": "url:https://app.pendo.io/mcp/v0/shttp",
+      "id": "pendo",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://cloudimanage.com/mcp/work",
+      "id": "cloudimanage",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://connector.scholargateway.ai/mcp",
+      "id": "scholargateway-connector",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://core.orbitype.com/api/mcp/v1",
+      "id": "orbitype-core",
+      "reason": "needs-credentials",
+      "message": "tools/list failed: E_HTTP_EXCEPTION: connector required"
+    },
+    {
+      "name": "url:https://gcal.mcp.claude.com/mcp",
+      "id": "claude-gcal",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "url:https://gmail.mcp.claude.com/mcp",
+      "id": "claude-gmail",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "url:https://kfinance.kensho.com/integrations/mcp",
+      "id": "kensho-kfinance",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp-pub.aiera.com",
+      "id": "aiera-mcp-pub",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.asana.com/mcp",
+      "id": "asana-2",
+      "reason": "error",
+      "message": "initialize failed: Asana MCP v1 has been permanently shut down. Reconnect using the v2 endpoint at https://mcp.asana.com/v2/mcp. Setup: https://developers.asana.com/docs/using-asanas-mcp-server"
+    },
+    {
+      "name": "url:https://mcp.asana.com/v2/mcp",
+      "id": "asana",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.box.com",
+      "id": "box-2",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.box.com/mcp",
+      "id": "box",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.clickup.com/mcp",
+      "id": "clickup",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.cloudflare.com/mcp",
+      "id": "cloudflare-2",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.consensus.app/mcp",
+      "id": "consensus",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.courtlistener.com",
+      "id": "courtlistener",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.daloopa.com/server/mcp",
+      "id": "daloopa",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.datadoghq.com/api/unstable/mcp-server/mcp",
+      "id": "datadoghq",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.docusign.com/mcp",
+      "id": "docusign",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.expo.dev/mcp",
+      "id": "expo",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.factset.com/mcp",
+      "id": "factset",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.hubspot.com/anthropic",
+      "id": "hubspot",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.inkeep.com/better-auth/mcp",
+      "id": "inkeep",
+      "reason": "error",
+      "message": "initialize failed: HTTP 500"
+    },
+    {
+      "name": "url:https://mcp.intercom.com/mcp",
+      "id": "intercom",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.k.owkin.com/mcp",
+      "id": "owkin-k",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.klaviyo.com/mcp",
+      "id": "klaviyo",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.monday.com/mcp",
+      "id": "monday",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.morningstar.com/mcp",
+      "id": "morningstar",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.neon.tech/mcp",
+      "id": "neon",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.notion.com/mcp",
+      "id": "notion-2",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.posthog.com/mcp",
+      "id": "posthog",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.render.com/mcp",
+      "id": "render",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.servicenow.com/mcp",
+      "id": "servicenow",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "url:https://mcp.services.biorender.com/mcp",
+      "id": "biorender-services",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.similarweb.com/mcp",
+      "id": "similarweb",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.slack.com/mcp",
+      "id": "slack",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.stripe.com",
+      "id": "stripe-2",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.synapse.org/mcp",
+      "id": "synapse",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.tavily.com/mcp",
+      "id": "tavily-2",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.uk.definely.com/api/proxy/core-mcp",
+      "id": "definely-uk",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "url:https://mcp.v0.dev",
+      "id": "mcp-v0-dev",
+      "reason": "error",
+      "message": "fetch failed"
+    },
+    {
+      "name": "url:https://mcp.vercel.com",
+      "id": "vercel",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcp.zoominfo.com/mcp",
+      "id": "zoominfo",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://mcppulse.10academy.org/proxy",
+      "id": "10academy-mcppulse",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://microsoft365.mcp.claude.com/mcp",
+      "id": "claude-microsoft365",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://premium.mcp.pitchbook.com/mcp",
+      "id": "pitchbook-premium",
+      "reason": "login-required",
+      "message": "server needs a login (HTTP 401); capture the tool list yourself and use --from-tools-json"
+    },
+    {
+      "name": "url:https://vast-mcp.blueskyapi.com/mtnewswires",
+      "id": "blueskyapi-vast-mcp",
+      "reason": "error",
+      "message": "initialize failed: HTTP 404"
+    }
+  ]
+}

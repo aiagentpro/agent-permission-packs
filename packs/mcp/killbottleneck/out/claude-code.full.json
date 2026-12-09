@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__killbottleneck__add_nodes",
+      "mcp__killbottleneck__create_calendar",
+      "mcp__killbottleneck__create_event",
+      "mcp__killbottleneck__create_events",
+      "mcp__killbottleneck__create_map",
+      "mcp__killbottleneck__create_page",
+      "mcp__killbottleneck__create_reminder",
+      "mcp__killbottleneck__create_rule",
+      "mcp__killbottleneck__generate_image",
+      "mcp__killbottleneck__get_map",
+      "mcp__killbottleneck__get_org_structure",
+      "mcp__killbottleneck__get_page",
+      "mcp__killbottleneck__get_portfolio",
+      "mcp__killbottleneck__list_calendars",
+      "mcp__killbottleneck__list_events",
+      "mcp__killbottleneck__list_maps",
+      "mcp__killbottleneck__list_pages",
+      "mcp__killbottleneck__list_people",
+      "mcp__killbottleneck__list_rule_runs",
+      "mcp__killbottleneck__list_rule_templates",
+      "mcp__killbottleneck__list_rules",
+      "mcp__killbottleneck__save_rule_template",
+      "mcp__killbottleneck__share_page",
+      "mcp__killbottleneck__update_event",
+      "mcp__killbottleneck__update_map",
+      "mcp__killbottleneck__update_node",
+      "mcp__killbottleneck__update_page",
+      "mcp__killbottleneck__update_rule",
+      "mcp__killbottleneck__who_is_away"
+    ],
+    "ask": [
+      "mcp__killbottleneck__delete_calendar",
+      "mcp__killbottleneck__delete_event",
+      "mcp__killbottleneck__delete_node",
+      "mcp__killbottleneck__delete_page",
+      "mcp__killbottleneck__delete_rule",
+      "mcp__killbottleneck__delete_rule_template"
+    ],
+    "deny": []
+  }
+}

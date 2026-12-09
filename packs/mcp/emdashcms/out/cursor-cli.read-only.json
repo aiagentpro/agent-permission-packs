@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(emdashcms:search_docs)"
+    ]
+  }
+}

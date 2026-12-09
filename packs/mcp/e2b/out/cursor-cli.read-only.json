@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(e2b:run_code)"
+    ]
+  }
+}

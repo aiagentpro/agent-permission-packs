@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(grep:searchGitHub)"
+    ],
+    "deny": []
+  }
+}

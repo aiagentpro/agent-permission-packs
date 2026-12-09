@@ -1,0 +1,278 @@
+# Vercel MCP server (Vercel, hosted at mcp.vercel.com; the server code is not public; OAuth sign-in).
+# Tool list taken from Vercel's published tool reference (vercel.com/docs/agent-resources/vercel-mcp/tools, last updated
+# 2026-09-15, and its 29 category pages, read on 2026-12-01): 259 tools, the catalog tools plus the workflow and widget
+# tools. No live tools/list was captured, because that needs a Vercel login. Many catalog tools take an opaque
+# requestBody, so those classes follow the Vercel REST API operation each tool is named after.
+# Vercel says availability depends on server configuration, client support and team or project scope, and some
+# connections (project-specific, documentation-only and the /cli/mcp connection) list a smaller set; names and classes
+# stay the same. Tools only some connections get are tagged optional.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: vercel
+kind: mcp
+name: "Vercel MCP"
+homepage: https://vercel.com/docs/agent-resources/vercel-mcp
+server:
+  distributions:
+    - { type: "remote", url: "https://mcp.vercel.com" }
+status: checked
+checked_against: "Vercel MCP tool reference, vercel.com/docs/agent-resources/vercel-mcp/tools and its 29 category pages, last updated 2026-09-15, read 2026-12-01"
+tools:
+  accept_project_transfer_request: { class: privilege, notes: "Accepts a project transfer, moving the project, and control of it, into the team.", source: assisted }
+  activate_kms_signing_key: { class: privilege, notes: "Makes a signing key active, so tokens it signs are accepted.", source: assisted }
+  add_project_domain: { class: destructive, notes: "Adds a domain to a project, which sends that domain's traffic to the project, and can redirect it.", source: assisted }
+  add_route: { class: destructive, notes: "Adds a routing rule that can rewrite or redirect requests to the project.", source: assisted }
+  add_toolbar_reaction: { class: write, source: assisted }
+  aggregate_events: { class: read, source: assisted }
+  aggregate_pageviews: { class: read, source: assisted }
+  approve_rolling_release_stage: { class: destructive, notes: "Moves more production traffic to the new deployment.", source: assisted }
+  artifact_query: { class: read, source: assisted }
+  assign_alias: { class: destructive, notes: "Points a hostname at a deployment, which can move live traffic.", source: assisted }
+  buy_domain: { class: egress, tags: [moves-money], notes: "Registers (buys) a domain, charged to the team's payment method at the quoted price.", source: assisted }
+  buy_domains: { class: read, notes: "Points to get_purchase_quote and buy_domain; it buys nothing.", source: assisted }
+  buy_single_domain: { class: read, notes: "Points to get_purchase_quote and buy_domain; it buys nothing.", source: assisted }
+  cancel_deployment: { class: destructive, source: assisted }
+  change_toolbar_thread_resolve_status: { class: write, source: assisted }
+  check_domain_availability_and_price: { class: read, source: assisted }
+  complete_rolling_release: { class: destructive, notes: "Sends all production traffic to the new deployment.", source: assisted }
+  count_events: { class: read, source: assisted }
+  count_pageviews: { class: read, source: assisted }
+  create_deployment: { class: destructive, notes: "Creates a deployment from Git or files; with target production it goes live on the production domains.", source: assisted }
+  create_drain: { class: egress, notes: "Sends logs, traces or other data from the team's projects to any URL on an ongoing basis.", source: assisted }
+  create_edge_config: { class: write, source: assisted }
+  create_edge_config_token: { class: privilege, notes: "Creates a token that can read the config.", source: assisted }
+  create_flag: { class: write, source: assisted }
+  create_flags_project_connection: { class: privilege, notes: "Gives a consumer project read and evaluate access to another project's flags.", source: assisted }
+  create_git_project: { class: write, notes: "Creates or reuses a project linked to a Git repository and starts a preview deployment.", source: assisted }
+  create_kms_issuer: { class: privilege, notes: "Creates a token issuer with its own signing keys, claims and policy.", source: assisted }
+  create_kms_issuer_policy: { class: privilege, notes: "Sets who and what an issuer may sign tokens for.", source: assisted }
+  create_kms_signing_key: { class: privilege, source: assisted }
+  create_observability_query: { class: read, source: assisted }
+  create_or_transfer_domain: { class: destructive, tags: [moves-money], notes: "Adds a domain to the team; Vercel's add-domain call can also move a domain in from another Vercel team, taking it from them, or start a paid transfer from another registrar.", source: assisted }
+  create_project: { class: write, source: assisted }
+  create_project_env: { class: destructive, notes: "Creates environment variables, and with upsert overwrites existing ones; deployments read them as configuration and secrets.", source: assisted }
+  create_record: { class: destructive, notes: "Adds a DNS record, which can send a hostname's traffic or email somewhere else or prove domain ownership to a third party.", source: assisted }
+  create_sandboxes_sessions_by_session_id_snapshot_v2: { class: write, source: assisted }
+  create_sandboxes_sessions_by_session_id_snapshot_v3: { class: write, source: assisted }
+  create_sandboxes_v2: { class: egress, tags: [moves-money], notes: "Starts a sandbox, billed by compute time, that can run code with network access.", source: assisted }
+  create_sandboxes_v3: { class: egress, tags: [moves-money], notes: "Starts a sandbox, billed by compute time, that can run code with network access.", source: assisted }
+  create_sandboxes_v4: { class: egress, tags: [moves-money], notes: "Starts a sandbox, billed by compute time, that can run code with network access.", source: assisted }
+  create_sdk_key: { class: privilege, notes: "Creates an SDK key that can read the project's flags.", source: assisted }
+  create_session_directory: { class: write, source: assisted }
+  create_storage_stores_blob: { class: write, source: assisted }
+  create_trace_session: { class: privilege, notes: "Mints a short-lived token that lets requests to a deployment be traced.", source: assisted }
+  delete_drive: { class: destructive, notes: "Permanently deletes a drive and its stored data.", source: assisted }
+  deploy_to_vercel: { class: destructive, notes: "Deploys inline files as preview or production (target production goes live), creating the project if needed.", source: assisted }
+  edit_project_env: { class: destructive, notes: "Overwrites an environment variable's value or targets.", source: assisted }
+  edit_route: { class: destructive, source: assisted }
+  edit_toolbar_message: { class: destructive, notes: "Overwrites an existing comment message.", source: assisted }
+  extend_session_timeout: { class: egress, tags: [moves-money], notes: "Keeps a sandbox running, and billed, for longer.", source: assisted }
+  filter_project_envs: { class: read, notes: "With decrypt=true it returns secret values to the agent.", source: assisted }
+  fork_drive: { class: write, source: assisted }
+  generate_ai_gateway_decision: { class: egress, tags: [moves-money], notes: "Sends the input, which can include data and images, to a model on AI Gateway, billed to the team.", source: assisted }
+  generate_ai_gateway_extraction: { class: egress, tags: [moves-money], notes: "Sends text, PDFs or images to a model on AI Gateway, billed to the team.", source: assisted }
+  generate_ai_gateway_image: { class: egress, tags: [moves-money], notes: "Runs an image model on AI Gateway, billed to the team.", source: assisted }
+  generate_ai_gateway_text: { class: egress, tags: [moves-money], notes: "Sends a conversation to a chosen model provider through AI Gateway, billed to the team.", source: assisted }
+  generate_route: { class: write, notes: "Generates a routing rule from a description with AI.", source: assisted }
+  get_access_to_vercel_url: { class: privilege, notes: "Creates a temporary shareable link that lets anyone holding it past deployment protection.", source: assisted }
+  get_active_attack_status: { class: read, source: assisted }
+  get_agent_run: { class: read, source: assisted }
+  get_agent_run_trace: { class: read, source: assisted }
+  get_alias: { class: read, source: assisted }
+  get_auth_user: { class: read, source: assisted }
+  get_bulk_availability: { class: read, source: assisted }
+  get_bulk_price: { class: read, source: assisted }
+  get_bypass_ip: { class: read, source: assisted }
+  get_cert_by_id: { class: read, source: assisted }
+  get_configuration: { class: read, source: assisted }
+  get_connector: { class: read, source: assisted }
+  get_connector_project_connection: { class: read, source: assisted }
+  get_contact_info_schema: { class: read, source: assisted }
+  get_custom_environment: { class: read, source: assisted }
+  get_deployment: { class: read, source: assisted }
+  get_deployment_build_logs: { class: read, source: assisted }
+  get_deployment_feature_flags: { class: read, source: assisted }
+  get_deployment_file_contents: { class: read, source: assisted }
+  get_domain: { class: read, source: assisted }
+  get_domain_availability: { class: read, source: assisted }
+  get_domain_config: { class: read, source: assisted }
+  get_domain_contact_verification: { class: read, source: assisted }
+  get_domain_order: { class: read, source: assisted }
+  get_domain_price: { class: read, source: assisted }
+  get_domain_project_domains: { class: read, source: assisted }
+  get_domain_verification_record: { class: read, source: assisted }
+  get_domains_records_by_record_id: { class: read, source: assisted }
+  get_drain: { class: read, source: assisted }
+  get_drive: { class: read, source: assisted }
+  get_edge_config: { class: read, source: assisted }
+  get_edge_config_backup: { class: read, source: assisted }
+  get_edge_config_backups: { class: read, source: assisted }
+  get_edge_config_item: { class: read, source: assisted }
+  get_edge_config_items: { class: read, source: assisted }
+  get_edge_config_token: { class: read, source: assisted }
+  get_edge_config_tokens: { class: read, source: assisted }
+  get_edge_configs: { class: read, source: assisted }
+  get_firewall_config: { class: read, source: assisted }
+  get_flag: { class: read, source: assisted }
+  get_flag_segment: { class: read, source: assisted }
+  get_flag_settings: { class: read, source: assisted }
+  get_flags_project_disconnection_link: { class: read, notes: "Returns a dashboard link; it revokes nothing.", source: assisted }
+  get_git_deployment_context: { class: read, source: assisted }
+  get_kms_issuer: { class: read, source: assisted }
+  get_microfrontends_config: { class: read, source: assisted }
+  get_microfrontends_config_for_project: { class: read, source: assisted }
+  get_named_sandbox: { class: read, source: assisted }
+  get_observability_configuration_projects: { class: read, source: assisted }
+  get_observability_schema: { class: read, source: assisted }
+  get_or_create_drive: { class: write, source: assisted }
+  get_order: { class: read, source: assisted }
+  get_project: { class: read, source: assisted }
+  get_project_deletion_link: { class: read, notes: "Returns a dashboard link; it deletes nothing.", source: assisted }
+  get_project_deployment_protection: { class: read, source: assisted }
+  get_project_domain: { class: read, source: assisted }
+  get_project_env: { class: read, notes: "Returns the decrypted value of a secret to the agent.", source: assisted }
+  get_project_trace: { class: read, source: assisted }
+  get_purchase_quote: { class: read, notes: "Returns a price quote; it reserves and charges nothing.", source: assisted }
+  get_records: { class: read, source: assisted }
+  get_remote_cache_status: { class: read, source: assisted }
+  get_rolling_release: { class: read, source: assisted }
+  get_rolling_release_billing_status: { class: read, source: assisted }
+  get_rolling_release_config: { class: read, source: assisted }
+  get_runtime_errors: { class: read, source: assisted }
+  get_runtime_logs: { class: read, source: assisted }
+  get_session: { class: read, source: assisted }
+  get_session_command: { class: read, source: assisted }
+  get_session_command_logs: { class: read, source: assisted }
+  get_session_snapshot: { class: read, source: assisted }
+  get_shared_env_var: { class: read, notes: "Returns the decrypted value of a shared secret to the agent.", source: assisted }
+  get_storage_stores_by_id: { class: read, source: assisted }
+  get_team: { class: read, source: assisted }
+  get_tld: { class: read, source: assisted }
+  get_tld_price: { class: read, source: assisted }
+  get_toolbar_thread: { class: read, source: assisted }
+  get_vercel_ci_invocation: { class: read, source: assisted }
+  get_vercel_ci_invocation_logs: { class: read, source: assisted }
+  get_vercel_ci_invocation_tree: { class: read, source: assisted }
+  get_vercel_ci_job_definition: { class: read, source: assisted }
+  get_vercel_ci_job_run: { class: read, source: assisted }
+  get_vercel_ci_job_run_logs: { class: read, source: assisted }
+  get_vercel_ci_task_logs: { class: read, source: assisted }
+  get_vercel_ci_task_run_logs: { class: read, source: assisted }
+  get_web_analytics: { class: read, source: assisted }
+  get_webhooks: { class: read, source: assisted }
+  git_namespaces: { class: read, source: assisted }
+  import-claude-design-from-url: { class: egress, tags: [publishes], notes: "Fetches a public Claude Design bundle and deploys it to a Vercel project, where it is served on the web.", source: assisted }
+  invalidate_by_src_images: { class: destructive, notes: "Invalidates cached images made from a source image, so every request has to rebuild them.", source: assisted }
+  invalidate_by_tags: { class: destructive, notes: "Invalidates cached responses by tag, so requests go back to the origin.", source: assisted }
+  issue_cert: { class: write, source: assisted }
+  kill_session_command: { class: destructive, source: assisted }
+  list_access_group_members: { class: read, source: assisted }
+  list_access_group_projects: { class: read, source: assisted }
+  list_access_groups: { class: read, source: assisted }
+  list_agent_run_projects: { class: read, source: assisted }
+  list_agent_runs: { class: read, source: assisted }
+  list_aliases: { class: read, source: assisted }
+  list_billing_charges: { class: read, source: assisted }
+  list_bulk_redirect_versions: { class: read, source: assisted }
+  list_bulk_redirects: { class: read, source: assisted }
+  list_certs: { class: read, source: assisted }
+  list_connector_project_connections: { class: read, source: assisted }
+  list_connectors: { class: read, source: assisted }
+  list_deployment_aliases: { class: read, source: assisted }
+  list_deployment_events: { class: read, source: assisted }
+  list_deployment_files: { class: read, source: assisted }
+  list_deployments: { class: read, source: assisted }
+  list_domains: { class: read, source: assisted }
+  list_drains: { class: read, source: assisted }
+  list_drives: { class: read, source: assisted }
+  list_event_types: { class: read, source: assisted }
+  list_feature_flag_sdk_keys: { class: read, notes: "Returns the project's flag SDK keys.", source: assisted }
+  list_flag_segments: { class: read, source: assisted }
+  list_flag_versions: { class: read, source: assisted }
+  list_flags: { class: read, source: assisted }
+  list_flags_project_connections: { class: read, source: assisted }
+  list_flags_v2: { class: read, source: assisted }
+  list_integration_billing_plans: { class: read, source: assisted }
+  list_integration_configuration_products: { class: read, source: assisted }
+  list_integration_configurations: { class: read, source: assisted }
+  list_kms_issuers: { class: read, source: assisted }
+  list_named_sandboxes: { class: read, source: assisted }
+  list_project_connector_connections: { class: read, source: assisted }
+  list_project_custom_environments: { class: read, source: assisted }
+  list_project_domains: { class: read, source: assisted }
+  list_project_route_versions: { class: read, source: assisted }
+  list_project_routes: { class: read, source: assisted }
+  list_projects: { class: read, source: assisted }
+  list_promote_aliases: { class: read, source: assisted }
+  list_session_commands: { class: read, source: assisted }
+  list_session_snapshots: { class: read, source: assisted }
+  list_sessions: { class: read, source: assisted }
+  list_supported_tlds: { class: read, source: assisted }
+  list_team_flag_settings: { class: read, source: assisted }
+  list_team_flags: { class: read, source: assisted }
+  list_team_flags_v2: { class: read, source: assisted }
+  list_team_members: { class: read, source: assisted }
+  list_teams: { class: read, source: assisted }
+  list_toolbar_threads: { class: read, source: assisted }
+  list_user_events: { class: read, source: assisted }
+  list_vercel_ci_invocation_attempts: { class: read, source: assisted }
+  list_vercel_ci_invocations: { class: read, source: assisted }
+  list_vercel_ci_job_definitions: { class: read, source: assisted }
+  list_vercel_ci_job_runs: { class: read, source: assisted }
+  list_vercel_ci_task_definitions: { class: read, source: assisted }
+  list_vercel_ci_task_runs: { class: read, source: assisted }
+  open_deployments: { class: read, source: assisted }
+  patch_edge_config_items: { class: destructive, notes: "Creates, updates or deletes items that live deployments read at request time.", source: assisted }
+  patch_url_protection_bypass: { class: privilege, notes: "Changes the protection bypass for a URL, which decides who can reach it without signing in.", source: assisted }
+  pause_project: { class: destructive, notes: "Pauses a project, taking its production deployment offline.", source: assisted }
+  put_firewall_config: { class: destructive, notes: "Replaces the whole firewall configuration, which can remove protections or block real users.", source: assisted }
+  read_access_group: { class: read, source: assisted }
+  read_access_group_project: { class: read, source: assisted }
+  read_session_file: { class: read, source: assisted }
+  record_events: { class: write, notes: "Records Remote Cache usage events.", source: assisted }
+  replace_domain_dns_records: { class: destructive, notes: "Replaces a domain's DNS records.", source: assisted }
+  reply_to_toolbar_thread: { class: write, source: assisted }
+  request_promote: { class: destructive, notes: "Points production traffic at a chosen deployment.", source: assisted }
+  request_rollback: { class: destructive, notes: "Points production traffic back at an earlier deployment.", source: assisted }
+  rerequest_check: { class: write, source: assisted }
+  restore_edge_config_backup: { class: destructive, notes: "Replaces the current config with a backup.", source: assisted }
+  restore_redirects: { class: destructive, notes: "Resets staged redirects to production, removing staged changes.", source: assisted }
+  retry_vercel_ci_invocation: { class: destructive, notes: "Starts another CI attempt, which runs the team's jobs again and can deploy.", source: assisted }
+  revoke_kms_signing_key: { class: destructive, notes: "Revokes a signing key; tokens it signed stop working. It only takes access away.", source: assisted }
+  run_session_command: { class: egress, notes: "Runs any command in a sandbox, which can reach the internet unless its network policy blocks it.", source: assisted }
+  search_domains: { class: read, source: assisted }
+  search_repo: { class: read, source: assisted }
+  search_vercel_documentation: { class: read, source: assisted }
+  stage_redirects: { class: write, notes: "Stages redirects; production is not changed until a version is promoted.", source: assisted }
+  stage_routes: { class: write, notes: "Stages routing rules; production is not changed until a version is promoted.", source: assisted }
+  start_rolling_release: { class: destructive, notes: "Starts sending production traffic to a new deployment.", source: assisted }
+  stop_session: { class: destructive, notes: "Stops a sandbox session; unsaved state is lost.", source: assisted }
+  submit_feedback: { class: egress, tags: [optional, sends-message], notes: "Sends free text to Vercel, which could carry project data out.", source: assisted }
+  test_drain: { class: egress, notes: "Sends a test delivery to the drain's URL.", source: assisted }
+  ui_get_build_log_excerpt: { class: read, tags: [optional], notes: "App-only tool used by the deployments card.", source: assisted }
+  unpause_project: { class: write, source: assisted }
+  update_attack_challenge_mode: { class: destructive, notes: "Turns Attack Challenge Mode on (challenges every visitor) or off (removes that protection).", source: assisted }
+  update_bulk_redirect_version: { class: destructive, notes: "Promotes staged redirects to production or restores an earlier production version.", source: assisted }
+  update_connector: { class: destructive, notes: "Changes a connector's configuration, which can break or change the private connections projects use.", source: assisted }
+  update_drain: { class: destructive, notes: "Can disable a drain or point it at another URL, sending its data there.", source: assisted }
+  update_edge_config: { class: destructive, source: assisted }
+  update_firewall_config: { class: destructive, notes: "Changes firewall rules, which can remove protections, add bypasses or block real users.", source: assisted }
+  update_flag: { class: destructive, notes: "Changes a flag, which changes how live deployments behave.", source: assisted }
+  update_flag_segment: { class: destructive, notes: "Changes who a segment matches, which changes flag results in live deployments.", source: assisted }
+  update_flag_settings: { class: destructive, source: assisted }
+  update_kms_issuer: { class: privilege, source: assisted }
+  update_kms_issuer_policy: { class: privilege, notes: "Changes what an issuer may sign tokens for.", source: assisted }
+  update_project: { class: privilege, notes: "Updates any project setting through Vercel's update-project call, including build commands, the Git link and deployment protection.", source: assisted }
+  update_project_deployment_protection: { class: privilege, notes: "Changes password protection, Vercel Authentication and Trusted IPs; can disable protection and expose deployments.", source: assisted }
+  update_project_protection_bypass: { class: privilege, notes: "Creates or revokes the secret that lets automation bypass deployment protection.", source: assisted }
+  update_record: { class: destructive, notes: "Changes a DNS record, which can send traffic or email somewhere else.", source: assisted }
+  update_rolling_release_config: { class: destructive, source: assisted }
+  update_route_versions: { class: destructive, notes: "Promotes, restores or discards a routing rule version.", source: assisted }
+  update_sandbox: { class: write, source: assisted }
+  update_session_network_policy: { class: privilege, notes: "Changes which hosts a sandbox may reach, and can open it to the whole internet.", source: assisted }
+  upload_artifact: { class: destructive, notes: "Uploads a Remote Cache artifact that later builds sharing the cache can download and use as build output.", source: assisted }
+  upload_file: { class: write, notes: "Uploads files for a later deployment; nothing is deployed by this call.", source: assisted }
+  upsert_connector_project_connection: { class: privilege, notes: "Connects a connector to a project, giving that project's deployments its network access.", source: assisted }
+  use_vercel_cli: { class: read, tags: [optional], notes: "Returns guidance on Vercel CLI commands; it runs nothing. Only on the /cli/mcp connection.", source: assisted }
+  verify_project_domain: { class: write, source: assisted }
+  web_fetch_vercel_url: { class: read, notes: "Fetches a URL of the team's own deployment, passing deployment protection with the user's access; a GET to an app route runs that route.", source: assisted }
+  write_session_files: { class: write, notes: "Writes files inside a sandbox.", source: assisted }

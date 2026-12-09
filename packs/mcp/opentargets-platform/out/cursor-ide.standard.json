@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "opentargets-platform:batch_query_open_targets_graphql",
+    "opentargets-platform:get_open_targets_graphql_schema",
+    "opentargets-platform:get_type_dependencies",
+    "opentargets-platform:query_open_targets_graphql",
+    "opentargets-platform:search_entities"
+  ]
+}

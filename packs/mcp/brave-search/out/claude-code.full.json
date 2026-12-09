@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__brave-search__brave_answers",
+      "mcp__brave-search__brave_image_search",
+      "mcp__brave-search__brave_llm_context",
+      "mcp__brave-search__brave_local_search",
+      "mcp__brave-search__brave_news_search",
+      "mcp__brave-search__brave_place_search",
+      "mcp__brave-search__brave_summarizer",
+      "mcp__brave-search__brave_video_search",
+      "mcp__brave-search__brave_web_search"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

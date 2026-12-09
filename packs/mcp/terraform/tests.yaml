@@ -1,0 +1,30 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive, privilege), including the optional HCP Terraform/TFE tools.
+cases:
+  # read
+  - { name: "read-only lets the agent search provider docs", profile: read-only, tool: search_provider_docs, expect: allow }
+  - { name: "read-only lets the agent look up a module version", profile: read-only, tool: get_latest_module_version, expect: allow }
+  - { profile: standard, tool: search_modules, expect: allow }
+  - { profile: full, tool: get_policy_details, expect: allow }
+  - { name: "read-only lets the agent list HCP Terraform workspaces", profile: read-only, tool: list_workspaces, expect: allow }
+  - { profile: standard, tool: get_plan_logs, expect: allow }
+  # write
+  - { name: "read-only blocks creating a workspace", profile: read-only, tool: create_workspace, expect: deny }
+  - { name: "standard asks before creating a project", profile: standard, tool: create_project, expect: ask }
+  - { profile: full, tool: create_workspace_tags, expect: allow }
+  - { name: "standard asks before creating a Sentinel plan export", profile: standard, tool: get_sentinel_mock, expect: ask }
+  # destructive
+  - { name: "standard blocks starting a Terraform run", profile: standard, tool: create_run, expect: deny }
+  - { name: "full asks before applying a run", profile: full, tool: action_run, expect: ask }
+  - { name: "full asks before deleting a workspace", profile: full, tool: delete_workspace_safely, expect: ask }
+  - { profile: standard, tool: update_workspace_variable, expect: deny }
+  - { profile: standard, tool: force_unlock_workspace, expect: deny }
+  - { profile: full, tool: attach_variable_set_to_workspaces, expect: ask }
+  - { profile: read-only, tool: create_variable_set, expect: deny }
+  # privilege
+  - { name: "standard denies granting a team access", profile: standard, tool: grant_team_access, expect: deny }
+  - { name: "full asks before adding a team member", profile: full, tool: add_team_member, expect: ask }
+  - { profile: read-only, tool: create_team, expect: deny }
+  - { profile: full, tool: grant_team_access, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

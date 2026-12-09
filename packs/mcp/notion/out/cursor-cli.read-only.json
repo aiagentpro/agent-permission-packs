@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(notion:API-get-block-children)",
+      "Mcp(notion:API-get-self)",
+      "Mcp(notion:API-get-user)",
+      "Mcp(notion:API-get-users)",
+      "Mcp(notion:API-list-data-source-templates)",
+      "Mcp(notion:API-post-search)",
+      "Mcp(notion:API-query-data-source)",
+      "Mcp(notion:API-retrieve-a-block)",
+      "Mcp(notion:API-retrieve-a-comment)",
+      "Mcp(notion:API-retrieve-a-data-source)",
+      "Mcp(notion:API-retrieve-a-database)",
+      "Mcp(notion:API-retrieve-a-page)",
+      "Mcp(notion:API-retrieve-a-page-property)",
+      "Mcp(notion:API-retrieve-page-markdown)"
+    ],
+    "deny": [
+      "Mcp(notion:API-create-a-comment)",
+      "Mcp(notion:API-create-a-data-source)",
+      "Mcp(notion:API-delete-a-block)",
+      "Mcp(notion:API-move-page)",
+      "Mcp(notion:API-patch-block-children)",
+      "Mcp(notion:API-patch-page)",
+      "Mcp(notion:API-post-page)",
+      "Mcp(notion:API-update-a-block)",
+      "Mcp(notion:API-update-a-data-source)",
+      "Mcp(notion:API-update-page-markdown)"
+    ]
+  }
+}

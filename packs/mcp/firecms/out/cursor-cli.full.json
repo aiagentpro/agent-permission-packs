@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(firecms:count_documents)",
+      "Mcp(firecms:create_firecms_webapp)",
+      "Mcp(firecms:enable_firestore)",
+      "Mcp(firecms:enable_project_apis)",
+      "Mcp(firecms:export_collection)",
+      "Mcp(firecms:firecms_get_current_user)",
+      "Mcp(firecms:firecms_login)",
+      "Mcp(firecms:firecms_logout)",
+      "Mcp(firecms:generate_collection)",
+      "Mcp(firecms:get_collection_schema)",
+      "Mcp(firecms:get_document)",
+      "Mcp(firecms:get_project_config)",
+      "Mcp(firecms:get_project_setup_status)",
+      "Mcp(firecms:get_root_collections)",
+      "Mcp(firecms:infer_collections_from_data)",
+      "Mcp(firecms:list_collection_schemas)",
+      "Mcp(firecms:list_databases)",
+      "Mcp(firecms:list_documents)",
+      "Mcp(firecms:list_firebase_projects)",
+      "Mcp(firecms:list_firestore_locations)",
+      "Mcp(firecms:list_projects)",
+      "Mcp(firecms:list_subcollections)",
+      "Mcp(firecms:list_users)",
+      "Mcp(firecms:modify_collection)",
+      "Mcp(firecms:preview_inferred_schema)",
+      "Mcp(firecms:setup_all_collections)"
+    ],
+    "deny": []
+  }
+}

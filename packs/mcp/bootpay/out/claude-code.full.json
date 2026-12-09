@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__bootpay__detect_project_stack",
+      "mcp__bootpay__get_auth_status",
+      "mcp__bootpay__get_cs_guide",
+      "mcp__bootpay__get_csp_allowlist",
+      "mcp__bootpay__get_doc",
+      "mcp__bootpay__get_integration_context",
+      "mcp__bootpay__get_payment_settings",
+      "mcp__bootpay__get_sdk_versions",
+      "mcp__bootpay__get_seller",
+      "mcp__bootpay__get_setup_checklist",
+      "mcp__bootpay__get_troubleshooting",
+      "mcp__bootpay__get_widget",
+      "mcp__bootpay__get_widget_default_styles",
+      "mcp__bootpay__list_api_scopes",
+      "mcp__bootpay__list_docs",
+      "mcp__bootpay__list_keychains",
+      "mcp__bootpay__list_projects",
+      "mcp__bootpay__list_toolsets",
+      "mcp__bootpay__list_widgets",
+      "mcp__bootpay__logout",
+      "mcp__bootpay__search_docs",
+      "mcp__bootpay__search_sellers"
+    ],
+    "ask": [
+      "mcp__bootpay__activate_payment_method",
+      "mcp__bootpay__browser_login",
+      "mcp__bootpay__browser_select_project",
+      "mcp__bootpay__configure_widget",
+      "mcp__bootpay__create_keychain",
+      "mcp__bootpay__create_project",
+      "mcp__bootpay__create_seller",
+      "mcp__bootpay__create_widget",
+      "mcp__bootpay__delete_keychain",
+      "mcp__bootpay__delete_widget",
+      "mcp__bootpay__generate_payment_code",
+      "mcp__bootpay__login",
+      "mcp__bootpay__read_business_certificate",
+      "mcp__bootpay__set_payment_mode",
+      "mcp__bootpay__set_sandbox_mode",
+      "mcp__bootpay__set_token",
+      "mcp__bootpay__switch_project",
+      "mcp__bootpay__update_payment_resource",
+      "mcp__bootpay__update_seller",
+      "mcp__bootpay__update_widget"
+    ],
+    "deny": []
+  }
+}

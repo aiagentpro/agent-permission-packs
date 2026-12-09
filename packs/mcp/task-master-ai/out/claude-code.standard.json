@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__task-master-ai__get_task",
+      "mcp__task-master-ai__get_tasks",
+      "mcp__task-master-ai__next_task"
+    ],
+    "ask": [
+      "mcp__task-master-ai__set_task_status",
+      "mcp__task-master-ai__update_subtask"
+    ],
+    "deny": [
+      "mcp__task-master-ai__expand_task",
+      "mcp__task-master-ai__parse_prd"
+    ]
+  }
+}

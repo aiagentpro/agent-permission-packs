@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "magicuidesign:getRegistryItem",
+    "magicuidesign:listRegistryItems",
+    "magicuidesign:searchRegistryItems"
+  ]
+}

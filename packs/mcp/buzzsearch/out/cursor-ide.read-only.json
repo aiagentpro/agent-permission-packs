@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "buzzsearch:get_balance",
+    "buzzsearch:get_comments",
+    "buzzsearch:get_quotes",
+    "buzzsearch:get_search",
+    "buzzsearch:get_sources",
+    "buzzsearch:list_searches"
+  ]
+}

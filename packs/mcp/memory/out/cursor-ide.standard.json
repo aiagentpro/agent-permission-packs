@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "memory:open_nodes",
+    "memory:read_graph",
+    "memory:search_nodes"
+  ]
+}

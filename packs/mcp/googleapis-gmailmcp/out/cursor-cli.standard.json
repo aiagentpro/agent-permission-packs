@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(googleapis-gmailmcp:get_draft)",
+      "Mcp(googleapis-gmailmcp:get_message)",
+      "Mcp(googleapis-gmailmcp:get_thread)",
+      "Mcp(googleapis-gmailmcp:list_drafts)",
+      "Mcp(googleapis-gmailmcp:list_filters)",
+      "Mcp(googleapis-gmailmcp:list_labels)",
+      "Mcp(googleapis-gmailmcp:search_threads)"
+    ],
+    "deny": [
+      "Mcp(googleapis-gmailmcp:apply_sensitive_message_label)",
+      "Mcp(googleapis-gmailmcp:apply_sensitive_thread_label)",
+      "Mcp(googleapis-gmailmcp:mark_message_spam)",
+      "Mcp(googleapis-gmailmcp:mark_thread_spam)",
+      "Mcp(googleapis-gmailmcp:trash_message)",
+      "Mcp(googleapis-gmailmcp:trash_thread)",
+      "Mcp(googleapis-gmailmcp:unlabel_message)",
+      "Mcp(googleapis-gmailmcp:unlabel_thread)"
+    ]
+  }
+}

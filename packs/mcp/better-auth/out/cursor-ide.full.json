@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "better-auth:get_doc",
+    "better-auth:search_docs"
+  ]
+}

@@ -1,0 +1,30 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive, privilege), including optional toolsets.
+cases:
+  # read
+  - { name: "read-only lets the agent list pods", profile: read-only, tool: pods_list, expect: allow }
+  - { name: "read-only lets the agent read pod logs", profile: read-only, tool: pods_log, expect: allow }
+  - { profile: standard, tool: resources_get, expect: allow }
+  - { profile: full, tool: events_list, expect: allow }
+  - { profile: read-only, tool: helm_list, expect: allow }
+  - { profile: standard, tool: execute_instant_query, expect: allow }
+  # write
+  - { name: "read-only blocks cloning a VM", profile: read-only, tool: vm_clone, expect: deny }
+  - { name: "standard asks before creating a VM from a template", profile: standard, tool: vm_create_from_template, expect: ask }
+  - { profile: full, tool: vm_clone, expect: allow }
+  # destructive
+  - { name: "read-only blocks running a pod", profile: read-only, tool: pods_run, expect: deny }
+  - { name: "standard blocks running a pod, which can take over a Service", profile: standard, tool: pods_run, expect: deny }
+  - { name: "standard blocks exec into a pod", profile: standard, tool: pods_exec, expect: deny }
+  - { name: "full asks before deleting a resource", profile: full, tool: resources_delete, expect: ask }
+  - { profile: standard, tool: resources_scale, expect: deny }
+  - { profile: full, tool: pods_delete, expect: ask }
+  - { profile: standard, tool: helm_uninstall, expect: deny }
+  - { profile: full, tool: tekton_pipeline_start, expect: ask }
+  # privilege
+  - { name: "standard blocks applying any manifest, which can grant cluster-admin", profile: standard, tool: resources_create_or_update, expect: deny }
+  - { name: "full asks before applying any manifest", profile: full, tool: resources_create_or_update, expect: ask }
+  - { name: "full asks before installing a Helm chart", profile: full, tool: helm_install, expect: ask }
+  - { profile: read-only, tool: kiali_manage_istio_config, expect: deny }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

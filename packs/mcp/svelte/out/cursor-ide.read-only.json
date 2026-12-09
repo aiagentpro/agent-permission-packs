@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "svelte:get-documentation",
+    "svelte:list-sections",
+    "svelte:playground-link",
+    "svelte:svelte-autofixer"
+  ]
+}

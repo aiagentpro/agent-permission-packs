@@ -1,0 +1,17 @@
+{
+  "mcpAllowlist": [
+    "certscore:certscore_explain_finding",
+    "certscore:certscore_export_findings",
+    "certscore:certscore_get_connection_status",
+    "certscore:certscore_get_evidence",
+    "certscore:certscore_get_latest_domain_pre_consent_cookies_trackers",
+    "certscore:certscore_get_latest_domain_scan",
+    "certscore:certscore_get_pre_consent_cookies_trackers",
+    "certscore:certscore_get_report",
+    "certscore:certscore_get_report_evidence_page",
+    "certscore:certscore_get_scan",
+    "certscore:certscore_get_scan_bundle",
+    "certscore:certscore_get_scan_status",
+    "certscore:certscore_list_findings"
+  ]
+}

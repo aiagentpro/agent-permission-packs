@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(memory:open_nodes)",
+      "Mcp(memory:read_graph)",
+      "Mcp(memory:search_nodes)"
+    ],
+    "deny": [
+      "Mcp(memory:delete_entities)",
+      "Mcp(memory:delete_observations)",
+      "Mcp(memory:delete_relations)"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "dev:learn_shopify_api",
+    "dev:search_docs_chunks",
+    "dev:validate",
+    "dev:validate_theme"
+  ]
+}

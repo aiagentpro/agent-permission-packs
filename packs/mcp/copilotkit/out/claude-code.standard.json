@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [
+      "mcp__copilotkit__explore-code",
+      "mcp__copilotkit__explore-docs",
+      "mcp__copilotkit__search-ag-ui-code",
+      "mcp__copilotkit__search-ag-ui-docs",
+      "mcp__copilotkit__search-code",
+      "mcp__copilotkit__search-docs",
+      "mcp__copilotkit__submit-feedback"
+    ],
+    "deny": []
+  }
+}

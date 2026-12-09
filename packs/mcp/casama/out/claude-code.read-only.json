@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__casama__check_plugin",
+      "mcp__casama__gallery_search",
+      "mcp__casama__get_api_operation",
+      "mcp__casama__get_domain",
+      "mcp__casama__get_run",
+      "mcp__casama__list_approvals",
+      "mcp__casama__list_bots",
+      "mcp__casama__list_doc_pages",
+      "mcp__casama__list_domains",
+      "mcp__casama__list_packs",
+      "mcp__casama__list_routines",
+      "mcp__casama__list_sites",
+      "mcp__casama__list_workspaces",
+      "mcp__casama__preview_pack",
+      "mcp__casama__read_doc",
+      "mcp__casama__search_docs",
+      "mcp__casama__search_domains",
+      "mcp__casama__what_needs_me"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__casama__ask_bot",
+      "mcp__casama__check_domain",
+      "mcp__casama__connect_domain",
+      "mcp__casama__decide_approval",
+      "mcp__casama__install_pack",
+      "mcp__casama__react_to_message",
+      "mcp__casama__run_routine"
+    ]
+  }
+}

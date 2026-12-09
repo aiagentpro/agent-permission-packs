@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__hf__hf_fs",
+      "mcp__hf__hf_whoami",
+      "mcp__hf__hub_repo_details",
+      "mcp__hf__hub_repo_search"
+    ],
+    "ask": [
+      "mcp__hf__create_repo",
+      "mcp__hf__dynamic_space",
+      "mcp__hf__hf_fs_write",
+      "mcp__hf__hf_jobs",
+      "mcp__hf__hf_sandbox",
+      "mcp__hf__hf_sandbox_exec",
+      "mcp__hf__hf_sandbox_fs"
+    ],
+    "deny": []
+  }
+}

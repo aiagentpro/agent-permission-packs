@@ -1,0 +1,13 @@
+{
+  "mcpAllowlist": [
+    "brave-search:brave_answers",
+    "brave-search:brave_image_search",
+    "brave-search:brave_llm_context",
+    "brave-search:brave_local_search",
+    "brave-search:brave_news_search",
+    "brave-search:brave_place_search",
+    "brave-search:brave_summarizer",
+    "brave-search:brave_video_search",
+    "brave-search:brave_web_search"
+  ]
+}

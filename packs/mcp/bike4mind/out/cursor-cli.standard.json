@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(bike4mind:get_comparison)",
+      "Mcp(bike4mind:get_open_core_facts)",
+      "Mcp(bike4mind:get_product)",
+      "Mcp(bike4mind:get_site_info)",
+      "Mcp(bike4mind:list_models)",
+      "Mcp(bike4mind:list_products)",
+      "Mcp(bike4mind:search_blog_posts)",
+      "Mcp(bike4mind:whats_new)"
+    ],
+    "deny": []
+  }
+}

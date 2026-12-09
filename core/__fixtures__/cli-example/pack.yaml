@@ -1,0 +1,10 @@
+id: cli-example
+kind: cli
+server:
+  distributions:
+    - { type: binary, repo: "https://github.com/cli/cli", versions: ">=2.40.0" }
+status: draft
+commands:
+  "gh pr view *": { class: read }
+  "gh pr merge *": { class: destructive }
+  "gh secret set *": { class: privilege }

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(googleapis-drivemcp:download_file_content)",
+      "Mcp(googleapis-drivemcp:get_file_metadata)",
+      "Mcp(googleapis-drivemcp:get_file_permissions)",
+      "Mcp(googleapis-drivemcp:get_shared_drive_metadata)",
+      "Mcp(googleapis-drivemcp:list_file_revisions)",
+      "Mcp(googleapis-drivemcp:list_recent_files)",
+      "Mcp(googleapis-drivemcp:list_shared_drives)",
+      "Mcp(googleapis-drivemcp:read_file_content)",
+      "Mcp(googleapis-drivemcp:search_files)"
+    ],
+    "deny": [
+      "Mcp(googleapis-drivemcp:trash_file)",
+      "Mcp(googleapis-drivemcp:update_file)",
+      "Mcp(googleapis-drivemcp:upload_file_revision)"
+    ]
+  }
+}

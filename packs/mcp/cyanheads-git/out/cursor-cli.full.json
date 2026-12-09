@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cyanheads-git:git_blame)",
+      "Mcp(cyanheads-git:git_changelog_analyze)",
+      "Mcp(cyanheads-git:git_diff)",
+      "Mcp(cyanheads-git:git_log)",
+      "Mcp(cyanheads-git:git_reflog)",
+      "Mcp(cyanheads-git:git_show)",
+      "Mcp(cyanheads-git:git_status)",
+      "Mcp(cyanheads-git:git_wrapup_instructions)"
+    ],
+    "deny": []
+  }
+}

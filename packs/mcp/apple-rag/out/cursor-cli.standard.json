@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(apple-rag:browse)",
+      "Mcp(apple-rag:fetch)",
+      "Mcp(apple-rag:search)"
+    ],
+    "deny": []
+  }
+}

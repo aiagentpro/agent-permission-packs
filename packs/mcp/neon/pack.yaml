@@ -1,0 +1,166 @@
+# Neon MCP server (Neon, hosted at mcp.neon.tech; code in neondatabase/mcp-server-neon, whose tool definitions come from
+# the @neon/tools package; the old npm package @neondatabase/mcp-server-neon is deprecated in favour of the hosted server).
+# Tool list checked against the hosted server's public tool listing (mcp.neon.tech/api/list-tools, unscoped and in write
+# mode) on 2026-12-01, when its health endpoint reported version 2.0.0, and the source at commit 0a96622 (mcp/tools/
+# definitions.ts, operations.ts, grant-filter.ts, mcp/utils/secrets.ts) with @neon/tools 2.21.3 (lib/policy.js,
+# lib/ergonomic/catalog.js): the same 143 tools.
+# A connection can narrow the list: read-only mode (?readonly=true, the x-read-only header or a read-only OAuth scope) keeps only the tools Neon marks read-only
+# safe, which then run SQL in a read-only transaction; a project or scope grant hides tools outside it. Stored secrets
+# (role passwords, OAuth client secrets, SMTP passwords) are redacted by default (secrets=setup).
+# The SQL tools run any statement as the database owner by default, so like the Supabase pack they are privilege; tools
+# that hand out a password, token, secret or presigned URL are privilege too, as are the Neon Auth tools that decide who
+# can sign in to the user's app.
+# Not behaviour-tested: every tool needs a Neon login or API key.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: neon
+kind: mcp
+name: "Neon"
+server:
+  distributions:
+    - { type: "remote", url: "https://mcp.neon.tech/mcp" }
+status: checked
+checked_against: "hosted server 2.0.0 tool listing (mcp.neon.tech/api/list-tools) on 2026-12-01; neondatabase/mcp-server-neon at 0a96622 (mcp/tools/definitions.ts, operations.ts, grant-filter.ts, mcp/utils/secrets.ts) and @neon/tools 2.21.3 (lib/policy.js, lib/ergonomic/catalog.js)"
+tools:
+  add_auth_oauth_provider: { class: privilege, notes: "Adds a social login provider, a new way to sign in to the app.", source: assisted }
+  add_auth_trusted_domain: { class: privilege, notes: "Adds a domain Neon Auth may redirect to after sign-in, where sign-in tokens can land.", source: assisted }
+  call_api: { class: privilege, notes: "Sends any request (any method and path) to the Neon API with the user's credentials, including creating API keys and changing project permissions.", source: assisted }
+  compare_database_schema: { class: read, notes: "Diffs a database's schema between two branches; changes nothing.", source: assisted }
+  complete_database_migration: { class: privilege, notes: "Applies a prepared migration's SQL to the parent branch, which can GRANT or create roles, and deletes the temporary branch.", source: assisted }
+  complete_query_tuning: { class: privilege, notes: "Applies the agent's suggested SQL statements to the main branch, with the same reach as run_sql.", source: assisted }
+  count_projects: { class: read, source: assisted }
+  create_auth_oauth_client: { class: privilege, notes: "Registers an OAuth client, which can then obtain tokens, and returns its secret.", source: assisted }
+  create_auth_user: { class: privilege, notes: "Creates an app user who can sign in right away.", source: assisted }
+  create_branch: { class: egress, tags: [moves-money], notes: "Creates a branch from its parent's data, with a compute unless no_compute; computes are billed.", source: assisted }
+  create_credential: { class: privilege, notes: "Issues a scoped credential and returns its token.", source: assisted }
+  create_postgres_database: { class: write, source: assisted }
+  create_postgres_endpoint: { class: write, notes: "Creates a compute endpoint, which can be billed.", source: assisted }
+  create_postgres_role: { class: privilege, notes: "Creates a Postgres role and returns its password; the default access joins neon_superuser.", source: assisted }
+  create_project: { class: egress, tags: [moves-money], notes: "Creates a project with a default branch and a compute, which can be billed.", source: assisted }
+  create_snapshot: { class: write, source: assisted }
+  create_storage_bucket: { class: egress, tags: [publishes], notes: "Creates an object storage bucket; with access_level public_read anyone can read its objects.", source: assisted }
+  create_trigger: { class: destructive, notes: "Creates a trigger that runs a function on a cron schedule or after uploads, with nobody watching each run.", source: assisted }
+  delete_auth_oauth_client: { class: privilege, notes: "Deletes an OAuth client; tokens already issued stay valid.", source: assisted }
+  delete_auth_oauth_provider: { class: privilege, notes: "Removes a social login provider, taking away that way to sign in.", source: assisted }
+  delete_auth_trusted_domain: { class: privilege, notes: "Removes domains Neon Auth may redirect to after sign-in.", source: assisted }
+  delete_auth_user: { class: privilege, notes: "Deletes an app user, irreversibly.", source: assisted }
+  delete_branch: { class: destructive, notes: "Deletes a branch with all its data and disconnects its clients.", source: assisted }
+  delete_data_api: { class: destructive, notes: "Deletes the Data API for a database; requests to its endpoint start failing.", source: assisted }
+  delete_function: { class: destructive, notes: "Deletes a function from a branch.", source: assisted }
+  delete_functions_custom_domain: { class: destructive, source: assisted }
+  delete_postgres_database: { class: destructive, notes: "Deletes a database and its data.", source: assisted }
+  delete_postgres_endpoint: { class: destructive, notes: "Deletes a compute endpoint and drops its connections.", source: assisted }
+  delete_postgres_role: { class: privilege, notes: "Deletes a Postgres role, taking away its access.", source: assisted }
+  delete_project: { class: destructive, notes: "Deletes a project with all its branches, computes, databases and roles.", source: assisted }
+  delete_snapshot: { class: destructive, source: assisted }
+  delete_storage_bucket: { class: destructive, source: assisted }
+  delete_storage_object: { class: destructive, source: assisted }
+  delete_storage_objects_by_prefix: { class: destructive, notes: "Soft-deletes every object under a key prefix.", source: assisted }
+  delete_trigger: { class: destructive, source: assisted }
+  deploy_function: { class: destructive, notes: "Deploys new function code that serves the function's traffic; the code can do anything the runtime allows.", source: assisted }
+  describe_branch: { class: read, source: assisted }
+  describe_project: { class: read, source: assisted }
+  describe_table_schema: { class: read, source: assisted }
+  disable_auth: { class: destructive, notes: "Disables Neon Auth on a branch; delete_data also drops the neon_auth schema and its users.", source: assisted }
+  disable_realtime: { class: destructive, notes: "Disables Realtime on a branch and discards its secret.", source: assisted }
+  enable_realtime: { class: privilege, notes: "Enables Realtime or changes its allowed origins (who may connect); enabling also turns on logical replication for the whole project, which cannot be undone, and suspends every compute.", source: assisted }
+  explain_sql_statement: { class: privilege, notes: "Returns a statement's plan; with analyze true it executes the statement, so it reaches as far as run_sql.", source: assisted }
+  fetch: { class: read, notes: "Returns one resource found by search.", source: assisted }
+  finalize_branch_restore: { class: destructive, notes: "Moves the original branch's computes onto a restored branch, restarting them, and takes over its name.", source: assisted }
+  get_ai_gateway: { class: read, source: assisted }
+  get_auth: { class: read, source: assisted }
+  get_auth_oauth_client: { class: read, source: assisted }
+  get_auth_oauth_server: { class: read, source: assisted }
+  get_branch: { class: read, source: assisted }
+  get_branch_consumption: { class: read, source: assisted }
+  get_connection_string: { class: privilege, notes: "Returns a connection string with a role's password (the database owner by default), handing the agent a database credential.", source: assisted }
+  get_data_api: { class: read, source: assisted }
+  get_database_tables: { class: read, source: assisted }
+  get_default_branch: { class: read, source: assisted }
+  get_doc: { class: read, notes: "Returns one neon.com docs page by slug.", source: assisted }
+  get_function: { class: read, source: assisted }
+  get_neon_auth_config: { class: read, notes: "Reads a branch's Neon Auth settings; stored secrets such as the SMTP password are redacted unless the connection allows secrets=all.", source: assisted }
+  get_operation: { class: read, source: assisted }
+  get_postgres_database: { class: read, source: assisted }
+  get_postgres_endpoint: { class: read, source: assisted }
+  get_postgres_role: { class: read, notes: "Lists a branch's Postgres roles; stored passwords are redacted unless the connection allows secrets=all.", source: assisted }
+  get_project_consumption: { class: read, source: assisted }
+  get_realtime: { class: read, source: assisted }
+  get_realtime_secret: { class: privilege, notes: "Returns the secret that issues Realtime tokens for the branch (withheld unless the connection allows secrets=all).", source: assisted }
+  get_snapshot_schedule: { class: read, source: assisted }
+  get_storage: { class: read, source: assisted }
+  get_trigger: { class: read, source: assisted }
+  inspect_database: { class: read, notes: "Runs one of a fixed set of read-only neon inspect checks; it takes no SQL.", source: assisted }
+  list_auth_oauth_clients: { class: read, source: assisted }
+  list_auth_oauth_providers: { class: read, notes: "Lists social login providers; their client secrets are redacted unless the connection allows secrets=all.", source: assisted }
+  list_auth_trusted_domains: { class: read, source: assisted }
+  list_branch_computes: { class: read, source: assisted }
+  list_branches: { class: read, source: assisted }
+  list_credentials: { class: read, source: assisted }
+  list_functions: { class: read, source: assisted }
+  list_functions_custom_domains: { class: read, source: assisted }
+  list_incidents: { class: read, source: assisted }
+  list_log_field_values: { class: read, source: assisted }
+  list_log_fields: { class: read, source: assisted }
+  list_operations: { class: read, source: assisted }
+  list_organizations: { class: read, source: assisted }
+  list_postgres_databases: { class: read, source: assisted }
+  list_postgres_endpoints: { class: read, source: assisted }
+  list_postgres_roles: { class: read, notes: "Lists a branch's Postgres roles; stored passwords are redacted unless the connection allows secrets=all.", source: assisted }
+  list_project_members: { class: read, source: assisted }
+  list_project_permissions: { class: read, source: assisted }
+  list_projects: { class: read, source: assisted }
+  list_regions: { class: read, source: assisted }
+  list_slow_queries: { class: read, notes: "Lists queries from pg_stat_statements; it runs no statement of the agent's.", source: assisted }
+  list_snapshots: { class: read, source: assisted }
+  list_storage_buckets: { class: read, source: assisted }
+  list_storage_objects: { class: read, source: assisted }
+  list_triggers: { class: read, source: assisted }
+  prepare_database_migration: { class: egress, notes: "Runs the agent's migration SQL as the database owner on a new temporary branch (a copy of the parent's data); there SQL extensions such as dblink and postgres_fdw can connect to any host.", source: assisted }
+  prepare_query_tuning: { class: egress, notes: "Runs EXPLAIN ANALYZE of the agent's SQL on a new temporary branch (a copy of the data), which executes it; SQL extensions such as dblink can connect to any host.", source: assisted }
+  presign_storage_object: { class: privilege, notes: "Returns a presigned URL that lets anyone holding it read or write one object, with no other credentials.", source: assisted }
+  provision_neon_auth: { class: write, notes: "Enables Neon Auth on a branch and creates the neon_auth schema; nobody can sign in until users or providers are added.", source: assisted }
+  provision_neon_data_api: { class: privilege, notes: "Creates the Data API, a REST interface over a database, with its auth provider and optional default grants.", source: assisted }
+  query_logs: { class: read, notes: "Reads a branch's logs.", source: assisted }
+  query_loki_logs: { class: read, notes: "Reads a branch's logs.", source: assisted }
+  recover_project: { class: write, notes: "Recovers a project deleted in the last 7 days.", source: assisted }
+  register_functions_custom_domain: { class: egress, tags: [publishes], notes: "Routes a domain to a function so it serves public traffic once the CNAME resolves.", source: assisted }
+  reset_from_parent: { class: destructive, notes: "Resets a branch to its parent's state, discarding the branch's own changes.", source: assisted }
+  reset_postgres_role_password: { class: privilege, notes: "Sets a new password for a role and returns it, cutting off whoever held the old one.", source: assisted }
+  restart_postgres_endpoint: { class: destructive, notes: "Restarts a compute, dropping its connections.", source: assisted }
+  restore_snapshot: { class: destructive, notes: "Restores a snapshot into a new branch; finalize true replaces the target branch with it.", source: assisted }
+  revoke_credential: { class: privilege, notes: "Revokes a scoped credential, taking away its access.", source: assisted }
+  rotate_auth_oauth_client_secret: { class: privilege, notes: "Issues a new OAuth client secret and returns it; the old one stops working at once.", source: assisted }
+  rotate_credential: { class: privilege, notes: "Replaces a scoped credential's secrets and returns them.", source: assisted }
+  rotate_realtime_secret: { class: privilege, notes: "Replaces the Realtime secret; tokens signed with the old one stop working.", source: assisted }
+  run_sql: { class: privilege, notes: "Runs any SQL statement as the chosen role (the database owner by default): it can GRANT, create roles, drop data and connect out with extensions such as dblink.", source: assisted }
+  run_sql_transaction: { class: privilege, notes: "Runs several SQL statements in one transaction, with the same reach as run_sql.", source: assisted }
+  search: { class: read, notes: "Searches the account's organizations, projects, branches, computes and snapshots by name or id.", source: assisted }
+  search_api: { class: read, source: assisted }
+  search_docs: { class: read, notes: "Searches neon.com docs.", source: assisted }
+  send_auth_test_email: { class: egress, tags: [sends-message], notes: "Sends a test email through the branch's saved SMTP provider to any address.", source: assisted }
+  send_feedback: { class: egress, tags: [sends-message], notes: "Sends free-text feedback to the Neon team.", source: assisted }
+  set_default_branch: { class: destructive, notes: "Moves the default flag to another branch, which changes what the project's default connection reaches.", source: assisted }
+  set_snapshot_schedule: { class: destructive, notes: "Replaces a branch's automatic snapshot schedule, which can stop future snapshots.", source: assisted }
+  start_postgres_endpoint: { class: write, notes: "Starts a suspended compute, which is billed while it runs.", source: assisted }
+  suspend_postgres_endpoint: { class: destructive, notes: "Suspends a compute, dropping its connections.", source: assisted }
+  update_auth_allow_localhost: { class: privilege, notes: "Sets whether Neon Auth accepts localhost origins.", source: assisted }
+  update_auth_config: { class: write, source: assisted }
+  update_auth_email_and_password: { class: privilege, notes: "Changes email and password sign-in, including email verification.", source: assisted }
+  update_auth_email_provider: { class: privilege, notes: "Sets the SMTP server that sends Neon Auth's emails, including sign-in links and codes.", source: assisted }
+  update_auth_logs_export: { class: write, notes: "Turns the export of Neon Auth logs to Neon's log platform on or off.", source: assisted }
+  update_auth_oauth_client: { class: privilege, notes: "Changes an OAuth client's redirect URIs, resources, consent or disabled state.", source: assisted }
+  update_auth_oauth_provider: { class: privilege, notes: "Changes a social login provider's client credentials.", source: assisted }
+  update_auth_oauth_server: { class: privilege, notes: "Configures Neon Auth as an OAuth 2.1 server and replaces the resources it grants tokens for.", source: assisted }
+  update_auth_plugins_magic_link: { class: privilege, notes: "Changes magic link sign-in.", source: assisted }
+  update_auth_plugins_organization: { class: write, notes: "Sets limits for the app's own organizations (not Neon organizations) in Neon Auth.", source: assisted }
+  update_auth_plugins_phone_number: { class: privilege, notes: "Changes SMS one-time-code sign-in.", source: assisted }
+  update_auth_user_role: { class: privilege, notes: "Sets an app user's roles.", source: assisted }
+  update_auth_webhooks: { class: privilege, notes: "Replaces the webhook that receives Neon Auth events, including the one-time codes it sends (send.otp), at any URL.", source: assisted }
+  update_branch: { class: destructive, notes: "Renames, unprotects or sets an expiry time on a branch; an expired branch is deleted.", source: assisted }
+  update_data_api: { class: privilege, notes: "Changes the Data API's anonymous role and exposed schemas, which decides who can read what over REST.", source: assisted }
+  update_function: { class: write, source: assisted }
+  update_postgres_database: { class: privilege, notes: "Renames a database or changes its owner, who holds full rights on it.", source: assisted }
+  update_postgres_endpoint: { class: destructive, notes: "Changes a compute's settings (size, autoscaling, pooler), which can restart it.", source: assisted }
+  update_project: { class: privilege, notes: "Updates project settings, including the IP allowlist that decides who can connect, and history retention.", source: assisted }
+  update_snapshot: { class: destructive, notes: "Renames a snapshot or changes when it expires; an expired snapshot is deleted.", source: assisted }
+  update_trigger: { class: destructive, notes: "Changes when or how a trigger runs its function.", source: assisted }

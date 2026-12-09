@@ -1,0 +1,15 @@
+# Hand-written cases: at least one per class in the pack (read, egress).
+cases:
+  # read
+  - { name: "read-only lets the agent search the web", profile: read-only, tool: perplexity_search, expect: allow }
+  - { name: "read-only lets the agent ask a quick question", profile: read-only, tool: perplexity_ask, expect: allow }
+  - { profile: standard, tool: perplexity_search, expect: allow }
+  - { profile: full, tool: perplexity_ask, expect: allow }
+  # egress
+  - { name: "read-only blocks fetching pages by URL", profile: read-only, tool: perplexity_context, expect: deny }
+  - { name: "standard asks before a research job", profile: standard, tool: perplexity_research, expect: ask }
+  - { profile: read-only, tool: perplexity_reason, expect: deny }
+  - { profile: full, tool: perplexity_context, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

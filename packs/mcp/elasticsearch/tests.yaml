@@ -1,0 +1,12 @@
+# Hand-written cases: every tool in the pack is read, so each profile allows each one.
+cases:
+  # read
+  - { name: "read-only lets the agent search an index", profile: read-only, tool: search, expect: allow }
+  - { name: "read-only lets the agent run an ES|QL query", profile: read-only, tool: esql, expect: allow }
+  - { profile: read-only, tool: list_indices, expect: allow }
+  - { profile: standard, tool: get_mappings, expect: allow }
+  - { profile: full, tool: get_shards, expect: allow }
+  # tools the server adds later
+  - { name: "read-only denies a tool the server adds later", profile: read-only, tool: __unknown_tool__, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

@@ -1,0 +1,65 @@
+name: drift
+# Nightly: install the newest server version in each pack's range, compare its tools with the pack,
+# open one issue per pack and a PR that adds new tools as destructive until a person classes them.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      pack:
+        description: Only this pack id (optional)
+        required: false
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+concurrency: drift
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Detect drift
+        env:
+          PACK: ${{ inputs.pack }}
+        run: |
+          if [ -n "$PACK" ]; then npx tsx scripts/drift.ts --pack "$PACK" --out drift-results.json
+          else npx tsx scripts/drift.ts --out drift-results.json; fi
+          npx tsx scripts/drift-report.ts drift-results.json drift-issues
+      - name: Open or update issues and PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while read -r id; do
+            [ -n "$id" ] || continue
+            case "$id" in *[!a-z0-9-]*) echo "skipping unsafe id"; continue ;; esac
+            title=$(cat "drift-issues/$id.title")
+            existing=$(gh issue list --state all --search "in:title \"$title\"" --json number,state --jq '.[0] | select(.) | "\(.number) \(.state)"')
+            if [ -n "$existing" ]; then
+              num=${existing%% *}
+              [ "${existing#* }" = "CLOSED" ] && gh issue reopen "$num"
+              gh issue comment "$num" --body-file "drift-issues/$id.md"
+            else
+              gh issue create --title "$title" --body-file "drift-issues/$id.md" --label drift
+            fi
+            branch="drift/$id"
+            # Branch from dev; uncommitted drift edits for this pack come along and are committed here.
+            git switch -q -C "$branch" dev
+            git add "packs/mcp/$id/pack.yaml"
+            [ -f "drift/$id.json" ] && git add "drift/$id.json"
+            if ! git diff --cached --quiet; then
+              git commit -q -s -m "chore: drift detected in $id"
+              git push -f origin "$branch"
+              gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base dev --head "$branch" --title "Drift: $id" --body-file "drift-issues/$id.md"
+            fi
+            git switch -q dev
+          done < drift-issues/changed.txt

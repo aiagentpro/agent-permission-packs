@@ -1,0 +1,22 @@
+name: Pack request
+description: Ask for a pack for an MCP server or CLI that has none.
+labels: ["pack-request"]
+body:
+  - type: input
+    id: server
+    attributes:
+      label: Server or tool
+      description: Package name, Docker image, repository or hosted URL.
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Agent you use
+      multiple: true
+      options: [Claude Code, Codex, Cursor CLI, Cursor IDE, Cedar gateway, OPA gateway, Other]
+  - type: textarea
+    id: risky
+    attributes:
+      label: Tools you worry about
+      description: Optional. Which tools should never run without you?

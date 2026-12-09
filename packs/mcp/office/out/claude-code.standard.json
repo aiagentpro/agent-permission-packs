@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__office__export_document",
+      "mcp__office__get_document",
+      "mcp__office__list_documents",
+      "mcp__office__render_page",
+      "mcp__office__widget_load"
+    ],
+    "ask": [
+      "mcp__office__create_document",
+      "mcp__office__open_document",
+      "mcp__office__sign_in",
+      "mcp__office__widget_save"
+    ],
+    "deny": [
+      "mcp__office__sign_out",
+      "mcp__office__update_document"
+    ]
+  }
+}

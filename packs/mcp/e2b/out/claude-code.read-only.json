@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "mcp__e2b__run_code"
+    ]
+  }
+}

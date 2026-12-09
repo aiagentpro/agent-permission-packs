@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(office:export_document)",
+      "Mcp(office:get_document)",
+      "Mcp(office:list_documents)",
+      "Mcp(office:render_page)",
+      "Mcp(office:widget_load)"
+    ],
+    "deny": [
+      "Mcp(office:create_document)",
+      "Mcp(office:open_document)",
+      "Mcp(office:sign_in)",
+      "Mcp(office:sign_out)",
+      "Mcp(office:update_document)",
+      "Mcp(office:widget_save)"
+    ]
+  }
+}

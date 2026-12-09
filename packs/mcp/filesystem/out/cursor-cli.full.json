@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(filesystem:append_file)",
+      "Mcp(filesystem:copy_file)",
+      "Mcp(filesystem:create_directory)",
+      "Mcp(filesystem:directory_tree)",
+      "Mcp(filesystem:get_file_info)",
+      "Mcp(filesystem:list_allowed_directories)",
+      "Mcp(filesystem:list_directory)",
+      "Mcp(filesystem:list_directory_with_sizes)",
+      "Mcp(filesystem:read_file)",
+      "Mcp(filesystem:read_media_file)",
+      "Mcp(filesystem:read_multiple_files)",
+      "Mcp(filesystem:read_text_file)",
+      "Mcp(filesystem:search_files)"
+    ],
+    "deny": []
+  }
+}

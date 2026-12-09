@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__geonode__batch_status",
+      "mcp__geonode__crawl_status",
+      "mcp__geonode__extract",
+      "mcp__geonode__job",
+      "mcp__geonode__jobs",
+      "mcp__geonode__map",
+      "mcp__geonode__map_job",
+      "mcp__geonode__map_jobs",
+      "mcp__geonode__search",
+      "mcp__geonode__search_job",
+      "mcp__geonode__search_jobs",
+      "mcp__geonode__statistics"
+    ],
+    "ask": [
+      "mcp__geonode__batch",
+      "mcp__geonode__crawl"
+    ],
+    "deny": [
+      "mcp__geonode__cancel_batch",
+      "mcp__geonode__cancel_crawl"
+    ]
+  }
+}

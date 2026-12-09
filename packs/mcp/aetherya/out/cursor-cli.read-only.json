@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(aetherya:aetherya_estimate)",
+      "Mcp(aetherya:aetherya_get_audit_result)",
+      "Mcp(aetherya:aetherya_get_result)",
+      "Mcp(aetherya:aetherya_list_audiences)",
+      "Mcp(aetherya:aetherya_list_capabilities)",
+      "Mcp(aetherya:aetherya_list_intake_files)",
+      "Mcp(aetherya:aetherya_list_runs)",
+      "Mcp(aetherya:aetherya_verify_prediction)"
+    ],
+    "deny": [
+      "Mcp(aetherya:aetherya_ask_audience)",
+      "Mcp(aetherya:aetherya_audit_site)",
+      "Mcp(aetherya:aetherya_cancel)",
+      "Mcp(aetherya:aetherya_compare_creatives)",
+      "Mcp(aetherya:aetherya_confirm_study)",
+      "Mcp(aetherya:aetherya_create_audience)",
+      "Mcp(aetherya:aetherya_create_intake_link)",
+      "Mcp(aetherya:aetherya_get_brief)",
+      "Mcp(aetherya:aetherya_plan_study)",
+      "Mcp(aetherya:aetherya_pretest_report)",
+      "Mcp(aetherya:aetherya_pretest_video)",
+      "Mcp(aetherya:aetherya_read)",
+      "Mcp(aetherya:aetherya_record_outcome)",
+      "Mcp(aetherya:aetherya_run_study)",
+      "Mcp(aetherya:aetherya_seal_prediction)",
+      "Mcp(aetherya:aetherya_share_result)",
+      "Mcp(aetherya:aetherya_simulate_post)",
+      "Mcp(aetherya:aetherya_test_copy)",
+      "Mcp(aetherya:aetherya_test_flow)"
+    ]
+  }
+}

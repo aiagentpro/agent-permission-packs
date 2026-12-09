@@ -1,0 +1,24 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, privilege).
+cases:
+  # read
+  - { name: "read-only lets the agent read Stripe data with GET methods", profile: read-only, tool: stripe_api_read, expect: allow }
+  - { name: "read-only lets the agent search the docs", profile: read-only, tool: search_stripe_documentation, expect: allow }
+  - { profile: read-only, tool: get_stripe_account_info, expect: allow }
+  - { profile: standard, tool: stripe_api_search, expect: allow }
+  # write
+  - { name: "read-only blocks preparing an Atlas application", profile: read-only, tool: atlas_company_formation, expect: deny }
+  - { name: "standard asks before adding a payment recipient", profile: standard, tool: setup_recipient, expect: ask }
+  - { profile: full, tool: atlas_company_formation, expect: allow }
+  # egress
+  - { name: "read-only blocks sending money", profile: read-only, tool: send_money, expect: deny }
+  - { name: "standard asks before sending money", profile: standard, tool: send_money, expect: ask }
+  - { name: "full still asks before moving money between balances", profile: full, tool: transfer_money, expect: ask }
+  - { profile: full, tool: convert_currency, expect: ask }
+  - { profile: standard, tool: send_stripe_feedback, expect: ask }
+  # privilege
+  - { name: "read-only blocks any Stripe write method", profile: read-only, tool: stripe_api_write, expect: deny }
+  - { name: "standard blocks refunds, cancellations and portal sessions", profile: standard, tool: stripe_api_write, expect: deny }
+  - { name: "full asks before any Stripe write method", profile: full, tool: stripe_api_write, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

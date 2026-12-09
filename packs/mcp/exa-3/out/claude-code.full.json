@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__exa-3__web_fetch_exa",
+      "mcp__exa-3__web_search_exa"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

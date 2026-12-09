@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: get_artifact, expect: allow }
+  - { profile: read-only, tool: add_connector, expect: deny }
+  - { profile: read-only, tool: delete_artifacts, expect: deny }
+  - { profile: read-only, tool: set_feature_access, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

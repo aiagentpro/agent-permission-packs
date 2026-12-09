@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(playwright:browser_wait_for)"
+    ],
+    "deny": [
+      "Mcp(playwright:browser_click)",
+      "Mcp(playwright:browser_close)",
+      "Mcp(playwright:browser_console_messages)",
+      "Mcp(playwright:browser_drag)",
+      "Mcp(playwright:browser_drop)",
+      "Mcp(playwright:browser_evaluate)",
+      "Mcp(playwright:browser_file_upload)",
+      "Mcp(playwright:browser_fill_form)",
+      "Mcp(playwright:browser_find)",
+      "Mcp(playwright:browser_handle_dialog)",
+      "Mcp(playwright:browser_navigate)",
+      "Mcp(playwright:browser_navigate_back)",
+      "Mcp(playwright:browser_network_request)",
+      "Mcp(playwright:browser_network_requests)",
+      "Mcp(playwright:browser_press_key)",
+      "Mcp(playwright:browser_run_code_unsafe)",
+      "Mcp(playwright:browser_select_option)",
+      "Mcp(playwright:browser_snapshot)",
+      "Mcp(playwright:browser_tabs)",
+      "Mcp(playwright:browser_take_screenshot)",
+      "Mcp(playwright:browser_type)"
+    ]
+  }
+}

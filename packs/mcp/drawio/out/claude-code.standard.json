@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [
+      "mcp__drawio__get_drawio_reference",
+      "mcp__drawio__get_page",
+      "mcp__drawio__list_pages",
+      "mcp__drawio__open_drawio_csv",
+      "mcp__drawio__open_drawio_mermaid",
+      "mcp__drawio__open_drawio_xml",
+      "mcp__drawio__search_shapes",
+      "mcp__drawio__set_page"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "agent-permission-packs",
+  "version": "1.0.0",
+  "description": "Least-privilege permissions for AI agents, one ready-to-paste pack per tool.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "least-privilege",
+    "permissions",
+    "claude-code",
+    "codex",
+    "cursor",
+    "cedar",
+    "opa",
+    "rego",
+    "security",
+    "mcp-server",
+    "mcp-security",
+    "agent-security",
+    "ai-safety",
+    "policy-as-code",
+    "guardrails",
+    "docker",
+    "toolhive",
+    "authorization",
+    "llm"
+  ],
+  "license": "MIT",
+  "author": "The agent-permission-packs Authors",
+  "homepage": "https://github.com/aiagentpro/agent-permission-packs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiagentpro/agent-permission-packs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aiagentpro/agent-permission-packs/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "agent-permission-packs": "dist/cli/index.js"
+  },
+  "files": [
+    "dist/",
+    "config/",
+    "schema/",
+    "packs/",
+    "targets.yaml",
+    "LICENSE",
+    "packs/LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "ci": "npm run lint && npm run typecheck && npm run test && npm run compile:check && npm run readme:check && npm run contributors:check && npm run parity",
+    "compile": "tsx scripts/compile.ts",
+    "compile:check": "tsx scripts/compile.ts --check",
+    "readme": "tsx scripts/readme.ts",
+    "readme:check": "tsx scripts/readme.ts --check",
+    "site": "tsx scripts/site.ts",
+    "contributors:check": "tsx scripts/check-contributors.ts",
+    "golden:update": "UPDATE_GOLDEN=1 vitest run compilers",
+    "parity": "tsx scripts/parity.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@cedar-policy/cedar-wasm": "4.14.0",
+    "@decimalturn/toml-patch": "3.3.2",
+    "ajv": "^8.20.0",
+    "diff": "9.0.0",
+    "jsonc-parser": "3.3.1",
+    "semver": "^7.8.6",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "^20.19.43",
+    "@types/semver": "^7.8.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}

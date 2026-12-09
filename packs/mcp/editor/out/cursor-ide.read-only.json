@@ -1,0 +1,30 @@
+{
+  "mcpAllowlist": [
+    "editor:analyze_floorplan_image",
+    "editor:analyze_room_photo",
+    "editor:check_collisions",
+    "editor:export_glb",
+    "editor:export_json",
+    "editor:find_by_type",
+    "editor:get_level_summary",
+    "editor:get_node",
+    "editor:get_scene",
+    "editor:get_site",
+    "editor:get_source",
+    "editor:get_walls",
+    "editor:get_zones",
+    "editor:list_collections",
+    "editor:list_levels",
+    "editor:list_scenes",
+    "editor:list_templates",
+    "editor:list_units",
+    "editor:measure",
+    "editor:measure_stair",
+    "editor:search_assets",
+    "editor:search_materials",
+    "editor:validate_design",
+    "editor:verify_scene",
+    "editor:view_assets",
+    "editor:view_scene"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "claude-hcls-2:compound_search",
+    "claude-hcls-2:drug_search",
+    "claude-hcls-2:get_admet",
+    "claude-hcls-2:get_bioactivity",
+    "claude-hcls-2:get_mechanism",
+    "claude-hcls-2:target_search"
+  ]
+}

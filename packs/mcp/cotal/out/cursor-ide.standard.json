@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "cotal:cotal_list_my_posts",
+    "cotal:cotal_list_posts",
+    "cotal:cotal_overview",
+    "cotal:cotal_search"
+  ]
+}

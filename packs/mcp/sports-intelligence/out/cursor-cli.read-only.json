@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(sports-intelligence:batch_get_events)",
+      "Mcp(sports-intelligence:estimate_cost)",
+      "Mcp(sports-intelligence:get_event)",
+      "Mcp(sports-intelligence:get_injuries)",
+      "Mcp(sports-intelligence:get_intelligence)",
+      "Mcp(sports-intelligence:get_live_score)",
+      "Mcp(sports-intelligence:get_odds)",
+      "Mcp(sports-intelligence:get_odds_history)",
+      "Mcp(sports-intelligence:get_period_odds)",
+      "Mcp(sports-intelligence:get_player)",
+      "Mcp(sports-intelligence:get_player_events)",
+      "Mcp(sports-intelligence:get_player_props)",
+      "Mcp(sports-intelligence:get_splits)",
+      "Mcp(sports-intelligence:get_splits_history)",
+      "Mcp(sports-intelligence:get_stats)",
+      "Mcp(sports-intelligence:get_team)",
+      "Mcp(sports-intelligence:get_team_props)",
+      "Mcp(sports-intelligence:grade_slip)",
+      "Mcp(sports-intelligence:list_ev)",
+      "Mcp(sports-intelligence:list_events)",
+      "Mcp(sports-intelligence:list_forecasts)",
+      "Mcp(sports-intelligence:list_seasons)",
+      "Mcp(sports-intelligence:list_sports)",
+      "Mcp(sports-intelligence:list_teams)",
+      "Mcp(sports-intelligence:query_events)",
+      "Mcp(sports-intelligence:resolve_event)",
+      "Mcp(sports-intelligence:resolve_player)",
+      "Mcp(sports-intelligence:resolve_team)",
+      "Mcp(sports-intelligence:search_players)"
+    ],
+    "deny": []
+  }
+}

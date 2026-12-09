@@ -1,0 +1,27 @@
+{
+  "mcpAllowlist": [
+    "tetrees-ex:accept_ai_pack_growth",
+    "tetrees-ex:accept_ai_pack_terms",
+    "tetrees-ex:acquire_free_ai_pack",
+    "tetrees-ex:create_ai_pack_draft",
+    "tetrees-ex:download_ai_pack",
+    "tetrees-ex:get_ai_pack_private_report",
+    "tetrees-ex:get_ai_pack_report",
+    "tetrees-ex:get_ai_pack_runtime_profile",
+    "tetrees-ex:get_ai_pack_submission_readiness",
+    "tetrees-ex:list_agent_models",
+    "tetrees-ex:list_ai_pack_growth",
+    "tetrees-ex:list_owned_ai_packs",
+    "tetrees-ex:prepare_local_ai_pack_run",
+    "tetrees-ex:propose_ai_pack_growth",
+    "tetrees-ex:quote_agent_run",
+    "tetrees-ex:quote_ai_pack_audition",
+    "tetrees-ex:run_ai_pack_audition",
+    "tetrees-ex:search_ai_packs",
+    "tetrees-ex:select_ai_pack_growth_version",
+    "tetrees-ex:submit_ai_pack_for_audition",
+    "tetrees-ex:update_ai_pack_draft",
+    "tetrees-ex:upload_ai_pack",
+    "tetrees-ex:upload_ai_pack_image"
+  ]
+}

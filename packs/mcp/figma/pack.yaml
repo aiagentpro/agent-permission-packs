@@ -1,0 +1,65 @@
+# Figma MCP server (Figma, hosted at mcp.figma.com; the server code is not public; OAuth sign-in).
+# Tool list taken from Figma's published tool reference (developers.figma.com/docs/figma-mcp-server/tools-and-prompts,
+# read on 2026-12-01; the page shows no date): the 35 read and write tools in its index plus the 9 Figma Weave tools,
+# 44 in all. No live tools/list was captured, because that needs a Figma login. Every class below follows what the tool
+# descriptions and arguments say. The create_design_system_rules MCP prompt is not a tool.
+# The desktop server in the Figma app (on localhost) serves only the tools the page does not mark Remote only; its
+# names and classes are the same. Weave tools need a paid Figma Weave account and generate_figma_design is only offered
+# to some clients: tagged optional.
+# Tools that spend Figma AI or Weave credits are egress with moves-money; Figma asks before a paid Weave run, but this
+# pack does not assume it.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: figma
+kind: mcp
+name: "Figma MCP Server"
+homepage: https://developers.figma.com/docs/figma-mcp-server/
+server:
+  distributions:
+    - { type: "remote", url: "https://mcp.figma.com/mcp" }
+status: checked
+checked_against: "Figma MCP server tool reference, developers.figma.com/docs/figma-mcp-server/tools-and-prompts, read 2026-12-01"
+tools:
+  add_code_connect_map: { class: write, notes: "Maps a Figma component to a code component.", source: assisted }
+  create_generative_plugin: { class: write, notes: "Creates a starter plugin in the user's library.", source: assisted }
+  create_new_file: { class: write, notes: "Creates a blank file in the user's drafts.", source: assisted }
+  create_shader: { class: write, notes: "Creates a starter shader in the user's library.", source: assisted }
+  download_assets: { class: read, notes: "Returns temporary download URLs for exports and source images; it changes nothing in the file.", source: assisted }
+  export_video: { class: read, notes: "Renders a frame's animation to an MP4 and returns a temporary download URL.", source: assisted }
+  generate_diagram: { class: write, notes: "Adds a generated FigJam diagram to a new or existing file.", source: assisted }
+  generate_figma_design: { class: write, tags: [optional], notes: "Captures a live web page into new or existing design layers. Only some MCP clients get this tool.", source: assisted }
+  generate_image: { class: egress, tags: [moves-money], notes: "Generates an image with Figma AI credits billed to the destination file's plan, and can replace an existing image fill.", source: assisted }
+  generate_vector_illustration: { class: egress, tags: [moves-money], notes: "Generates vector graphics with Figma AI credits billed to the destination file's plan.", source: assisted }
+  get_code_connect_map: { class: read, source: assisted }
+  get_code_connect_suggestions: { class: read, source: assisted }
+  get_comments: { class: read, notes: "Reading comments does not mark them as read.", source: assisted }
+  get_context_for_code_connect: { class: read, source: assisted }
+  get_design_context: { class: read, source: assisted }
+  get_figjam: { class: read, source: assisted }
+  get_generative_plugin: { class: read, source: assisted }
+  get_libraries: { class: read, source: assisted }
+  get_metadata: { class: read, source: assisted }
+  get_motion_context: { class: read, source: assisted }
+  get_screenshot: { class: read, source: assisted }
+  get_shader: { class: read, source: assisted }
+  get_variable_defs: { class: read, source: assisted }
+  html_to_figma: { class: write, notes: "Adds layers converted from an HTML document to a file.", source: assisted }
+  list_file_shaders: { class: read, source: assisted }
+  list_generative_plugins: { class: read, source: assisted }
+  list_shaders: { class: read, source: assisted }
+  search_design_system: { class: read, source: assisted }
+  send_code_connect_mappings: { class: write, notes: "Confirms suggested Code Connect mappings.", source: assisted }
+  send_code_to_figma: { class: destructive, notes: "Uploads a local project into a Figma Make file, where it becomes the file's code, or as a new code layer in a design file.", source: assisted }
+  update_generative_plugin: { class: destructive, notes: "Replaces a plugin's source files, then Figma builds and deploys the new version.", source: assisted }
+  update_shader: { class: destructive, notes: "Replaces a shader's source, then Figma builds and deploys the new version; files that use it change.", source: assisted }
+  upload_assets: { class: write, notes: "Adds images and SVGs to a file, or sets an image as an existing layer's fill.", source: assisted }
+  use_figma: { class: destructive, notes: "General-purpose editor: creates, edits and deletes pages, frames, components, variables, styles and other content in any file the user can edit.", source: assisted }
+  weave_cancel_tool_run: { class: destructive, tags: [optional], notes: "Cancels in-progress Weave runs, all of them when no run IDs are given; this cannot be undone.", source: assisted }
+  weave_find_model: { class: read, tags: [optional], source: assisted }
+  weave_get_model_run_output: { class: read, tags: [optional], source: assisted }
+  weave_get_tool_inputs: { class: read, tags: [optional], source: assisted }
+  weave_get_tool_run_output: { class: read, tags: [optional], source: assisted }
+  weave_list_tools: { class: read, tags: [optional], source: assisted }
+  weave_run_model: { class: egress, tags: [optional, moves-money], notes: "Runs a Weave model, spending Weave credits.", source: assisted }
+  weave_run_tool: { class: egress, tags: [optional, moves-money], notes: "Runs a Weave workflow, up to 10 times per call, spending Weave credits.", source: assisted }
+  weave_upload_asset: { class: write, tags: [optional], notes: "Uploads a file to Figma Weave, where it gets a permanent hosted URL.", source: assisted }
+  whoami: { class: read, notes: "Returns the user's email, plans and seat types.", source: assisted }

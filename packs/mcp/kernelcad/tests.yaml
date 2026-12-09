@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: dfm_review, expect: allow }
+  - { profile: read-only, tool: design_loop, expect: deny }
+  - { profile: read-only, tool: call_tool, expect: deny }
+  - { profile: read-only, tool: evaluate_script, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

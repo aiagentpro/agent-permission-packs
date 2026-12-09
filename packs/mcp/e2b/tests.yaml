@@ -1,0 +1,9 @@
+# Hand-written cases: at least one per class in the pack (egress only).
+cases:
+  # egress
+  - { name: "read-only blocks running code in a cloud sandbox", profile: read-only, tool: run_code, expect: deny }
+  - { name: "standard asks before running code", profile: standard, tool: run_code, expect: ask }
+  - { profile: full, tool: run_code, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

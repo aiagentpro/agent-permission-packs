@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "hf:hf_fs",
+    "hf:hf_whoami",
+    "hf:hub_repo_details",
+    "hf:hub_repo_search"
+  ]
+}

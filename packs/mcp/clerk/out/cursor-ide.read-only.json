@@ -1,0 +1,27 @@
+{
+  "mcpAllowlist": [
+    "clerk:clerk_sdk_snippet",
+    "clerk:get_application",
+    "clerk:get_deploy_oauth_providers",
+    "clerk:get_domain_status",
+    "clerk:get_instance_config",
+    "clerk:get_instance_config_schema",
+    "clerk:get_organization",
+    "clerk:get_support_ticket",
+    "clerk:get_user",
+    "clerk:list_application_feedback",
+    "clerk:list_applications",
+    "clerk:list_clerk_sdk_snippets",
+    "clerk:list_domains",
+    "clerk:list_log_group_events",
+    "clerk:list_logs",
+    "clerk:list_native_applications",
+    "clerk:list_organization_memberships",
+    "clerk:list_organizations",
+    "clerk:list_redirect_urls",
+    "clerk:list_support_tickets",
+    "clerk:list_user_organization_memberships",
+    "clerk:list_users",
+    "clerk:whoami"
+  ]
+}

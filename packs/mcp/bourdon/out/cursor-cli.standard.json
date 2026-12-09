@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(bourdon:compile_codex_turn)",
+      "Mcp(bourdon:compile_turn)",
+      "Mcp(bourdon:describe_caller)",
+      "Mcp(bourdon:explain_memory_change)",
+      "Mcp(bourdon:export_agents)",
+      "Mcp(bourdon:find_entity)",
+      "Mcp(bourdon:get_cross_agent_summary)",
+      "Mcp(bourdon:get_deeper_context)",
+      "Mcp(bourdon:get_skill)",
+      "Mcp(bourdon:list_agents)",
+      "Mcp(bourdon:list_memory_versions)",
+      "Mcp(bourdon:list_notes)",
+      "Mcp(bourdon:list_recent_work)",
+      "Mcp(bourdon:list_skills)",
+      "Mcp(bourdon:list_workstreams)",
+      "Mcp(bourdon:prepare_recognition_context)",
+      "Mcp(bourdon:query_agent_memory)",
+      "Mcp(bourdon:search_federation)",
+      "Mcp(bourdon:trace_entity)"
+    ],
+    "deny": [
+      "Mcp(bourdon:commit_to_federation)",
+      "Mcp(bourdon:rollback_agent_memory)"
+    ]
+  }
+}

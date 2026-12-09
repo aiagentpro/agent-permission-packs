@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "docker:create_network",
+    "docker:create_volume",
+    "docker:fetch_container_logs",
+    "docker:list_containers",
+    "docker:list_images",
+    "docker:list_networks",
+    "docker:list_volumes",
+    "docker:start_container"
+  ]
+}

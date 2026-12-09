@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "claude-hcls:get_categories",
+    "claude-hcls:get_content_statistics",
+    "claude-hcls:get_preprint",
+    "claude-hcls:get_usage_statistics",
+    "claude-hcls:search_by_funder",
+    "claude-hcls:search_preprints",
+    "claude-hcls:search_published_preprints"
+  ]
+}

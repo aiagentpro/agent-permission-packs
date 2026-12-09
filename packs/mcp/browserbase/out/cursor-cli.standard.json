@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(browserbase:extract)",
+      "Mcp(browserbase:observe)"
+    ],
+    "deny": [
+      "Mcp(browserbase:act)",
+      "Mcp(browserbase:end)",
+      "Mcp(browserbase:navigate)"
+    ]
+  }
+}

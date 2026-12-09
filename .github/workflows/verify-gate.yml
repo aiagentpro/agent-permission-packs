@@ -1,0 +1,48 @@
+name: verify-gate
+# Blocks a PR that moves a pack to verified without tests per class, human review of every tool,
+# and approvals from reviewers.yaml. The gate script runs from the base branch, never from the PR.
+on:
+  pull_request:
+    paths: ["packs/**"]
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the base branch (trusted gate code)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: gate
+      - name: Check out the PR (data only)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+        working-directory: gate
+      - name: Collect approvals on the latest commit
+        id: approvals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          list=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}/reviews" --paginate \
+            --jq "[.[] | select(.state == \"APPROVED\" and .commit_id == \"${HEAD}\") | .user.login] | unique | join(\",\")")
+          echo "list=${list}" >> "$GITHUB_OUTPUT"
+      - name: Run the gate
+        working-directory: gate
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          APPROVALS: ${{ steps.approvals.outputs.list }}
+        run: npx tsx scripts/verify-gate.ts --root ../pr --base "$BASE" --author "$AUTHOR" --approvals "$APPROVALS"

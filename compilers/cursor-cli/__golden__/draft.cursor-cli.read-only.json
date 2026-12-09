@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(draft:list_things)"
+    ],
+    "deny": [
+      "Mcp(draft:make_thing)"
+    ]
+  }
+}

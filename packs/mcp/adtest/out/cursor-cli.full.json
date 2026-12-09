@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(adtest:analyze_advert)"
+    ],
+    "deny": []
+  }
+}

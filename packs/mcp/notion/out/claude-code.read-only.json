@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__notion__API-get-block-children",
+      "mcp__notion__API-get-self",
+      "mcp__notion__API-get-user",
+      "mcp__notion__API-get-users",
+      "mcp__notion__API-list-data-source-templates",
+      "mcp__notion__API-post-search",
+      "mcp__notion__API-query-data-source",
+      "mcp__notion__API-retrieve-a-block",
+      "mcp__notion__API-retrieve-a-comment",
+      "mcp__notion__API-retrieve-a-data-source",
+      "mcp__notion__API-retrieve-a-database",
+      "mcp__notion__API-retrieve-a-page",
+      "mcp__notion__API-retrieve-a-page-property",
+      "mcp__notion__API-retrieve-page-markdown"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__notion__API-create-a-comment",
+      "mcp__notion__API-create-a-data-source",
+      "mcp__notion__API-delete-a-block",
+      "mcp__notion__API-move-page",
+      "mcp__notion__API-patch-block-children",
+      "mcp__notion__API-patch-page",
+      "mcp__notion__API-post-page",
+      "mcp__notion__API-update-a-block",
+      "mcp__notion__API-update-a-data-source",
+      "mcp__notion__API-update-page-markdown"
+    ]
+  }
+}

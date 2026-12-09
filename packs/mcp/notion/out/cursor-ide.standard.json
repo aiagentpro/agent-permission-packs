@@ -1,0 +1,18 @@
+{
+  "mcpAllowlist": [
+    "notion:API-get-block-children",
+    "notion:API-get-self",
+    "notion:API-get-user",
+    "notion:API-get-users",
+    "notion:API-list-data-source-templates",
+    "notion:API-post-search",
+    "notion:API-query-data-source",
+    "notion:API-retrieve-a-block",
+    "notion:API-retrieve-a-comment",
+    "notion:API-retrieve-a-data-source",
+    "notion:API-retrieve-a-database",
+    "notion:API-retrieve-a-page",
+    "notion:API-retrieve-a-page-property",
+    "notion:API-retrieve-page-markdown"
+  ]
+}

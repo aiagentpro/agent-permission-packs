@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(puppeteer:puppeteer_click)",
+      "Mcp(puppeteer:puppeteer_evaluate)",
+      "Mcp(puppeteer:puppeteer_fill)",
+      "Mcp(puppeteer:puppeteer_hover)",
+      "Mcp(puppeteer:puppeteer_navigate)",
+      "Mcp(puppeteer:puppeteer_screenshot)",
+      "Mcp(puppeteer:puppeteer_select)"
+    ]
+  }
+}

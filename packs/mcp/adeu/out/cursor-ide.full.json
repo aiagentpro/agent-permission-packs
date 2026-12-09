@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "adeu:accept_all_changes",
+    "adeu:apply_text_revision",
+    "adeu:diff_docx_files",
+    "adeu:finalize_document",
+    "adeu:process_document_batch",
+    "adeu:read_docx"
+  ]
+}

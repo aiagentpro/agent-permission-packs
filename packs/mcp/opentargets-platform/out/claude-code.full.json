@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__opentargets-platform__batch_query_open_targets_graphql",
+      "mcp__opentargets-platform__get_open_targets_graphql_schema",
+      "mcp__opentargets-platform__get_type_dependencies",
+      "mcp__opentargets-platform__query_open_targets_graphql",
+      "mcp__opentargets-platform__search_entities"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "apple-rag:browse",
+    "apple-rag:fetch",
+    "apple-rag:search"
+  ]
+}

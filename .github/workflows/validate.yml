@@ -1,0 +1,30 @@
+name: validate
+# Every PR: lint, types, pack schemas and lints, every tool has a class, and committed outputs and READMEs are fresh.
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: make lint typecheck
+      - name: Validate every pack and tests.yaml
+        run: npx tsx cli/index.ts validate --all --packs-dir packs
+      - name: Committed out/ files match a fresh compile
+        run: make compile-check
+      - name: README matches the packs
+        run: make readme-check
+      - name: contributors.json matches its schema
+        run: make contributors-check

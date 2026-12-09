@@ -1,0 +1,15 @@
+# Hand-written cases: at least one per class in the pack (read, destructive).
+cases:
+  # read
+  - { name: "read-only lets the agent plan a project", profile: read-only, tool: bts_plan_project, expect: allow }
+  - { profile: read-only, tool: bts_get_schema, expect: allow }
+  - { profile: standard, tool: bts_plan_addons, expect: allow }
+  - { profile: full, tool: bts_get_stack_guidance, expect: allow }
+  # destructive
+  - { name: "standard blocks creating a project, which can empty the target folder", profile: standard, tool: bts_create_project, expect: deny }
+  - { profile: read-only, tool: bts_add_addons, expect: deny }
+  - { name: "full asks before creating a project", profile: full, tool: bts_create_project, expect: ask }
+  - { name: "full asks before adding addons", profile: full, tool: bts_add_addons, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

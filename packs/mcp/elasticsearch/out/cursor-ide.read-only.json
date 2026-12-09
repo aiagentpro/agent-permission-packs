@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "elasticsearch:esql",
+    "elasticsearch:get_mappings",
+    "elasticsearch:get_shards",
+    "elasticsearch:list_indices",
+    "elasticsearch:search"
+  ]
+}

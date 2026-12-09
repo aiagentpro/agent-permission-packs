@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(mcpcap:analyze_capinfos)",
+      "Mcp(mcpcap:analyze_dhcp_packets)",
+      "Mcp(mcpcap:analyze_dns_packets)",
+      "Mcp(mcpcap:analyze_icmp_packets)",
+      "Mcp(mcpcap:analyze_sip_packets)",
+      "Mcp(mcpcap:analyze_tcp_anomalies)",
+      "Mcp(mcpcap:analyze_tcp_connections)",
+      "Mcp(mcpcap:analyze_tcp_retransmissions)",
+      "Mcp(mcpcap:analyze_traffic_flow)"
+    ]
+  }
+}

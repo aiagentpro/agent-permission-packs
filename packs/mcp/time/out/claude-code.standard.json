@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__time__convert_time",
+      "mcp__time__get_current_time",
+      "mcp__time__get_time_ago"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

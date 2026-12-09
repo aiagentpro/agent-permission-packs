@@ -1,0 +1,16 @@
+# Settings for the npx CLI and its npm package.
+#
+# package_budget  size limits for the published npm package, checked by cli/package-size.test.ts
+#                 with `npm pack --dry-run --json`. The package bundles every pack and its compiled
+#                 outputs (about 500 packs at launch), so the budget leaves room for that growth.
+#                 Raise it on purpose, in its own PR, never to make a test pass.
+#   max_packed_bytes    size of the .tgz that npx downloads
+#   max_unpacked_bytes  size on disk after install
+#   max_files           number of files in the package
+package_budget:
+  max_packed_bytes: 3000000
+  max_unpacked_bytes: 20000000
+  max_files: 8000
+
+# Timeout for the package size check, which builds the package first.
+package_check_timeout_ms: 120000

@@ -1,0 +1,62 @@
+# Playwright MCP server (ExecuteAutomation, @executeautomation/playwright-mcp-server).
+# Drafted from the server's tools/list (it reports version 1.0.11); tool list and behaviour re-checked against the
+# 1.0.12 package source (dist/tools.js, dist/toolHandler.js, dist/tools/browser/*, dist/tools/api/requests.js,
+# dist/tools/codegen/*): the same 33 tools, all listed by default with no flags (the server sets no annotations).
+# The behaviour test changed three classes: playwright_hover is write (it marked a message read, nothing more),
+# playwright_console_logs is destructive (its clear flag erased the captured logs), and end_codegen_session is write
+# (it only adds a new test file: it checks a global browser the server never sets, so the browser stays open).
+# The browser starts fresh (no saved profile), but once the agent logs in, anything that sends input to a page can
+# submit, buy or delete. Nothing limits the folders the file tools use: playwright_save_as_pdf overwrites any path,
+# playwright_upload_file hands any local file to the page, and the codegen tools write test files into any folder.
+# The HTTP tools (playwright_get, _post, _put, _patch, _delete) send requests to any URL, including internal addresses,
+# with any headers or bearer token the agent passes.
+# The server logs every call, with its arguments, to playwright-mcp-server.log in the home folder (outside the workspace).
+# Every class is verified by a behaviour test against the real server 1.0.12 (source: tested; evidence in behaviour.yaml).
+id: executeautomation-playwright
+kind: mcp
+name: "playwright-mcp"
+server:
+  distributions:
+    - { type: "npm", package: "@executeautomation/playwright-mcp-server", versions: ">=1.0.12 <2.0.0" }
+status: verified
+verified_by_tests: true
+checked_against: "@executeautomation/playwright-mcp-server 1.0.12 source (dist/tools.js, dist/toolHandler.js, dist/tools/browser/*.js, dist/tools/api/requests.js, dist/tools/codegen/*.js)"
+tools:
+  clear_codegen_session: { class: destructive, notes: "Throws away a recording session and every action it captured; it cannot be recovered.", source: tested }
+  end_codegen_session: { class: write, notes: "Writes the recorded test as a new .spec.ts file (named after the session id) in the session's folder. The description says it closes the browser, but it does not (behaviour test: write).", source: tested }
+  get_codegen_session: { class: read, notes: "Returns a recording session's recorded actions; changes nothing.", source: tested }
+  playwright_assert_response: { class: read, notes: "Waits for a response started by playwright_expect_response and checks its body; changes nothing.", source: tested }
+  playwright_click: { class: destructive, notes: "The page decides what a click does: it can submit a form, buy or delete while logged in.", source: tested }
+  playwright_click_and_switch_tab: { class: destructive, notes: "Clicks a link in the page, then switches to the tab it opens.", source: tested }
+  playwright_close: { class: destructive, notes: "Closes the browser and every tab; unsaved page state is lost.", source: tested }
+  playwright_console_logs: { class: destructive, notes: "Reads the captured console logs; the optional clear flag erases them for good (behaviour test: destructive).", source: tested }
+  playwright_custom_user_agent: { class: write, notes: "Starts the browser with the given user agent if none is running; otherwise only checks it.", source: tested }
+  playwright_delete: { class: destructive, notes: "Sends an HTTP DELETE to any URL with any headers or token, which can delete data on that service.", source: tested }
+  playwright_drag: { class: destructive, notes: "Drag and drop inside the page; the page decides what it does.", source: tested }
+  playwright_evaluate: { class: destructive, notes: "Runs arbitrary JavaScript in the page, with its logins, and can send page data to any site.", source: tested }
+  playwright_expect_response: { class: read, notes: "Starts waiting for a response that matches a URL pattern; sends nothing.", source: tested }
+  playwright_fill: { class: destructive, notes: "Types into a form field; the page may act on the input.", source: tested }
+  playwright_get: { class: egress, notes: "Sends an HTTP GET to any URL, including internal addresses, so the URL and headers can carry data to any host.", source: tested }
+  playwright_get_visible_html: { class: read, notes: "Returns the current page's HTML; writes no file.", source: tested }
+  playwright_get_visible_text: { class: read, notes: "Returns the current page's visible text; writes no file.", source: tested }
+  playwright_go_back: { class: destructive, notes: "Goes back in history, which reloads the previous page with the browser's logins.", source: tested }
+  playwright_go_forward: { class: destructive, notes: "Goes forward in history, which reloads the next page with the browser's logins.", source: tested }
+  playwright_hover: { class: write, notes: "Sends mouse events to the page, which can act on them, such as marking a message read (behaviour test: write). Hovering does not press, submit or type.", source: tested }
+  playwright_iframe_click: { class: destructive, notes: "Clicks inside an iframe; the page decides what the click does.", source: tested }
+  playwright_iframe_fill: { class: destructive, notes: "Types into a field inside an iframe; the page may act on the input.", source: tested }
+  playwright_navigate: { class: destructive, notes: "Opens any URL with the browser's logins, which can send data to any site (egress); file: URLs are not blocked.", source: tested }
+  playwright_patch: { class: destructive, notes: "Sends an HTTP PATCH with any body to any URL, which can change data on that service.", source: tested }
+  playwright_post: { class: egress, notes: "Sends an HTTP POST with any body, headers or token to any URL, including internal addresses.", source: tested }
+  playwright_press_key: { class: destructive, notes: "Presses a key in the page, such as Enter to submit a form.", source: tested }
+  playwright_put: { class: destructive, notes: "Sends an HTTP PUT with any body to any URL, which can overwrite data on that service.", source: tested }
+  playwright_resize: { class: write, notes: "Only changes the viewport size or emulated device.", source: tested }
+  playwright_save_as_pdf: { class: destructive, notes: "Writes a PDF to any folder and file name the agent picks, overwriting what is there.", source: tested }
+  playwright_screenshot: { class: write, notes: "Takes a screenshot and always writes it as a new PNG into any folder (Downloads by default); the server adds a timestamp to the name, so it cannot overwrite a file.", source: tested }
+  playwright_select: { class: destructive, notes: "Changes a select box; the page may act on the change.", source: tested }
+  playwright_upload_file: { class: destructive, notes: "Hands any local file (no folder limit) to the page's file input, which can send it to the site.", source: tested }
+  start_codegen_session: { class: write, notes: "Creates the output folder anywhere on disk and starts recording every later tool call.", source: tested }
+# file: URLs read local files into the page and javascript: URLs run code in it; this server blocks neither. Gateways block both.
+constraints:
+  playwright_navigate:
+    url: { not_in: ["file:*", "javascript:*"] }
+    requires: gateway-inspection

@@ -1,0 +1,30 @@
+name: Wrong classification
+description: A tool in a pack has the wrong risk class (not a security emergency).
+labels: ["classification"]
+body:
+  - type: input
+    id: pack
+    attributes:
+      label: Pack id
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool name
+    validations:
+      required: true
+  - type: dropdown
+    id: class
+    attributes:
+      label: Class it should have
+      options: [read, write, destructive, privilege, egress]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link to the server's docs or source showing what the tool does.
+    validations:
+      required: true

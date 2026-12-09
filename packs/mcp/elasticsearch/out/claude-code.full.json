@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__elasticsearch__esql",
+      "mcp__elasticsearch__get_mappings",
+      "mcp__elasticsearch__get_shards",
+      "mcp__elasticsearch__list_indices",
+      "mcp__elasticsearch__search"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

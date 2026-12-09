@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__fixture__create_item",
+      "mcp__fixture__get_item",
+      "mcp__fixture__search_items",
+      "mcp__fixture__update_item"
+    ],
+    "ask": [
+      "mcp__fixture__add_member",
+      "mcp__fixture__delete_item",
+      "mcp__fixture__push_changes",
+      "mcp__fixture__send_message"
+    ],
+    "deny": []
+  }
+}

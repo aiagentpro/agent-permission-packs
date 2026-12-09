@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "filesystem:directory_tree",
+    "filesystem:get_file_info",
+    "filesystem:list_allowed_directories",
+    "filesystem:list_directory",
+    "filesystem:list_directory_with_sizes",
+    "filesystem:read_file",
+    "filesystem:read_media_file",
+    "filesystem:read_multiple_files",
+    "filesystem:read_text_file",
+    "filesystem:search_files"
+  ]
+}

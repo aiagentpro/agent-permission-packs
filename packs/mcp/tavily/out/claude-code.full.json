@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__tavily__tavily_search"
+    ],
+    "ask": [
+      "mcp__tavily__tavily_crawl",
+      "mcp__tavily__tavily_extract",
+      "mcp__tavily__tavily_map",
+      "mcp__tavily__tavily_research"
+    ],
+    "deny": []
+  }
+}

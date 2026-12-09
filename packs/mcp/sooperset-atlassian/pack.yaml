@@ -1,0 +1,121 @@
+# MCP Atlassian (sooperset/mcp-atlassian, open source, PyPI mcp-atlassian): Jira and Confluence, Cloud and Server/Data Center.
+# The most used open-source Atlassian server; Atlassian's own hosted Rovo MCP server has its own pack (atlassian).
+# Tool list and behaviour checked against the 0.24.8 source (src/mcp_atlassian/servers/jira.py and confluence.py: tool
+# definitions, annotations and arguments; utils/toolsets.py: toolset filtering; servers/main.py: jira_ and confluence_
+# prefixes): 98 tools. With TOOLSETS unset every toolset is on, so all 98 are listed once both Jira and Confluence are
+# configured; TOOLSETS, ENABLED_TOOLS and READ_ONLY_MODE can narrow the list. jira_batch_get_changelogs and jira_move_issue
+# are Jira Cloud only (tagged optional).
+# Several classes differ from the server's annotations because they follow what each call does: comments and customer
+# requests that can reach customers outside the organization are egress, page restrictions are privilege, and a few
+# additive tools the server marks destructive are write.
+# Tools that upload attachments read any local path the server process can read.
+# Classes were checked with AI assistance (source: assisted); a person must confirm each one (source: human) before this pack is verified.
+id: sooperset-atlassian
+kind: mcp
+name: "MCP Atlassian (sooperset)"
+homepage: https://github.com/sooperset/mcp-atlassian
+server:
+  distributions:
+    - { type: "pypi", package: "mcp-atlassian", versions: ">=0.24.8,<1.0.0" }
+    - { type: "docker", image: "ghcr.io/sooperset/mcp-atlassian", versions: ">=0.24.8 <1.0.0" }
+status: checked
+checked_against: "mcp-atlassian 0.24.8 source (src/mcp_atlassian/servers/jira.py, servers/confluence.py, servers/main.py, utils/toolsets.py)"
+tools:
+  confluence_add_comment: { class: write, source: assisted }
+  confluence_add_inline_comment: { class: write, notes: "Adds an inline comment; the page text is not changed. The server marks it destructive.", source: assisted }
+  confluence_add_label: { class: write, source: assisted }
+  confluence_check_content_permissions: { class: read, source: assisted }
+  confluence_copy_page: { class: write, notes: "Copies a page to a new location, which can be a space with different viewers. The server marks it destructive.", source: assisted }
+  confluence_create_page: { class: write, source: assisted }
+  confluence_create_page_from_template: { class: write, source: assisted }
+  confluence_delete_attachment: { class: destructive, notes: "Permanently deletes an attachment.", source: assisted }
+  confluence_delete_page: { class: destructive, source: assisted }
+  confluence_download_attachment: { class: read, notes: "Returns the attachment to the agent as an embedded resource; writes no files.", source: assisted }
+  confluence_download_content_attachments: { class: read, source: assisted }
+  confluence_get_attachments: { class: read, source: assisted }
+  confluence_get_comments: { class: read, source: assisted }
+  confluence_get_inline_comments: { class: read, source: assisted }
+  confluence_get_labels: { class: read, source: assisted }
+  confluence_get_page: { class: read, source: assisted }
+  confluence_get_page_children: { class: read, source: assisted }
+  confluence_get_page_diff: { class: read, source: assisted }
+  confluence_get_page_history: { class: read, source: assisted }
+  confluence_get_page_images: { class: read, source: assisted }
+  confluence_get_page_restrictions: { class: read, source: assisted }
+  confluence_get_page_template: { class: read, source: assisted }
+  confluence_get_page_views: { class: read, source: assisted }
+  confluence_get_space_page_tree: { class: read, source: assisted }
+  confluence_get_space_permissions: { class: read, source: assisted }
+  confluence_list_page_templates: { class: read, source: assisted }
+  confluence_move_page: { class: destructive, notes: "Moves a page to a new parent or space, which can change who can see it.", source: assisted }
+  confluence_reply_to_comment: { class: write, source: assisted }
+  confluence_search: { class: read, source: assisted }
+  confluence_search_user: { class: read, source: assisted }
+  confluence_set_page_restrictions: { class: privilege, notes: "Sets who may view and edit a page; an empty list removes the restriction and opens the page to everyone with space access.", source: assisted }
+  confluence_update_page: { class: destructive, notes: "Replaces a page's content (older versions stay in the page history).", source: assisted }
+  confluence_update_page_section: { class: destructive, notes: "Replaces one section of a page.", source: assisted }
+  confluence_upload_attachment: { class: destructive, notes: "Uploads a file read from any path the server can read (or given as base64); a file with the same name becomes a new version of the existing attachment.", source: assisted }
+  confluence_upload_attachments: { class: destructive, notes: "Uploads several files read from paths the server can read; same-name files become new versions of existing attachments.", source: assisted }
+  jira_add_comment: { class: egress, tags: [sends-message], notes: "Adds a comment; on a Jira Service Management request with public=true the comment is visible to, and emailed to, the customer outside your organization.", source: assisted }
+  jira_add_issues_to_sprint: { class: destructive, notes: "Moves issues into a sprint, out of any sprint they were in.", source: assisted }
+  jira_add_watcher: { class: write, source: assisted }
+  jira_add_worklog: { class: destructive, notes: "Logs time and can overwrite the issue's original and remaining estimates.", source: assisted }
+  jira_assign_issue: { class: write, source: assisted }
+  jira_batch_create_issues: { class: write, source: assisted }
+  jira_batch_create_versions: { class: write, source: assisted }
+  jira_batch_get_changelogs: { class: read, tags: [optional], notes: "Jira Cloud only; not listed for Server/Data Center.", source: assisted }
+  jira_create_customer_request: { class: egress, tags: [sends-message], notes: "Creates a Jira Service Management request, optionally on behalf of a customer with request participants; the service desk notifies them, and they can be outside your organization.", source: assisted }
+  jira_create_issue: { class: write, source: assisted }
+  jira_create_issue_link: { class: write, source: assisted }
+  jira_create_remote_issue_link: { class: write, source: assisted }
+  jira_create_sprint: { class: write, source: assisted }
+  jira_create_version: { class: write, source: assisted }
+  jira_delete_issue: { class: destructive, notes: "Permanently deletes an issue.", source: assisted }
+  jira_download_attachments: { class: read, notes: "Returns attachment contents to the agent as base64; writes no files.", source: assisted }
+  jira_edit_comment: { class: destructive, notes: "Overwrites an existing comment.", source: assisted }
+  jira_get_agile_boards: { class: read, source: assisted }
+  jira_get_all_projects: { class: read, source: assisted }
+  jira_get_board_issues: { class: read, source: assisted }
+  jira_get_create_fields: { class: read, source: assisted }
+  jira_get_cross_project_dependencies: { class: read, source: assisted }
+  jira_get_field_options: { class: read, source: assisted }
+  jira_get_issue: { class: read, source: assisted }
+  jira_get_issue_dates: { class: read, source: assisted }
+  jira_get_issue_development_info: { class: read, source: assisted }
+  jira_get_issue_images: { class: read, source: assisted }
+  jira_get_issue_proforma_forms: { class: read, source: assisted }
+  jira_get_issue_sla: { class: read, source: assisted }
+  jira_get_issue_watchers: { class: read, source: assisted }
+  jira_get_issues_development_info: { class: read, source: assisted }
+  jira_get_link_types: { class: read, source: assisted }
+  jira_get_proforma_form_details: { class: read, source: assisted }
+  jira_get_project_components: { class: read, source: assisted }
+  jira_get_project_epic_hierarchy: { class: read, source: assisted }
+  jira_get_project_fields: { class: read, source: assisted }
+  jira_get_project_issue_types: { class: read, source: assisted }
+  jira_get_project_issues: { class: read, source: assisted }
+  jira_get_project_versions: { class: read, source: assisted }
+  jira_get_queue_issues: { class: read, source: assisted }
+  jira_get_request_type_fields: { class: read, source: assisted }
+  jira_get_request_types: { class: read, source: assisted }
+  jira_get_service_desk_for_project: { class: read, source: assisted }
+  jira_get_service_desk_queues: { class: read, source: assisted }
+  jira_get_sprint_issues: { class: read, source: assisted }
+  jira_get_sprints_from_board: { class: read, source: assisted }
+  jira_get_transitions: { class: read, source: assisted }
+  jira_get_user_profile: { class: read, source: assisted }
+  jira_get_worklog: { class: read, source: assisted }
+  jira_link_to_epic: { class: destructive, notes: "Sets the issue's epic, replacing any epic it had.", source: assisted }
+  jira_move_issue: { class: destructive, tags: [optional], notes: "Moves an issue to another project (Jira Cloud only), which changes its key and who can see it.", source: assisted }
+  jira_move_issues_to_backlog: { class: write, notes: "Moves issues out of their sprint to the backlog; they can be added back.", source: assisted }
+  jira_remove_issue_link: { class: destructive, source: assisted }
+  jira_remove_watcher: { class: write, notes: "Removes one watcher from an issue; they can be added again.", source: assisted }
+  jira_search: { class: read, source: assisted }
+  jira_search_assignable_users: { class: read, source: assisted }
+  jira_search_fields: { class: read, source: assisted }
+  jira_search_projects: { class: read, source: assisted }
+  jira_transition_issue: { class: destructive, notes: "Moves an issue through its workflow (for example to Done), which can set a resolution and run workflow post functions.", source: assisted }
+  jira_update_issue: { class: destructive, notes: "Overwrites fields and can also transition, comment, log work and attach files read from any path the server can read.", source: assisted }
+  jira_update_proforma_form_answers: { class: destructive, notes: "Overwrites answers on a form attached to an issue.", source: assisted }
+  jira_update_sprint: { class: destructive, notes: "Can rename, start or close a sprint; closing moves its unfinished issues.", source: assisted }
+  jira_update_version: { class: destructive, notes: "Can rename, release or archive a version, or change its dates.", source: assisted }

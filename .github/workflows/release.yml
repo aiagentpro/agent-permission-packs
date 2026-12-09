@@ -1,0 +1,93 @@
+name: release
+# On a version tag: run every check, refuse if the version, changelog or drift state is wrong,
+# publish the npm package with provenance, deploy the site and create a GitHub release.
+# Pre-release tags (v1.0.0-rc.1) run everything as a dry run: nothing is published.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+concurrency: release
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      prerelease: ${{ steps.kind.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: sh scripts/install-opa.sh
+      - name: Full checks
+        run: make ci
+      - name: Release gate and notes
+        run: npx tsx scripts/release/check.ts "$GITHUB_REF_NAME" --notes release-notes.md
+      - id: kind
+        run: |
+          case "$GITHUB_REF_NAME" in *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT" ;; *) echo "prerelease=false" >> "$GITHUB_OUTPUT" ;; esac
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: release-notes
+          path: release-notes.md
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    # npm trusted publishing: npm accepts this job's GitHub OIDC token (id-token: write), so no npm
+    # token is stored anywhere. The package's trusted publisher on npmjs.com names this repository,
+    # release.yml and the npm environment, which can require a maintainer's approval.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 20
+      - name: Use an npm that supports trusted publishing
+        run: npm install -g npm@11.6.2
+      - run: npm ci
+      - name: Publish to npm
+        env:
+          PRERELEASE: ${{ needs.check.outputs.prerelease }}
+        run: |
+          if [ "$PRERELEASE" = "true" ]; then npm publish --dry-run --access public; exit 0; fi
+          v=$(node -p "require('./package.json').version")
+          # A version already on npm (such as the first one, published by hand) is not published again.
+          if npm view "agent-permission-packs@$v" version >/dev/null 2>&1; then
+            echo "agent-permission-packs@$v is already on npm; skipping publish."; exit 0
+          fi
+          npm publish --provenance --access public
+
+  site:
+    needs: publish
+    if: ${{ needs.check.outputs.prerelease != 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+
+  github-release:
+    needs: [check, publish]
+    if: ${{ needs.check.outputs.prerelease != 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4.3.0
+        with:
+          name: release-notes
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes-file release-notes.md

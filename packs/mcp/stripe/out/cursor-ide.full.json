@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "stripe:atlas_company_formation",
+    "stripe:get_balance_summary",
+    "stripe:get_stripe_account_info",
+    "stripe:search_stripe_documentation",
+    "stripe:setup_recipient",
+    "stripe:stripe_analytics",
+    "stripe:stripe_api_details",
+    "stripe:stripe_api_read",
+    "stripe:stripe_api_search",
+    "stripe:stripe_directory_search",
+    "stripe:stripe_implementation_planner"
+  ]
+}

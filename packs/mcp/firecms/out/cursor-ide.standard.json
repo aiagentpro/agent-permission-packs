@@ -1,0 +1,23 @@
+{
+  "mcpAllowlist": [
+    "firecms:count_documents",
+    "firecms:export_collection",
+    "firecms:firecms_get_current_user",
+    "firecms:generate_collection",
+    "firecms:get_collection_schema",
+    "firecms:get_document",
+    "firecms:get_project_config",
+    "firecms:get_project_setup_status",
+    "firecms:get_root_collections",
+    "firecms:list_collection_schemas",
+    "firecms:list_databases",
+    "firecms:list_documents",
+    "firecms:list_firebase_projects",
+    "firecms:list_firestore_locations",
+    "firecms:list_projects",
+    "firecms:list_subcollections",
+    "firecms:list_users",
+    "firecms:modify_collection",
+    "firecms:preview_inferred_schema"
+  ]
+}

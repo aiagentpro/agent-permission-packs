@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__magicuidesign__getRegistryItem",
+      "mcp__magicuidesign__listRegistryItems",
+      "mcp__magicuidesign__searchRegistryItems"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

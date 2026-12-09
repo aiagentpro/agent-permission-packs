@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__call-me__poll_result",
+      "mcp__call-me__setup",
+      "mcp__call-me__wait_for_reply"
+    ],
+    "ask": [
+      "mcp__call-me__call",
+      "mcp__call-me__hang_up",
+      "mcp__call-me__play_audio",
+      "mcp__call-me__say",
+      "mcp__call-me__set_thread_title",
+      "mcp__call-me__text"
+    ],
+    "deny": []
+  }
+}

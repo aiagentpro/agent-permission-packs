@@ -1,0 +1,5 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: add_issue_comment, expect: deny }
+  - { profile: read-only, tool: merge_pull_request, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

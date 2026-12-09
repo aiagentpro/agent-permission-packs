@@ -1,0 +1,22 @@
+# shadcn MCP server (shadcn CLI, started as `shadcn mcp`).
+# Drafted from 4.23.1 (server name "shadcn", version 1.0.0); tool list and behaviour re-checked against the 4.23.1 source
+# (dist/chunk-I2VXPUS4.js, the server that dist/mcp/index.js exports): the same 7 tools, and every class below matches what the code does.
+# None of the tools writes files or runs commands: they read components.json and fetch items from the registries it configures.
+# Every class is verified by a behaviour test against the real server 4.23.1 (source: tested; evidence in behaviour.yaml).
+id: shadcn
+kind: mcp
+name: "shadcn"
+server:
+  distributions:
+    - { type: "npm", package: "shadcn", args: "mcp", versions: ">=4.23.1 <5.0.0" }
+status: verified
+verified_by_tests: true
+checked_against: "shadcn 4.23.1 source (dist/chunk-I2VXPUS4.js, the shadcn mcp server)"
+tools:
+  get_add_command_for_items: { class: read, notes: "Only returns the text of a `shadcn add` command; it does not run it or install anything.", source: tested }
+  get_audit_checklist: { class: read, notes: "Returns a fixed checklist; touches no files or network.", source: tested }
+  get_item_examples_from_registries: { class: egress, notes: "Egress, from behaviour tests: given a registry URL the agent chooses, it fetches that URL, with the query in it (see behaviour.yaml).", source: tested }
+  get_project_registries: { class: read, notes: "Reads the registry names from components.json in the working directory.", source: tested }
+  list_items_in_registries: { class: egress, notes: "Egress, from behaviour tests: given a registry URL the agent chooses, it fetches that URL (see behaviour.yaml).", source: tested }
+  search_items_in_registries: { class: egress, notes: "Egress, from behaviour tests: given a registry URL the agent chooses, it sends the search text there (see behaviour.yaml).", source: tested }
+  view_items_in_registries: { class: egress, notes: "Egress, from behaviour tests: given an item URL the agent chooses, it fetches that URL (see behaviour.yaml).", source: tested }

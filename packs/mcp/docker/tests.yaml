@@ -1,0 +1,28 @@
+# Hand-written cases: at least one per class in the pack (read, write, destructive, privilege, egress).
+cases:
+  # read
+  - { name: "read-only lets the agent list containers", profile: read-only, tool: list_containers, expect: allow }
+  - { name: "read-only lets the agent read container logs", profile: read-only, tool: fetch_container_logs, expect: allow }
+  - { profile: standard, tool: list_images, expect: allow }
+  - { profile: full, tool: list_volumes, expect: allow }
+  # write
+  - { name: "read-only blocks creating a volume", profile: read-only, tool: create_volume, expect: deny }
+  - { name: "standard asks before starting a container", profile: standard, tool: start_container, expect: ask }
+  - { profile: full, tool: create_network, expect: allow }
+  # destructive
+  - { name: "standard blocks stopping a container", profile: standard, tool: stop_container, expect: deny }
+  - { name: "standard blocks pulling over a local tag", profile: standard, tool: pull_image, expect: deny }
+  - { name: "full asks before removing a volume", profile: full, tool: remove_volume, expect: ask }
+  - { profile: read-only, tool: remove_container, expect: deny }
+  - { profile: full, tool: build_image, expect: ask }
+  # privilege
+  - { name: "standard blocks running a container, which can mount the host", profile: standard, tool: run_container, expect: deny }
+  - { name: "full asks before running a container", profile: full, tool: run_container, expect: ask }
+  - { profile: standard, tool: create_container, expect: deny }
+  - { profile: full, tool: recreate_container, expect: ask }
+  # egress
+  - { name: "read-only blocks pushing an image", profile: read-only, tool: push_image, expect: deny }
+  - { name: "standard asks before pushing an image", profile: standard, tool: push_image, expect: ask }
+  # tools the server adds later
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

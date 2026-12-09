@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "clarx:analyze_clarx_manifest",
+    "clarx:analyze_manifest",
+    "clarx:get_ci_workflow"
+  ]
+}

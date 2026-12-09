@@ -1,0 +1,28 @@
+{
+  "mcpAllowlist": [
+    "keboola:docs_query",
+    "keboola:find_component_id",
+    "keboola:get_accessible_projects",
+    "keboola:get_buckets",
+    "keboola:get_components",
+    "keboola:get_config_examples",
+    "keboola:get_configs",
+    "keboola:get_data_app_preview_link",
+    "keboola:get_data_apps",
+    "keboola:get_flow_examples",
+    "keboola:get_flow_schema",
+    "keboola:get_flows",
+    "keboola:get_jobs",
+    "keboola:get_project_info",
+    "keboola:get_semantic_context",
+    "keboola:get_semantic_schema",
+    "keboola:get_shared_buckets",
+    "keboola:get_streams",
+    "keboola:get_tables",
+    "keboola:query_data",
+    "keboola:search",
+    "keboola:search_semantic_context",
+    "keboola:set_project_scope",
+    "keboola:validate_semantic_query"
+  ]
+}

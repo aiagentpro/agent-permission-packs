@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "wallet:authorize_request",
+    "wallet:get_chain_info",
+    "wallet:mcp_status",
+    "wallet:process_action",
+    "wallet:wallet_balance",
+    "wallet:wallet_setup"
+  ]
+}

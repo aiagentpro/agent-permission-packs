@@ -1,0 +1,21 @@
+# Hand-written cases: at least one per class in the pack (read, write, egress, destructive).
+cases:
+  # read
+  - { name: "read-only lets the agent list tasks", profile: read-only, tool: get_tasks, expect: allow }
+  - { profile: read-only, tool: next_task, expect: allow }
+  - { profile: standard, tool: get_task, expect: allow }
+  # write
+  - { name: "read-only blocks changing a task status", profile: read-only, tool: set_task_status, expect: deny }
+  - { profile: standard, tool: set_task_status, expect: ask }
+  - { name: "full allows changing a task status", profile: full, tool: set_task_status, expect: allow }
+  # egress
+  - { name: "standard asks before sending a subtask to the LLM", profile: standard, tool: update_subtask, expect: ask }
+  - { profile: full, tool: update_subtask, expect: ask }
+  - { profile: read-only, tool: update_subtask, expect: deny }
+  # destructive
+  - { name: "standard blocks parsing a PRD, which can overwrite the tasks file", profile: standard, tool: parse_prd, expect: deny }
+  - { profile: standard, tool: expand_task, expect: deny }
+  - { name: "full asks before expanding a task", profile: full, tool: expand_task, expect: ask }
+  # tools the server adds later (for example remove_task in the standard tool mode)
+  - { profile: standard, tool: __unknown_tool__, expect: deny }
+  - { profile: full, tool: __unknown_tool__, expect: ask }

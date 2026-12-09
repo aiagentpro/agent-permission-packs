@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(modelcontextprotocol-github:add_issue_comment)",
+      "Mcp(modelcontextprotocol-github:create_branch)",
+      "Mcp(modelcontextprotocol-github:create_issue)",
+      "Mcp(modelcontextprotocol-github:create_or_update_file)",
+      "Mcp(modelcontextprotocol-github:create_pull_request)",
+      "Mcp(modelcontextprotocol-github:create_pull_request_review)",
+      "Mcp(modelcontextprotocol-github:create_repository)",
+      "Mcp(modelcontextprotocol-github:fork_repository)",
+      "Mcp(modelcontextprotocol-github:get_file_contents)",
+      "Mcp(modelcontextprotocol-github:get_issue)",
+      "Mcp(modelcontextprotocol-github:get_pull_request)",
+      "Mcp(modelcontextprotocol-github:get_pull_request_comments)",
+      "Mcp(modelcontextprotocol-github:get_pull_request_files)",
+      "Mcp(modelcontextprotocol-github:get_pull_request_reviews)",
+      "Mcp(modelcontextprotocol-github:get_pull_request_status)",
+      "Mcp(modelcontextprotocol-github:list_commits)",
+      "Mcp(modelcontextprotocol-github:list_issues)",
+      "Mcp(modelcontextprotocol-github:list_pull_requests)",
+      "Mcp(modelcontextprotocol-github:merge_pull_request)",
+      "Mcp(modelcontextprotocol-github:push_files)",
+      "Mcp(modelcontextprotocol-github:search_code)",
+      "Mcp(modelcontextprotocol-github:search_issues)",
+      "Mcp(modelcontextprotocol-github:search_repositories)",
+      "Mcp(modelcontextprotocol-github:search_users)",
+      "Mcp(modelcontextprotocol-github:update_issue)",
+      "Mcp(modelcontextprotocol-github:update_pull_request_branch)"
+    ]
+  }
+}
