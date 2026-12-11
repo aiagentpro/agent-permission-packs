@@ -68,7 +68,7 @@ rank,id,tools,read,write,destructive,privilege,egress,annotated
 118,cookwala,24,23,0,0,0,1,23
 119,computeback,32,0,29,0,0,3,0
 120,cotal,12,4,4,0,0,4,8
-121,googleapis-drivemcp,15,9,2,2,1,1,0
+121,googleapis-drivemcp,18,9,4,2,2,1,0
 123,dexpaprika,20,19,1,0,0,0,20
 124,fojin,9,0,9,0,0,0,0
 126,tavily,5,1,0,0,0,4,0
