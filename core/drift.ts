@@ -35,17 +35,26 @@ export const diffTools = (pack: Pack, version: string, listed: string[]): DriftR
  */
 export const addDriftTools = (packYaml: string, added: string[], version: string): string => {
   if (!added.length) return packYaml;
-  const doc = parseDocument(packYaml);
-  for (const t of added) {
-    const node = doc.createNode({
-      class: "destructive",
-      notes: `added by drift detection in ${version}; not yet classed`,
-      source: "drift",
-    });
-    node.flow = true;
-    doc.setIn(["tools", t], node);
+  // The new lines are inserted as text, so every line drift does not add stays exactly as written
+  // (re-serializing with the yaml library would re-pad [ ] and { } across the whole file).
+  const lines = packYaml.split("\n");
+  const start = lines.findIndex((l) => /^tools:\s*(#.*)?$/.test(l));
+  if (start < 0) throw new Error("pack.yaml has no tools: block");
+  let end = start;
+  for (let i = start + 1; i < lines.length && /^\s/.test(lines[i] as string); i++) {
+    if ((lines[i] as string).trim()) end = i;
   }
-  return doc.toString({ lineWidth: 0 });
+  const notes = JSON.stringify(`added by drift detection in ${version}; not yet classed`);
+  const key = (t: string) => (/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(t) ? t : JSON.stringify(t));
+  const add = added.map(
+    (t) => `  ${key(t)}: { class: destructive, notes: ${notes}, source: drift }`,
+  );
+  lines.splice(end + 1, 0, ...add);
+  const out = lines.join("\n");
+  // The result must still parse; a malformed insert would otherwise reach a PR.
+  const doc = parseDocument(out);
+  if (doc.errors.length) throw new Error(`drift produced invalid YAML: ${doc.errors[0]?.message}`);
+  return out;
 };
 
 export const applyDrift = (packFile: string, r: DriftResult): void => {
