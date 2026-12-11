@@ -1,7 +1,13 @@
 {
   "extends": "./tsconfig.json",
   "include": ["src"],
-  "exclude": ["**/*.test.ts", "src/compilers/testing.ts", "**/__golden__/**", "**/__fixtures__/**"],
+  "exclude": [
+    "**/*.test.ts",
+    "src/compilers/testing.ts",
+    "**/__golden__/**",
+    "**/__fixtures__/**",
+    "src/hook/main.ts"
+  ],
   "compilerOptions": {
     "rootDir": "src"
   }

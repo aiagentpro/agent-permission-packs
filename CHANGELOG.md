@@ -4,8 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
+### Added
+
+- A Claude Code and Codex plugin (`plugins/agent-permission-packs`). Its hook decides every MCP tool call from the server's pack before the call runs: allow, ask or deny in Claude Code; deny before the call and approve or refuse at the approval prompt in Codex. It finds each server in the agent's own MCP config and matches it to a pack by what it runs, never by its name; servers without a pack, and draft packs unless enabled, are left to the agent's normal permission flow. Profile and drafts are plugin options in Claude Code and `AAP_PROFILE` / `AAP_INCLUDE_DRAFTS` in Codex. Install from the repository's marketplaces (`.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`).
+- The plugin carries a decision table generated from the packs by the reference engine (`hook/packs.json`) and a self-contained hook (`hook/aap-hook.mjs`, about 50 ms per call, no network), both rebuilt by `npm run compile` and checked in CI. A skill explains blocked calls and how to change the profile.
+- `npx agent-permission-packs hook <claude-code|codex-pre|codex-permission>`: the same hook for agents configured by hand, without the plugin.
+
 ### Changed
 
+- The repository groups source under `src/` and maintainer tooling under `tools/`; `contributors.json` and `reviewers.yaml` moved to `.github/`. The npm package contents and every pack path are unchanged.
 - Chrome DevTools: 4 DevTools-comments tools that 1.16.0 serves by default (`open_devtools`, `get_devtools_comments` and `reveal_in_devtools` are read, `resolve_devtools_comment` is write), confirmed by a maintainer; the pack stays verified.
 - Google Drive: `share_file` (privilege: it can grant anyone-with-link access), `add_comment_reply` and `resolve_comment_thread` (write).
 - Hugging Face: `hub_repo_search` is removed (the hosted server no longer serves it since 0.5.7); `create_repo`, `hf_jobs` and `dynamic_space` are tagged optional, since only logged-in users get them.

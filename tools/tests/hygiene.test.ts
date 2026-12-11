@@ -44,11 +44,12 @@ describe("repository hygiene", () => {
     const broken: string[] = [];
     for (const f of files.filter((x) => x.endsWith(".md"))) {
       const dir = f.includes("/") ? f.slice(0, f.lastIndexOf("/")) : ".";
-      for (const m of readFileSync(f, "utf8").matchAll(
-        /\]\((\.{1,2}\/[^)#\s]+|[A-Za-z0-9_-]+\.md)\)/g,
-      )) {
-        const target = `${dir}/${m[1]}`;
-        if (!existsSync(target)) broken.push(`${f} -> ${m[1]}`);
+      // Every relative link: ./x, ../x, folder/ and file.md alike (no scheme, no leading / or #).
+      for (const m of readFileSync(f, "utf8").matchAll(/\]\(([^)#\s:]+)(?:#[^)\s]*)?\)/g)) {
+        const link = m[1] as string;
+        if (link.startsWith("/")) continue;
+        const target = `${dir}/${link}`;
+        if (!existsSync(target)) broken.push(`${f} -> ${link}`);
       }
     }
     expect(broken).toEqual([]);

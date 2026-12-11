@@ -1,0 +1,26 @@
+{
+  "name": "agent-permission-packs",
+  "displayName": "Agent Permission Packs",
+  "version": "1.1.0",
+  "description": "Least-privilege allow, ask or deny for every MCP tool call, from community-verified permission packs. Read-only tools run, writes ask, destructive and privilege tools are blocked (standard profile).",
+  "author": { "name": "agent-permission-packs contributors" },
+  "homepage": "https://aiagentpro.github.io/agent-permission-packs/",
+  "repository": "https://github.com/aiagentpro/agent-permission-packs",
+  "license": "MIT",
+  "keywords": ["mcp", "permissions", "security", "least-privilege", "guardrails"],
+  "userConfig": {
+    "profile": {
+      "type": "string",
+      "title": "Profile",
+      "description": "read-only (only read tools run), standard (writes ask, destructive and privilege tools are blocked) or full (writes run, destructive and privilege tools ask). Anything else is treated as read-only.",
+      "default": "standard"
+    },
+    "include_drafts": {
+      "type": "boolean",
+      "title": "Use draft packs",
+      "description": "Also apply packs no person or test has checked yet. Off by default: a draft's classes come from automation.",
+      "default": false
+    }
+  },
+  "hooks": "./hooks/claude-code.json"
+}
