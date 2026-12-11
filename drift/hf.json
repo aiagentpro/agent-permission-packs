@@ -1,0 +1,11 @@
+{
+  "pack": "hf",
+  "version": "remote",
+  "added": [],
+  "removed": [
+    "create_repo",
+    "dynamic_space",
+    "hf_jobs",
+    "hub_repo_search"
+  ]
+}
