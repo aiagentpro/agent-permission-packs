@@ -25,8 +25,11 @@ tools:
   list_recent_files: { class: read, source: assisted }
   list_shared_drives: { class: read, source: assisted }
   read_file_content: { class: read, source: assisted }
-  request_access: { class: egress, tags: [sends-message], notes: "Sends an access request, with an optional message, to the file's owner; it grants nothing by itself.", source: assisted }
+  request_access: { class: egress, tags: [ sends-message ], notes: "Sends an access request, with an optional message, to the file's owner; it grants nothing by itself.", source: assisted }
   search_files: { class: read, source: assisted }
   trash_file: { class: destructive, notes: "Moves the file to the trash; it can be restored until the trash is emptied.", source: assisted }
   update_file: { class: privilege, notes: "Besides renaming, moving and locking, it can turn off inherited permissions, let editors share (writersCanShare) and change download restrictions; moving a file also changes who can see it.", source: assisted }
   upload_file_revision: { class: destructive, notes: "Replaces the content of an existing (non-Google) file with a new revision.", source: assisted }
+  add_comment_reply: { class: destructive, notes: added by drift detection in remote; not yet classed, source: drift }
+  resolve_comment_thread: { class: destructive, notes: added by drift detection in remote; not yet classed, source: drift }
+  share_file: { class: destructive, notes: added by drift detection in remote; not yet classed, source: drift }
