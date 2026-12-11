@@ -5,12 +5,12 @@
 // Profile: read-only
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"hf")
-when { context.profile == "read-only" && ["hf_fs", "hf_whoami", "hub_repo_details", "hub_repo_search"].contains(context.tool) };
+when { context.profile == "read-only" && ["hf_fs", "hf_whoami", "hub_repo_details"].contains(context.tool) };
 
 // Profile: standard
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"hf")
-when { context.profile == "standard" && ["hf_fs", "hf_whoami", "hub_repo_details", "hub_repo_search"].contains(context.tool) };
+when { context.profile == "standard" && ["hf_fs", "hf_whoami", "hub_repo_details"].contains(context.tool) };
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"hf")
@@ -19,7 +19,7 @@ when { context.profile == "standard" && ["create_repo", "dynamic_space"].contain
 // Profile: full
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"hf")
-when { context.profile == "full" && ["hf_fs", "hf_whoami", "hub_repo_details", "hub_repo_search"].contains(context.tool) };
+when { context.profile == "full" && ["hf_fs", "hf_whoami", "hub_repo_details"].contains(context.tool) };
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"hf")
@@ -29,4 +29,4 @@ when { context.profile == "full" && ["create_repo", "dynamic_space", "hf_fs_writ
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"hf")
 when { context.profile == "full" }
-unless { ["create_repo", "dynamic_space", "hf_fs", "hf_fs_write", "hf_jobs", "hf_sandbox", "hf_sandbox_exec", "hf_sandbox_fs", "hf_whoami", "hub_repo_details", "hub_repo_search"].contains(context.tool) };
+unless { ["create_repo", "dynamic_space", "hf_fs", "hf_fs_write", "hf_jobs", "hf_sandbox", "hf_sandbox_exec", "hf_sandbox_fs", "hf_whoami", "hub_repo_details"].contains(context.tool) };

@@ -1,7 +1,7 @@
 # Hand-written cases: at least one per class in the pack (read, egress, destructive, privilege).
 cases:
   # read
-  - { name: "read-only lets the agent search the Hub", profile: read-only, tool: hub_repo_search, expect: allow }
+  - { name: "read-only lets the agent read a repository card", profile: read-only, tool: hub_repo_details, expect: allow }
   - { name: "read-only lets the agent read Hub files", profile: read-only, tool: hf_fs, expect: allow }
   - { profile: standard, tool: hub_repo_details, expect: allow }
   - { profile: full, tool: hf_whoami, expect: allow }

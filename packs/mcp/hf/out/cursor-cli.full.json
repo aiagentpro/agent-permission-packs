@@ -3,8 +3,7 @@
     "allow": [
       "Mcp(hf:hf_fs)",
       "Mcp(hf:hf_whoami)",
-      "Mcp(hf:hub_repo_details)",
-      "Mcp(hf:hub_repo_search)"
+      "Mcp(hf:hub_repo_details)"
     ],
     "deny": []
   }

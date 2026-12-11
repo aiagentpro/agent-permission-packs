@@ -1,6 +1,7 @@
 {
   "permissions": {
     "allow": [
+      "Mcp(googleapis-drivemcp:add_comment_reply)",
       "Mcp(googleapis-drivemcp:copy_file)",
       "Mcp(googleapis-drivemcp:create_file)",
       "Mcp(googleapis-drivemcp:download_file_content)",
@@ -11,6 +12,7 @@
       "Mcp(googleapis-drivemcp:list_recent_files)",
       "Mcp(googleapis-drivemcp:list_shared_drives)",
       "Mcp(googleapis-drivemcp:read_file_content)",
+      "Mcp(googleapis-drivemcp:resolve_comment_thread)",
       "Mcp(googleapis-drivemcp:search_files)"
     ],
     "deny": []

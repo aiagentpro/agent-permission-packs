@@ -6,5 +6,5 @@ version: "1.0"
 type: cedarv1
 cedar:
   policies:
-    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"googleapis-drivemcp" && [Tool::"copy_file", Tool::"create_file", Tool::"download_file_content", Tool::"get_file_metadata", Tool::"get_file_permissions", Tool::"get_shared_drive_metadata", Tool::"list_file_revisions", Tool::"list_recent_files", Tool::"list_shared_drives", Tool::"read_file_content", Tool::"search_files"].contains(resource) };
+    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"googleapis-drivemcp" && [Tool::"add_comment_reply", Tool::"copy_file", Tool::"create_file", Tool::"download_file_content", Tool::"get_file_metadata", Tool::"get_file_permissions", Tool::"get_shared_drive_metadata", Tool::"list_file_revisions", Tool::"list_recent_files", Tool::"list_shared_drives", Tool::"read_file_content", Tool::"resolve_comment_thread", Tool::"search_files"].contains(resource) };
   entities_json: '[{"uid":{"type":"MCP","id":"googleapis-drivemcp"},"parents":[],"attrs":{}}]'

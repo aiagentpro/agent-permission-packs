@@ -12,6 +12,7 @@
       "Mcp(googleapis-drivemcp:search_files)"
     ],
     "deny": [
+      "Mcp(googleapis-drivemcp:share_file)",
       "Mcp(googleapis-drivemcp:trash_file)",
       "Mcp(googleapis-drivemcp:update_file)",
       "Mcp(googleapis-drivemcp:upload_file_revision)"

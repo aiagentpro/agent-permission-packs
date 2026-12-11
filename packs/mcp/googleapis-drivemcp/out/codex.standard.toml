@@ -5,6 +5,7 @@
 [mcp_servers.googleapis-drivemcp]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
+  "add_comment_reply",
   "copy_file",
   "create_file",
   "download_file_content",
@@ -16,14 +17,19 @@ enabled_tools = [
   "list_shared_drives",
   "read_file_content",
   "request_access",
+  "resolve_comment_thread",
   "search_files",
 ]
 disabled_tools = [
+  "share_file",
   "trash_file",
   "update_file",
   "upload_file_revision",
 ]
 default_tools_approval_mode = "prompt"
+
+[mcp_servers.googleapis-drivemcp.tools.add_comment_reply]
+approval_mode = "prompt"
 
 [mcp_servers.googleapis-drivemcp.tools.copy_file]
 approval_mode = "prompt"
@@ -56,6 +62,9 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.googleapis-drivemcp.tools.request_access]
+approval_mode = "prompt"
+
+[mcp_servers.googleapis-drivemcp.tools.resolve_comment_thread]
 approval_mode = "prompt"
 
 [mcp_servers.googleapis-drivemcp.tools.search_files]
