@@ -67,7 +67,7 @@ Shortened here: 90 more rules in the [full file](./packs/mcp/github/out/claude-c
 **Packs checked against the server's source cover 59% of servers in public MCP configs** (install scan of 2026-11-30); 48% are also verified.
 <!-- coverage:end -->
 
-> **Status: 1.0.0.** 25 packs, covering widely used MCP servers, are verified: every tool's class is confirmed by a behaviour test on the real server or by a person. Other packs are marked AI-checked or draft in the [pack table](#packs); `add` refuses drafts unless you pass `--allow-draft`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
+> **Status: 1.1.0.** New: a [Claude Code and Codex plugin](#1-install-the-plugin-claude-code-or-codex) that applies the packs to every MCP tool call. 25 packs, covering widely used MCP servers, are verified: every tool's class is confirmed by a behaviour test on the real server or by a person. Other packs are marked AI-checked or draft in the [pack table](#packs); `add` refuses drafts unless you pass `--allow-draft`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## What's inside
 
@@ -75,15 +75,31 @@ Shortened here: 90 more rules in the [full file](./packs/mcp/github/out/claude-c
 | --- | --- | --- |
 | **Packs** | One YAML file per MCP server that labels every tool with a risk class, plus test cases and, for verified packs, behaviour-test evidence. CC0, so anyone can embed them. | [`packs/mcp/<server>/`](packs/mcp/) |
 | **Compiled files** | Ready-to-use permission files for every agent, profile and gateway, generated from each pack and tested for parity. | `packs/mcp/<server>/out/` |
-| **CLI** | `npx agent-permission-packs`: finds your MCP servers, merges a profile into your agent's settings with a diff and a backup, checks CI, drafts new packs. | [`cli/`](cli/) |
-| **Format and engine** | JSON Schema for packs and tests, the reference decision engine every output is tested against, and one compiler per target. | [`schema/`](schema/), [`core/`](core/), [`compilers/`](compilers/) |
+| **CLI** | `npx agent-permission-packs`: finds your MCP servers, merges a profile into your agent's settings with a diff and a backup, checks CI, drafts new packs. | [`src/cli/`](src/cli/) |
+| **Format and engine** | JSON Schema for packs and tests, the reference decision engine every output is tested against, and one compiler per target. | [`schema/`](schema/), [`src/core/`](src/core/), [`src/compilers/`](src/compilers/) |
+| **Plugin** | A Claude Code and Codex plugin whose hook decides every MCP tool call from its pack: allow, ask or deny, with no settings files to edit. | [`plugins/agent-permission-packs/`](plugins/agent-permission-packs/) |
 | **Site** | Searchable directory of every pack with copy buttons, downloads and badges for server authors. | [aiagentpro.github.io/agent-permission-packs](https://aiagentpro.github.io/agent-permission-packs/) |
 
 ## Ways to use it
 
 Pick the one that matches how you run agents. All of them use the same packs and give the same decisions.
 
-### 1. Lock down every MCP server you use (CLI)
+### 1. Install the plugin (Claude Code or Codex)
+
+The plugin checks every MCP tool call against its server's pack before it runs, so there is nothing to merge into settings files and new servers are covered as soon as you configure them.
+
+Claude Code:
+
+```
+/plugin marketplace add aiagentpro/agent-permission-packs
+/plugin install agent-permission-packs@agent-permission-packs
+```
+
+Codex: `codex plugin marketplace add aiagentpro/agent-permission-packs`, install it from `/plugins`, then approve its hooks in `/hooks`.
+
+The default profile is `standard`: reads run, writes ask, destructive and access-granting tools are blocked. Change it in `/config` (Claude Code) or with `AAP_PROFILE` (Codex). The hook only decides calls to servers it can match to a checked or verified pack; everything else goes through your agent's normal permission prompts. Details, settings and limits: [plugin README](plugins/agent-permission-packs/README.md).
+
+### 2. Lock down every MCP server you use (CLI)
 
 The npm package carries every pack and its compiled files, so one command reaches all of them. It needs Node.js 20 or later.
 
@@ -105,7 +121,7 @@ The npm package carries every pack and its compiled files, so one command reache
 
 4. **Keep it that way.** Run `npx agent-permission-packs scan --strict` in CI: it fails when a configured server has no profile applied.
 
-### 2. Copy the files, install nothing
+### 3. Copy the files, install nothing
 
 Every pack folder has an `out/` directory with one file per target and profile, for example `packs/mcp/github/out/claude-code.read-only.json`, `codex.standard.toml`, `cursor-ide.full.json`. Open the pack's README for the snippet and paste it into your settings, or fetch the file directly:
 
@@ -113,11 +129,11 @@ Every pack folder has an `out/` directory with one file per target and profile, 
 curl -fsSL https://raw.githubusercontent.com/aiagentpro/agent-permission-packs/main/packs/mcp/github/out/codex.read-only.toml
 ```
 
-### 3. Enforce in a gateway
+### 4. Enforce in a gateway
 
 For rules about arguments (such as "never push to main") or one policy for every agent, load the gateway outputs: `<server>.cedar` for Cedar-based gateways, `<server>.rego` for OPA, `docker.<profile>.cedar` for Docker's MCP gateway and `toolhive.<profile>.yaml` for `thv run --authz-config`. Pin a version by fetching from the npm package, for example `https://cdn.jsdelivr.net/npm/agent-permission-packs@1/packs/mcp/github/out/github.rego`.
 
-### 4. Build on the data
+### 5. Build on the data
 
 Packs are plain YAML under CC0, validated by [`schema/`](schema/). Read them from the repo, or from `node_modules/agent-permission-packs/packs/` after `npm install agent-permission-packs`, to drive your own policy engine, agent framework or audit tooling. [docs/format.md](docs/format.md) describes every field.
 

@@ -34,7 +34,7 @@ parity:
 	npx tsx tools/scripts/parity.ts
 
 golden-update:
-	UPDATE_GOLDEN=1 npx vitest run compilers
+	UPDATE_GOLDEN=1 npx vitest run src/compilers
 
 build:
 	npx tsc -p tsconfig.build.json

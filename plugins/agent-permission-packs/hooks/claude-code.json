@@ -1,0 +1,17 @@
+{
+  "description": "Decide each MCP tool call from its permission pack: allow, ask or deny. No pack, no decision.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hook/aap-hook.mjs\" claude-code",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

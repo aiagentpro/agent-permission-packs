@@ -32,6 +32,11 @@ export const COMMANDS: CommandEntry[] = [
     load: async () => (await import("./test.js")).testCommand,
   },
   {
+    name: "hook",
+    summary: "Decide one MCP tool call for an agent hook (the hook event is read from stdin)",
+    load: async () => (await import("./hook.js")).hookCommand,
+  },
+  {
     name: "draft",
     summary: "Draft a pack from a server's tool list",
     load: async () => (await import("./draft.js")).draftCommand,

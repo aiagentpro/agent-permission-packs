@@ -1,0 +1,14 @@
+{
+  "name": "agent-permission-packs",
+  "description": "Least-privilege permission packs for AI agents.",
+  "owner": { "name": "agent-permission-packs contributors" },
+  "plugins": [
+    {
+      "name": "agent-permission-packs",
+      "source": "./plugins/agent-permission-packs",
+      "description": "Allow, ask or deny for every MCP tool call, from community-verified permission packs.",
+      "version": "1.1.0",
+      "category": "security"
+    }
+  ]
+}
