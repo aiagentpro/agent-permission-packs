@@ -2,12 +2,12 @@
 # Download the pinned OPA binary into .tools/opa and verify its checksum.
 # Usage: sh tools/scripts/install-opa.sh
 set -eu
-. "$(dirname "$0")/../config/tools.env"
+. "$(dirname "$0")/../../config/tools.env"
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 arch=$(uname -m)
 case "$arch" in x86_64|amd64) arch=amd64 ;; arm64|aarch64) arch=arm64 ;; *) echo "unsupported arch $arch" >&2; exit 1 ;; esac
 case "$os" in linux) asset="opa_linux_${arch}_static" ;; darwin) asset="opa_darwin_${arch}" ;; *) echo "unsupported OS $os; install OPA $OPA_VERSION yourself" >&2; exit 1 ;; esac
-dir="$(dirname "$0")/../.tools"
+dir="$(dirname "$0")/../../.tools"
 mkdir -p "$dir"
 if [ -x "$dir/opa" ] && "$dir/opa" version | grep -q "Version: $OPA_VERSION"; then echo "opa $OPA_VERSION already installed"; exit 0; fi
 base="https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}"

@@ -3,6 +3,7 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
+import { posix } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const tracked = (): string[] => {
@@ -64,5 +65,20 @@ describe("repository hygiene", () => {
             .startsWith("// SPDX-License-Identifier: MIT"),
       );
     expect(missing).toEqual([]);
+  });
+
+  it("keeps the paths shell scripts build from their own folder pointing at files that exist", () => {
+    // .tools/ is created at run time (install-opa.sh downloads into it), so only its parent must exist.
+    const broken = files
+      .filter((f) => f.endsWith(".sh"))
+      .flatMap((f) =>
+        [...readFileSync(f, "utf8").matchAll(/\$\(dirname "\$0"\)\/([^"\s]+)/g)].map((m) => {
+          const rel = (m[1] as string).replace(/\/\.tools$/, "/");
+          return { f, path: posix.normalize(posix.join(posix.dirname(f), rel)) };
+        }),
+      )
+      .filter(({ path }) => !existsSync(path))
+      .map(({ f, path }) => `${f} -> ${path}`);
+    expect(broken).toEqual([]);
   });
 });
