@@ -5,7 +5,7 @@
       "dist",
       "node_modules",
       "packs/**/out",
-      "analysis/out",
+      "tools/analysis/out",
       "**/__golden__/**",
       "coverage",
       ".claude"

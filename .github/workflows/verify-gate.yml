@@ -1,6 +1,6 @@
 name: verify-gate
 # Blocks a PR that moves a pack to verified without tests per class, human review of every tool,
-# and approvals from reviewers.yaml. The gate script runs from the base branch, never from the PR.
+# and approvals from .github/reviewers.yaml. The gate script runs from the base branch, never from the PR.
 on:
   pull_request:
     paths: ["packs/**"]
@@ -45,4 +45,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
           APPROVALS: ${{ steps.approvals.outputs.list }}
-        run: npx tsx scripts/verify-gate.ts --root ../pr --base "$BASE" --author "$AUTHOR" --approvals "$APPROVALS"
+        # The base branch may predate the move of scripts/ into tools/ (1.1), so use whichever it has.
+        run: |
+          gate=tools/scripts/verify-gate.ts; [ -f "$gate" ] || gate=scripts/verify-gate.ts
+          npx tsx "$gate" --root ../pr --base "$BASE" --author "$AUTHOR" --approvals "$APPROVALS"

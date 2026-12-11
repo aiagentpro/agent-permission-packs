@@ -13,25 +13,25 @@ test:
 	npx vitest run
 
 compile:
-	npx tsx scripts/compile.ts
+	npx tsx tools/scripts/compile.ts
 
 compile-check:
-	npx tsx scripts/compile.ts --check
+	npx tsx tools/scripts/compile.ts --check
 
 readme:
-	npx tsx scripts/readme.ts
+	npx tsx tools/scripts/readme.ts
 
 readme-check:
-	npx tsx scripts/readme.ts --check
+	npx tsx tools/scripts/readme.ts --check
 
 site:
-	npx tsx scripts/site.ts
+	npx tsx tools/scripts/site.ts
 
 contributors-check:
-	npx tsx scripts/check-contributors.ts
+	npx tsx tools/scripts/check-contributors.ts
 
 parity:
-	npx tsx scripts/parity.ts
+	npx tsx tools/scripts/parity.ts
 
 golden-update:
 	UPDATE_GOLDEN=1 npx vitest run compilers

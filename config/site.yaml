@@ -1,13 +1,13 @@
-# Settings for the generated READMEs (scripts/readme.ts) and the static site (scripts/site.ts).
+# Settings for the generated READMEs (tools/scripts/readme.ts) and the static site (tools/scripts/site.ts).
 #
 # repo_url      the GitHub repository; used for profile, PR search and source links
 # site_url      where GitHub Pages serves the site (no trailing slash); used in badge URLs
-# seed_file     the ranked seed list from scripts/seed; optional, the build works without it
+# seed_file     the ranked seed list from tools/scripts/seed; optional, the build works without it
 site_title: agent-permission-packs
 site_description: Least-privilege permissions for AI agents, one ready-to-paste pack per tool.
 repo_url: https://github.com/aiagentpro/agent-permission-packs
 site_url: https://aiagentpro.github.io/agent-permission-packs
-seed_file: seed/servers.yaml
+seed_file: tools/seed/servers.yaml
 
 # Root README (story 4.1).
 #   max_drafts   drafts shown in the README table; every verified pack is always shown

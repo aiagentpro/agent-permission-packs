@@ -5,7 +5,7 @@
 # Tools listed in confirmationRequiredTools (by default drop-*, delete-many, atlas-create-db-user, atlas-create-access-list and
 # the streams manage and teardown tools) ask the user first only when the client supports elicitation; otherwise they run at once.
 # --readOnly hides the write tools and refuses $out and $merge; this pack does not assume it.
-# Behaviour-tested against 3.4.0 with a throwaway MongoDB 8.0 on an internal network (scripts/behaviour/scenarios/mongodb.ts;
+# Behaviour-tested against 3.4.0 with a throwaway MongoDB 8.0 on an internal network (tools/scripts/behaviour/scenarios/mongodb.ts;
 # evidence in behaviour.yaml): all 27 tools served with a connection string confirmed (source: tested); connect and the two
 # knowledge tools ran with network on. The 26 Atlas and Atlas Local tools keep source: assisted: they need an Atlas account
 # (some create billed clusters, users or access-list entries) or Docker inside the sandbox.

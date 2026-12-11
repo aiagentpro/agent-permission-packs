@@ -34,22 +34,22 @@ jobs:
           SERVER: ${{ inputs.server }}
           VERSION: ${{ inputs.version }}
         run: |
-          if [ -n "$VERSION" ]; then npx tsx cli/index.ts draft "$SERVER" --server-version "$VERSION"
-          else npx tsx cli/index.ts draft "$SERVER"; fi
+          if [ -n "$VERSION" ]; then npx tsx src/cli/index.ts draft "$SERVER" --server-version "$VERSION"
+          else npx tsx src/cli/index.ts draft "$SERVER"; fi
       - name: Refresh the ranking and draft new entrants
         if: ${{ inputs.server == '' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          npx tsx scripts/seed/seed.ts --skip-installs
-          npx tsx scripts/bulk-draft.ts
+          npx tsx tools/scripts/seed/seed.ts --skip-installs
+          npx tsx tools/scripts/bulk-draft.ts
       - name: Compile outputs for new drafts
-        run: npx tsx scripts/compile.ts
+        run: npx tsx tools/scripts/compile.ts
       - name: Open a PR
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add packs/mcp seed/servers.yaml
+          git add packs/mcp tools/seed/servers.yaml
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           count=$(git diff --cached --name-only --diff-filter=A -- 'packs/mcp/*/pack.yaml' | wc -l | tr -d ' ')
           branch="draft/weekly-$(date -u +%Y-%m-%d)"

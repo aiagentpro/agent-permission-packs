@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
       - run: make lint typecheck
       - name: Validate every pack and tests.yaml
-        run: npx tsx cli/index.ts validate --all --packs-dir packs
+        run: npx tsx src/cli/index.ts validate --all --packs-dir packs
       - name: Committed out/ files match a fresh compile
         run: make compile-check
       - name: README matches the packs
