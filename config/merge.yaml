@@ -1,4 +1,4 @@
-# How the CLI edits each agent's settings file (cli/merge). One entry per agent target,
+# How the CLI edits each agent's settings file (src/cli/merge). One entry per agent target,
 # keyed by the same id as the compiler and targets.yaml.
 #
 # The merge engine only changes rules it owns: rules that name this server and one of the

@@ -30,9 +30,9 @@ jobs:
         env:
           PACK: ${{ inputs.pack }}
         run: |
-          if [ -n "$PACK" ]; then npx tsx scripts/drift.ts --pack "$PACK" --out drift-results.json
-          else npx tsx scripts/drift.ts --out drift-results.json; fi
-          npx tsx scripts/drift-report.ts drift-results.json drift-issues
+          if [ -n "$PACK" ]; then npx tsx tools/scripts/drift.ts --pack "$PACK" --out drift-results.json
+          else npx tsx tools/scripts/drift.ts --out drift-results.json; fi
+          npx tsx tools/scripts/drift-report.ts drift-results.json drift-issues
       - name: Open or update issues and PRs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,7 +55,7 @@ jobs:
             # Branch from dev; uncommitted drift edits for this pack come along and are committed here.
             git switch -q -C "$branch" dev
             git add "packs/mcp/$id/pack.yaml"
-            [ -f "drift/$id.json" ] && git add "drift/$id.json"
+            [ -f "tools/drift/$id.json" ] && git add "tools/drift/$id.json"
             if ! git diff --cached --quiet; then
               git commit -q -s -m "chore: drift detected in $id"
               git push -f origin "$branch"

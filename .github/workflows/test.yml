@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - name: Install pinned OPA
         if: runner.os != 'Windows'
-        run: sh scripts/install-opa.sh
+        run: sh tools/scripts/install-opa.sh
       - run: npx vitest run
   parity:
     runs-on: ubuntu-latest
@@ -43,7 +43,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: sh scripts/install-opa.sh
+      - run: sh tools/scripts/install-opa.sh
       - name: Packs to check
         id: packs
         env:
@@ -56,4 +56,4 @@ jobs:
       - name: Parity
         env:
           ONLY: ${{ steps.packs.outputs.only }}
-        run: npx tsx scripts/parity.ts $ONLY --summary "$GITHUB_STEP_SUMMARY"
+        run: npx tsx tools/scripts/parity.ts $ONLY --summary "$GITHUB_STEP_SUMMARY"

@@ -28,7 +28,7 @@ Verification is how a draft or checked pack becomes trusted. Follow [docs/verify
 - `tests.yaml` has at least one hand-written case for every class in the pack;
 - every tool has `source: human`, meaning a person checked it against the server's docs or source;
 - you are listed in `verified_by`;
-- a maintainer or reviewer from [reviewers.yaml](reviewers.yaml) approves the latest commit.
+- a maintainer or reviewer from [.github/reviewers.yaml](.github/reviewers.yaml) approves the latest commit.
 
 ## Verifying your own server
 
@@ -39,7 +39,7 @@ Server authors are welcome to verify their own pack. Set `verified_by_author: tr
 - Reviewers check the classes, not just the YAML: open the server's docs or source for anything not obviously read-only.
 - When in doubt, choose the stricter class and explain it in `notes`.
 - Nobody approves their own PR; self-approvals never count.
-- Merged PRs earn leaderboard points (see `config/points.yaml`), recorded in `contributors.json`.
+- Merged PRs earn leaderboard points (see `config/points.yaml`), recorded in `.github/contributors.json`.
 
 ## Development setup
 
@@ -50,7 +50,7 @@ npm install
 make ci        # lint, type check and tests; CI runs exactly this
 ```
 
-Run the CLI from source with `npx tsx cli/index.ts --help`. It reads the packs bundled with the package; to point it at another packs folder, pass `--packs-dir <dir>` or set `AGENT_PERMISSION_PACKS_DIR`. The package size budget lives in `config/cli.yaml` and is checked by the test suite.
+Run the CLI from source with `npx tsx src/cli/index.ts --help`. It reads the packs bundled with the package; to point it at another packs folder, pass `--packs-dir <dir>` or set `AGENT_PERMISSION_PACKS_DIR`. The package size budget lives in `config/cli.yaml` and is checked by the test suite.
 
 ## Pull requests
 

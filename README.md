@@ -265,16 +265,19 @@ Agent settings are per machine and per agent. KeyValet, coming soon from the sam
 ## Repository layout
 
 ```text
-schema/        pack, test and contributor file schemas
-targets.yaml   pinned format version for every agent and gateway
-packs/mcp/     one folder per MCP server: pack.yaml, tests.yaml, README.md, out/
-packs/cli/     command-line tool packs (from v1.1)
-core/          pack loader, validation and the reference decision engine
-compilers/     one module per target, with golden-file tests
-cli/           the npx command
-scripts/       compile, README and site generators
-site/          static directory, badges and leaderboard
+packs/mcp/       one folder per MCP server: pack.yaml, tests.yaml, README.md, out/
+packs/cli/       command-line tool packs (planned)
+schema/          pack, test and contributor file schemas
+config/          settings for the CLI, compilers and generators
+targets.yaml     pinned format version for every agent and gateway
+src/core/        pack loader, validation and the reference decision engine
+src/compilers/   one module per target, with golden-file tests
+src/cli/         the npx command
+tools/           maintainer tooling: generators, behaviour tests, drift, seed list, analysis
+site/  docs/     the static pack directory, and guides
 ```
+
+`packs/`, `schema/`, `config/` and `targets.yaml` are what consumers use, and their paths are stable.
 
 ## Contributing
 

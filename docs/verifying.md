@@ -4,7 +4,7 @@ A verified pack is a promise to everyone who pastes it: a person checked every t
 
 ## Two ways to confirm a tool
 
-- **Behaviour test** (`npx tsx scripts/behaviour/run.ts <pack> --apply`): for servers a sandbox can run with a throwaway target. Tools whose observed effect shows exactly their class become `source: tested`; set `verified_by_tests: true`. Any tool the test could not show (`milder`, `error` or `not-tested` in `behaviour.yaml`) still needs a person.
+- **Behaviour test** (`npx tsx tools/scripts/behaviour/run.ts <pack> --apply`): for servers a sandbox can run with a throwaway target. Tools whose observed effect shows exactly their class become `source: tested`; set `verified_by_tests: true`. Any tool the test could not show (`milder`, `error` or `not-tested` in `behaviour.yaml`) still needs a person.
 - **A person**, with the checklist below, for the rest.
 
 ## Checklist
@@ -21,7 +21,7 @@ A verified pack is a promise to everyone who pastes it: a person checked every t
 5. **Explain the surprises.** Add `notes` wherever the class is not obvious from the tool name.
 6. **Record argument risks.** Add `constraints` (with `requires: gateway-inspection`) for risks that depend on arguments, such as the target branch.
 7. **Test every class.** `tests.yaml` needs at least one hand-written case for each class in the pack. Run `make ci`.
-8. **Try it in real agents.** Run `npx tsx scripts/smoke.ts <pack>` and follow the printed steps in Claude Code, Codex and Cursor CLI: with the read-only profile, one read tool must run and one write or destructive tool must be blocked or prompt.
+8. **Try it in real agents.** Run `npx tsx tools/scripts/smoke.ts <pack>` and follow the printed steps in Claude Code, Codex and Cursor CLI: with the read-only profile, one read tool must run and one write or destructive tool must be blocked or prompt.
 9. **Starting from an AI-checked pack?** The classes, notes and tests are a starting point, not a substitute: confirm each class yourself, then change its `source` from `assisted` to `human`.
 10. **Sign it.** Set `status: verified` and add your GitHub handle to `verified_by`. Server authors also set `verified_by_author: true`.
 

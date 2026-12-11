@@ -1,4 +1,4 @@
-# Nightly drift detection (scripts/drift.ts, .github/workflows/drift.yml).
+# Nightly drift detection (tools/scripts/drift.ts, .github/workflows/drift.yml).
 # Verified packs are checked every night; drafts only on this weekday (0 = Sunday) to bound run time.
 drafts_weekday: 0
 allowed_hosts:

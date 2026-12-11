@@ -2,7 +2,7 @@
 # Tool list and behaviour checked against the 2.6.1 package (the latest npm release): tools are generated one per operation
 # in scripts/notion-openapi.json by src/openapi-mcp-server/mcp/proxy.ts. The same 24 tools; the server's own annotations
 # only say GET = read-only and everything else = destructive, so every class below comes from what each API call does.
-# Behaviour-tested against 2.6.1 on one throwaway shared page (scripts/behaviour/scenarios/notion.ts; evidence in behaviour.yaml):
+# Behaviour-tested against 2.6.1 on one throwaway shared page (tools/scripts/behaviour/scenarios/notion.ts; evidence in behaviour.yaml):
 # every class was confirmed except the two comment tools, which keep source: assisted because the test integration has no
 # comment capabilities (Notion answers 403 to reading and adding comments). Notion's errors come back as normal results, so
 # each call names text its result must show.
