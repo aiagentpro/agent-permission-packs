@@ -8,11 +8,27 @@
       "tools/analysis/out",
       "**/__golden__/**",
       "coverage",
-      ".claude"
+      ".claude",
+      "plugins/agent-permission-packs/hook"
     ]
   },
-  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
-  "javascript": { "formatter": { "quoteStyle": "double", "semicolons": "always" } },
-  "linter": { "rules": { "recommended": true } },
-  "organizeImports": { "enabled": true }
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always"
+    }
+  },
+  "linter": {
+    "rules": {
+      "recommended": true
+    }
+  },
+  "organizeImports": {
+    "enabled": true
+  }
 }

@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hook/aap-hook.mjs\" codex-pre",
+            "timeout": 10,
+            "statusMessage": "Checking the permission pack"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "^mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hook/aap-hook.mjs\" codex-permission",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
