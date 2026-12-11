@@ -57,9 +57,13 @@ tools:
   type_text: { class: destructive, notes: "Types text into the focused field and can press a submit key.", source: tested }
   upload_file: { class: destructive, notes: "Hands local files (from the workspace roots or temp folder) to the page's file input, which can send them to the site.", source: tested }
   wait_for: { class: read, notes: "Waits for text to appear on the page.", source: tested }
+  get_devtools_comments: { class: destructive, notes: added by drift detection in 1.16.0; not yet classed, source: drift }
+  open_devtools: { class: destructive, notes: added by drift detection in 1.16.0; not yet classed, source: drift }
+  resolve_devtools_comment: { class: destructive, notes: added by drift detection in 1.16.0; not yet classed, source: drift }
+  reveal_in_devtools: { class: destructive, notes: added by drift detection in 1.16.0; not yet classed, source: drift }
 # file: URLs open local files in the browser; javascript: and data: URLs run code. new_page always takes a url, so gateways
 # can block these schemes there (navigate_page's url is optional, so it cannot be constrained without blocking back and reload).
 constraints:
   new_page:
-    url: { not_in: ["file:*", "javascript:*", "data:*", "view-source:file:*"] }
+    url: { not_in: [ "file:*", "javascript:*", "data:*", "view-source:file:*" ] }
     requires: gateway-inspection
