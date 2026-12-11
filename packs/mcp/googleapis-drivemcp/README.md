@@ -11,7 +11,7 @@ Least-privilege permissions for the Google Drive MCP server, ready to paste into
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| AI-checked | 15 | 2 | 1 | remote `https://drivemcp.googleapis.com/mcp/v1` |
+| AI-checked | 18 | 2 | 2 | remote `https://drivemcp.googleapis.com/mcp/v1` |
 
 ## Profiles
 
@@ -54,9 +54,12 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     ],
     "ask": [],
     "deny": [
+      "mcp__googleapis-drivemcp__add_comment_reply",
       "mcp__googleapis-drivemcp__copy_file",
       "mcp__googleapis-drivemcp__create_file",
       "mcp__googleapis-drivemcp__request_access",
+      "mcp__googleapis-drivemcp__resolve_comment_thread",
+      "mcp__googleapis-drivemcp__share_file",
       "mcp__googleapis-drivemcp__trash_file",
       "mcp__googleapis-drivemcp__update_file",
       "mcp__googleapis-drivemcp__upload_file_revision"
@@ -88,11 +91,14 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__googleapis-drivemcp__search_files"
     ],
     "ask": [
+      "mcp__googleapis-drivemcp__add_comment_reply",
       "mcp__googleapis-drivemcp__copy_file",
       "mcp__googleapis-drivemcp__create_file",
-      "mcp__googleapis-drivemcp__request_access"
+      "mcp__googleapis-drivemcp__request_access",
+      "mcp__googleapis-drivemcp__resolve_comment_thread"
     ],
     "deny": [
+      "mcp__googleapis-drivemcp__share_file",
       "mcp__googleapis-drivemcp__trash_file",
       "mcp__googleapis-drivemcp__update_file",
       "mcp__googleapis-drivemcp__upload_file_revision"
@@ -113,6 +119,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
 {
   "permissions": {
     "allow": [
+      "mcp__googleapis-drivemcp__add_comment_reply",
       "mcp__googleapis-drivemcp__copy_file",
       "mcp__googleapis-drivemcp__create_file",
       "mcp__googleapis-drivemcp__download_file_content",
@@ -123,10 +130,12 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__googleapis-drivemcp__list_recent_files",
       "mcp__googleapis-drivemcp__list_shared_drives",
       "mcp__googleapis-drivemcp__read_file_content",
+      "mcp__googleapis-drivemcp__resolve_comment_thread",
       "mcp__googleapis-drivemcp__search_files"
     ],
     "ask": [
       "mcp__googleapis-drivemcp__request_access",
+      "mcp__googleapis-drivemcp__share_file",
       "mcp__googleapis-drivemcp__trash_file",
       "mcp__googleapis-drivemcp__update_file",
       "mcp__googleapis-drivemcp__upload_file_revision"
@@ -170,9 +179,12 @@ enabled_tools = [
   "search_files",
 ]
 disabled_tools = [
+  "add_comment_reply",
   "copy_file",
   "create_file",
   "request_access",
+  "resolve_comment_thread",
+  "share_file",
   "trash_file",
   "update_file",
   "upload_file_revision",
@@ -223,6 +235,7 @@ Or paste [`out/codex.standard.toml`](./out/codex.standard.toml) into your settin
 [mcp_servers.googleapis-drivemcp]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
+  "add_comment_reply",
   "copy_file",
   "create_file",
   "download_file_content",
@@ -234,14 +247,19 @@ enabled_tools = [
   "list_shared_drives",
   "read_file_content",
   "request_access",
+  "resolve_comment_thread",
   "search_files",
 ]
 disabled_tools = [
+  "share_file",
   "trash_file",
   "update_file",
   "upload_file_revision",
 ]
 default_tools_approval_mode = "prompt"
+
+[mcp_servers.googleapis-drivemcp.tools.add_comment_reply]
+approval_mode = "prompt"
 
 [mcp_servers.googleapis-drivemcp.tools.copy_file]
 approval_mode = "prompt"
@@ -274,6 +292,9 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.googleapis-drivemcp.tools.request_access]
+approval_mode = "prompt"
+
+[mcp_servers.googleapis-drivemcp.tools.resolve_comment_thread]
 approval_mode = "prompt"
 
 [mcp_servers.googleapis-drivemcp.tools.search_files]
@@ -296,6 +317,7 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 [mcp_servers.googleapis-drivemcp]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
+  "add_comment_reply",
   "copy_file",
   "create_file",
   "download_file_content",
@@ -307,13 +329,18 @@ enabled_tools = [
   "list_shared_drives",
   "read_file_content",
   "request_access",
+  "resolve_comment_thread",
   "search_files",
+  "share_file",
   "trash_file",
   "update_file",
   "upload_file_revision",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
+
+[mcp_servers.googleapis-drivemcp.tools.add_comment_reply]
+approval_mode = "auto"
 
 [mcp_servers.googleapis-drivemcp.tools.copy_file]
 approval_mode = "auto"
@@ -348,8 +375,14 @@ approval_mode = "auto"
 [mcp_servers.googleapis-drivemcp.tools.request_access]
 approval_mode = "prompt"
 
+[mcp_servers.googleapis-drivemcp.tools.resolve_comment_thread]
+approval_mode = "auto"
+
 [mcp_servers.googleapis-drivemcp.tools.search_files]
 approval_mode = "auto"
+
+[mcp_servers.googleapis-drivemcp.tools.share_file]
+approval_mode = "prompt"
 
 [mcp_servers.googleapis-drivemcp.tools.trash_file]
 approval_mode = "prompt"
@@ -391,9 +424,12 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(googleapis-drivemcp:search_files)"
     ],
     "deny": [
+      "Mcp(googleapis-drivemcp:add_comment_reply)",
       "Mcp(googleapis-drivemcp:copy_file)",
       "Mcp(googleapis-drivemcp:create_file)",
       "Mcp(googleapis-drivemcp:request_access)",
+      "Mcp(googleapis-drivemcp:resolve_comment_thread)",
+      "Mcp(googleapis-drivemcp:share_file)",
       "Mcp(googleapis-drivemcp:trash_file)",
       "Mcp(googleapis-drivemcp:update_file)",
       "Mcp(googleapis-drivemcp:upload_file_revision)"
@@ -425,6 +461,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(googleapis-drivemcp:search_files)"
     ],
     "deny": [
+      "Mcp(googleapis-drivemcp:share_file)",
       "Mcp(googleapis-drivemcp:trash_file)",
       "Mcp(googleapis-drivemcp:update_file)",
       "Mcp(googleapis-drivemcp:upload_file_revision)"
@@ -445,6 +482,7 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
 {
   "permissions": {
     "allow": [
+      "Mcp(googleapis-drivemcp:add_comment_reply)",
       "Mcp(googleapis-drivemcp:copy_file)",
       "Mcp(googleapis-drivemcp:create_file)",
       "Mcp(googleapis-drivemcp:download_file_content)",
@@ -455,6 +493,7 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
       "Mcp(googleapis-drivemcp:list_recent_files)",
       "Mcp(googleapis-drivemcp:list_shared_drives)",
       "Mcp(googleapis-drivemcp:read_file_content)",
+      "Mcp(googleapis-drivemcp:resolve_comment_thread)",
       "Mcp(googleapis-drivemcp:search_files)"
     ],
     "deny": []
@@ -528,6 +567,7 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
 ```json
 {
   "mcpAllowlist": [
+    "googleapis-drivemcp:add_comment_reply",
     "googleapis-drivemcp:copy_file",
     "googleapis-drivemcp:create_file",
     "googleapis-drivemcp:download_file_content",
@@ -538,6 +578,7 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
     "googleapis-drivemcp:list_recent_files",
     "googleapis-drivemcp:list_shared_drives",
     "googleapis-drivemcp:read_file_content",
+    "googleapis-drivemcp:resolve_comment_thread",
     "googleapis-drivemcp:search_files"
   ]
 }
@@ -602,6 +643,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
+| `add_comment_reply` | write | deny | ask | allow | Replies to a comment thread on a file; everyone with access sees it and Drive notifies the thread participants. _Classed from assisted; not yet reviewed._ |
 | `copy_file` | write | deny | ask | allow | Makes a copy in My Drive or a chosen folder; the copy gets the access of the folder it lands in. _Classed from assisted; not yet reviewed._ |
 | `create_file` | write | deny | ask | allow | Creates or uploads a file or folder; it gets the access of the folder it lands in. _Classed from assisted; not yet reviewed._ |
 | `download_file_content` | read | allow | allow | allow | Returns the file's bytes to the agent as base64; it saves nothing locally. _Classed from assisted; not yet reviewed._ |
@@ -613,7 +655,9 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `list_shared_drives` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `read_file_content` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
 | `request_access` | egress | deny | ask | ask | Sends an access request, with an optional message, to the file's owner; it grants nothing by itself. _Classed from assisted; not yet reviewed._ |
+| `resolve_comment_thread` | write | deny | ask | allow | Marks a comment thread resolved; it can be reopened. _Classed from assisted; not yet reviewed._ |
 | `search_files` | read | allow | allow | allow | _Classed from assisted; not yet reviewed._ |
+| `share_file` | privilege | deny | deny | ask | Grants a user, group, Chat space, audience or anyone with the link reader, commenter or writer access (raising an existing role, never lowering it); with anyoneWithLink the file becomes public to whoever has the link. _Classed from assisted; not yet reviewed._ |
 | `trash_file` | destructive | deny | deny | ask | Moves the file to the trash; it can be restored until the trash is emptied. _Classed from assisted; not yet reviewed._ |
 | `update_file` | privilege | deny | deny | ask | Besides renaming, moving and locking, it can turn off inherited permissions, let editors share (writersCanShare) and change download restrictions; moving a file also changes who can see it. _Classed from assisted; not yet reviewed._ |
 | `upload_file_revision` | destructive | deny | deny | ask | Replaces the content of an existing (non-Google) file with a new revision. _Classed from assisted; not yet reviewed._ |
