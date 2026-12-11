@@ -8,7 +8,7 @@
 # not listed; its tools are treated as unknown tools.
 # The server's own --read-only flag hides the write tools and runs execute_sql and run_notebook as a read-only
 # database user; it is a useful second layer, but this pack does not assume it.
-# Behaviour-tested against 0.21.0 on a throwaway project (scripts/behaviour/scenarios/supabase.ts; evidence in behaviour.yaml); tools the
+# Behaviour-tested against 0.21.0 on a throwaway project (tools/scripts/behaviour/scenarios/supabase.ts; evidence in behaviour.yaml); tools the
 # test could not reach safely (billing, branches, pausing, feedback, organization scope) were confirmed by a person (source: human).
 # Every class is confirmed by a person (source: human) or a behaviour test (source: tested).
 id: supabase

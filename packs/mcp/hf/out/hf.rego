@@ -22,7 +22,6 @@ classes := {
 	"hf_sandbox_fs": "destructive",
 	"hf_whoami": "read",
 	"hub_repo_details": "read",
-	"hub_repo_search": "read",
 }
 
 profiles := {

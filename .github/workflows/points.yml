@@ -1,5 +1,5 @@
 name: points
-# Adds leaderboard points to contributors.json after a PR merges into dev (the integration branch). Runs on trusted code only.
+# Adds leaderboard points to .github/contributors.json after a PR merges into dev (the integration branch). Runs on trusted code only.
 on:
   push:
     branches: [dev]
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ !contains(github.event.head_commit.message, '[skip points]') }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -27,10 +27,10 @@ jobs:
         run: |
           author=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${AFTER}/pulls" --jq '.[0].user.login // empty')
           [ -n "$author" ] || { echo "no PR for this push"; exit 0; }
-          npx tsx scripts/award-points.ts --author "$author" --from "$BEFORE" --to "$AFTER"
-          if ! git diff --quiet contributors.json; then
+          npx tsx tools/scripts/award-points.ts --author "$author" --from "$BEFORE" --to "$AFTER"
+          if ! git diff --quiet .github/contributors.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -s -m "chore: leaderboard points [skip points]" contributors.json
+            git commit -s -m "chore: leaderboard points [skip points]" .github/contributors.json
             git push
           fi

@@ -12,9 +12,12 @@
       "Mcp(googleapis-drivemcp:search_files)"
     ],
     "deny": [
+      "Mcp(googleapis-drivemcp:add_comment_reply)",
       "Mcp(googleapis-drivemcp:copy_file)",
       "Mcp(googleapis-drivemcp:create_file)",
       "Mcp(googleapis-drivemcp:request_access)",
+      "Mcp(googleapis-drivemcp:resolve_comment_thread)",
+      "Mcp(googleapis-drivemcp:share_file)",
       "Mcp(googleapis-drivemcp:trash_file)",
       "Mcp(googleapis-drivemcp:update_file)",
       "Mcp(googleapis-drivemcp:upload_file_revision)"

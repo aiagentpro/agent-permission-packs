@@ -15,7 +15,6 @@ enabled_tools = [
   "hf_sandbox_fs",
   "hf_whoami",
   "hub_repo_details",
-  "hub_repo_search",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
@@ -48,7 +47,4 @@ approval_mode = "prompt"
 approval_mode = "auto"
 
 [mcp_servers.hf.tools.hub_repo_details]
-approval_mode = "auto"
-
-[mcp_servers.hf.tools.hub_repo_search]
 approval_mode = "auto"

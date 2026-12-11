@@ -168,7 +168,7 @@ Every pack compiles to each target's native format, and the same test cases run 
 | [Supabase](./packs/mcp/supabase/README.md) | verified | 39 | 8 | 4 | [out/](./packs/mcp/supabase/out/) |
 | [Filesystem](./packs/mcp/filesystem/README.md) | verified | 16 | 3 | 0 | [out/](./packs/mcp/filesystem/out/) |
 | [sequential-thinking-server](./packs/mcp/sequential-thinking/README.md) `sequential-thinking` | verified | 1 | 0 | 0 | [out/](./packs/mcp/sequential-thinking/out/) |
-| [chrome_devtools](./packs/mcp/chrome-devtools/README.md) `chrome-devtools` | verified | 33 | 20 | 0 | [out/](./packs/mcp/chrome-devtools/out/) |
+| [chrome_devtools](./packs/mcp/chrome-devtools/README.md) `chrome-devtools` | verified | 37 | 20 | 0 | [out/](./packs/mcp/chrome-devtools/out/) |
 | [shadcn](./packs/mcp/shadcn/README.md) | verified | 7 | 0 | 0 | [out/](./packs/mcp/shadcn/out/) |
 | [memory-server](./packs/mcp/memory/README.md) `memory` | verified | 9 | 3 | 0 | [out/](./packs/mcp/memory/out/) |
 | [Task Master MCP Server](./packs/mcp/task-master-ai/README.md) `task-master-ai` | verified | 7 | 2 | 0 | [out/](./packs/mcp/task-master-ai/out/) |
@@ -194,11 +194,11 @@ Every pack compiles to each target's native format, and the same test cases run 
 | [Vercel MCP](./packs/mcp/vercel/README.md) `vercel` | AI-checked | 259 | 43 | 18 | [out/](./packs/mcp/vercel/out/) |
 | [firecrawl-fastmcp](./packs/mcp/firecrawl/README.md) `firecrawl` | AI-checked | 37 | 4 | 0 | [out/](./packs/mcp/firecrawl/out/) |
 | [Notion](./packs/mcp/notion/README.md) | AI-checked | 24 | 6 | 0 | [out/](./packs/mcp/notion/out/) |
-| [Google Drive](./packs/mcp/googleapis-drivemcp/README.md) `googleapis-drivemcp` | AI-checked | 15 | 2 | 1 | [out/](./packs/mcp/googleapis-drivemcp/out/) |
+| [Google Drive](./packs/mcp/googleapis-drivemcp/README.md) `googleapis-drivemcp` | AI-checked | 18 | 2 | 2 | [out/](./packs/mcp/googleapis-drivemcp/out/) |
 | [terraform-mcp-server](./packs/mcp/terraform/README.md) `terraform` | AI-checked | 61 | 17 | 3 | [out/](./packs/mcp/terraform/out/) |
 | [Neon](./packs/mcp/neon/README.md) | AI-checked | 143 | 27 | 40 | [out/](./packs/mcp/neon/out/) |
 | [Stripe](./packs/mcp/stripe/README.md) | AI-checked | 16 | 0 | 1 | [out/](./packs/mcp/stripe/out/) |
-| [Hugging Face](./packs/mcp/hf/README.md) `hf` | AI-checked | 11 | 3 | 2 | [out/](./packs/mcp/hf/out/) |
+| [Hugging Face](./packs/mcp/hf/README.md) `hf` | AI-checked | 10 | 3 | 2 | [out/](./packs/mcp/hf/out/) |
 | [MCP Atlassian (sooperset)](./packs/mcp/sooperset-atlassian/README.md) `sooperset-atlassian` | AI-checked | 98 | 19 | 1 | [out/](./packs/mcp/sooperset-atlassian/out/) |
 | [Perplexity](./packs/mcp/perplexity/README.md) | AI-checked | 5 | 0 | 0 | [out/](./packs/mcp/perplexity/out/) |
 | [MongoDB](./packs/mcp/mongodb/README.md) | AI-checked | 53 | 11 | 6 | [out/](./packs/mcp/mongodb/out/) |
@@ -265,16 +265,19 @@ Agent settings are per machine and per agent. KeyValet, coming soon from the sam
 ## Repository layout
 
 ```text
-schema/        pack, test and contributor file schemas
-targets.yaml   pinned format version for every agent and gateway
-packs/mcp/     one folder per MCP server: pack.yaml, tests.yaml, README.md, out/
-packs/cli/     command-line tool packs (from v1.1)
-core/          pack loader, validation and the reference decision engine
-compilers/     one module per target, with golden-file tests
-cli/           the npx command
-scripts/       compile, README and site generators
-site/          static directory, badges and leaderboard
+packs/mcp/       one folder per MCP server: pack.yaml, tests.yaml, README.md, out/
+packs/cli/       command-line tool packs (planned)
+schema/          pack, test and contributor file schemas
+config/          settings for the CLI, compilers and generators
+targets.yaml     pinned format version for every agent and gateway
+src/core/        pack loader, validation and the reference decision engine
+src/compilers/   one module per target, with golden-file tests
+src/cli/         the npx command
+tools/           maintainer tooling: generators, behaviour tests, drift, seed list, analysis
+site/  docs/     the static pack directory, and guides
 ```
+
+`packs/`, `schema/`, `config/` and `targets.yaml` are what consumers use, and their paths are stable.
 
 ## Contributing
 

@@ -7,4 +7,4 @@ when { resource in MCP::Server::"googleapis-drivemcp" && ["download_file_content
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"googleapis-drivemcp" && ["copy_file", "create_file", "request_access"].contains(resource.name) };
+when { resource in MCP::Server::"googleapis-drivemcp" && ["add_comment_reply", "copy_file", "create_file", "request_access", "resolve_comment_thread"].contains(resource.name) };

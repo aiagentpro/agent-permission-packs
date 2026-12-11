@@ -1,9 +1,23 @@
 version: 2
+# Every update goes to dev, like any other change; dev reaches main through a release PR.
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: dev
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    ignore:
+      # The types must match the lowest Node version package.json supports (20), not the newest.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Minor and patch updates arrive as one PR; major updates stay separate, since they may need code changes.
+      minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
+    target-branch: dev
     schedule: { interval: weekly }
+    groups:
+      actions:
+        patterns: ["*"]

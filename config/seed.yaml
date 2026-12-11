@@ -1,4 +1,4 @@
-# Settings for the seed list of the most used MCP servers (scripts/seed).
+# Settings for the seed list of the most used MCP servers (tools/scripts/seed).
 user_agent: agent-permission-packs-seed
 # Every URL the seed scripts fetch must be on one of these hosts.
 allowed_hosts:
@@ -75,20 +75,20 @@ shortlist:
   # Draft failures that move a server from the owner tier to the author tier: the owner verifies
   # against a sandboxed tool list, while a server's maintainers can list tools with their own login.
   owner_skips_draft_failures: [login-required]
-# Pack ids for drafted servers (scripts/seed/bulk.ts assignIds). Generic words are dropped from ids.
+# Pack ids for drafted servers (tools/scripts/seed/bulk.ts assignIds). Generic words are dropped from ids.
 ids:
   # Dropped from package, image and server names: weather-mcp-server -> weather.
   generic_name_words: [mcp, server, servers, official, remote, sse, stdio, http, v0, v1, v2, v3]
   # Dropped from host names and reverse-DNS owners, as well as the name words: mcp.slack.com -> slack.
   generic_domain_words: [www, api, com, io, app, dev, ai, org, net, co, so, sh, github, gitlab, cloud, docs]
-# Bulk drafting (scripts/bulk-draft.ts).
+# Bulk drafting (tools/scripts/bulk-draft.ts).
 bulk_draft:
   concurrency: 4
   # Story target: at least this many of the seed list drafted successfully.
   success_target: 400
-  state_file: seed/draft-state.json
-  report_file: seed/report.json
-# Tracking issues (scripts/tracking-issues.ts). Mention maintainers only for the top N, once (decision D7).
+  state_file: tools/seed/draft-state.json
+  report_file: tools/seed/report.json
+# Tracking issues (tools/scripts/tracking-issues.ts). Mention maintainers only for the top N, once (decision D7).
 tracking_issues:
   mention_top: 100
   per_batch: 20

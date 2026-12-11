@@ -1,6 +1,6 @@
 # Settings for the npx CLI and its npm package.
 #
-# package_budget  size limits for the published npm package, checked by cli/package-size.test.ts
+# package_budget  size limits for the published npm package, checked by src/cli/package-size.test.ts
 #                 with `npm pack --dry-run --json`. The package bundles every pack and its compiled
 #                 outputs (about 500 packs at launch), so the budget leaves room for that growth.
 #                 Raise it on purpose, in its own PR, never to make a test pass.

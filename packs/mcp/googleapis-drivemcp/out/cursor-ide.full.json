@@ -1,5 +1,6 @@
 {
   "mcpAllowlist": [
+    "googleapis-drivemcp:add_comment_reply",
     "googleapis-drivemcp:copy_file",
     "googleapis-drivemcp:create_file",
     "googleapis-drivemcp:download_file_content",
@@ -10,6 +11,7 @@
     "googleapis-drivemcp:list_recent_files",
     "googleapis-drivemcp:list_shared_drives",
     "googleapis-drivemcp:read_file_content",
+    "googleapis-drivemcp:resolve_comment_thread",
     "googleapis-drivemcp:search_files"
   ]
 }

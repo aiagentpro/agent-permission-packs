@@ -13,4 +13,4 @@ Checklist (see docs/verifying.md):
 - [ ] Applied read-only in Claude Code, Codex and Cursor CLI and saw one allowed and one denied call in each
 - [ ] Set `status: verified` and added myself to `verified_by`
 
-Needs one approval from a maintainer or reviewer in `reviewers.yaml`.
+Needs one approval from a maintainer or reviewer in `.github/reviewers.yaml`.

@@ -3,8 +3,7 @@
     "allow": [
       "mcp__hf__hf_fs",
       "mcp__hf__hf_whoami",
-      "mcp__hf__hub_repo_details",
-      "mcp__hf__hub_repo_search"
+      "mcp__hf__hub_repo_details"
     ],
     "ask": [],
     "deny": [

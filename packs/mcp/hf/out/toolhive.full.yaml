@@ -6,5 +6,5 @@ version: "1.0"
 type: cedarv1
 cedar:
   policies:
-    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"hf" && [Tool::"hf_fs", Tool::"hf_whoami", Tool::"hub_repo_details", Tool::"hub_repo_search"].contains(resource) };
+    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"hf" && [Tool::"hf_fs", Tool::"hf_whoami", Tool::"hub_repo_details"].contains(resource) };
   entities_json: '[{"uid":{"type":"MCP","id":"hf"},"parents":[],"attrs":{}}]'

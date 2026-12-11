@@ -12,6 +12,7 @@ default decision := "deny"
 default violated := false
 
 classes := {
+	"add_comment_reply": "write",
 	"copy_file": "write",
 	"create_file": "write",
 	"download_file_content": "read",
@@ -23,7 +24,9 @@ classes := {
 	"list_shared_drives": "read",
 	"read_file_content": "read",
 	"request_access": "egress",
+	"resolve_comment_thread": "write",
 	"search_files": "read",
+	"share_file": "privilege",
 	"trash_file": "destructive",
 	"update_file": "privilege",
 	"upload_file_revision": "destructive",

@@ -3,7 +3,7 @@
 // Target: Docker AI Governance (format cedar_v1 mcp/v0). Profile: full. Status: checked.
 
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"hf" && ["hf_fs", "hf_whoami", "hub_repo_details", "hub_repo_search"].contains(resource.name) };
+when { resource in MCP::Server::"hf" && ["hf_fs", "hf_whoami", "hub_repo_details"].contains(resource.name) };
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
@@ -12,4 +12,4 @@ when { resource in MCP::Server::"hf" && ["create_repo", "dynamic_space", "hf_fs_
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"hf" && !(["create_repo", "dynamic_space", "hf_fs", "hf_fs_write", "hf_jobs", "hf_sandbox", "hf_sandbox_exec", "hf_sandbox_fs", "hf_whoami", "hub_repo_details", "hub_repo_search"].contains(resource.name)) };
+when { resource in MCP::Server::"hf" && !(["create_repo", "dynamic_space", "hf_fs", "hf_fs_write", "hf_jobs", "hf_sandbox", "hf_sandbox_exec", "hf_sandbox_fs", "hf_whoami", "hub_repo_details"].contains(resource.name)) };

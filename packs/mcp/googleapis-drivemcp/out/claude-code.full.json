@@ -1,6 +1,7 @@
 {
   "permissions": {
     "allow": [
+      "mcp__googleapis-drivemcp__add_comment_reply",
       "mcp__googleapis-drivemcp__copy_file",
       "mcp__googleapis-drivemcp__create_file",
       "mcp__googleapis-drivemcp__download_file_content",
@@ -11,10 +12,12 @@
       "mcp__googleapis-drivemcp__list_recent_files",
       "mcp__googleapis-drivemcp__list_shared_drives",
       "mcp__googleapis-drivemcp__read_file_content",
+      "mcp__googleapis-drivemcp__resolve_comment_thread",
       "mcp__googleapis-drivemcp__search_files"
     ],
     "ask": [
       "mcp__googleapis-drivemcp__request_access",
+      "mcp__googleapis-drivemcp__share_file",
       "mcp__googleapis-drivemcp__trash_file",
       "mcp__googleapis-drivemcp__update_file",
       "mcp__googleapis-drivemcp__upload_file_revision"
