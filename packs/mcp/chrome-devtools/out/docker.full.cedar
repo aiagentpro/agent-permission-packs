@@ -2,7 +2,7 @@
 // Target: Docker AI Governance (format cedar_v1 mcp/v0). Profile: full. Status: verified.
 
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"chrome-devtools" && ["emulate", "get_console_message", "get_css_styles", "get_network_request", "hover", "list_console_messages", "list_network_requests", "list_pages", "performance_analyze_insight", "resize_page", "screencast_stop", "select_page", "wait_for"].contains(resource.name) };
+when { resource in MCP::Server::"chrome-devtools" && ["emulate", "get_console_message", "get_css_styles", "get_devtools_comments", "get_network_request", "hover", "list_console_messages", "list_network_requests", "list_pages", "open_devtools", "performance_analyze_insight", "resize_page", "resolve_devtools_comment", "reveal_in_devtools", "screencast_stop", "select_page", "wait_for"].contains(resource.name) };
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
@@ -11,7 +11,7 @@ when { resource in MCP::Server::"chrome-devtools" && ["click", "close_page", "dr
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"chrome-devtools" && !(["click", "close_page", "drag", "emulate", "evaluate_script", "fill", "fill_form", "get_console_message", "get_css_styles", "get_network_request", "handle_dialog", "hover", "lighthouse_audit", "list_console_messages", "list_network_requests", "list_pages", "navigate_page", "new_page", "performance_analyze_insight", "performance_start_trace", "performance_stop_trace", "press_key", "resize_page", "screencast_start", "screencast_stop", "select_page", "set_logpoints", "take_heapsnapshot", "take_screenshot", "take_snapshot", "type_text", "upload_file", "wait_for"].contains(resource.name)) };
+when { resource in MCP::Server::"chrome-devtools" && !(["click", "close_page", "drag", "emulate", "evaluate_script", "fill", "fill_form", "get_console_message", "get_css_styles", "get_devtools_comments", "get_network_request", "handle_dialog", "hover", "lighthouse_audit", "list_console_messages", "list_network_requests", "list_pages", "navigate_page", "new_page", "open_devtools", "performance_analyze_insight", "performance_start_trace", "performance_stop_trace", "press_key", "resize_page", "resolve_devtools_comment", "reveal_in_devtools", "screencast_start", "screencast_stop", "select_page", "set_logpoints", "take_heapsnapshot", "take_screenshot", "take_snapshot", "type_text", "upload_file", "wait_for"].contains(resource.name)) };
 
 // Argument constraints. A forbid beats every permit.
 

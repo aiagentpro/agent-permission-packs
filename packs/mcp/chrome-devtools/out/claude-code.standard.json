@@ -3,10 +3,13 @@
     "allow": [
       "mcp__chrome-devtools__get_console_message",
       "mcp__chrome-devtools__get_css_styles",
+      "mcp__chrome-devtools__get_devtools_comments",
       "mcp__chrome-devtools__list_console_messages",
       "mcp__chrome-devtools__list_network_requests",
       "mcp__chrome-devtools__list_pages",
+      "mcp__chrome-devtools__open_devtools",
       "mcp__chrome-devtools__performance_analyze_insight",
+      "mcp__chrome-devtools__reveal_in_devtools",
       "mcp__chrome-devtools__select_page",
       "mcp__chrome-devtools__wait_for"
     ],
@@ -15,6 +18,7 @@
       "mcp__chrome-devtools__get_network_request",
       "mcp__chrome-devtools__hover",
       "mcp__chrome-devtools__resize_page",
+      "mcp__chrome-devtools__resolve_devtools_comment",
       "mcp__chrome-devtools__screencast_stop"
     ],
     "deny": [

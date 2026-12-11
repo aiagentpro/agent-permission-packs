@@ -12,7 +12,7 @@ rank,id,tools,read,write,destructive,privilege,egress,annotated
 18,github,96,58,22,13,1,2,0
 19,sequential-thinking,1,1,0,0,0,0,0
 21,editor,89,26,27,35,1,0,88
-22,chrome-devtools,33,8,5,20,0,0,0
+22,chrome-devtools,37,11,6,20,0,0,0
 23,shadcn,7,3,0,0,0,4,0
 25,gitdiagram,3,3,0,0,0,0,3
 27,memory,9,3,3,3,0,0,0

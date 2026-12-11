@@ -2,7 +2,7 @@
 // Target: Docker AI Governance (format cedar_v1 mcp/v0). Profile: read-only. Status: verified.
 
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"chrome-devtools" && ["get_console_message", "get_css_styles", "list_console_messages", "list_network_requests", "list_pages", "performance_analyze_insight", "select_page", "wait_for"].contains(resource.name) };
+when { resource in MCP::Server::"chrome-devtools" && ["get_console_message", "get_css_styles", "get_devtools_comments", "list_console_messages", "list_network_requests", "list_pages", "open_devtools", "performance_analyze_insight", "reveal_in_devtools", "select_page", "wait_for"].contains(resource.name) };
 
 // Argument constraints. A forbid beats every permit.
 

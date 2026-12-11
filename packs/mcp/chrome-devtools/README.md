@@ -6,9 +6,11 @@ Least-privilege permissions for the chrome_devtools MCP server, ready to paste i
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| verified | 33 | 20 | 0 | npm `chrome-devtools-mcp` (>=1.14.0 <2.0.0) |
+| verified | 37 | 20 | 0 | npm `chrome-devtools-mcp` (>=1.14.0 <2.0.0) |
 
 Verified by behaviour tests: each tool marked `tested` was called on the real server against a throwaway target, and the change it made (none, added, lost) showed exactly its class. Evidence: [`behaviour.yaml`](./behaviour.yaml).
+
+Verified by [@aiagentpro](https://github.com/aiagentpro).
 
 ## Profiles
 
@@ -41,10 +43,13 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     "allow": [
       "mcp__chrome-devtools__get_console_message",
       "mcp__chrome-devtools__get_css_styles",
+      "mcp__chrome-devtools__get_devtools_comments",
       "mcp__chrome-devtools__list_console_messages",
       "mcp__chrome-devtools__list_network_requests",
       "mcp__chrome-devtools__list_pages",
+      "mcp__chrome-devtools__open_devtools",
       "mcp__chrome-devtools__performance_analyze_insight",
+      "mcp__chrome-devtools__reveal_in_devtools",
       "mcp__chrome-devtools__select_page",
       "mcp__chrome-devtools__wait_for"
     ],
@@ -67,6 +72,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__chrome-devtools__performance_stop_trace",
       "mcp__chrome-devtools__press_key",
       "mcp__chrome-devtools__resize_page",
+      "mcp__chrome-devtools__resolve_devtools_comment",
       "mcp__chrome-devtools__screencast_start",
       "mcp__chrome-devtools__screencast_stop",
       "mcp__chrome-devtools__set_logpoints",
@@ -94,10 +100,13 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     "allow": [
       "mcp__chrome-devtools__get_console_message",
       "mcp__chrome-devtools__get_css_styles",
+      "mcp__chrome-devtools__get_devtools_comments",
       "mcp__chrome-devtools__list_console_messages",
       "mcp__chrome-devtools__list_network_requests",
       "mcp__chrome-devtools__list_pages",
+      "mcp__chrome-devtools__open_devtools",
       "mcp__chrome-devtools__performance_analyze_insight",
+      "mcp__chrome-devtools__reveal_in_devtools",
       "mcp__chrome-devtools__select_page",
       "mcp__chrome-devtools__wait_for"
     ],
@@ -106,6 +115,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__chrome-devtools__get_network_request",
       "mcp__chrome-devtools__hover",
       "mcp__chrome-devtools__resize_page",
+      "mcp__chrome-devtools__resolve_devtools_comment",
       "mcp__chrome-devtools__screencast_stop"
     ],
     "deny": [
@@ -149,13 +159,17 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__chrome-devtools__emulate",
       "mcp__chrome-devtools__get_console_message",
       "mcp__chrome-devtools__get_css_styles",
+      "mcp__chrome-devtools__get_devtools_comments",
       "mcp__chrome-devtools__get_network_request",
       "mcp__chrome-devtools__hover",
       "mcp__chrome-devtools__list_console_messages",
       "mcp__chrome-devtools__list_network_requests",
       "mcp__chrome-devtools__list_pages",
+      "mcp__chrome-devtools__open_devtools",
       "mcp__chrome-devtools__performance_analyze_insight",
       "mcp__chrome-devtools__resize_page",
+      "mcp__chrome-devtools__resolve_devtools_comment",
+      "mcp__chrome-devtools__reveal_in_devtools",
       "mcp__chrome-devtools__screencast_stop",
       "mcp__chrome-devtools__select_page",
       "mcp__chrome-devtools__wait_for"
@@ -211,10 +225,13 @@ Or paste [`out/codex.read-only.toml`](./out/codex.read-only.toml) into your sett
 enabled_tools = [
   "get_console_message",
   "get_css_styles",
+  "get_devtools_comments",
   "list_console_messages",
   "list_network_requests",
   "list_pages",
+  "open_devtools",
   "performance_analyze_insight",
+  "reveal_in_devtools",
   "select_page",
   "wait_for",
 ]
@@ -236,6 +253,7 @@ disabled_tools = [
   "performance_stop_trace",
   "press_key",
   "resize_page",
+  "resolve_devtools_comment",
   "screencast_start",
   "screencast_stop",
   "set_logpoints",
@@ -253,6 +271,9 @@ approval_mode = "auto"
 [mcp_servers.chrome-devtools.tools.get_css_styles]
 approval_mode = "auto"
 
+[mcp_servers.chrome-devtools.tools.get_devtools_comments]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.list_console_messages]
 approval_mode = "auto"
 
@@ -262,7 +283,13 @@ approval_mode = "auto"
 [mcp_servers.chrome-devtools.tools.list_pages]
 approval_mode = "auto"
 
+[mcp_servers.chrome-devtools.tools.open_devtools]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.performance_analyze_insight]
+approval_mode = "auto"
+
+[mcp_servers.chrome-devtools.tools.reveal_in_devtools]
 approval_mode = "auto"
 
 [mcp_servers.chrome-devtools.tools.select_page]
@@ -290,13 +317,17 @@ enabled_tools = [
   "emulate",
   "get_console_message",
   "get_css_styles",
+  "get_devtools_comments",
   "get_network_request",
   "hover",
   "list_console_messages",
   "list_network_requests",
   "list_pages",
+  "open_devtools",
   "performance_analyze_insight",
   "resize_page",
+  "resolve_devtools_comment",
+  "reveal_in_devtools",
   "screencast_stop",
   "select_page",
   "wait_for",
@@ -334,6 +365,9 @@ approval_mode = "auto"
 [mcp_servers.chrome-devtools.tools.get_css_styles]
 approval_mode = "auto"
 
+[mcp_servers.chrome-devtools.tools.get_devtools_comments]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.get_network_request]
 approval_mode = "prompt"
 
@@ -349,11 +383,20 @@ approval_mode = "auto"
 [mcp_servers.chrome-devtools.tools.list_pages]
 approval_mode = "auto"
 
+[mcp_servers.chrome-devtools.tools.open_devtools]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.performance_analyze_insight]
 approval_mode = "auto"
 
 [mcp_servers.chrome-devtools.tools.resize_page]
 approval_mode = "prompt"
+
+[mcp_servers.chrome-devtools.tools.resolve_devtools_comment]
+approval_mode = "prompt"
+
+[mcp_servers.chrome-devtools.tools.reveal_in_devtools]
+approval_mode = "auto"
 
 [mcp_servers.chrome-devtools.tools.screencast_stop]
 approval_mode = "prompt"
@@ -389,6 +432,7 @@ enabled_tools = [
   "fill_form",
   "get_console_message",
   "get_css_styles",
+  "get_devtools_comments",
   "get_network_request",
   "handle_dialog",
   "hover",
@@ -398,11 +442,14 @@ enabled_tools = [
   "list_pages",
   "navigate_page",
   "new_page",
+  "open_devtools",
   "performance_analyze_insight",
   "performance_start_trace",
   "performance_stop_trace",
   "press_key",
   "resize_page",
+  "resolve_devtools_comment",
+  "reveal_in_devtools",
   "screencast_start",
   "screencast_stop",
   "select_page",
@@ -444,6 +491,9 @@ approval_mode = "auto"
 [mcp_servers.chrome-devtools.tools.get_css_styles]
 approval_mode = "auto"
 
+[mcp_servers.chrome-devtools.tools.get_devtools_comments]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.get_network_request]
 approval_mode = "auto"
 
@@ -471,6 +521,9 @@ approval_mode = "prompt"
 [mcp_servers.chrome-devtools.tools.new_page]
 approval_mode = "prompt"
 
+[mcp_servers.chrome-devtools.tools.open_devtools]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.performance_analyze_insight]
 approval_mode = "auto"
 
@@ -484,6 +537,12 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.chrome-devtools.tools.resize_page]
+approval_mode = "auto"
+
+[mcp_servers.chrome-devtools.tools.resolve_devtools_comment]
+approval_mode = "auto"
+
+[mcp_servers.chrome-devtools.tools.reveal_in_devtools]
 approval_mode = "auto"
 
 [mcp_servers.chrome-devtools.tools.screencast_start]
@@ -538,10 +597,13 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
     "allow": [
       "Mcp(chrome-devtools:get_console_message)",
       "Mcp(chrome-devtools:get_css_styles)",
+      "Mcp(chrome-devtools:get_devtools_comments)",
       "Mcp(chrome-devtools:list_console_messages)",
       "Mcp(chrome-devtools:list_network_requests)",
       "Mcp(chrome-devtools:list_pages)",
+      "Mcp(chrome-devtools:open_devtools)",
       "Mcp(chrome-devtools:performance_analyze_insight)",
+      "Mcp(chrome-devtools:reveal_in_devtools)",
       "Mcp(chrome-devtools:select_page)",
       "Mcp(chrome-devtools:wait_for)"
     ],
@@ -563,6 +625,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(chrome-devtools:performance_stop_trace)",
       "Mcp(chrome-devtools:press_key)",
       "Mcp(chrome-devtools:resize_page)",
+      "Mcp(chrome-devtools:resolve_devtools_comment)",
       "Mcp(chrome-devtools:screencast_start)",
       "Mcp(chrome-devtools:screencast_stop)",
       "Mcp(chrome-devtools:set_logpoints)",
@@ -590,10 +653,13 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
     "allow": [
       "Mcp(chrome-devtools:get_console_message)",
       "Mcp(chrome-devtools:get_css_styles)",
+      "Mcp(chrome-devtools:get_devtools_comments)",
       "Mcp(chrome-devtools:list_console_messages)",
       "Mcp(chrome-devtools:list_network_requests)",
       "Mcp(chrome-devtools:list_pages)",
+      "Mcp(chrome-devtools:open_devtools)",
       "Mcp(chrome-devtools:performance_analyze_insight)",
+      "Mcp(chrome-devtools:reveal_in_devtools)",
       "Mcp(chrome-devtools:select_page)",
       "Mcp(chrome-devtools:wait_for)"
     ],
@@ -638,13 +704,17 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
       "Mcp(chrome-devtools:emulate)",
       "Mcp(chrome-devtools:get_console_message)",
       "Mcp(chrome-devtools:get_css_styles)",
+      "Mcp(chrome-devtools:get_devtools_comments)",
       "Mcp(chrome-devtools:get_network_request)",
       "Mcp(chrome-devtools:hover)",
       "Mcp(chrome-devtools:list_console_messages)",
       "Mcp(chrome-devtools:list_network_requests)",
       "Mcp(chrome-devtools:list_pages)",
+      "Mcp(chrome-devtools:open_devtools)",
       "Mcp(chrome-devtools:performance_analyze_insight)",
       "Mcp(chrome-devtools:resize_page)",
+      "Mcp(chrome-devtools:resolve_devtools_comment)",
+      "Mcp(chrome-devtools:reveal_in_devtools)",
       "Mcp(chrome-devtools:screencast_stop)",
       "Mcp(chrome-devtools:select_page)",
       "Mcp(chrome-devtools:wait_for)"
@@ -674,10 +744,13 @@ Or paste [`out/cursor-ide.read-only.json`](./out/cursor-ide.read-only.json) into
   "mcpAllowlist": [
     "chrome-devtools:get_console_message",
     "chrome-devtools:get_css_styles",
+    "chrome-devtools:get_devtools_comments",
     "chrome-devtools:list_console_messages",
     "chrome-devtools:list_network_requests",
     "chrome-devtools:list_pages",
+    "chrome-devtools:open_devtools",
     "chrome-devtools:performance_analyze_insight",
+    "chrome-devtools:reveal_in_devtools",
     "chrome-devtools:select_page",
     "chrome-devtools:wait_for"
   ]
@@ -697,10 +770,13 @@ Or paste [`out/cursor-ide.standard.json`](./out/cursor-ide.standard.json) into y
   "mcpAllowlist": [
     "chrome-devtools:get_console_message",
     "chrome-devtools:get_css_styles",
+    "chrome-devtools:get_devtools_comments",
     "chrome-devtools:list_console_messages",
     "chrome-devtools:list_network_requests",
     "chrome-devtools:list_pages",
+    "chrome-devtools:open_devtools",
     "chrome-devtools:performance_analyze_insight",
+    "chrome-devtools:reveal_in_devtools",
     "chrome-devtools:select_page",
     "chrome-devtools:wait_for"
   ]
@@ -721,13 +797,17 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
     "chrome-devtools:emulate",
     "chrome-devtools:get_console_message",
     "chrome-devtools:get_css_styles",
+    "chrome-devtools:get_devtools_comments",
     "chrome-devtools:get_network_request",
     "chrome-devtools:hover",
     "chrome-devtools:list_console_messages",
     "chrome-devtools:list_network_requests",
     "chrome-devtools:list_pages",
+    "chrome-devtools:open_devtools",
     "chrome-devtools:performance_analyze_insight",
     "chrome-devtools:resize_page",
+    "chrome-devtools:resolve_devtools_comment",
+    "chrome-devtools:reveal_in_devtools",
     "chrome-devtools:screencast_stop",
     "chrome-devtools:select_page",
     "chrome-devtools:wait_for"
@@ -803,6 +883,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `fill_form` | destructive | deny | deny | ask | Fills several form fields at once; the page may act on the input. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_console_message` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `get_css_styles` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `get_devtools_comments` | read | allow | allow | allow | Returns comments the user left in the DevTools window, waiting up to 30 seconds for one. Served from 1.16.0 unless --no-devtools-comments; needs Chrome 159 or later. |
 | `get_network_request` | write | deny | ask | allow | Shows a request with headers (including Cookie and Set-Cookie) and body; the optional requestFilePath and responseFilePath save the bodies as new files, but the server forces the extensions .network-request and .network-response, so only an earlier saved body can be overwritten (behaviour test: write). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `handle_dialog` | destructive | deny | deny | ask | Accepts or dismisses alerts and confirms, such as 'Delete this?'. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `hover` | write | deny | ask | allow | Sends mouse events to the page, which can act on them, such as marking a message read (behaviour test: write). Hovering does not press, submit or type. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
@@ -812,11 +893,14 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `list_pages` | read | allow | allow | allow | _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `navigate_page` | destructive | deny | deny | ask | Opens any URL with the browser's logins (including file:, javascript: and data: URLs by default), goes back, forward or reloads; the optional initScript runs JavaScript in every new document. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `new_page` | destructive | deny | deny | ask | Opens any URL in a new tab with the browser's logins, including file:, javascript: and data: URLs by default. Has an argument constraint; see [Constraints](#constraints). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `open_devtools` | read | allow | allow | allow | Opens a DevTools window for the selected page; it changes nothing in the page. Served from 1.16.0 unless --no-devtools-comments. |
 | `performance_analyze_insight` | read | allow | allow | allow | Reads an insight from the last recorded trace. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `performance_start_trace` | destructive | deny | deny | ask | Reloads the page by default, sends its URL to Google's CrUX API, and the optional filePath overwrites a .json or .gz file. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `performance_stop_trace` | destructive | deny | deny | ask | Stops the trace and sends its URLs to Google's CrUX API; the optional filePath overwrites a .json or .gz file. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `press_key` | destructive | deny | deny | ask | Presses a key in the page, such as Enter to submit a form. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `resize_page` | write | deny | ask | allow | Only changes the page's window size. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
+| `resolve_devtools_comment` | write | deny | ask | allow | Marks a DevTools comment thread resolved and can append the agent reply to it, in the local DevTools window. Served from 1.16.0 unless --no-devtools-comments. |
+| `reveal_in_devtools` | read | allow | allow | allow | Switches DevTools to a panel and highlights a DOM node or network request there; it changes nothing in the page. Served from 1.16.0 unless --no-devtools-comments. |
 | `screencast_start` | destructive | deny | deny | ask | Starts recording the page to the given filePath (or a temp file), creating or emptying it at once, so an existing .mp4 file there is lost (other video types only with --experimentalScreencast). _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `screencast_stop` | write | deny | ask | allow | Stops the recording and saves it to the path chosen in screencast_start. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |
 | `select_page` | read | allow | allow | allow | Chooses which tab later calls act on, optionally bringing it to the front. _Confirmed by a behaviour test on the real server (see behaviour.yaml)._ |

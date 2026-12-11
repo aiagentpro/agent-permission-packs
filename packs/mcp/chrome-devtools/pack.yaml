@@ -3,8 +3,11 @@
 # ToolHandler.js, McpContext.js, config/mcp-options.js, config/category-options.js): the same 33 tools served by default,
 # and every class below matches what the code does, not only its annotations. Tools behind off-by-default categories or
 # flags (--slim, --categoryExtensions, --categoryNetworkMocks, --categoryPwa, --categoryWebauthn, --categoryExperimentalWebmcp,
-# --categoryExperimentalThirdParty, --memoryDebugging, --experimentalVision and the hidden DevTools-comments and interop
-# flags) are not listed; they are treated as unknown tools.
+# --categoryExperimentalThirdParty, --memoryDebugging, --experimentalVision and the hidden interop flags) are not listed;
+# they are treated as unknown tools.
+# 1.16.0 adds 4 DevTools-comments tools, served by default unless --no-devtools-comments (tagged optional). Drift found
+# them; their classes come from the 1.16.0 source (out/Default/gen/src/tools/comments.js, config/mcp-options.js) and were
+# confirmed by a person, since testing them needs Chrome 159 or later.
 # The browser acts with whatever logins its profile holds, so anything that sends input to a page can submit, buy or delete.
 # A tool with a file path argument writes that file anywhere in the client's workspace roots or the temp folder (anywhere
 # at all with --allow-unrestricted-paths), overwriting what is there; the server only forces the extension (.png, .txt,
@@ -13,7 +16,7 @@
 # By default performance traces also send the page URLs to Google's CrUX API (--no-performance-crux turns that off).
 # The behaviour test ran with --workspace naming the workspace folder (the test client offers no MCP roots) and with
 # --no-performance-crux and --no-usage-statistics, so the CrUX requests were not observed; no class rests on them.
-# Every class is verified by a behaviour test against the real server 1.14.0 (source: tested; evidence in behaviour.yaml).
+# Every other class is verified by a behaviour test against the real server 1.14.0 (source: tested; evidence in behaviour.yaml).
 id: chrome-devtools
 kind: mcp
 name: "chrome_devtools"
@@ -21,8 +24,9 @@ server:
   distributions:
     - { type: "npm", package: "chrome-devtools-mcp", versions: ">=1.14.0 <2.0.0" }
 status: verified
+verified_by: [aiagentpro]
 verified_by_tests: true
-checked_against: "chrome-devtools-mcp 1.14.0 source (tool definitions, ToolHandler.js, config/category-options.js)"
+checked_against: "chrome-devtools-mcp 1.14.0 source (tool definitions, ToolHandler.js, config/category-options.js); 1.16.0 source for the DevTools-comments tools"
 tools:
   click: { class: destructive, notes: "The page decides what a click does: it can submit a form, buy or delete while logged in.", source: tested }
   close_page: { class: destructive, notes: "Closes a tab (never the last one); unsaved page state is lost.", source: tested }
@@ -33,6 +37,7 @@ tools:
   fill_form: { class: destructive, notes: "Fills several form fields at once; the page may act on the input.", source: tested }
   get_console_message: { class: read, source: tested }
   get_css_styles: { class: read, source: tested }
+  get_devtools_comments: { class: read, tags: [optional], notes: "Returns comments the user left in the DevTools window, waiting up to 30 seconds for one. Served from 1.16.0 unless --no-devtools-comments; needs Chrome 159 or later.", source: human }
   get_network_request: { class: write, notes: "Shows a request with headers (including Cookie and Set-Cookie) and body; the optional requestFilePath and responseFilePath save the bodies as new files, but the server forces the extensions .network-request and .network-response, so only an earlier saved body can be overwritten (behaviour test: write).", source: tested }
   handle_dialog: { class: destructive, notes: "Accepts or dismisses alerts and confirms, such as 'Delete this?'.", source: tested }
   hover: { class: write, notes: "Sends mouse events to the page, which can act on them, such as marking a message read (behaviour test: write). Hovering does not press, submit or type.", source: tested }
@@ -41,12 +46,15 @@ tools:
   list_network_requests: { class: read, source: tested }
   list_pages: { class: read, source: tested }
   navigate_page: { class: destructive, notes: "Opens any URL with the browser's logins (including file:, javascript: and data: URLs by default), goes back, forward or reloads; the optional initScript runs JavaScript in every new document.", source: tested }
+  open_devtools: { class: read, tags: [optional], notes: "Opens a DevTools window for the selected page; it changes nothing in the page. Served from 1.16.0 unless --no-devtools-comments.", source: human }
   new_page: { class: destructive, notes: "Opens any URL in a new tab with the browser's logins, including file:, javascript: and data: URLs by default.", source: tested }
   performance_analyze_insight: { class: read, notes: "Reads an insight from the last recorded trace.", source: tested }
   performance_start_trace: { class: destructive, notes: "Reloads the page by default, sends its URL to Google's CrUX API, and the optional filePath overwrites a .json or .gz file.", source: tested }
   performance_stop_trace: { class: destructive, notes: "Stops the trace and sends its URLs to Google's CrUX API; the optional filePath overwrites a .json or .gz file.", source: tested }
   press_key: { class: destructive, notes: "Presses a key in the page, such as Enter to submit a form.", source: tested }
   resize_page: { class: write, notes: "Only changes the page's window size.", source: tested }
+  resolve_devtools_comment: { class: write, tags: [optional], notes: "Marks a DevTools comment thread resolved and can append the agent reply to it, in the local DevTools window. Served from 1.16.0 unless --no-devtools-comments.", source: human }
+  reveal_in_devtools: { class: read, tags: [optional], notes: "Switches DevTools to a panel and highlights a DOM node or network request there; it changes nothing in the page. Served from 1.16.0 unless --no-devtools-comments.", source: human }
   screencast_start: { class: destructive, notes: "Starts recording the page to the given filePath (or a temp file), creating or emptying it at once, so an existing .mp4 file there is lost (other video types only with --experimentalScreencast).", source: tested }
   screencast_stop: { class: write, notes: "Stops the recording and saves it to the path chosen in screencast_start.", source: tested }
   select_page: { class: read, notes: "Chooses which tab later calls act on, optionally bringing it to the front.", source: tested }

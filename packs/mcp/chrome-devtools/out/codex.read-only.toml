@@ -6,10 +6,13 @@
 enabled_tools = [
   "get_console_message",
   "get_css_styles",
+  "get_devtools_comments",
   "list_console_messages",
   "list_network_requests",
   "list_pages",
+  "open_devtools",
   "performance_analyze_insight",
+  "reveal_in_devtools",
   "select_page",
   "wait_for",
 ]
@@ -31,6 +34,7 @@ disabled_tools = [
   "performance_stop_trace",
   "press_key",
   "resize_page",
+  "resolve_devtools_comment",
   "screencast_start",
   "screencast_stop",
   "set_logpoints",
@@ -48,6 +52,9 @@ approval_mode = "auto"
 [mcp_servers.chrome-devtools.tools.get_css_styles]
 approval_mode = "auto"
 
+[mcp_servers.chrome-devtools.tools.get_devtools_comments]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.list_console_messages]
 approval_mode = "auto"
 
@@ -57,7 +64,13 @@ approval_mode = "auto"
 [mcp_servers.chrome-devtools.tools.list_pages]
 approval_mode = "auto"
 
+[mcp_servers.chrome-devtools.tools.open_devtools]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.performance_analyze_insight]
+approval_mode = "auto"
+
+[mcp_servers.chrome-devtools.tools.reveal_in_devtools]
 approval_mode = "auto"
 
 [mcp_servers.chrome-devtools.tools.select_page]

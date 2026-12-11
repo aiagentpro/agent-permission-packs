@@ -168,7 +168,7 @@ Every pack compiles to each target's native format, and the same test cases run 
 | [Supabase](./packs/mcp/supabase/README.md) | verified | 39 | 8 | 4 | [out/](./packs/mcp/supabase/out/) |
 | [Filesystem](./packs/mcp/filesystem/README.md) | verified | 16 | 3 | 0 | [out/](./packs/mcp/filesystem/out/) |
 | [sequential-thinking-server](./packs/mcp/sequential-thinking/README.md) `sequential-thinking` | verified | 1 | 0 | 0 | [out/](./packs/mcp/sequential-thinking/out/) |
-| [chrome_devtools](./packs/mcp/chrome-devtools/README.md) `chrome-devtools` | verified | 33 | 20 | 0 | [out/](./packs/mcp/chrome-devtools/out/) |
+| [chrome_devtools](./packs/mcp/chrome-devtools/README.md) `chrome-devtools` | verified | 37 | 20 | 0 | [out/](./packs/mcp/chrome-devtools/out/) |
 | [shadcn](./packs/mcp/shadcn/README.md) | verified | 7 | 0 | 0 | [out/](./packs/mcp/shadcn/out/) |
 | [memory-server](./packs/mcp/memory/README.md) `memory` | verified | 9 | 3 | 0 | [out/](./packs/mcp/memory/out/) |
 | [Task Master MCP Server](./packs/mcp/task-master-ai/README.md) `task-master-ai` | verified | 7 | 2 | 0 | [out/](./packs/mcp/task-master-ai/out/) |
