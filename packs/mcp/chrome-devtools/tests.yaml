@@ -27,3 +27,7 @@ cases:
   # tools the server adds later (for example the --categoryExtensions and --categoryNetworkMocks tools)
   - { profile: standard, tool: __unknown_tool__, expect: deny }
   - { profile: full, tool: __unknown_tool__, expect: ask }
+  # DevTools-comments tools (1.16.0): reading comments is allowed, resolving one is a write
+  - { name: "read-only lets the agent read DevTools comments", profile: read-only, tool: get_devtools_comments, expect: allow }
+  - { name: "read-only blocks resolving a DevTools comment", profile: read-only, tool: resolve_devtools_comment, expect: deny }
+  - { profile: standard, tool: resolve_devtools_comment, expect: ask }

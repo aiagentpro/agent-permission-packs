@@ -7,13 +7,17 @@ enabled_tools = [
   "emulate",
   "get_console_message",
   "get_css_styles",
+  "get_devtools_comments",
   "get_network_request",
   "hover",
   "list_console_messages",
   "list_network_requests",
   "list_pages",
+  "open_devtools",
   "performance_analyze_insight",
   "resize_page",
+  "resolve_devtools_comment",
+  "reveal_in_devtools",
   "screencast_stop",
   "select_page",
   "wait_for",
@@ -51,6 +55,9 @@ approval_mode = "auto"
 [mcp_servers.chrome-devtools.tools.get_css_styles]
 approval_mode = "auto"
 
+[mcp_servers.chrome-devtools.tools.get_devtools_comments]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.get_network_request]
 approval_mode = "prompt"
 
@@ -66,11 +73,20 @@ approval_mode = "auto"
 [mcp_servers.chrome-devtools.tools.list_pages]
 approval_mode = "auto"
 
+[mcp_servers.chrome-devtools.tools.open_devtools]
+approval_mode = "auto"
+
 [mcp_servers.chrome-devtools.tools.performance_analyze_insight]
 approval_mode = "auto"
 
 [mcp_servers.chrome-devtools.tools.resize_page]
 approval_mode = "prompt"
+
+[mcp_servers.chrome-devtools.tools.resolve_devtools_comment]
+approval_mode = "prompt"
+
+[mcp_servers.chrome-devtools.tools.reveal_in_devtools]
+approval_mode = "auto"
 
 [mcp_servers.chrome-devtools.tools.screencast_stop]
 approval_mode = "prompt"

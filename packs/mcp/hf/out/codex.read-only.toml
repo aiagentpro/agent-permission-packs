@@ -8,7 +8,6 @@ enabled_tools = [
   "hf_fs",
   "hf_whoami",
   "hub_repo_details",
-  "hub_repo_search",
 ]
 disabled_tools = [
   "create_repo",
@@ -28,7 +27,4 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.hf.tools.hub_repo_details]
-approval_mode = "auto"
-
-[mcp_servers.hf.tools.hub_repo_search]
 approval_mode = "auto"

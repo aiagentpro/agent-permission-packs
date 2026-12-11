@@ -5,5 +5,5 @@ version: "1.0"
 type: cedarv1
 cedar:
   policies:
-    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"chrome-devtools" && [Tool::"emulate", Tool::"get_console_message", Tool::"get_css_styles", Tool::"get_network_request", Tool::"hover", Tool::"list_console_messages", Tool::"list_network_requests", Tool::"list_pages", Tool::"performance_analyze_insight", Tool::"resize_page", Tool::"screencast_stop", Tool::"select_page", Tool::"wait_for"].contains(resource) };
+    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"chrome-devtools" && [Tool::"emulate", Tool::"get_console_message", Tool::"get_css_styles", Tool::"get_devtools_comments", Tool::"get_network_request", Tool::"hover", Tool::"list_console_messages", Tool::"list_network_requests", Tool::"list_pages", Tool::"open_devtools", Tool::"performance_analyze_insight", Tool::"resize_page", Tool::"resolve_devtools_comment", Tool::"reveal_in_devtools", Tool::"screencast_stop", Tool::"select_page", Tool::"wait_for"].contains(resource) };
   entities_json: '[{"uid":{"type":"MCP","id":"chrome-devtools"},"parents":[],"attrs":{}}]'

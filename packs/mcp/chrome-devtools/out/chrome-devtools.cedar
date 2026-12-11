@@ -4,21 +4,21 @@
 // Profile: read-only
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"chrome-devtools")
-when { context.profile == "read-only" && ["get_console_message", "get_css_styles", "list_console_messages", "list_network_requests", "list_pages", "performance_analyze_insight", "select_page", "wait_for"].contains(context.tool) };
+when { context.profile == "read-only" && ["get_console_message", "get_css_styles", "get_devtools_comments", "list_console_messages", "list_network_requests", "list_pages", "open_devtools", "performance_analyze_insight", "reveal_in_devtools", "select_page", "wait_for"].contains(context.tool) };
 
 // Profile: standard
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"chrome-devtools")
-when { context.profile == "standard" && ["get_console_message", "get_css_styles", "list_console_messages", "list_network_requests", "list_pages", "performance_analyze_insight", "select_page", "wait_for"].contains(context.tool) };
+when { context.profile == "standard" && ["get_console_message", "get_css_styles", "get_devtools_comments", "list_console_messages", "list_network_requests", "list_pages", "open_devtools", "performance_analyze_insight", "reveal_in_devtools", "select_page", "wait_for"].contains(context.tool) };
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"chrome-devtools")
-when { context.profile == "standard" && ["emulate", "get_network_request", "hover", "resize_page", "screencast_stop"].contains(context.tool) };
+when { context.profile == "standard" && ["emulate", "get_network_request", "hover", "resize_page", "resolve_devtools_comment", "screencast_stop"].contains(context.tool) };
 
 // Profile: full
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"chrome-devtools")
-when { context.profile == "full" && ["emulate", "get_console_message", "get_css_styles", "get_network_request", "hover", "list_console_messages", "list_network_requests", "list_pages", "performance_analyze_insight", "resize_page", "screencast_stop", "select_page", "wait_for"].contains(context.tool) };
+when { context.profile == "full" && ["emulate", "get_console_message", "get_css_styles", "get_devtools_comments", "get_network_request", "hover", "list_console_messages", "list_network_requests", "list_pages", "open_devtools", "performance_analyze_insight", "resize_page", "resolve_devtools_comment", "reveal_in_devtools", "screencast_stop", "select_page", "wait_for"].contains(context.tool) };
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"chrome-devtools")
@@ -28,7 +28,7 @@ when { context.profile == "full" && ["click", "close_page", "drag", "evaluate_sc
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"chrome-devtools")
 when { context.profile == "full" }
-unless { ["click", "close_page", "drag", "emulate", "evaluate_script", "fill", "fill_form", "get_console_message", "get_css_styles", "get_network_request", "handle_dialog", "hover", "lighthouse_audit", "list_console_messages", "list_network_requests", "list_pages", "navigate_page", "new_page", "performance_analyze_insight", "performance_start_trace", "performance_stop_trace", "press_key", "resize_page", "screencast_start", "screencast_stop", "select_page", "set_logpoints", "take_heapsnapshot", "take_screenshot", "take_snapshot", "type_text", "upload_file", "wait_for"].contains(context.tool) };
+unless { ["click", "close_page", "drag", "emulate", "evaluate_script", "fill", "fill_form", "get_console_message", "get_css_styles", "get_devtools_comments", "get_network_request", "handle_dialog", "hover", "lighthouse_audit", "list_console_messages", "list_network_requests", "list_pages", "navigate_page", "new_page", "open_devtools", "performance_analyze_insight", "performance_start_trace", "performance_stop_trace", "press_key", "resize_page", "resolve_devtools_comment", "reveal_in_devtools", "screencast_start", "screencast_stop", "select_page", "set_logpoints", "take_heapsnapshot", "take_screenshot", "take_snapshot", "type_text", "upload_file", "wait_for"].contains(context.tool) };
 
 // Argument constraints. They apply when the gateway passes arguments in context.args.
 

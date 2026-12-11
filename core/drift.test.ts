@@ -50,6 +50,25 @@ describe("drift", () => {
     expect(pendingDrift(updated)).toEqual(["delete_all"]);
   });
 
+  it("changes no other line and quotes its notes like the hand-written ones", () => {
+    const out = addDriftTools(yaml, ["delete_all"], "1.2.0");
+    const before = yaml.split("\n").filter(Boolean);
+    const after = out.split("\n").filter(Boolean);
+    expect(after.filter((l) => !before.includes(l))).toEqual([
+      '  delete_all: { class: destructive, notes: "added by drift detection in 1.2.0; not yet classed", source: drift }',
+    ]);
+  });
+
+  it("adds tools inside the tools block when a comment and another block follow it", () => {
+    const withAfter = `${yaml}# about constraints\nconstraints:\n  get_x:\n    path: { not_in: ["/etc/*"] }\n`;
+    const out = addDriftTools(withAfter, ["odd name"], "1.2.0");
+    const parsed = parse(out) as { tools: Record<string, unknown>; constraints: unknown };
+    expect(parsed.tools["odd name"]).toMatchObject({ class: "destructive", source: "drift" });
+    expect(parsed.constraints).toEqual({ get_x: { path: { not_in: ["/etc/*"] } } });
+    expect(out.indexOf('"odd name"')).toBeLessThan(out.indexOf("# about constraints"));
+    expect(out).toContain('    path: { not_in: ["/etc/*"] }');
+  });
+
   it("leaves the file alone when nothing was added", () => {
     expect(addDriftTools(yaml, [], "1.2.0")).toBe(yaml);
   });

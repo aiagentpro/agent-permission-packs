@@ -14,19 +14,19 @@ when { context.profile == "standard" && ["download_file_content", "get_file_meta
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"googleapis-drivemcp")
-when { context.profile == "standard" && ["copy_file", "create_file", "request_access"].contains(context.tool) };
+when { context.profile == "standard" && ["add_comment_reply", "copy_file", "create_file", "request_access", "resolve_comment_thread"].contains(context.tool) };
 
 // Profile: full
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"googleapis-drivemcp")
-when { context.profile == "full" && ["copy_file", "create_file", "download_file_content", "get_file_metadata", "get_file_permissions", "get_shared_drive_metadata", "list_file_revisions", "list_recent_files", "list_shared_drives", "read_file_content", "search_files"].contains(context.tool) };
+when { context.profile == "full" && ["add_comment_reply", "copy_file", "create_file", "download_file_content", "get_file_metadata", "get_file_permissions", "get_shared_drive_metadata", "list_file_revisions", "list_recent_files", "list_shared_drives", "read_file_content", "resolve_comment_thread", "search_files"].contains(context.tool) };
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"googleapis-drivemcp")
-when { context.profile == "full" && ["request_access", "trash_file", "update_file", "upload_file_revision"].contains(context.tool) };
+when { context.profile == "full" && ["request_access", "share_file", "trash_file", "update_file", "upload_file_revision"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"googleapis-drivemcp")
 when { context.profile == "full" }
-unless { ["copy_file", "create_file", "download_file_content", "get_file_metadata", "get_file_permissions", "get_shared_drive_metadata", "list_file_revisions", "list_recent_files", "list_shared_drives", "read_file_content", "request_access", "search_files", "trash_file", "update_file", "upload_file_revision"].contains(context.tool) };
+unless { ["add_comment_reply", "copy_file", "create_file", "download_file_content", "get_file_metadata", "get_file_permissions", "get_shared_drive_metadata", "list_file_revisions", "list_recent_files", "list_shared_drives", "read_file_content", "request_access", "resolve_comment_thread", "search_files", "share_file", "trash_file", "update_file", "upload_file_revision"].contains(context.tool) };

@@ -16,9 +16,12 @@ enabled_tools = [
   "search_files",
 ]
 disabled_tools = [
+  "add_comment_reply",
   "copy_file",
   "create_file",
   "request_access",
+  "resolve_comment_thread",
+  "share_file",
   "trash_file",
   "update_file",
   "upload_file_revision",

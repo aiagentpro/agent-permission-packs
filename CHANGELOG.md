@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Chrome DevTools: 4 DevTools-comments tools that 1.16.0 serves by default (`open_devtools`, `get_devtools_comments` and `reveal_in_devtools` are read, `resolve_devtools_comment` is write), confirmed by a maintainer; the pack stays verified.
+- Google Drive: `share_file` (privilege: it can grant anyone-with-link access), `add_comment_reply` and `resolve_comment_thread` (write).
+- Hugging Face: `hub_repo_search` is removed (the hosted server no longer serves it since 0.5.7); `create_repo`, `hf_jobs` and `dynamic_space` are tagged optional, since only logged-in users get them.
+
+### Fixed
+
+- Drift detection adds new tools to pack.yaml without reformatting its other lines.
+- The release workflow publishes with npm trusted publishing (no stored npm token) and skips a version already on npm.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added

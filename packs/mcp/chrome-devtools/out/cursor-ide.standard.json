@@ -2,10 +2,13 @@
   "mcpAllowlist": [
     "chrome-devtools:get_console_message",
     "chrome-devtools:get_css_styles",
+    "chrome-devtools:get_devtools_comments",
     "chrome-devtools:list_console_messages",
     "chrome-devtools:list_network_requests",
     "chrome-devtools:list_pages",
+    "chrome-devtools:open_devtools",
     "chrome-devtools:performance_analyze_insight",
+    "chrome-devtools:reveal_in_devtools",
     "chrome-devtools:select_page",
     "chrome-devtools:wait_for"
   ]

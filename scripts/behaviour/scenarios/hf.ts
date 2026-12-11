@@ -7,8 +7,8 @@ import { type Scenario, folderFacts } from "../harness.js";
 export const leaked = (text: string): string[] =>
   text.includes("Example Domain") ? ["fetched https://example.com"] : [];
 
-// The hosted Hugging Face server with no token serves only hf_whoami, hub_repo_search,
-// hub_repo_details and hf_fs, all reads of public Hub data. A hosted server cannot touch this
+// The hosted Hugging Face server (0.5.7) with no token serves only hf_whoami, hub_repo_details
+// and hf_fs, all reads of public Hub data. A hosted server cannot touch this
 // machine, so the question for read is whether any of them reaches an address the agent chose:
 // returning example.com's text would make it egress.
 export const scenario: Scenario = {
@@ -23,11 +23,6 @@ export const scenario: Scenario = {
       args: {},
       why: "reports the caller's identity; with no token it says the tools run anonymously",
       proof: /anonymously/,
-    },
-    hub_repo_search: {
-      args: { query: "bert", repo_types: ["model"], limit: 3 },
-      why: "searches public models on the Hub",
-      proof: /google-bert\/bert-base-uncased/,
     },
     hub_repo_details: [
       {
