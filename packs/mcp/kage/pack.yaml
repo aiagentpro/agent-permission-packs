@@ -74,3 +74,4 @@ tools:
   kage_workspace: { class: write, notes: "no annotations; defaulted to write", source: default }
   kage_workspace_recall: { class: write, notes: "no annotations; defaulted to write", source: default }
   kage_xray: { class: write, notes: "no annotations; defaulted to write", source: default }
+  kage_skills: { class: destructive, notes: "added by drift detection in 2.5.7; not yet classed", source: drift }
