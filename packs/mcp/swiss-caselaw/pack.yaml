@@ -50,3 +50,6 @@ tools:
   search_materialien: { class: read, source: annotation }
   search_practice: { class: read, source: annotation }
   search_scholarship: { class: read, source: annotation }
+  get_business: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  get_debate: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  search_debates: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
