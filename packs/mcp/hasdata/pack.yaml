@@ -96,3 +96,22 @@ tools:
   hasdata_youtube_video_getYoutubeVideo: { class: read, source: annotation }
   hasdata_zillow_listing_getRealEstateListings: { class: read, source: annotation }
   hasdata_zillow_property_getPropertyDetails: { class: read, source: annotation }
+  hasdata_baidu_serp_getBaiduSearchResults: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_facebook_reel_getFacebookReel: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_facebook_reels_getFacebookReels: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_glassdoor_reviews_getGlassdoorReviews: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_instagram_location_getInstagramLocation: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_instagram_popular_getInstagramPopular: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_instagram_trending_getInstagramTrending: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_skyscanner_flights_getSkyscannerFlights: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_skyscanner_hotels_getSkyscannerHotels: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_tiktok_discover_getTikTokDiscover: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_tiktok_shop_category_getTikTokShopCategory: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_tiktok_shop_product_getTikTokShopProduct: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_tiktok_shop_search_searchTikTokShop: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_tiktok_shop_store_getTikTokShopStore: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_tiktok_transcript_getTikTokTranscript: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_trustpilot_company_getTrustpilotCompany: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_trustpilot_reviews_getTrustpilotReviews: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_trustpilot_search_getTrustpilotSearch: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }

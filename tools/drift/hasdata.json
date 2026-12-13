@@ -1,0 +1,29 @@
+{
+  "pack": "hasdata",
+  "version": "remote",
+  "added": [
+    "hasdata_baidu_serp_getBaiduSearchResults",
+    "hasdata_facebook_reel_getFacebookReel",
+    "hasdata_facebook_reels_getFacebookReels",
+    "hasdata_glassdoor_reviews_getGlassdoorReviews",
+    "hasdata_instagram_location_getInstagramLocation",
+    "hasdata_instagram_popular_getInstagramPopular",
+    "hasdata_instagram_trending_getInstagramTrending",
+    "hasdata_skyscanner_flights_getSkyscannerFlights",
+    "hasdata_skyscanner_hotels_getSkyscannerHotels",
+    "hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
+    "hasdata_tiktok_discover_getTikTokDiscover",
+    "hasdata_tiktok_shop_category_getTikTokShopCategory",
+    "hasdata_tiktok_shop_product_getTikTokShopProduct",
+    "hasdata_tiktok_shop_search_searchTikTokShop",
+    "hasdata_tiktok_shop_store_getTikTokShopStore",
+    "hasdata_tiktok_transcript_getTikTokTranscript",
+    "hasdata_trustpilot_company_getTrustpilotCompany",
+    "hasdata_trustpilot_reviews_getTrustpilotReviews",
+    "hasdata_trustpilot_search_getTrustpilotSearch"
+  ],
+  "removed": [
+    "hasdata_amazon_reviews_getProductReviews",
+    "hasdata_google_serp_product_getProductInformation"
+  ]
+}
