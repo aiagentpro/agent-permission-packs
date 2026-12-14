@@ -16,3 +16,4 @@ tools:
   list_source_files: { class: read, source: annotation }
   search_artifacts: { class: read, source: annotation }
   symbol_to_artifact: { class: read, source: annotation }
+  get_symbol_source: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
