@@ -121,3 +121,24 @@ tools:
   search_institutions: { class: read, source: annotation }
   search_learn_guides: { class: read, source: annotation }
   search_sec_filings: { class: read, source: annotation }
+  get_borrow_history: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_catalyst_calendar: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_delisting_determinations: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_dilution_coverage_list: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_distress_watch: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_domicile_history: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_domicile_moves: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_ipo_lockup: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_listing_events: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_listing_notices: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_live_rvol: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_market_regime_history: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_offering_statistics: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_offshore_domicile_moves: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_pending_suspension_list: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_recently_delisted: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_ssr_list: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_stock_offerings: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_stream_events: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  get_underwriter_stats: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  screen_listing_risk: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
