@@ -1,0 +1,12 @@
+{
+  "pack": "mastra-docs",
+  "version": "1.4.1",
+  "added": [],
+  "removed": [
+    "clearMastraCourseHistory",
+    "getMastraCourseStatus",
+    "nextMastraCourseStep",
+    "startMastraCourse",
+    "startMastraCourseLesson"
+  ]
+}
