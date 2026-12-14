@@ -7,6 +7,7 @@ import {
   displayPath,
   expandHome,
   homeDir,
+  relocate,
   resolvePath,
   samePath,
 } from "./paths.js";
@@ -86,5 +87,34 @@ describe("samePath", () => {
     expect(samePath("D:\\Work\\Proj", "d:\\work\\proj\\", win)).toBe(true);
     expect(samePath("/work/Proj", "/work/proj", linux)).toBe(false);
     expect(samePath("/work/proj/", "/work/proj", linux)).toBe(true);
+  });
+});
+
+describe("relocate", () => {
+  const dirs = [
+    { env: "CODEX_HOME", home: "~/.codex" },
+    { env: "CLAUDE_CONFIG_DIR", home: "~/.claude", files: ["~/.claude.json"] },
+  ];
+  const ctx = (env: Record<string, string>): PathContext => ({
+    env: { HOME: "/home/u", ...env },
+    platform: "linux",
+  });
+
+  it("leaves paths alone when no variable is set", () => {
+    expect(relocate("~/.codex/config.toml", dirs, ctx({}))).toBe("~/.codex/config.toml");
+    expect(relocate("~/.claude.json", dirs, ctx({}))).toBe("~/.claude.json");
+  });
+
+  it("moves a folder's files, and listed files, into the folder the variable names", () => {
+    const env = { CODEX_HOME: "/x/codex", CLAUDE_CONFIG_DIR: "/x/claude" };
+    expect(relocate("~/.codex/config.toml", dirs, ctx(env))).toBe("/x/codex/config.toml");
+    expect(relocate("~/.claude/settings.json", dirs, ctx(env))).toBe("/x/claude/settings.json");
+    expect(relocate("~/.claude.json", dirs, ctx(env))).toBe("/x/claude/.claude.json");
+  });
+
+  it("never moves project paths or look-alike folders", () => {
+    const env = { CODEX_HOME: "/x/codex" };
+    expect(relocate(".codex/config.toml", dirs, ctx(env))).toBe(".codex/config.toml");
+    expect(relocate("~/.codex-old/config.toml", dirs, ctx(env))).toBe("~/.codex-old/config.toml");
   });
 });

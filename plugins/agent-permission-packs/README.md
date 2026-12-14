@@ -21,18 +21,19 @@ From a terminal: `claude plugin marketplace add aiagentpro/agent-permission-pack
 
 ```
 codex plugin marketplace add aiagentpro/agent-permission-packs
+codex plugin add agent-permission-packs@agent-permission-packs
 ```
 
-Then open `/plugins` in Codex, install Agent Permission Packs and start a new session. Codex runs
-a plugin's hooks only after you trust them: open `/hooks` and approve the two hooks of this plugin
-(and again after an update that changes them).
+Or install it from `/plugins` inside Codex. Codex runs a plugin's hooks only after you trust them:
+start Codex, open `/hooks` and approve the two hooks of this plugin (and again after an update
+that changes them).
 
 Both need Node.js 20 or later on the PATH (`node`).
 
 ### Without the plugin
 
-The same hook runs from the npm package, for agents you configure by hand (or a Codex surface that
-does not run plugin hooks). For Codex, add this to `~/.codex/hooks.json`, then trust it in `/hooks`:
+The same hook runs from the npm package, for agents you configure by hand. For Codex,
+add this to `~/.codex/hooks.json`, then trust it in `/hooks`:
 
 ```json
 {

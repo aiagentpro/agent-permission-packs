@@ -155,4 +155,34 @@ describe("Codex hooks", () => {
   it("only uses servers from the Codex config", () => {
     expect(call("codex-pre", "mcp__my_items__delete_item")).toBeUndefined();
   });
+
+  it("finds servers in a config folder moved with CODEX_HOME or CLAUDE_CONFIG_DIR", () => {
+    const home = mkdtempSync(join(tmpdir(), "aap-home-"));
+    const moved = mkdtempSync(join(tmpdir(), "aap-moved-"));
+    const cwd = mkdtempSync(join(tmpdir(), "aap-proj-"));
+    writeFileSync(
+      join(moved, "config.toml"),
+      '[mcp_servers.items]\ncommand = "npx"\nargs = ["-y", "@example/fixture-mcp"]\n',
+    );
+    writeFileSync(
+      join(moved, ".claude.json"),
+      JSON.stringify({
+        mcpServers: { items: { command: "npx", args: ["-y", "@example/fixture-mcp"] } },
+      }),
+    );
+    const io = (env: Record<string, string>): Io => ({
+      cwd,
+      env: { HOME: home, ...env },
+      platform: process.platform === "win32" ? "win32" : process.platform,
+      homedir: () => home,
+      stdout: () => {},
+      stderr: () => {},
+    });
+    const run = (kind: HookKind, env: Record<string, string>) =>
+      runHook(kind, { tool_name: "mcp__items__delete_item", cwd }, table, io(env), hookOptions({}));
+    expect(run("codex-pre", {})).toBeUndefined();
+    expect(run("codex-pre", { CODEX_HOME: moved })).toContain('"deny"');
+    expect(run("claude-code", {})).toBeUndefined();
+    expect(run("claude-code", { CLAUDE_CONFIG_DIR: moved })).toContain('"deny"');
+  });
 });

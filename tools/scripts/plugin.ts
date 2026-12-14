@@ -69,7 +69,7 @@ export const buildPlugin = async (
   };
   for (const manifest of [
     `${PLUGIN_DIR}/.claude-plugin/plugin.json`,
-    `${PLUGIN_DIR}/plugin.json`,
+    `${PLUGIN_DIR}/.codex-plugin/plugin.json`,
     ".claude-plugin/marketplace.json",
   ]) {
     const path = join(root, manifest);

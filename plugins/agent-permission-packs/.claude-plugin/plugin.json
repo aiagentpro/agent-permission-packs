@@ -1,7 +1,7 @@
 {
   "name": "agent-permission-packs",
   "displayName": "Agent Permission Packs",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Least-privilege allow, ask or deny for every MCP tool call, from community-verified permission packs. Read-only tools run, writes ask, destructive and privilege tools are blocked (standard profile).",
   "author": { "name": "agent-permission-packs contributors" },
   "homepage": "https://aiagentpro.github.io/agent-permission-packs/",

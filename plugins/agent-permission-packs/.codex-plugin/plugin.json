@@ -1,0 +1,19 @@
+{
+  "name": "agent-permission-packs",
+  "version": "1.1.1",
+  "description": "Least-privilege allow or deny for every MCP tool call, from community-verified permission packs.",
+  "author": { "name": "agent-permission-packs contributors" },
+  "homepage": "https://aiagentpro.github.io/agent-permission-packs/",
+  "repository": "https://github.com/aiagentpro/agent-permission-packs",
+  "license": "MIT",
+  "keywords": ["mcp", "permissions", "security", "least-privilege", "guardrails"],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Agent Permission Packs",
+    "shortDescription": "Allow or block every MCP tool call by its risk class",
+    "developerName": "agent-permission-packs contributors",
+    "category": "Security",
+    "websiteURL": "https://aiagentpro.github.io/agent-permission-packs/"
+  }
+}

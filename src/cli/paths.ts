@@ -39,6 +39,29 @@ export const expandHome = (p: string, ctx: PathContext): string => {
   return ctx.platform === "win32" ? path.normalize(p) : p;
 };
 
+/** An agent config folder the user can move with an environment variable (config/scan.yaml). */
+export interface ConfigDir {
+  env: string;
+  home: string;
+  files?: string[];
+}
+
+/**
+ * Point a user path at the folder an environment variable names, when the agent's folder was
+ * moved: `~/.codex/config.toml` becomes `$CODEX_HOME/config.toml`. Other paths are unchanged.
+ */
+export const relocate = (p: string, dirs: readonly ConfigDir[], ctx: PathContext): string => {
+  const path = pathModule(ctx.platform);
+  for (const d of dirs) {
+    const target = ctx.env[d.env]?.trim();
+    if (!target) continue;
+    if (p === d.home) return target;
+    if (p.startsWith(`${d.home}/`)) return path.join(target, p.slice(d.home.length + 1));
+    if (d.files?.includes(p)) return path.join(target, path.basename(p));
+  }
+  return p;
+};
+
 /** Expand home, then resolve a relative path against a base folder. */
 export const resolvePath = (p: string, base: string, ctx: PathContext): string => {
   const path = pathModule(ctx.platform);

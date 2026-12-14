@@ -13,7 +13,7 @@ import { type Command, type CommandContext, emit } from "../command.js";
 import { resolvePacksDir } from "../context.js";
 import { EXIT, UsageError } from "../exit-codes.js";
 import { type MergePlan, applyMerge, planDiff, planMerge } from "../merge/index.js";
-import { displayPath, resolvePath } from "../paths.js";
+import { displayPath, relocate, resolvePath } from "../paths.js";
 import { matchPack } from "../scan/match.js";
 import { loadScanConfig, readSources } from "../scan/sources.js";
 
@@ -128,7 +128,11 @@ export const addCommand: Command = {
     const plans: { plan: MergePlan; warnings: string[]; caveat?: string; snippet: string }[] = [];
     for (const id of ids) {
       const spec = targets[id] as TargetSpec;
-      const file = resolvePath(settingsFile(spec, scope), io.cwd, io);
+      const file = resolvePath(
+        relocate(settingsFile(spec, scope), loadScanConfig().config_dirs ?? [], io),
+        io.cwd,
+        io,
+      );
       if (targetArg === "all" && !existsSync(file)) continue;
       const compiler = compilerFor(id);
       const all = compilePack(pack, [compiler], targets, { serverName: alias });

@@ -67,7 +67,7 @@ Shortened here: 90 more rules in the [full file](./packs/mcp/github/out/claude-c
 **Packs checked against the server's source cover 59% of servers in public MCP configs** (install scan of 2026-11-30); 48% are also verified.
 <!-- coverage:end -->
 
-> **Status: 1.1.0.** New: a [Claude Code and Codex plugin](#1-install-the-plugin-claude-code-or-codex) that applies the packs to every MCP tool call. 25 packs, covering widely used MCP servers, are verified: every tool's class is confirmed by a behaviour test on the real server or by a person. Other packs are marked AI-checked or draft in the [pack table](#packs); `add` refuses drafts unless you pass `--allow-draft`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
+> **Status: 1.1.1.** New: a [Claude Code and Codex plugin](#1-install-the-plugin-claude-code-or-codex) that applies the packs to every MCP tool call. 25 packs, covering widely used MCP servers, are verified: every tool's class is confirmed by a behaviour test on the real server or by a person. Other packs are marked AI-checked or draft in the [pack table](#packs); `add` refuses drafts unless you pass `--allow-draft`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## What's inside
 
@@ -95,7 +95,7 @@ Claude Code:
 /plugin install agent-permission-packs@agent-permission-packs
 ```
 
-Codex: `codex plugin marketplace add aiagentpro/agent-permission-packs`, install it from `/plugins`, then approve its hooks in `/hooks`.
+Codex: `codex plugin marketplace add aiagentpro/agent-permission-packs`, then `codex plugin add agent-permission-packs@agent-permission-packs` (or install it from `/plugins`), then approve its two hooks in `/hooks`.
 
 The default profile is `standard`: reads run, writes ask, destructive and access-granting tools are blocked. Change it in `/config` (Claude Code) or with `AAP_PROFILE` (Codex). The hook only decides calls to servers it can match to a checked or verified pack; everything else goes through your agent's normal permission prompts. Details, settings and limits: [plugin README](plugins/agent-permission-packs/README.md).
 

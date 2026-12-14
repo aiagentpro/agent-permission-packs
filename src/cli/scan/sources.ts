@@ -15,7 +15,7 @@ import {
   parseToml,
 } from "../merge/doc.js";
 import { loadConfig } from "../package.js";
-import { displayPath, resolvePath, samePath } from "../paths.js";
+import { type ConfigDir, displayPath, relocate, resolvePath, samePath } from "../paths.js";
 import { type ServerDef, readServers } from "./match.js";
 
 export type Scope = "project" | "user";
@@ -38,6 +38,8 @@ export interface ScanConfig {
   suggested_profile: string;
   request_pack_url: string;
   agents: Record<string, string[]>;
+  /** Agent folders the user can move with an environment variable. */
+  config_dirs?: ConfigDir[];
   sources: SourceSpec[];
 }
 
@@ -47,6 +49,10 @@ export const loadScanConfig = (): ScanConfig => {
     if (typeof c[key] !== "string") throw new Error(`config/scan.yaml: ${key} is required`);
   if (!isObject(c.agents)) throw new Error("config/scan.yaml: agents is required");
   if (!Array.isArray(c.sources)) throw new Error("config/scan.yaml: sources must be a list");
+  (c.config_dirs ?? []).forEach((d, i) => {
+    if (typeof d.env !== "string" || typeof d.home !== "string" || !d.home.startsWith("~/"))
+      throw new Error(`config/scan.yaml: config_dirs.${i} needs an env and a home under ~/`);
+  });
   c.sources.forEach((s, i) => {
     if (typeof s.path !== "string" || (s.scope !== "project" && s.scope !== "user"))
       throw new Error(`config/scan.yaml: sources.${i} needs a path and a scope (project or user)`);
@@ -89,7 +95,7 @@ const parseServerFile = (abs: string, text: string, label: string): Doc =>
 export const readSources = (io: Io, config: ScanConfig): ScanInput => {
   const out: ScanInput = { servers: [], rules: [], warnings: [] };
   for (const spec of config.sources) {
-    const abs = resolvePath(spec.path, io.cwd, io);
+    const abs = resolvePath(relocate(spec.path, config.config_dirs ?? [], io), io.cwd, io);
     if (!existsSync(abs) || !statSync(abs).isFile()) continue;
     const label = displayPath(abs, io.cwd, io);
     let text: string;
