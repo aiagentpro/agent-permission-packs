@@ -1,0 +1,12 @@
+{
+  "pack": "runx",
+  "version": "remote",
+  "added": [
+    "skill_inspect",
+    "skill_search"
+  ],
+  "removed": [
+    "get_skill",
+    "search_skills"
+  ]
+}
