@@ -10,6 +10,9 @@ updates:
       # The types must match the lowest Node version package.json supports (20), not the newest.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # vitest 5 needs Node 22.12 or later; lift this when package.json drops Node 20.
+      - dependency-name: vitest
+        versions: [">=5"]
     groups:
       # Minor and patch updates arrive as one PR; major updates stay separate, since they may need code changes.
       minor-and-patch:
