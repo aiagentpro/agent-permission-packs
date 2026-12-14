@@ -5,12 +5,12 @@
 // Profile: read-only
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"coinpaprika")
-when { context.profile == "read-only" && ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPeopleById", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status"].contains(context.tool) };
+when { context.profile == "read-only" && ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status"].contains(context.tool) };
 
 // Profile: standard
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"coinpaprika")
-when { context.profile == "standard" && ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPeopleById", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status"].contains(context.tool) };
+when { context.profile == "standard" && ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status"].contains(context.tool) };
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"coinpaprika")
@@ -19,10 +19,10 @@ when { context.profile == "standard" && ["submitFeedback"].contains(context.tool
 // Profile: full
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"coinpaprika")
-when { context.profile == "full" && ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPeopleById", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status", "submitFeedback"].contains(context.tool) };
+when { context.profile == "full" && ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status", "submitFeedback"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"coinpaprika")
 when { context.profile == "full" }
-unless { ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPeopleById", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status", "submitFeedback"].contains(context.tool) };
+unless { ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status", "submitFeedback"].contains(context.tool) };

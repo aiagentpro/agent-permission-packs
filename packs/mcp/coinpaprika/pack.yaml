@@ -25,7 +25,6 @@ tools:
   getGlobal: { class: read, source: annotation }
   getHistoricalTickerByContract: { class: read, source: annotation }
   getMappings: { class: read, source: annotation }
-  getPeopleById: { class: read, source: annotation }
   getPlatforms: { class: read, source: annotation }
   getTagById: { class: read, source: annotation }
   getTags: { class: read, source: annotation }

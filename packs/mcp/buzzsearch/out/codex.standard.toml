@@ -15,7 +15,9 @@ enabled_tools = [
   "list_searches",
   "search",
 ]
-disabled_tools = []
+disabled_tools = [
+  "write_ad",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.buzzsearch.tools.ask]

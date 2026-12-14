@@ -11,7 +11,7 @@ Least-privilege permissions for the BuzzSearch MCP server, ready to paste into y
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 9 | 0 | 0 | npm `buzzsearch-mcp` (>=1.1.7 <2.0.0) |
+| needs review | 10 | 1 | 0 | npm `buzzsearch-mcp` (>=1.1.7 <2.0.0) |
 
 ## Profiles
 
@@ -53,7 +53,8 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     "deny": [
       "mcp__buzzsearch__ask",
       "mcp__buzzsearch__generate_hooks",
-      "mcp__buzzsearch__search"
+      "mcp__buzzsearch__search",
+      "mcp__buzzsearch__write_ad"
     ]
   }
 }
@@ -83,7 +84,9 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__buzzsearch__generate_hooks",
       "mcp__buzzsearch__search"
     ],
-    "deny": []
+    "deny": [
+      "mcp__buzzsearch__write_ad"
+    ]
   }
 }
 ```
@@ -110,7 +113,8 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__buzzsearch__list_searches"
     ],
     "ask": [
-      "mcp__buzzsearch__search"
+      "mcp__buzzsearch__search",
+      "mcp__buzzsearch__write_ad"
     ],
     "deny": []
   }
@@ -151,6 +155,7 @@ disabled_tools = [
   "ask",
   "generate_hooks",
   "search",
+  "write_ad",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -199,7 +204,9 @@ enabled_tools = [
   "list_searches",
   "search",
 ]
-disabled_tools = []
+disabled_tools = [
+  "write_ad",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.buzzsearch.tools.ask]
@@ -255,6 +262,7 @@ enabled_tools = [
   "get_sources",
   "list_searches",
   "search",
+  "write_ad",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
@@ -284,6 +292,9 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.buzzsearch.tools.search]
+approval_mode = "prompt"
+
+[mcp_servers.buzzsearch.tools.write_ad]
 approval_mode = "prompt"
 ```
 
@@ -316,7 +327,8 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
     "deny": [
       "Mcp(buzzsearch:ask)",
       "Mcp(buzzsearch:generate_hooks)",
-      "Mcp(buzzsearch:search)"
+      "Mcp(buzzsearch:search)",
+      "Mcp(buzzsearch:write_ad)"
     ]
   }
 }
@@ -341,7 +353,9 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(buzzsearch:get_sources)",
       "Mcp(buzzsearch:list_searches)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(buzzsearch:write_ad)"
+    ]
   }
 }
 ```
@@ -512,6 +526,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_sources` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_searches` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `search` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `write_ad` | destructive | deny | deny | ask | added by drift detection in 1.1.8; not yet classed _Classed from drift detection; not yet reviewed._ |
 
 ## Known limits by target
 

@@ -10,6 +10,8 @@
       "Mcp(javadocs:search_artifacts)",
       "Mcp(javadocs:symbol_to_artifact)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(javadocs:get_symbol_source)"
+    ]
   }
 }

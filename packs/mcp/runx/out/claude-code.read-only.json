@@ -1,10 +1,10 @@
 {
   "permissions": {
-    "allow": [
-      "mcp__runx__get_skill",
-      "mcp__runx__search_skills"
-    ],
+    "allow": [],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__runx__skill_inspect",
+      "mcp__runx__skill_search"
+    ]
   }
 }

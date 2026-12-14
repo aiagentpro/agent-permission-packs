@@ -23,10 +23,10 @@ when { context.profile == "full" && ["appwrite_call_tool", "appwrite_get_context
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"appwrite")
-when { context.profile == "full" && ["appwrite_call_write_tool", "appwrite_create_zero_project"].contains(context.tool) };
+when { context.profile == "full" && ["appwrite_call_write_tool", "appwrite_create_zero_project", "appwrite_delete_zero_project", "appwrite_extend_zero_project"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"appwrite")
 when { context.profile == "full" }
-unless { ["appwrite_call_tool", "appwrite_call_write_tool", "appwrite_create_zero_project", "appwrite_get_context", "appwrite_get_zero_project", "appwrite_search_tools"].contains(context.tool) };
+unless { ["appwrite_call_tool", "appwrite_call_write_tool", "appwrite_create_zero_project", "appwrite_delete_zero_project", "appwrite_extend_zero_project", "appwrite_get_context", "appwrite_get_zero_project", "appwrite_search_tools"].contains(context.tool) };

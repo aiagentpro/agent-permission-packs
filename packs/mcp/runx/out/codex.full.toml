@@ -5,14 +5,14 @@
 [mcp_servers.runx]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
-  "get_skill",
-  "search_skills",
+  "skill_inspect",
+  "skill_search",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
 
-[mcp_servers.runx.tools.get_skill]
-approval_mode = "auto"
+[mcp_servers.runx.tools.skill_inspect]
+approval_mode = "prompt"
 
-[mcp_servers.runx.tools.search_skills]
-approval_mode = "auto"
+[mcp_servers.runx.tools.skill_search]
+approval_mode = "prompt"

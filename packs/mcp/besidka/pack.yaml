@@ -75,3 +75,4 @@ tools:
   update_project_knowledge_item: { class: destructive, source: annotation }
   update_settings: { class: destructive, source: annotation }
   update_skill: { class: destructive, source: annotation }
+  import_skill: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }

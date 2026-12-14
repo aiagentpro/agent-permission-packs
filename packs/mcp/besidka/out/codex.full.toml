@@ -37,6 +37,7 @@ enabled_tools = [
   "get_settings",
   "get_skill",
   "get_usage_stats",
+  "import_skill",
   "list_artifact_shares",
   "list_artifacts",
   "list_chats",
@@ -171,6 +172,9 @@ approval_mode = "auto"
 
 [mcp_servers.besidka.tools.get_usage_stats]
 approval_mode = "auto"
+
+[mcp_servers.besidka.tools.import_skill]
+approval_mode = "prompt"
 
 [mcp_servers.besidka.tools.list_artifact_shares]
 approval_mode = "auto"

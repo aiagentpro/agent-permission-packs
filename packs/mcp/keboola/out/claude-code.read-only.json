@@ -30,6 +30,8 @@
     "deny": [
       "mcp__keboola__add_config_row",
       "mcp__keboola__approve_merge_request",
+      "mcp__keboola__change_data_app_git_repository",
+      "mcp__keboola__check_data_app_git_repository",
       "mcp__keboola__create_conditional_flow",
       "mcp__keboola__create_config",
       "mcp__keboola__create_flow",
@@ -60,7 +62,8 @@
       "mcp__keboola__update_flow",
       "mcp__keboola__update_merge_request",
       "mcp__keboola__update_project_description",
-      "mcp__keboola__update_sql_transformation"
+      "mcp__keboola__update_sql_transformation",
+      "mcp__keboola__update_table_clustering"
     ]
   }
 }

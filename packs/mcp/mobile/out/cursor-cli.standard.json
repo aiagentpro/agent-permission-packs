@@ -17,6 +17,7 @@
     "deny": [
       "Mcp(mobile:mobile_batch_commands)",
       "Mcp(mobile:mobile_clear_app_data)",
+      "Mcp(mobile:mobile_fill_text)",
       "Mcp(mobile:mobile_release_remote_device)",
       "Mcp(mobile:mobile_terminate_app)",
       "Mcp(mobile:mobile_uninstall_app)"

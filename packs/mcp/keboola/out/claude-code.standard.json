@@ -41,6 +41,8 @@
     ],
     "deny": [
       "mcp__keboola__approve_merge_request",
+      "mcp__keboola__change_data_app_git_repository",
+      "mcp__keboola__check_data_app_git_repository",
       "mcp__keboola__create_merge_request",
       "mcp__keboola__delete_python_js_data_app_draft",
       "mcp__keboola__deploy_data_app",
@@ -61,7 +63,8 @@
       "mcp__keboola__update_flow",
       "mcp__keboola__update_merge_request",
       "mcp__keboola__update_project_description",
-      "mcp__keboola__update_sql_transformation"
+      "mcp__keboola__update_sql_transformation",
+      "mcp__keboola__update_table_clustering"
     ]
   }
 }

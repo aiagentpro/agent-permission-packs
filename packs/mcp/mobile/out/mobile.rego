@@ -20,6 +20,7 @@ classes := {
 	"mobile_clipboard": "write",
 	"mobile_double_tap_on_screen": "egress",
 	"mobile_drag_on_screen": "egress",
+	"mobile_fill_text": "destructive",
 	"mobile_fold_device": "write",
 	"mobile_get_crash": "read",
 	"mobile_get_device_logs": "read",

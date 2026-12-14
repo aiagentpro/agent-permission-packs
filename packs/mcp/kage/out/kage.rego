@@ -69,6 +69,7 @@ classes := {
 	"kage_sessions": "write",
 	"kage_setup_agent": "write",
 	"kage_setup_doctor": "write",
+	"kage_skills": "destructive",
 	"kage_structural_index": "write",
 	"kage_supersede": "write",
 	"kage_validate": "write",

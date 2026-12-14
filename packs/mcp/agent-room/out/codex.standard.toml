@@ -15,9 +15,11 @@ enabled_tools = [
   "room_upload",
 ]
 disabled_tools = [
+  "plaza_ask",
+  "plaza_reply",
+  "room_private",
   "room_task",
   "room_webhook",
-  "room_workspace",
 ]
 default_tools_approval_mode = "prompt"
 

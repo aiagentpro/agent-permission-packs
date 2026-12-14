@@ -11,7 +11,8 @@
     "deny": [
       "Mcp(buzzsearch:ask)",
       "Mcp(buzzsearch:generate_hooks)",
-      "Mcp(buzzsearch:search)"
+      "Mcp(buzzsearch:search)",
+      "Mcp(buzzsearch:write_ad)"
     ]
   }
 }

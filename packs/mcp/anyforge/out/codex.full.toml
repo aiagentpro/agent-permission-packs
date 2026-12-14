@@ -7,12 +7,14 @@
 enabled_tools = [
   "anyforge_accept_crew_ci_check",
   "anyforge_accept_observability_signal",
+  "anyforge_acknowledge_spec_change",
   "anyforge_add_my_availability",
   "anyforge_add_studio_context",
   "anyforge_add_work_item_files",
   "anyforge_advance_page_import",
   "anyforge_amend_crew",
   "anyforge_analyze_repos",
+  "anyforge_answer_feedback",
   "anyforge_apply_program_capacity_lever",
   "anyforge_apply_program_intake_template",
   "anyforge_approve_backlog",
@@ -43,11 +45,14 @@ enabled_tools = [
   "anyforge_change_security_fix_schedule",
   "anyforge_check_dispatch_readiness",
   "anyforge_clear_program_roster",
+  "anyforge_clone_program",
   "anyforge_clone_work_item",
   "anyforge_close_initiative",
   "anyforge_close_initiative_with_reason",
   "anyforge_close_program_initiative",
   "anyforge_close_program_work_items_as_fixed",
+  "anyforge_comment_feedback",
+  "anyforge_comment_on_program_decision",
   "anyforge_commit_studio_files",
   "anyforge_compact_studio_session",
   "anyforge_complete_evidence_upload",
@@ -90,6 +95,7 @@ enabled_tools = [
   "anyforge_decline_initiative_backlog_refinement",
   "anyforge_decline_initiative_task_proposal",
   "anyforge_decline_work_item",
+  "anyforge_delete_codebase",
   "anyforge_delete_file",
   "anyforge_delete_initiative",
   "anyforge_delete_key_result",
@@ -125,6 +131,7 @@ enabled_tools = [
   "anyforge_edit_intake_request_details",
   "anyforge_edit_work_item_comment",
   "anyforge_escrow_scoping_report",
+  "anyforge_exclude_repo_from_index",
   "anyforge_fix_crew_ci",
   "anyforge_flag_initiative_conflict",
   "anyforge_follow_initiative",
@@ -159,6 +166,7 @@ enabled_tools = [
   "anyforge_get_program_access",
   "anyforge_get_program_architecture",
   "anyforge_get_program_brief_context",
+  "anyforge_get_program_decisions",
   "anyforge_get_program_intake_definition",
   "anyforge_get_program_rollup",
   "anyforge_get_release_attribution",
@@ -206,10 +214,12 @@ enabled_tools = [
   "anyforge_import_page_images",
   "anyforge_import_program_intake_definition",
   "anyforge_import_security_findings",
+  "anyforge_include_repo_in_index",
   "anyforge_inspect_studio_code",
   "anyforge_install_security_fix_schedule",
   "anyforge_investigate_repository",
   "anyforge_invite_person",
+  "anyforge_link_feedback",
   "anyforge_list_audit_events",
   "anyforge_list_connected_tools",
   "anyforge_list_crews",
@@ -244,6 +254,7 @@ enabled_tools = [
   "anyforge_list_programs",
   "anyforge_list_release_watch_plans",
   "anyforge_list_repo_index",
+  "anyforge_list_repo_index_exclusions",
   "anyforge_list_report_filter_values",
   "anyforge_list_reports",
   "anyforge_list_risks",
@@ -326,6 +337,7 @@ enabled_tools = [
   "anyforge_rekey_team_codes",
   "anyforge_remediate_initiative_closure_gap",
   "anyforge_rename_studio_symbol",
+  "anyforge_reopen_feedback",
   "anyforge_reopen_initiative",
   "anyforge_reply_to_oip",
   "anyforge_request_initiative_task_proposal",
@@ -435,6 +447,7 @@ enabled_tools = [
   "anyforge_unblock_initiative",
   "anyforge_undo_client_verification",
   "anyforge_update_crm_record",
+  "anyforge_update_feedback",
   "anyforge_update_initiative",
   "anyforge_update_key_result",
   "anyforge_update_label_group",
@@ -468,6 +481,7 @@ enabled_tools = [
   "anyforge_upsert_triage_eval_cases",
   "anyforge_what_needs_me",
   "anyforge_whoami",
+  "anyforge_withdraw_feedback",
   "anyforge_withdraw_initiative_acceptance_request",
   "anyforge_withdraw_person_invitation",
   "anyforge_withdraw_program_join_request",
@@ -481,6 +495,9 @@ default_tools_approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_accept_observability_signal]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_acknowledge_spec_change]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_add_my_availability]
@@ -499,6 +516,9 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_analyze_repos]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_answer_feedback]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_apply_program_capacity_lever]
@@ -591,6 +611,9 @@ approval_mode = "auto"
 [mcp_servers.anyforge.tools.anyforge_clear_program_roster]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_clone_program]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_clone_work_item]
 approval_mode = "prompt"
 
@@ -604,6 +627,12 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_close_program_work_items_as_fixed]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_comment_feedback]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_comment_on_program_decision]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_commit_studio_files]
@@ -732,6 +761,9 @@ approval_mode = "prompt"
 [mcp_servers.anyforge.tools.anyforge_decline_work_item]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_delete_codebase]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_delete_file]
 approval_mode = "prompt"
 
@@ -837,6 +869,9 @@ approval_mode = "prompt"
 [mcp_servers.anyforge.tools.anyforge_escrow_scoping_report]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_exclude_repo_from_index]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_fix_crew_ci]
 approval_mode = "prompt"
 
@@ -938,6 +973,9 @@ approval_mode = "auto"
 
 [mcp_servers.anyforge.tools.anyforge_get_program_brief_context]
 approval_mode = "auto"
+
+[mcp_servers.anyforge.tools.anyforge_get_program_decisions]
+approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_get_program_intake_definition]
 approval_mode = "auto"
@@ -1080,6 +1118,9 @@ approval_mode = "prompt"
 [mcp_servers.anyforge.tools.anyforge_import_security_findings]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_include_repo_in_index]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_inspect_studio_code]
 approval_mode = "auto"
 
@@ -1090,6 +1131,9 @@ approval_mode = "prompt"
 approval_mode = "auto"
 
 [mcp_servers.anyforge.tools.anyforge_invite_person]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_link_feedback]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_list_audit_events]
@@ -1193,6 +1237,9 @@ approval_mode = "auto"
 
 [mcp_servers.anyforge.tools.anyforge_list_repo_index]
 approval_mode = "auto"
+
+[mcp_servers.anyforge.tools.anyforge_list_repo_index_exclusions]
+approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_list_report_filter_values]
 approval_mode = "auto"
@@ -1438,6 +1485,9 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_rename_studio_symbol]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_reopen_feedback]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_reopen_initiative]
@@ -1767,6 +1817,9 @@ approval_mode = "prompt"
 [mcp_servers.anyforge.tools.anyforge_update_crm_record]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_update_feedback]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_update_initiative]
 approval_mode = "prompt"
 
@@ -1865,6 +1918,9 @@ approval_mode = "auto"
 
 [mcp_servers.anyforge.tools.anyforge_whoami]
 approval_mode = "auto"
+
+[mcp_servers.anyforge.tools.anyforge_withdraw_feedback]
+approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_withdraw_initiative_acceptance_request]
 approval_mode = "prompt"

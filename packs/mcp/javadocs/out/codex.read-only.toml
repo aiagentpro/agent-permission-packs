@@ -14,7 +14,9 @@ enabled_tools = [
   "search_artifacts",
   "symbol_to_artifact",
 ]
-disabled_tools = []
+disabled_tools = [
+  "get_symbol_source",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.javadocs.tools.get_javadoc_index]

@@ -14,6 +14,7 @@ enabled_tools = [
   "get_sources",
   "list_searches",
   "search",
+  "write_ad",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
@@ -43,4 +44,7 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.buzzsearch.tools.search]
+approval_mode = "prompt"
+
+[mcp_servers.buzzsearch.tools.write_ad]
 approval_mode = "prompt"

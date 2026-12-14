@@ -11,7 +11,7 @@ Least-privilege permissions for the Mastra Documentation Server MCP server, read
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 13 | 0 | 0 | npm `@mastra/mcp-docs-server` (>=1.3.16 <2.0.0) |
+| draft | 8 | 0 | 0 | npm `@mastra/mcp-docs-server` (>=1.3.16 <2.0.0) |
 
 ## Profiles
 
@@ -44,19 +44,14 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     "allow": [],
     "ask": [],
     "deny": [
-      "mcp__mastra-docs__clearMastraCourseHistory",
-      "mcp__mastra-docs__getMastraCourseStatus",
       "mcp__mastra-docs__getMastraExportDetails",
       "mcp__mastra-docs__getMastraExports",
       "mcp__mastra-docs__getMastraHelp",
       "mcp__mastra-docs__listMastraPackages",
       "mcp__mastra-docs__mastraDocs",
       "mcp__mastra-docs__mastraMigration",
-      "mcp__mastra-docs__nextMastraCourseStep",
       "mcp__mastra-docs__readMastraDocs",
-      "mcp__mastra-docs__searchMastraDocs",
-      "mcp__mastra-docs__startMastraCourse",
-      "mcp__mastra-docs__startMastraCourseLesson"
+      "mcp__mastra-docs__searchMastraDocs"
     ]
   }
 }
@@ -75,19 +70,14 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
   "permissions": {
     "allow": [],
     "ask": [
-      "mcp__mastra-docs__clearMastraCourseHistory",
-      "mcp__mastra-docs__getMastraCourseStatus",
       "mcp__mastra-docs__getMastraExportDetails",
       "mcp__mastra-docs__getMastraExports",
       "mcp__mastra-docs__getMastraHelp",
       "mcp__mastra-docs__listMastraPackages",
       "mcp__mastra-docs__mastraDocs",
       "mcp__mastra-docs__mastraMigration",
-      "mcp__mastra-docs__nextMastraCourseStep",
       "mcp__mastra-docs__readMastraDocs",
-      "mcp__mastra-docs__searchMastraDocs",
-      "mcp__mastra-docs__startMastraCourse",
-      "mcp__mastra-docs__startMastraCourseLesson"
+      "mcp__mastra-docs__searchMastraDocs"
     ],
     "deny": []
   }
@@ -106,19 +96,14 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
 {
   "permissions": {
     "allow": [
-      "mcp__mastra-docs__clearMastraCourseHistory",
-      "mcp__mastra-docs__getMastraCourseStatus",
       "mcp__mastra-docs__getMastraExportDetails",
       "mcp__mastra-docs__getMastraExports",
       "mcp__mastra-docs__getMastraHelp",
       "mcp__mastra-docs__listMastraPackages",
       "mcp__mastra-docs__mastraDocs",
       "mcp__mastra-docs__mastraMigration",
-      "mcp__mastra-docs__nextMastraCourseStep",
       "mcp__mastra-docs__readMastraDocs",
-      "mcp__mastra-docs__searchMastraDocs",
-      "mcp__mastra-docs__startMastraCourse",
-      "mcp__mastra-docs__startMastraCourseLesson"
+      "mcp__mastra-docs__searchMastraDocs"
     ],
     "ask": [],
     "deny": []
@@ -150,19 +135,14 @@ Or paste [`out/codex.read-only.toml`](./out/codex.read-only.toml) into your sett
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = []
 disabled_tools = [
-  "clearMastraCourseHistory",
-  "getMastraCourseStatus",
   "getMastraExportDetails",
   "getMastraExports",
   "getMastraHelp",
   "listMastraPackages",
   "mastraDocs",
   "mastraMigration",
-  "nextMastraCourseStep",
   "readMastraDocs",
   "searchMastraDocs",
-  "startMastraCourse",
-  "startMastraCourseLesson",
 ]
 default_tools_approval_mode = "prompt"
 ```
@@ -183,28 +163,17 @@ Or paste [`out/codex.standard.toml`](./out/codex.standard.toml) into your settin
 [mcp_servers.mastra-docs]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
-  "clearMastraCourseHistory",
-  "getMastraCourseStatus",
   "getMastraExportDetails",
   "getMastraExports",
   "getMastraHelp",
   "listMastraPackages",
   "mastraDocs",
   "mastraMigration",
-  "nextMastraCourseStep",
   "readMastraDocs",
   "searchMastraDocs",
-  "startMastraCourse",
-  "startMastraCourseLesson",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
-
-[mcp_servers.mastra-docs.tools.clearMastraCourseHistory]
-approval_mode = "prompt"
-
-[mcp_servers.mastra-docs.tools.getMastraCourseStatus]
-approval_mode = "prompt"
 
 [mcp_servers.mastra-docs.tools.getMastraExportDetails]
 approval_mode = "prompt"
@@ -224,19 +193,10 @@ approval_mode = "prompt"
 [mcp_servers.mastra-docs.tools.mastraMigration]
 approval_mode = "prompt"
 
-[mcp_servers.mastra-docs.tools.nextMastraCourseStep]
-approval_mode = "prompt"
-
 [mcp_servers.mastra-docs.tools.readMastraDocs]
 approval_mode = "prompt"
 
 [mcp_servers.mastra-docs.tools.searchMastraDocs]
-approval_mode = "prompt"
-
-[mcp_servers.mastra-docs.tools.startMastraCourse]
-approval_mode = "prompt"
-
-[mcp_servers.mastra-docs.tools.startMastraCourseLesson]
 approval_mode = "prompt"
 ```
 
@@ -256,28 +216,17 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 [mcp_servers.mastra-docs]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
-  "clearMastraCourseHistory",
-  "getMastraCourseStatus",
   "getMastraExportDetails",
   "getMastraExports",
   "getMastraHelp",
   "listMastraPackages",
   "mastraDocs",
   "mastraMigration",
-  "nextMastraCourseStep",
   "readMastraDocs",
   "searchMastraDocs",
-  "startMastraCourse",
-  "startMastraCourseLesson",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
-
-[mcp_servers.mastra-docs.tools.clearMastraCourseHistory]
-approval_mode = "auto"
-
-[mcp_servers.mastra-docs.tools.getMastraCourseStatus]
-approval_mode = "auto"
 
 [mcp_servers.mastra-docs.tools.getMastraExportDetails]
 approval_mode = "auto"
@@ -297,19 +246,10 @@ approval_mode = "auto"
 [mcp_servers.mastra-docs.tools.mastraMigration]
 approval_mode = "auto"
 
-[mcp_servers.mastra-docs.tools.nextMastraCourseStep]
-approval_mode = "auto"
-
 [mcp_servers.mastra-docs.tools.readMastraDocs]
 approval_mode = "auto"
 
 [mcp_servers.mastra-docs.tools.searchMastraDocs]
-approval_mode = "auto"
-
-[mcp_servers.mastra-docs.tools.startMastraCourse]
-approval_mode = "auto"
-
-[mcp_servers.mastra-docs.tools.startMastraCourseLesson]
 approval_mode = "auto"
 ```
 
@@ -333,19 +273,14 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
   "permissions": {
     "allow": [],
     "deny": [
-      "Mcp(mastra-docs:clearMastraCourseHistory)",
-      "Mcp(mastra-docs:getMastraCourseStatus)",
       "Mcp(mastra-docs:getMastraExportDetails)",
       "Mcp(mastra-docs:getMastraExports)",
       "Mcp(mastra-docs:getMastraHelp)",
       "Mcp(mastra-docs:listMastraPackages)",
       "Mcp(mastra-docs:mastraDocs)",
       "Mcp(mastra-docs:mastraMigration)",
-      "Mcp(mastra-docs:nextMastraCourseStep)",
       "Mcp(mastra-docs:readMastraDocs)",
-      "Mcp(mastra-docs:searchMastraDocs)",
-      "Mcp(mastra-docs:startMastraCourse)",
-      "Mcp(mastra-docs:startMastraCourseLesson)"
+      "Mcp(mastra-docs:searchMastraDocs)"
     ]
   }
 }
@@ -380,19 +315,14 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
 {
   "permissions": {
     "allow": [
-      "Mcp(mastra-docs:clearMastraCourseHistory)",
-      "Mcp(mastra-docs:getMastraCourseStatus)",
       "Mcp(mastra-docs:getMastraExportDetails)",
       "Mcp(mastra-docs:getMastraExports)",
       "Mcp(mastra-docs:getMastraHelp)",
       "Mcp(mastra-docs:listMastraPackages)",
       "Mcp(mastra-docs:mastraDocs)",
       "Mcp(mastra-docs:mastraMigration)",
-      "Mcp(mastra-docs:nextMastraCourseStep)",
       "Mcp(mastra-docs:readMastraDocs)",
-      "Mcp(mastra-docs:searchMastraDocs)",
-      "Mcp(mastra-docs:startMastraCourse)",
-      "Mcp(mastra-docs:startMastraCourseLesson)"
+      "Mcp(mastra-docs:searchMastraDocs)"
     ],
     "deny": []
   }
@@ -445,19 +375,14 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
 ```json
 {
   "mcpAllowlist": [
-    "mastra-docs:clearMastraCourseHistory",
-    "mastra-docs:getMastraCourseStatus",
     "mastra-docs:getMastraExportDetails",
     "mastra-docs:getMastraExports",
     "mastra-docs:getMastraHelp",
     "mastra-docs:listMastraPackages",
     "mastra-docs:mastraDocs",
     "mastra-docs:mastraMigration",
-    "mastra-docs:nextMastraCourseStep",
     "mastra-docs:readMastraDocs",
-    "mastra-docs:searchMastraDocs",
-    "mastra-docs:startMastraCourse",
-    "mastra-docs:startMastraCourseLesson"
+    "mastra-docs:searchMastraDocs"
   ]
 }
 ```
@@ -520,19 +445,14 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `clearMastraCourseHistory` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
-| `getMastraCourseStatus` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `getMastraExportDetails` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `getMastraExports` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `getMastraHelp` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `listMastraPackages` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `mastraDocs` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `mastraMigration` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
-| `nextMastraCourseStep` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `readMastraDocs` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `searchMastraDocs` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
-| `startMastraCourse` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
-| `startMastraCourseLesson` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 
 ## Known limits by target
 

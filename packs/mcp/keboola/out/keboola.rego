@@ -14,6 +14,8 @@ default violated := false
 classes := {
 	"add_config_row": "write",
 	"approve_merge_request": "destructive",
+	"change_data_app_git_repository": "destructive",
+	"check_data_app_git_repository": "destructive",
 	"create_conditional_flow": "write",
 	"create_config": "write",
 	"create_flow": "write",
@@ -68,6 +70,7 @@ classes := {
 	"update_merge_request": "destructive",
 	"update_project_description": "destructive",
 	"update_sql_transformation": "destructive",
+	"update_table_clustering": "destructive",
 	"validate_semantic_query": "read",
 }
 

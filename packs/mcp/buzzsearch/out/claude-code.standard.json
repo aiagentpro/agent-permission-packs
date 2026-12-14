@@ -13,6 +13,8 @@
       "mcp__buzzsearch__generate_hooks",
       "mcp__buzzsearch__search"
     ],
-    "deny": []
+    "deny": [
+      "mcp__buzzsearch__write_ad"
+    ]
   }
 }

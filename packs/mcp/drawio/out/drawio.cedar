@@ -15,8 +15,12 @@ when { context.profile == "standard" && ["get_drawio_reference", "get_page", "li
 permit (principal, action == Action::"call_tool", resource == McpServer::"drawio")
 when { context.profile == "full" && ["get_drawio_reference", "get_page", "list_pages", "open_drawio_csv", "open_drawio_mermaid", "open_drawio_xml", "search_shapes", "set_page"].contains(context.tool) };
 
+@approval("required")
+permit (principal, action == Action::"call_tool", resource == McpServer::"drawio")
+when { context.profile == "full" && ["create_drawio_file"].contains(context.tool) };
+
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"drawio")
 when { context.profile == "full" }
-unless { ["get_drawio_reference", "get_page", "list_pages", "open_drawio_csv", "open_drawio_mermaid", "open_drawio_xml", "search_shapes", "set_page"].contains(context.tool) };
+unless { ["create_drawio_file", "get_drawio_reference", "get_page", "list_pages", "open_drawio_csv", "open_drawio_mermaid", "open_drawio_xml", "search_shapes", "set_page"].contains(context.tool) };

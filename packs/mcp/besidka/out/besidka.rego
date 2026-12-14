@@ -44,6 +44,7 @@ classes := {
 	"get_settings": "read",
 	"get_skill": "read",
 	"get_usage_stats": "read",
+	"import_skill": "destructive",
 	"list_artifact_shares": "read",
 	"list_artifacts": "read",
 	"list_chats": "read",

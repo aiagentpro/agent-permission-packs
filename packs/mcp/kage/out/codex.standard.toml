@@ -73,6 +73,7 @@ enabled_tools = [
 ]
 disabled_tools = [
   "kage_context_slot_delete",
+  "kage_skills",
 ]
 default_tools_approval_mode = "prompt"
 

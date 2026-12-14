@@ -11,7 +11,7 @@ Least-privilege permissions for the OpenCaseLaw - Swiss Caselaw, Statutes & Doct
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 42 | 0 | 0 | remote `https://mcp.opencaselaw.ch/mcp` |
+| needs review | 45 | 3 | 0 | remote `https://mcp.opencaselaw.ch/mcp` |
 
 ## Profiles
 
@@ -86,7 +86,11 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__swiss-caselaw__search_scholarship"
     ],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__swiss-caselaw__get_business",
+      "mcp__swiss-caselaw__get_debate",
+      "mcp__swiss-caselaw__search_debates"
+    ]
   }
 }
 ```
@@ -147,7 +151,11 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__swiss-caselaw__search_scholarship"
     ],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__swiss-caselaw__get_business",
+      "mcp__swiss-caselaw__get_debate",
+      "mcp__swiss-caselaw__search_debates"
+    ]
   }
 }
 ```
@@ -207,7 +215,11 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__swiss-caselaw__search_practice",
       "mcp__swiss-caselaw__search_scholarship"
     ],
-    "ask": [],
+    "ask": [
+      "mcp__swiss-caselaw__get_business",
+      "mcp__swiss-caselaw__get_debate",
+      "mcp__swiss-caselaw__search_debates"
+    ],
     "deny": []
   }
 }
@@ -279,7 +291,11 @@ enabled_tools = [
   "search_practice",
   "search_scholarship",
 ]
-disabled_tools = []
+disabled_tools = [
+  "get_business",
+  "get_debate",
+  "search_debates",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.swiss-caselaw.tools.analyze_legal_trend]
@@ -468,7 +484,11 @@ enabled_tools = [
   "search_practice",
   "search_scholarship",
 ]
-disabled_tools = []
+disabled_tools = [
+  "get_business",
+  "get_debate",
+  "search_debates",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.swiss-caselaw.tools.analyze_legal_trend]
@@ -630,8 +650,10 @@ enabled_tools = [
   "generate_exam_question",
   "get_article_history",
   "get_article_purpose",
+  "get_business",
   "get_case_brief",
   "get_commentary",
+  "get_debate",
   "get_decision",
   "get_decision_structure",
   "get_decisions",
@@ -650,6 +672,7 @@ enabled_tools = [
   "search",
   "search_botschaft",
   "search_commentaries",
+  "search_debates",
   "search_decisions",
   "search_laws",
   "search_legislation",
@@ -708,11 +731,17 @@ approval_mode = "auto"
 [mcp_servers.swiss-caselaw.tools.get_article_purpose]
 approval_mode = "auto"
 
+[mcp_servers.swiss-caselaw.tools.get_business]
+approval_mode = "prompt"
+
 [mcp_servers.swiss-caselaw.tools.get_case_brief]
 approval_mode = "auto"
 
 [mcp_servers.swiss-caselaw.tools.get_commentary]
 approval_mode = "auto"
+
+[mcp_servers.swiss-caselaw.tools.get_debate]
+approval_mode = "prompt"
 
 [mcp_servers.swiss-caselaw.tools.get_decision]
 approval_mode = "auto"
@@ -767,6 +796,9 @@ approval_mode = "auto"
 
 [mcp_servers.swiss-caselaw.tools.search_commentaries]
 approval_mode = "auto"
+
+[mcp_servers.swiss-caselaw.tools.search_debates]
+approval_mode = "prompt"
 
 [mcp_servers.swiss-caselaw.tools.search_decisions]
 approval_mode = "auto"
@@ -849,7 +881,11 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(swiss-caselaw:search_practice)",
       "Mcp(swiss-caselaw:search_scholarship)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(swiss-caselaw:get_business)",
+      "Mcp(swiss-caselaw:get_debate)",
+      "Mcp(swiss-caselaw:search_debates)"
+    ]
   }
 }
 ```
@@ -909,7 +945,11 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(swiss-caselaw:search_practice)",
       "Mcp(swiss-caselaw:search_scholarship)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(swiss-caselaw:get_business)",
+      "Mcp(swiss-caselaw:get_debate)",
+      "Mcp(swiss-caselaw:search_debates)"
+    ]
   }
 }
 ```
@@ -1227,8 +1267,10 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `generate_exam_question` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_article_history` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_article_purpose` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_business` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_case_brief` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_commentary` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_debate` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_decision` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_decision_structure` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_decisions` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -1247,6 +1289,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `search` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `search_botschaft` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `search_commentaries` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `search_debates` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `search_decisions` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `search_laws` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `search_legislation` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |

@@ -10,7 +10,9 @@
       "mcp__javadocs__search_artifacts",
       "mcp__javadocs__symbol_to_artifact"
     ],
-    "ask": [],
+    "ask": [
+      "mcp__javadocs__get_symbol_source"
+    ],
     "deny": []
   }
 }

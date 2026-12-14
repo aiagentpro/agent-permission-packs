@@ -29,7 +29,6 @@ classes := {
 	"getGlobal": "read",
 	"getHistoricalTickerByContract": "read",
 	"getMappings": "read",
-	"getPeopleById": "read",
 	"getPlatforms": "read",
 	"getTagById": "read",
 	"getTags": "read",

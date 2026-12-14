@@ -23,6 +23,7 @@
       "mcp__mobile__mobile_clipboard",
       "mcp__mobile__mobile_double_tap_on_screen",
       "mcp__mobile__mobile_drag_on_screen",
+      "mcp__mobile__mobile_fill_text",
       "mcp__mobile__mobile_fold_device",
       "mcp__mobile__mobile_install_app",
       "mcp__mobile__mobile_launch_app",

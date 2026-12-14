@@ -19,7 +19,10 @@ enabled_tools = [
   "list-nuxters",
   "search-documentation",
 ]
-disabled_tools = []
+disabled_tools = [
+  "create-reproduction",
+  "send-feedback",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.nuxt.tools.get-blog-post]

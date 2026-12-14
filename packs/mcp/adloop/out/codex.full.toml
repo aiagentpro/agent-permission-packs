@@ -29,6 +29,9 @@ enabled_tools = [
   "draft_asset_group_signals",
   "draft_assign_custom_conversion_goal",
   "draft_audience_attachment",
+  "draft_bid_adjustments",
+  "draft_bid_strategy",
+  "draft_bid_strategy_assignment",
   "draft_business_name_asset",
   "draft_call_asset",
   "draft_callouts",
@@ -37,8 +40,11 @@ enabled_tools = [
   "draft_conversion_tracking_setup",
   "draft_create_conversion_action",
   "draft_custom_conversion_goal",
+  "draft_custom_segment",
   "draft_delete_gtm_entity",
   "draft_delete_key_event",
+  "draft_demand_gen_ad",
+  "draft_demand_gen_audience",
   "draft_demographic_targeting",
   "draft_dismiss_recommendations",
   "draft_ga4_annotation",
@@ -52,6 +58,11 @@ enabled_tools = [
   "draft_image_assets",
   "draft_key_event",
   "draft_keywords",
+  "draft_label",
+  "draft_label_assignment",
+  "draft_library_image_assets",
+  "draft_lookalike_list",
+  "draft_pmax_campaign",
   "draft_pmax_product_exclusions",
   "draft_prepare_brand_exclusions",
   "draft_price_asset",
@@ -61,6 +72,8 @@ enabled_tools = [
   "draft_remove_conversion_action",
   "draft_responsive_search_ad",
   "draft_rollback_gtm_version",
+  "draft_shared_budget",
+  "draft_shared_budget_assignment",
   "draft_shopping_campaign",
   "draft_sitelinks",
   "draft_structured_snippets",
@@ -78,6 +91,8 @@ enabled_tools = [
   "get_audience_lists",
   "get_audience_performance",
   "get_audience_targeting",
+  "get_bid_adjustments",
+  "get_bid_strategies",
   "get_brand_list_brands",
   "get_brand_list_campaigns",
   "get_brand_lists",
@@ -88,12 +103,15 @@ enabled_tools = [
   "get_demographic_targeting",
   "get_detailed_asset_performance",
   "get_ga4_property",
+  "get_gaql_reference",
   "get_gtm_tag",
   "get_gtm_trigger",
   "get_gtm_version",
   "get_gtm_version_diff",
   "get_gtm_workspace_diff",
+  "get_keyword_bids",
   "get_keyword_performance",
+  "get_labels",
   "get_merchant_feed_health",
   "get_merchant_product_issues",
   "get_negative_keyword_list_campaigns",
@@ -105,6 +123,7 @@ enabled_tools = [
   "get_recommendation_subscriptions",
   "get_recommendations",
   "get_search_terms",
+  "get_shared_budgets",
   "get_shopping_product_performance",
   "get_tracking_events",
   "health_check",
@@ -143,6 +162,7 @@ enabled_tools = [
   "update_call_asset",
   "update_callout",
   "update_campaign",
+  "update_keyword_bids",
   "update_promotion",
   "update_responsive_search_ad",
   "update_sitelink",
@@ -226,6 +246,15 @@ approval_mode = "prompt"
 [mcp_servers.adloop.tools.draft_audience_attachment]
 approval_mode = "prompt"
 
+[mcp_servers.adloop.tools.draft_bid_adjustments]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_bid_strategy]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_bid_strategy_assignment]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.draft_business_name_asset]
 approval_mode = "prompt"
 
@@ -250,10 +279,19 @@ approval_mode = "prompt"
 [mcp_servers.adloop.tools.draft_custom_conversion_goal]
 approval_mode = "prompt"
 
+[mcp_servers.adloop.tools.draft_custom_segment]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.draft_delete_gtm_entity]
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.draft_delete_key_event]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_demand_gen_ad]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_demand_gen_audience]
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.draft_demographic_targeting]
@@ -295,6 +333,21 @@ approval_mode = "prompt"
 [mcp_servers.adloop.tools.draft_keywords]
 approval_mode = "prompt"
 
+[mcp_servers.adloop.tools.draft_label]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_label_assignment]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_library_image_assets]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_lookalike_list]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_pmax_campaign]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.draft_pmax_product_exclusions]
 approval_mode = "prompt"
 
@@ -320,6 +373,12 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.draft_rollback_gtm_version]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_shared_budget]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_shared_budget_assignment]
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.draft_shopping_campaign]
@@ -373,6 +432,12 @@ approval_mode = "auto"
 [mcp_servers.adloop.tools.get_audience_targeting]
 approval_mode = "auto"
 
+[mcp_servers.adloop.tools.get_bid_adjustments]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.get_bid_strategies]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.get_brand_list_brands]
 approval_mode = "auto"
 
@@ -403,6 +468,9 @@ approval_mode = "auto"
 [mcp_servers.adloop.tools.get_ga4_property]
 approval_mode = "auto"
 
+[mcp_servers.adloop.tools.get_gaql_reference]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.get_gtm_tag]
 approval_mode = "auto"
 
@@ -418,8 +486,14 @@ approval_mode = "auto"
 [mcp_servers.adloop.tools.get_gtm_workspace_diff]
 approval_mode = "auto"
 
+[mcp_servers.adloop.tools.get_keyword_bids]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.get_keyword_performance]
 approval_mode = "auto"
+
+[mcp_servers.adloop.tools.get_labels]
+approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.get_merchant_feed_health]
 approval_mode = "auto"
@@ -453,6 +527,9 @@ approval_mode = "auto"
 
 [mcp_servers.adloop.tools.get_search_terms]
 approval_mode = "auto"
+
+[mcp_servers.adloop.tools.get_shared_budgets]
+approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.get_shopping_product_performance]
 approval_mode = "auto"
@@ -566,6 +643,9 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.update_campaign]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.update_keyword_bids]
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.update_promotion]

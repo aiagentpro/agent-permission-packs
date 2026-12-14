@@ -29,6 +29,8 @@
     "deny": [
       "Mcp(keboola:add_config_row)",
       "Mcp(keboola:approve_merge_request)",
+      "Mcp(keboola:change_data_app_git_repository)",
+      "Mcp(keboola:check_data_app_git_repository)",
       "Mcp(keboola:create_conditional_flow)",
       "Mcp(keboola:create_config)",
       "Mcp(keboola:create_flow)",
@@ -59,7 +61,8 @@
       "Mcp(keboola:update_flow)",
       "Mcp(keboola:update_merge_request)",
       "Mcp(keboola:update_project_description)",
-      "Mcp(keboola:update_sql_transformation)"
+      "Mcp(keboola:update_sql_transformation)",
+      "Mcp(keboola:update_table_clustering)"
     ]
   }
 }

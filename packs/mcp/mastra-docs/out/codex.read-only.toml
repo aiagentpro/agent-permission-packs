@@ -6,18 +6,13 @@
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = []
 disabled_tools = [
-  "clearMastraCourseHistory",
-  "getMastraCourseStatus",
   "getMastraExportDetails",
   "getMastraExports",
   "getMastraHelp",
   "listMastraPackages",
   "mastraDocs",
   "mastraMigration",
-  "nextMastraCourseStep",
   "readMastraDocs",
   "searchMastraDocs",
-  "startMastraCourse",
-  "startMastraCourseLesson",
 ]
 default_tools_approval_mode = "prompt"

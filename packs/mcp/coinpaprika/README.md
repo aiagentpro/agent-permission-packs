@@ -11,7 +11,7 @@ Least-privilege permissions for the CoinPaprika MCP server, ready to paste into 
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 31 | 0 | 0 | remote `https://mcp.coinpaprika.com/streamable-http` |
+| draft | 30 | 0 | 0 | remote `https://mcp.coinpaprika.com/streamable-http` |
 
 ## Profiles
 
@@ -59,7 +59,6 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__coinpaprika__getGlobal",
       "mcp__coinpaprika__getHistoricalTickerByContract",
       "mcp__coinpaprika__getMappings",
-      "mcp__coinpaprika__getPeopleById",
       "mcp__coinpaprika__getPlatforms",
       "mcp__coinpaprika__getTagById",
       "mcp__coinpaprika__getTags",
@@ -110,7 +109,6 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__coinpaprika__getGlobal",
       "mcp__coinpaprika__getHistoricalTickerByContract",
       "mcp__coinpaprika__getMappings",
-      "mcp__coinpaprika__getPeopleById",
       "mcp__coinpaprika__getPlatforms",
       "mcp__coinpaprika__getTagById",
       "mcp__coinpaprika__getTags",
@@ -161,7 +159,6 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__coinpaprika__getGlobal",
       "mcp__coinpaprika__getHistoricalTickerByContract",
       "mcp__coinpaprika__getMappings",
-      "mcp__coinpaprika__getPeopleById",
       "mcp__coinpaprika__getPlatforms",
       "mcp__coinpaprika__getTagById",
       "mcp__coinpaprika__getTags",
@@ -222,7 +219,6 @@ enabled_tools = [
   "getGlobal",
   "getHistoricalTickerByContract",
   "getMappings",
-  "getPeopleById",
   "getPlatforms",
   "getTagById",
   "getTags",
@@ -290,9 +286,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.coinpaprika.tools.getMappings]
-approval_mode = "auto"
-
-[mcp_servers.coinpaprika.tools.getPeopleById]
 approval_mode = "auto"
 
 [mcp_servers.coinpaprika.tools.getPlatforms]
@@ -365,7 +358,6 @@ enabled_tools = [
   "getGlobal",
   "getHistoricalTickerByContract",
   "getMappings",
-  "getPeopleById",
   "getPlatforms",
   "getTagById",
   "getTags",
@@ -432,9 +424,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.coinpaprika.tools.getMappings]
-approval_mode = "auto"
-
-[mcp_servers.coinpaprika.tools.getPeopleById]
 approval_mode = "auto"
 
 [mcp_servers.coinpaprika.tools.getPlatforms]
@@ -510,7 +499,6 @@ enabled_tools = [
   "getGlobal",
   "getHistoricalTickerByContract",
   "getMappings",
-  "getPeopleById",
   "getPlatforms",
   "getTagById",
   "getTags",
@@ -577,9 +565,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.coinpaprika.tools.getMappings]
-approval_mode = "auto"
-
-[mcp_servers.coinpaprika.tools.getPeopleById]
 approval_mode = "auto"
 
 [mcp_servers.coinpaprika.tools.getPlatforms]
@@ -658,7 +643,6 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(coinpaprika:getGlobal)",
       "Mcp(coinpaprika:getHistoricalTickerByContract)",
       "Mcp(coinpaprika:getMappings)",
-      "Mcp(coinpaprika:getPeopleById)",
       "Mcp(coinpaprika:getPlatforms)",
       "Mcp(coinpaprika:getTagById)",
       "Mcp(coinpaprika:getTags)",
@@ -708,7 +692,6 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(coinpaprika:getGlobal)",
       "Mcp(coinpaprika:getHistoricalTickerByContract)",
       "Mcp(coinpaprika:getMappings)",
-      "Mcp(coinpaprika:getPeopleById)",
       "Mcp(coinpaprika:getPlatforms)",
       "Mcp(coinpaprika:getTagById)",
       "Mcp(coinpaprika:getTags)",
@@ -756,7 +739,6 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
       "Mcp(coinpaprika:getGlobal)",
       "Mcp(coinpaprika:getHistoricalTickerByContract)",
       "Mcp(coinpaprika:getMappings)",
-      "Mcp(coinpaprika:getPeopleById)",
       "Mcp(coinpaprika:getPlatforms)",
       "Mcp(coinpaprika:getTagById)",
       "Mcp(coinpaprika:getTags)",
@@ -811,7 +793,6 @@ Or paste [`out/cursor-ide.read-only.json`](./out/cursor-ide.read-only.json) into
     "coinpaprika:getGlobal",
     "coinpaprika:getHistoricalTickerByContract",
     "coinpaprika:getMappings",
-    "coinpaprika:getPeopleById",
     "coinpaprika:getPlatforms",
     "coinpaprika:getTagById",
     "coinpaprika:getTags",
@@ -856,7 +837,6 @@ Or paste [`out/cursor-ide.standard.json`](./out/cursor-ide.standard.json) into y
     "coinpaprika:getGlobal",
     "coinpaprika:getHistoricalTickerByContract",
     "coinpaprika:getMappings",
-    "coinpaprika:getPeopleById",
     "coinpaprika:getPlatforms",
     "coinpaprika:getTagById",
     "coinpaprika:getTags",
@@ -901,7 +881,6 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
     "coinpaprika:getGlobal",
     "coinpaprika:getHistoricalTickerByContract",
     "coinpaprika:getMappings",
-    "coinpaprika:getPeopleById",
     "coinpaprika:getPlatforms",
     "coinpaprika:getTagById",
     "coinpaprika:getTags",
@@ -995,7 +974,6 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `getGlobal` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `getHistoricalTickerByContract` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `getMappings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `getPeopleById` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `getPlatforms` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `getTagById` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `getTags` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |

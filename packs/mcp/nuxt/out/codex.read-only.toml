@@ -19,7 +19,9 @@ enabled_tools = [
   "search-documentation",
 ]
 disabled_tools = [
+  "create-reproduction",
   "get-blog-post",
+  "send-feedback",
 ]
 default_tools_approval_mode = "prompt"
 

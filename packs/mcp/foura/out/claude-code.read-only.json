@@ -8,6 +8,9 @@
       "mcp__foura__foura_single"
     ],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__foura__foura_next_part",
+      "mcp__foura__foura_send"
+    ]
   }
 }

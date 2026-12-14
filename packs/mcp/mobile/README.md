@@ -11,7 +11,7 @@ Least-privilege permissions for the mobile-mcp MCP server, ready to paste into y
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 36 | 5 | 0 | npm `@mobilenext/mobile-mcp` (>=1.0.21 <2.0.0) |
+| needs review | 37 | 6 | 0 | npm `@mobilenext/mobile-mcp` (>=1.0.21 <2.0.0) |
 
 ## Profiles
 
@@ -64,6 +64,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__mobile__mobile_clipboard",
       "mcp__mobile__mobile_double_tap_on_screen",
       "mcp__mobile__mobile_drag_on_screen",
+      "mcp__mobile__mobile_fill_text",
       "mcp__mobile__mobile_fold_device",
       "mcp__mobile__mobile_install_app",
       "mcp__mobile__mobile_launch_app",
@@ -135,6 +136,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     "deny": [
       "mcp__mobile__mobile_batch_commands",
       "mcp__mobile__mobile_clear_app_data",
+      "mcp__mobile__mobile_fill_text",
       "mcp__mobile__mobile_release_remote_device",
       "mcp__mobile__mobile_terminate_app",
       "mcp__mobile__mobile_uninstall_app"
@@ -183,6 +185,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__mobile__mobile_click_on_screen_at_coordinates",
       "mcp__mobile__mobile_double_tap_on_screen",
       "mcp__mobile__mobile_drag_on_screen",
+      "mcp__mobile__mobile_fill_text",
       "mcp__mobile__mobile_launch_app",
       "mcp__mobile__mobile_login_to_cloud_provider",
       "mcp__mobile__mobile_long_press_on_screen_at_coordinates",
@@ -243,6 +246,7 @@ disabled_tools = [
   "mobile_clipboard",
   "mobile_double_tap_on_screen",
   "mobile_drag_on_screen",
+  "mobile_fill_text",
   "mobile_fold_device",
   "mobile_install_app",
   "mobile_launch_app",
@@ -351,6 +355,7 @@ enabled_tools = [
 disabled_tools = [
   "mobile_batch_commands",
   "mobile_clear_app_data",
+  "mobile_fill_text",
   "mobile_release_remote_device",
   "mobile_terminate_app",
   "mobile_uninstall_app",
@@ -475,6 +480,7 @@ enabled_tools = [
   "mobile_clipboard",
   "mobile_double_tap_on_screen",
   "mobile_drag_on_screen",
+  "mobile_fill_text",
   "mobile_fold_device",
   "mobile_get_crash",
   "mobile_get_device_logs",
@@ -529,6 +535,9 @@ approval_mode = "auto"
 approval_mode = "prompt"
 
 [mcp_servers.mobile.tools.mobile_drag_on_screen]
+approval_mode = "prompt"
+
+[mcp_servers.mobile.tools.mobile_fill_text]
 approval_mode = "prompt"
 
 [mcp_servers.mobile.tools.mobile_fold_device]
@@ -656,6 +665,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(mobile:mobile_clipboard)",
       "Mcp(mobile:mobile_double_tap_on_screen)",
       "Mcp(mobile:mobile_drag_on_screen)",
+      "Mcp(mobile:mobile_fill_text)",
       "Mcp(mobile:mobile_fold_device)",
       "Mcp(mobile:mobile_install_app)",
       "Mcp(mobile:mobile_launch_app)",
@@ -706,6 +716,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
     "deny": [
       "Mcp(mobile:mobile_batch_commands)",
       "Mcp(mobile:mobile_clear_app_data)",
+      "Mcp(mobile:mobile_fill_text)",
       "Mcp(mobile:mobile_release_remote_device)",
       "Mcp(mobile:mobile_terminate_app)",
       "Mcp(mobile:mobile_uninstall_app)"
@@ -915,6 +926,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `mobile_clipboard` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `mobile_double_tap_on_screen` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `mobile_drag_on_screen` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `mobile_fill_text` | destructive | deny | deny | ask | added by drift detection in 1.0.22; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `mobile_fold_device` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `mobile_get_crash` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `mobile_get_device_logs` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |

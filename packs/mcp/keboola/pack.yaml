@@ -65,3 +65,6 @@ tools:
   update_project_description: { class: destructive, source: annotation }
   update_sql_transformation: { class: destructive, source: annotation }
   validate_semantic_query: { class: read, source: annotation }
+  change_data_app_git_repository: { class: destructive, notes: "added by drift detection in 1.127.0; not yet classed", source: drift }
+  check_data_app_git_repository: { class: destructive, notes: "added by drift detection in 1.127.0; not yet classed", source: drift }
+  update_table_clustering: { class: destructive, notes: "added by drift detection in 1.127.0; not yet classed", source: drift }

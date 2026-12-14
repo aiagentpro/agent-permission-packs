@@ -8,6 +8,8 @@
       "Mcp(buzzsearch:get_sources)",
       "Mcp(buzzsearch:list_searches)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(buzzsearch:write_ad)"
+    ]
   }
 }

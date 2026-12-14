@@ -153,3 +153,23 @@ tools:
   upload_conversion_csv: { class: read, source: annotation }
   upload_images: { class: read, source: annotation }
   validate_tracking: { class: read, source: annotation }
+  draft_bid_adjustments: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_bid_strategy: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_bid_strategy_assignment: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_custom_segment: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_demand_gen_ad: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_demand_gen_audience: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_label: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_label_assignment: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_library_image_assets: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_lookalike_list: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_pmax_campaign: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_shared_budget: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  draft_shared_budget_assignment: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  get_bid_adjustments: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  get_bid_strategies: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  get_gaql_reference: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  get_keyword_bids: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  get_labels: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  get_shared_budgets: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  update_keyword_bids: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }

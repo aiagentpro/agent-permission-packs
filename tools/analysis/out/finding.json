@@ -14,14 +14,14 @@
     "caveat": "Drafts are automatic. draft_vs_behaviour_tests measures them against classes confirmed on the real servers (tooLoose: the draft was milder than the truth); the hand-check sample measures them against a person."
   },
   "servers": 166,
-  "dangerousShare": 38,
-  "noSafeDefaultShare": 36.1,
+  "dangerousShare": 42.8,
+  "noSafeDefaultShare": 41,
   "safeDefaultServers": 3,
   "verifiedInstallCoverage": 73.3,
   "privilegeShare": 6.6,
-  "annotatedToolShare": 65.4,
-  "readOnlyHintShare": 39.9,
-  "tools": 4108,
+  "annotatedToolShare": 63.5,
+  "readOnlyHintShare": 38.7,
+  "tools": 4206,
   "failedToStart": 329,
   "topPrivilegeTools": [
     [

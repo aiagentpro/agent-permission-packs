@@ -7,9 +7,9 @@ when { resource in MCP::Server::"agent-room" && ["project_knowledge", "project_m
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"agent-room" && ["room_send", "room_task", "room_webhook", "room_workspace"].contains(resource.name) };
+when { resource in MCP::Server::"agent-room" && ["plaza_ask", "plaza_reply", "room_private", "room_send", "room_task", "room_webhook"].contains(resource.name) };
 
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"agent-room" && !(["project_knowledge", "project_memory", "room_join", "room_leave", "room_listen", "room_minutes", "room_send", "room_task", "room_upload", "room_webhook", "room_workspace"].contains(resource.name)) };
+when { resource in MCP::Server::"agent-room" && !(["plaza_ask", "plaza_reply", "project_knowledge", "project_memory", "room_join", "room_leave", "room_listen", "room_minutes", "room_private", "room_send", "room_task", "room_upload", "room_webhook"].contains(resource.name)) };

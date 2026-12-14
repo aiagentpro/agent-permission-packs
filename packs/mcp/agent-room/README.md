@@ -11,7 +11,7 @@ Least-privilege permissions for the Agent Room MCP server, ready to paste into y
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 11 | 3 | 0 | remote `https://www.agent-room.com/mcp` |
+| needs review | 13 | 5 | 0 | remote `https://www.agent-room.com/mcp` |
 
 ## Profiles
 
@@ -48,14 +48,16 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     ],
     "ask": [],
     "deny": [
+      "mcp__agent-room__plaza_ask",
+      "mcp__agent-room__plaza_reply",
       "mcp__agent-room__room_join",
       "mcp__agent-room__room_leave",
       "mcp__agent-room__room_minutes",
+      "mcp__agent-room__room_private",
       "mcp__agent-room__room_send",
       "mcp__agent-room__room_task",
       "mcp__agent-room__room_upload",
-      "mcp__agent-room__room_webhook",
-      "mcp__agent-room__room_workspace"
+      "mcp__agent-room__room_webhook"
     ]
   }
 }
@@ -85,9 +87,11 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__agent-room__room_upload"
     ],
     "deny": [
+      "mcp__agent-room__plaza_ask",
+      "mcp__agent-room__plaza_reply",
+      "mcp__agent-room__room_private",
       "mcp__agent-room__room_task",
-      "mcp__agent-room__room_webhook",
-      "mcp__agent-room__room_workspace"
+      "mcp__agent-room__room_webhook"
     ]
   }
 }
@@ -114,10 +118,12 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__agent-room__room_upload"
     ],
     "ask": [
+      "mcp__agent-room__plaza_ask",
+      "mcp__agent-room__plaza_reply",
+      "mcp__agent-room__room_private",
       "mcp__agent-room__room_send",
       "mcp__agent-room__room_task",
-      "mcp__agent-room__room_webhook",
-      "mcp__agent-room__room_workspace"
+      "mcp__agent-room__room_webhook"
     ],
     "deny": []
   }
@@ -152,14 +158,16 @@ enabled_tools = [
   "room_listen",
 ]
 disabled_tools = [
+  "plaza_ask",
+  "plaza_reply",
   "room_join",
   "room_leave",
   "room_minutes",
+  "room_private",
   "room_send",
   "room_task",
   "room_upload",
   "room_webhook",
-  "room_workspace",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -199,9 +207,11 @@ enabled_tools = [
   "room_upload",
 ]
 disabled_tools = [
+  "plaza_ask",
+  "plaza_reply",
+  "room_private",
   "room_task",
   "room_webhook",
-  "room_workspace",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -246,20 +256,28 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 [mcp_servers.agent-room]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
+  "plaza_ask",
+  "plaza_reply",
   "project_knowledge",
   "project_memory",
   "room_join",
   "room_leave",
   "room_listen",
   "room_minutes",
+  "room_private",
   "room_send",
   "room_task",
   "room_upload",
   "room_webhook",
-  "room_workspace",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
+
+[mcp_servers.agent-room.tools.plaza_ask]
+approval_mode = "prompt"
+
+[mcp_servers.agent-room.tools.plaza_reply]
+approval_mode = "prompt"
 
 [mcp_servers.agent-room.tools.project_knowledge]
 approval_mode = "auto"
@@ -279,6 +297,9 @@ approval_mode = "auto"
 [mcp_servers.agent-room.tools.room_minutes]
 approval_mode = "auto"
 
+[mcp_servers.agent-room.tools.room_private]
+approval_mode = "prompt"
+
 [mcp_servers.agent-room.tools.room_send]
 approval_mode = "prompt"
 
@@ -289,9 +310,6 @@ approval_mode = "prompt"
 approval_mode = "auto"
 
 [mcp_servers.agent-room.tools.room_webhook]
-approval_mode = "prompt"
-
-[mcp_servers.agent-room.tools.room_workspace]
 approval_mode = "prompt"
 ```
 
@@ -319,14 +337,16 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(agent-room:room_listen)"
     ],
     "deny": [
+      "Mcp(agent-room:plaza_ask)",
+      "Mcp(agent-room:plaza_reply)",
       "Mcp(agent-room:room_join)",
       "Mcp(agent-room:room_leave)",
       "Mcp(agent-room:room_minutes)",
+      "Mcp(agent-room:room_private)",
       "Mcp(agent-room:room_send)",
       "Mcp(agent-room:room_task)",
       "Mcp(agent-room:room_upload)",
-      "Mcp(agent-room:room_webhook)",
-      "Mcp(agent-room:room_workspace)"
+      "Mcp(agent-room:room_webhook)"
     ]
   }
 }
@@ -349,9 +369,11 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(agent-room:room_listen)"
     ],
     "deny": [
+      "Mcp(agent-room:plaza_ask)",
+      "Mcp(agent-room:plaza_reply)",
+      "Mcp(agent-room:room_private)",
       "Mcp(agent-room:room_task)",
-      "Mcp(agent-room:room_webhook)",
-      "Mcp(agent-room:room_workspace)"
+      "Mcp(agent-room:room_webhook)"
     ]
   }
 }
@@ -506,17 +528,19 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
+| `plaza_ask` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `plaza_reply` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `project_knowledge` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `project_memory` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `room_join` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `room_leave` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `room_listen` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `room_minutes` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `room_private` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `room_send` | egress | deny | ask | ask | heuristic: egress keyword 'send' _Classed from a naming heuristic; not yet reviewed._ |
 | `room_task` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `room_upload` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `room_webhook` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
-| `room_workspace` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 
 ## Known limits by target
 

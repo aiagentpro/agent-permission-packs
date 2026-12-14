@@ -8,5 +8,5 @@ server:
     - { type: "remote", url: "https://api.runx.ai/mcp" }
 status: draft
 tools:
-  get_skill: { class: read, source: annotation }
-  search_skills: { class: read, source: annotation }
+  skill_inspect: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  skill_search: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }

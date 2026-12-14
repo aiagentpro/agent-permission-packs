@@ -12,8 +12,8 @@ default decision := "deny"
 default violated := false
 
 classes := {
-	"get_skill": "read",
-	"search_skills": "read",
+	"skill_inspect": "destructive",
+	"skill_search": "destructive",
 }
 
 profiles := {

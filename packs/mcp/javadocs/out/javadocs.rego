@@ -16,6 +16,7 @@ classes := {
 	"get_javadoc_symbol": "read",
 	"get_latest_version": "read",
 	"get_source_file": "read",
+	"get_symbol_source": "destructive",
 	"list_javadoc_symbols": "read",
 	"list_source_files": "read",
 	"search_artifacts": "read",
