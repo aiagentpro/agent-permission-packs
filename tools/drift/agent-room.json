@@ -1,0 +1,12 @@
+{
+  "pack": "agent-room",
+  "version": "remote",
+  "added": [
+    "plaza_ask",
+    "plaza_reply",
+    "room_private"
+  ],
+  "removed": [
+    "room_workspace"
+  ]
+}
