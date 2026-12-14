@@ -26,8 +26,14 @@
       "Mcp(clerk:whoami)"
     ],
     "deny": [
+      "Mcp(clerk:claim_application)",
       "Mcp(clerk:configure_mcp_server)",
       "Mcp(clerk:create_production_instance)",
+      "Mcp(clerk:get_agent_activity)",
+      "Mcp(clerk:get_mcp_analytics_report)",
+      "Mcp(clerk:get_organization_activity)",
+      "Mcp(clerk:get_user_activity)",
+      "Mcp(clerk:list_mcp_analytics_events)",
       "Mcp(clerk:patch_instance_config)",
       "Mcp(clerk:put_instance_config)",
       "Mcp(clerk:update_user_metadata)"

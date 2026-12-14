@@ -15,6 +15,8 @@ classes := {
 	"appwrite_call_tool": "read",
 	"appwrite_call_write_tool": "destructive",
 	"appwrite_create_zero_project": "egress",
+	"appwrite_delete_zero_project": "destructive",
+	"appwrite_extend_zero_project": "destructive",
 	"appwrite_get_context": "read",
 	"appwrite_get_zero_project": "read",
 	"appwrite_search_tools": "read",

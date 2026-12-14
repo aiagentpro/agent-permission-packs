@@ -44,7 +44,11 @@
       "mcp__swiss-caselaw__search_practice",
       "mcp__swiss-caselaw__search_scholarship"
     ],
-    "ask": [],
+    "ask": [
+      "mcp__swiss-caselaw__get_business",
+      "mcp__swiss-caselaw__get_debate",
+      "mcp__swiss-caselaw__search_debates"
+    ],
     "deny": []
   }
 }

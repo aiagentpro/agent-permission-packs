@@ -69,7 +69,8 @@
       "mcp__kage__kage_xray"
     ],
     "deny": [
-      "mcp__kage__kage_context_slot_delete"
+      "mcp__kage__kage_context_slot_delete",
+      "mcp__kage__kage_skills"
     ]
   }
 }

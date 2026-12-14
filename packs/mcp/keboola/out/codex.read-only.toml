@@ -33,6 +33,8 @@ enabled_tools = [
 disabled_tools = [
   "add_config_row",
   "approve_merge_request",
+  "change_data_app_git_repository",
+  "check_data_app_git_repository",
   "create_conditional_flow",
   "create_config",
   "create_flow",
@@ -64,6 +66,7 @@ disabled_tools = [
   "update_merge_request",
   "update_project_description",
   "update_sql_transformation",
+  "update_table_clustering",
 ]
 default_tools_approval_mode = "prompt"
 

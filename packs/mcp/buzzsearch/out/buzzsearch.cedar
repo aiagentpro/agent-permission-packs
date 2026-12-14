@@ -23,10 +23,10 @@ when { context.profile == "full" && ["ask", "generate_hooks", "get_balance", "ge
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"buzzsearch")
-when { context.profile == "full" && ["search"].contains(context.tool) };
+when { context.profile == "full" && ["search", "write_ad"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"buzzsearch")
 when { context.profile == "full" }
-unless { ["ask", "generate_hooks", "get_balance", "get_comments", "get_quotes", "get_search", "get_sources", "list_searches", "search"].contains(context.tool) };
+unless { ["ask", "generate_hooks", "get_balance", "get_comments", "get_quotes", "get_search", "get_sources", "list_searches", "search", "write_ad"].contains(context.tool) };

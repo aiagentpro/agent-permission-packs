@@ -11,7 +11,6 @@ tools:
   hasdata_airbnb_listing_getAirbnbListings: { class: read, source: annotation }
   hasdata_airbnb_property_getAirbnbPropertyDetails: { class: read, source: annotation }
   hasdata_amazon_product_getProductDetails: { class: read, source: annotation }
-  hasdata_amazon_reviews_getProductReviews: { class: read, source: annotation }
   hasdata_amazon_search_getSearchResults: { class: read, source: annotation }
   hasdata_amazon_seller_getSellerDetails: { class: read, source: annotation }
   hasdata_amazon_seller_products_getSellerProducts: { class: read, source: annotation }
@@ -40,7 +39,6 @@ tools:
   hasdata_google_serp_events_getEventInformation: { class: read, source: annotation }
   hasdata_google_serp_immersive_product_getImmersive_e29f691177: { class: read, source: annotation }
   hasdata_google_serp_news_getGoogleNews: { class: read, source: annotation }
-  hasdata_google_serp_product_getProductInformation: { class: read, source: annotation }
   hasdata_google_serp_serp_getSearchResults: { class: read, source: annotation }
   hasdata_google_serp_serp_light_getSearchResults: { class: read, source: annotation }
   hasdata_google_serp_shopping_getSearchResults: { class: read, source: annotation }

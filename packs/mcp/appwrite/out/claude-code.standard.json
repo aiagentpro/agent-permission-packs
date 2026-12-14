@@ -10,7 +10,9 @@
       "mcp__appwrite__appwrite_create_zero_project"
     ],
     "deny": [
-      "mcp__appwrite__appwrite_call_write_tool"
+      "mcp__appwrite__appwrite_call_write_tool",
+      "mcp__appwrite__appwrite_delete_zero_project",
+      "mcp__appwrite__appwrite_extend_zero_project"
     ]
   }
 }

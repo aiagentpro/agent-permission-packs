@@ -6,5 +6,5 @@ version: "1.0"
 type: cedarv1
 cedar:
   policies:
-    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"mastra-docs" && [Tool::"clearMastraCourseHistory", Tool::"getMastraCourseStatus", Tool::"getMastraExportDetails", Tool::"getMastraExports", Tool::"getMastraHelp", Tool::"listMastraPackages", Tool::"mastraDocs", Tool::"mastraMigration", Tool::"nextMastraCourseStep", Tool::"readMastraDocs", Tool::"searchMastraDocs", Tool::"startMastraCourse", Tool::"startMastraCourseLesson"].contains(resource) };
+    - permit(principal, action == Action::"call_tool", resource) when { resource in MCP::"mastra-docs" && [Tool::"getMastraExportDetails", Tool::"getMastraExports", Tool::"getMastraHelp", Tool::"listMastraPackages", Tool::"mastraDocs", Tool::"mastraMigration", Tool::"readMastraDocs", Tool::"searchMastraDocs"].contains(resource) };
   entities_json: '[{"uid":{"type":"MCP","id":"mastra-docs"},"parents":[],"attrs":{}}]'

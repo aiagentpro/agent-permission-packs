@@ -239,7 +239,7 @@ Every pack compiles to each target's native format, and the same test cases run 
 | [Casama](./packs/mcp/casama/README.md) | draft | 25 | 2 | 0 | [out/](./packs/mcp/casama/out/) |
 | [Business Contact Finder](./packs/mcp/business-contact-finder/README.md) `business-contact-finder` | draft | 1 | 0 | 0 | [out/](./packs/mcp/business-contact-finder/out/) |
 | [MR Office](./packs/mcp/office/README.md) `office` | draft | 11 | 2 | 0 | [out/](./packs/mcp/office/out/) |
-| [AnyForge](./packs/mcp/anyforge/README.md) | draft | 468 | 300 | 6 | [out/](./packs/mcp/anyforge/out/) |
+| [AnyForge](./packs/mcp/anyforge/README.md) | needs review | 482 | 314 | 6 | [out/](./packs/mcp/anyforge/out/) |
 | [Affiliate Networks MCP](./packs/mcp/affiliate-networks/README.md) `affiliate-networks` | draft | 682 | 0 | 0 | [out/](./packs/mcp/affiliate-networks/out/) |
 | [Bootpay](./packs/mcp/bootpay/README.md) | draft | 42 | 2 | 1 | [out/](./packs/mcp/bootpay/out/) |
 | [Does It ARM](./packs/mcp/doesitarm/README.md) `doesitarm` | draft | 8 | 0 | 0 | [out/](./packs/mcp/doesitarm/out/) |
@@ -247,7 +247,7 @@ Every pack compiles to each target's native format, and the same test cases run 
 | [EXTREMELY agency](./packs/mcp/agency/README.md) `agency` | draft | 31 | 6 | 0 | [out/](./packs/mcp/agency/out/) |
 | [Reasonbook](./packs/mcp/reasonbook/README.md) | draft | 15 | 15 | 0 | [out/](./packs/mcp/reasonbook/out/) |
 | [Global law](./packs/mcp/global-law/README.md) `global-law` | draft | 18 | 0 | 0 | [out/](./packs/mcp/global-law/out/) |
-| [BuzzSearch](./packs/mcp/buzzsearch/README.md) | draft | 9 | 0 | 0 | [out/](./packs/mcp/buzzsearch/out/) |
+| [BuzzSearch](./packs/mcp/buzzsearch/README.md) | needs review | 10 | 1 | 0 | [out/](./packs/mcp/buzzsearch/out/) |
 | [Sosumi](./packs/mcp/sosumi/README.md) | draft | 4 | 0 | 0 | [out/](./packs/mcp/sosumi/out/) |
 | [CertScore.ai](./packs/mcp/certscore/README.md) `certscore` | draft | 14 | 0 | 0 | [out/](./packs/mcp/certscore/out/) |
 | [example-servers/puppeteer](./packs/mcp/puppeteer/README.md) `puppeteer` | draft | 7 | 0 | 0 | [out/](./packs/mcp/puppeteer/out/) |

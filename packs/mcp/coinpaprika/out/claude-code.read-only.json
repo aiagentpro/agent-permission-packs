@@ -18,7 +18,6 @@
       "mcp__coinpaprika__getGlobal",
       "mcp__coinpaprika__getHistoricalTickerByContract",
       "mcp__coinpaprika__getMappings",
-      "mcp__coinpaprika__getPeopleById",
       "mcp__coinpaprika__getPlatforms",
       "mcp__coinpaprika__getTagById",
       "mcp__coinpaprika__getTags",

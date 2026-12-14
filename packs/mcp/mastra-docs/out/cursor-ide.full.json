@@ -1,17 +1,12 @@
 {
   "mcpAllowlist": [
-    "mastra-docs:clearMastraCourseHistory",
-    "mastra-docs:getMastraCourseStatus",
     "mastra-docs:getMastraExportDetails",
     "mastra-docs:getMastraExports",
     "mastra-docs:getMastraHelp",
     "mastra-docs:listMastraPackages",
     "mastra-docs:mastraDocs",
     "mastra-docs:mastraMigration",
-    "mastra-docs:nextMastraCourseStep",
     "mastra-docs:readMastraDocs",
-    "mastra-docs:searchMastraDocs",
-    "mastra-docs:startMastraCourse",
-    "mastra-docs:startMastraCourseLesson"
+    "mastra-docs:searchMastraDocs"
   ]
 }

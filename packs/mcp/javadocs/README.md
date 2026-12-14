@@ -11,7 +11,7 @@ Least-privilege permissions for the javadocs.dev MCP server, ready to paste into
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 8 | 0 | 0 | remote `https://www.javadocs.dev/mcp` |
+| needs review | 9 | 1 | 0 | remote `https://www.javadocs.dev/mcp` |
 
 ## Profiles
 
@@ -52,7 +52,9 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__javadocs__symbol_to_artifact"
     ],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__javadocs__get_symbol_source"
+    ]
   }
 }
 ```
@@ -79,7 +81,9 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__javadocs__symbol_to_artifact"
     ],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__javadocs__get_symbol_source"
+    ]
   }
 }
 ```
@@ -105,7 +109,9 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__javadocs__search_artifacts",
       "mcp__javadocs__symbol_to_artifact"
     ],
-    "ask": [],
+    "ask": [
+      "mcp__javadocs__get_symbol_source"
+    ],
     "deny": []
   }
 }
@@ -143,7 +149,9 @@ enabled_tools = [
   "search_artifacts",
   "symbol_to_artifact",
 ]
-disabled_tools = []
+disabled_tools = [
+  "get_symbol_source",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.javadocs.tools.get_javadoc_index]
@@ -196,7 +204,9 @@ enabled_tools = [
   "search_artifacts",
   "symbol_to_artifact",
 ]
-disabled_tools = []
+disabled_tools = [
+  "get_symbol_source",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.javadocs.tools.get_javadoc_index]
@@ -244,6 +254,7 @@ enabled_tools = [
   "get_javadoc_symbol",
   "get_latest_version",
   "get_source_file",
+  "get_symbol_source",
   "list_javadoc_symbols",
   "list_source_files",
   "search_artifacts",
@@ -263,6 +274,9 @@ approval_mode = "auto"
 
 [mcp_servers.javadocs.tools.get_source_file]
 approval_mode = "auto"
+
+[mcp_servers.javadocs.tools.get_symbol_source]
+approval_mode = "prompt"
 
 [mcp_servers.javadocs.tools.list_javadoc_symbols]
 approval_mode = "auto"
@@ -305,7 +319,9 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(javadocs:search_artifacts)",
       "Mcp(javadocs:symbol_to_artifact)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(javadocs:get_symbol_source)"
+    ]
   }
 }
 ```
@@ -331,7 +347,9 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(javadocs:search_artifacts)",
       "Mcp(javadocs:symbol_to_artifact)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(javadocs:get_symbol_source)"
+    ]
   }
 }
 ```
@@ -501,6 +519,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_javadoc_symbol` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_latest_version` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_source_file` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_symbol_source` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `list_javadoc_symbols` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_source_files` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `search_artifacts` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |

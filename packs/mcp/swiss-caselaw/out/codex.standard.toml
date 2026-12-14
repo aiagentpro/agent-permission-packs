@@ -48,7 +48,11 @@ enabled_tools = [
   "search_practice",
   "search_scholarship",
 ]
-disabled_tools = []
+disabled_tools = [
+  "get_business",
+  "get_debate",
+  "search_debates",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.swiss-caselaw.tools.analyze_legal_trend]

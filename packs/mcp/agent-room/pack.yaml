@@ -18,7 +18,6 @@ tools:
   room_task: { class: destructive, source: annotation }
   room_upload: { class: write, source: annotation }
   room_webhook: { class: destructive, source: annotation }
-  room_workspace: { class: destructive, source: annotation }
   plaza_ask: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
   plaza_reply: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
   room_private: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }

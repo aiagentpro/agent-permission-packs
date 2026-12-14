@@ -11,7 +11,7 @@ Least-privilege permissions for the FourA MCP server, ready to paste into your a
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 5 | 0 | 0 | npm `@fouradata/mcp` (>=0.10.1 <1.0.0) |
+| needs review | 7 | 2 | 0 | npm `@fouradata/mcp` (>=0.10.1 <1.0.0) |
 
 ## Profiles
 
@@ -49,7 +49,10 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__foura__foura_single"
     ],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__foura__foura_next_part",
+      "mcp__foura__foura_send"
+    ]
   }
 }
 ```
@@ -73,7 +76,10 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__foura__foura_single"
     ],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__foura__foura_next_part",
+      "mcp__foura__foura_send"
+    ]
   }
 }
 ```
@@ -96,7 +102,10 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__foura__foura_serp",
       "mcp__foura__foura_single"
     ],
-    "ask": [],
+    "ask": [
+      "mcp__foura__foura_next_part",
+      "mcp__foura__foura_send"
+    ],
     "deny": []
   }
 }
@@ -131,7 +140,10 @@ enabled_tools = [
   "foura_serp",
   "foura_single",
 ]
-disabled_tools = []
+disabled_tools = [
+  "foura_next_part",
+  "foura_send",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.foura.tools.foura_auto]
@@ -172,7 +184,10 @@ enabled_tools = [
   "foura_serp",
   "foura_single",
 ]
-disabled_tools = []
+disabled_tools = [
+  "foura_next_part",
+  "foura_send",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.foura.tools.foura_auto]
@@ -209,7 +224,9 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 enabled_tools = [
   "foura_auto",
   "foura_browser",
+  "foura_next_part",
   "foura_proxy",
+  "foura_send",
   "foura_serp",
   "foura_single",
 ]
@@ -222,8 +239,14 @@ approval_mode = "auto"
 [mcp_servers.foura.tools.foura_browser]
 approval_mode = "auto"
 
+[mcp_servers.foura.tools.foura_next_part]
+approval_mode = "prompt"
+
 [mcp_servers.foura.tools.foura_proxy]
 approval_mode = "auto"
+
+[mcp_servers.foura.tools.foura_send]
+approval_mode = "prompt"
 
 [mcp_servers.foura.tools.foura_serp]
 approval_mode = "auto"
@@ -257,7 +280,10 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(foura:foura_serp)",
       "Mcp(foura:foura_single)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(foura:foura_next_part)",
+      "Mcp(foura:foura_send)"
+    ]
   }
 }
 ```
@@ -280,7 +306,10 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(foura:foura_serp)",
       "Mcp(foura:foura_single)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(foura:foura_next_part)",
+      "Mcp(foura:foura_send)"
+    ]
   }
 }
 ```
@@ -436,7 +465,9 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | --- | --- | --- | --- | --- | --- |
 | `foura_auto` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `foura_browser` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `foura_next_part` | destructive | deny | deny | ask | added by drift detection in 0.12.3; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `foura_proxy` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `foura_send` | destructive | deny | deny | ask | added by drift detection in 0.12.3; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `foura_serp` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `foura_single` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 

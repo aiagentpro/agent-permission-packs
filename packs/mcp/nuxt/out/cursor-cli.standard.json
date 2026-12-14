@@ -14,6 +14,9 @@
       "Mcp(nuxt:list-nuxters)",
       "Mcp(nuxt:search-documentation)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(nuxt:create-reproduction)",
+      "Mcp(nuxt:send-feedback)"
+    ]
   }
 }

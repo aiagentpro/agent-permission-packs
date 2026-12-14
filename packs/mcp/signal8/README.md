@@ -11,7 +11,7 @@ Least-privilege permissions for the Signal8 MCP server, ready to paste into your
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 113 | 0 | 0 | npm `@signal8ai/mcp` (>=0.20.0 <1.0.0) |
+| needs review | 134 | 21 | 0 | npm `@signal8ai/mcp` (>=0.20.0 <1.0.0) |
 
 ## Profiles
 
@@ -157,7 +157,28 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     ],
     "ask": [],
     "deny": [
-      "mcp__signal8__get_post_earnings_movers"
+      "mcp__signal8__get_borrow_history",
+      "mcp__signal8__get_catalyst_calendar",
+      "mcp__signal8__get_delisting_determinations",
+      "mcp__signal8__get_dilution_coverage_list",
+      "mcp__signal8__get_distress_watch",
+      "mcp__signal8__get_domicile_history",
+      "mcp__signal8__get_domicile_moves",
+      "mcp__signal8__get_ipo_lockup",
+      "mcp__signal8__get_listing_events",
+      "mcp__signal8__get_listing_notices",
+      "mcp__signal8__get_live_rvol",
+      "mcp__signal8__get_market_regime_history",
+      "mcp__signal8__get_offering_statistics",
+      "mcp__signal8__get_offshore_domicile_moves",
+      "mcp__signal8__get_pending_suspension_list",
+      "mcp__signal8__get_post_earnings_movers",
+      "mcp__signal8__get_recently_delisted",
+      "mcp__signal8__get_ssr_list",
+      "mcp__signal8__get_stock_offerings",
+      "mcp__signal8__get_stream_events",
+      "mcp__signal8__get_underwriter_stats",
+      "mcp__signal8__screen_listing_risk"
     ]
   }
 }
@@ -291,7 +312,29 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     "ask": [
       "mcp__signal8__get_post_earnings_movers"
     ],
-    "deny": []
+    "deny": [
+      "mcp__signal8__get_borrow_history",
+      "mcp__signal8__get_catalyst_calendar",
+      "mcp__signal8__get_delisting_determinations",
+      "mcp__signal8__get_dilution_coverage_list",
+      "mcp__signal8__get_distress_watch",
+      "mcp__signal8__get_domicile_history",
+      "mcp__signal8__get_domicile_moves",
+      "mcp__signal8__get_ipo_lockup",
+      "mcp__signal8__get_listing_events",
+      "mcp__signal8__get_listing_notices",
+      "mcp__signal8__get_live_rvol",
+      "mcp__signal8__get_market_regime_history",
+      "mcp__signal8__get_offering_statistics",
+      "mcp__signal8__get_offshore_domicile_moves",
+      "mcp__signal8__get_pending_suspension_list",
+      "mcp__signal8__get_recently_delisted",
+      "mcp__signal8__get_ssr_list",
+      "mcp__signal8__get_stock_offerings",
+      "mcp__signal8__get_stream_events",
+      "mcp__signal8__get_underwriter_stats",
+      "mcp__signal8__screen_listing_risk"
+    ]
   }
 }
 ```
@@ -422,7 +465,28 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__signal8__search_sec_filings"
     ],
     "ask": [
-      "mcp__signal8__get_post_earnings_movers"
+      "mcp__signal8__get_borrow_history",
+      "mcp__signal8__get_catalyst_calendar",
+      "mcp__signal8__get_delisting_determinations",
+      "mcp__signal8__get_dilution_coverage_list",
+      "mcp__signal8__get_distress_watch",
+      "mcp__signal8__get_domicile_history",
+      "mcp__signal8__get_domicile_moves",
+      "mcp__signal8__get_ipo_lockup",
+      "mcp__signal8__get_listing_events",
+      "mcp__signal8__get_listing_notices",
+      "mcp__signal8__get_live_rvol",
+      "mcp__signal8__get_market_regime_history",
+      "mcp__signal8__get_offering_statistics",
+      "mcp__signal8__get_offshore_domicile_moves",
+      "mcp__signal8__get_pending_suspension_list",
+      "mcp__signal8__get_post_earnings_movers",
+      "mcp__signal8__get_recently_delisted",
+      "mcp__signal8__get_ssr_list",
+      "mcp__signal8__get_stock_offerings",
+      "mcp__signal8__get_stream_events",
+      "mcp__signal8__get_underwriter_stats",
+      "mcp__signal8__screen_listing_risk"
     ],
     "deny": []
   }
@@ -566,7 +630,28 @@ enabled_tools = [
   "search_sec_filings",
 ]
 disabled_tools = [
+  "get_borrow_history",
+  "get_catalyst_calendar",
+  "get_delisting_determinations",
+  "get_dilution_coverage_list",
+  "get_distress_watch",
+  "get_domicile_history",
+  "get_domicile_moves",
+  "get_ipo_lockup",
+  "get_listing_events",
+  "get_listing_notices",
+  "get_live_rvol",
+  "get_market_regime_history",
+  "get_offering_statistics",
+  "get_offshore_domicile_moves",
+  "get_pending_suspension_list",
   "get_post_earnings_movers",
+  "get_recently_delisted",
+  "get_ssr_list",
+  "get_stock_offerings",
+  "get_stream_events",
+  "get_underwriter_stats",
+  "screen_listing_risk",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -1037,7 +1122,29 @@ enabled_tools = [
   "search_learn_guides",
   "search_sec_filings",
 ]
-disabled_tools = []
+disabled_tools = [
+  "get_borrow_history",
+  "get_catalyst_calendar",
+  "get_delisting_determinations",
+  "get_dilution_coverage_list",
+  "get_distress_watch",
+  "get_domicile_history",
+  "get_domicile_moves",
+  "get_ipo_lockup",
+  "get_listing_events",
+  "get_listing_notices",
+  "get_live_rvol",
+  "get_market_regime_history",
+  "get_offering_statistics",
+  "get_offshore_domicile_moves",
+  "get_pending_suspension_list",
+  "get_recently_delisted",
+  "get_ssr_list",
+  "get_stock_offerings",
+  "get_stream_events",
+  "get_underwriter_stats",
+  "screen_listing_risk",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.define_term]
@@ -1403,18 +1510,25 @@ enabled_tools = [
   "get_analyst_estimates",
   "get_analyst_grades",
   "get_baby_shelf_capacity",
+  "get_borrow_history",
   "get_cash_history",
   "get_cash_position",
   "get_cash_runway_calendar",
+  "get_catalyst_calendar",
   "get_clinical_trials",
   "get_company_profile",
   "get_compliance",
+  "get_delisting_determinations",
   "get_dilution_coverage",
+  "get_dilution_coverage_list",
   "get_dilution_history",
   "get_dilution_instruments",
   "get_dilution_performance",
   "get_dilution_risk",
   "get_dilution_snapshot",
+  "get_distress_watch",
+  "get_domicile_history",
+  "get_domicile_moves",
   "get_donor_aggregates",
   "get_earnings",
   "get_earnings_calendar",
@@ -1449,13 +1563,21 @@ enabled_tools = [
   "get_institutions",
   "get_institutions_leaderboards",
   "get_intraday_bars",
+  "get_ipo_lockup",
   "get_learn_guide",
   "get_legislative_calendar",
+  "get_listing_events",
+  "get_listing_notices",
+  "get_live_rvol",
   "get_market_breadth",
   "get_market_metrics",
   "get_market_news",
+  "get_market_regime_history",
   "get_news",
+  "get_offering_statistics",
+  "get_offshore_domicile_moves",
   "get_ownership",
+  "get_pending_suspension_list",
   "get_policy_events",
   "get_policy_trade_leaderboard",
   "get_policy_trade_overlap",
@@ -1484,6 +1606,7 @@ enabled_tools = [
   "get_recent_congressional_votes",
   "get_recent_material_filings",
   "get_recent_uplistings",
+  "get_recently_delisted",
   "get_recently_sponsored_bills",
   "get_reverse_split_authority",
   "get_reverse_split_lifecycle",
@@ -1493,13 +1616,18 @@ enabled_tools = [
   "get_short_interest",
   "get_split_history",
   "get_split_performance",
+  "get_ssr_list",
+  "get_stock_offerings",
   "get_stock_price_change",
+  "get_stream_events",
   "get_top_movers",
   "get_trading_halts",
+  "get_underwriter_stats",
   "get_upcoming_reverse_splits",
   "get_volume_profile",
   "lookup_accession_number",
   "screen_companies",
+  "screen_listing_risk",
   "screen_must_raise",
   "screen_sec_filings",
   "screen_sec_filings_performance",
@@ -1534,6 +1662,9 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_baby_shelf_capacity]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_borrow_history]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_cash_history]
 approval_mode = "auto"
 
@@ -1542,6 +1673,9 @@ approval_mode = "auto"
 
 [mcp_servers.signal8.tools.get_cash_runway_calendar]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_catalyst_calendar]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_clinical_trials]
 approval_mode = "auto"
@@ -1552,8 +1686,14 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_compliance]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_delisting_determinations]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_dilution_coverage]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_dilution_coverage_list]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_dilution_history]
 approval_mode = "auto"
@@ -1569,6 +1709,15 @@ approval_mode = "auto"
 
 [mcp_servers.signal8.tools.get_dilution_snapshot]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_distress_watch]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_domicile_history]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_domicile_moves]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_donor_aggregates]
 approval_mode = "auto"
@@ -1672,11 +1821,23 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_intraday_bars]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_ipo_lockup]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_learn_guide]
 approval_mode = "auto"
 
 [mcp_servers.signal8.tools.get_legislative_calendar]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_listing_events]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_listing_notices]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_live_rvol]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_market_breadth]
 approval_mode = "auto"
@@ -1687,11 +1848,23 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_market_news]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_market_regime_history]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_news]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_offering_statistics]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_offshore_domicile_moves]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_ownership]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_pending_suspension_list]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_policy_events]
 approval_mode = "auto"
@@ -1777,6 +1950,9 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_recent_uplistings]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_recently_delisted]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_recently_sponsored_bills]
 approval_mode = "auto"
 
@@ -1804,14 +1980,26 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_split_performance]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_ssr_list]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_stock_offerings]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_stock_price_change]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_stream_events]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_top_movers]
 approval_mode = "auto"
 
 [mcp_servers.signal8.tools.get_trading_halts]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_underwriter_stats]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_upcoming_reverse_splits]
 approval_mode = "auto"
@@ -1824,6 +2012,9 @@ approval_mode = "auto"
 
 [mcp_servers.signal8.tools.screen_companies]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.screen_listing_risk]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.screen_must_raise]
 approval_mode = "auto"
@@ -1986,7 +2177,28 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(signal8:search_sec_filings)"
     ],
     "deny": [
-      "Mcp(signal8:get_post_earnings_movers)"
+      "Mcp(signal8:get_borrow_history)",
+      "Mcp(signal8:get_catalyst_calendar)",
+      "Mcp(signal8:get_delisting_determinations)",
+      "Mcp(signal8:get_dilution_coverage_list)",
+      "Mcp(signal8:get_distress_watch)",
+      "Mcp(signal8:get_domicile_history)",
+      "Mcp(signal8:get_domicile_moves)",
+      "Mcp(signal8:get_ipo_lockup)",
+      "Mcp(signal8:get_listing_events)",
+      "Mcp(signal8:get_listing_notices)",
+      "Mcp(signal8:get_live_rvol)",
+      "Mcp(signal8:get_market_regime_history)",
+      "Mcp(signal8:get_offering_statistics)",
+      "Mcp(signal8:get_offshore_domicile_moves)",
+      "Mcp(signal8:get_pending_suspension_list)",
+      "Mcp(signal8:get_post_earnings_movers)",
+      "Mcp(signal8:get_recently_delisted)",
+      "Mcp(signal8:get_ssr_list)",
+      "Mcp(signal8:get_stock_offerings)",
+      "Mcp(signal8:get_stream_events)",
+      "Mcp(signal8:get_underwriter_stats)",
+      "Mcp(signal8:screen_listing_risk)"
     ]
   }
 }
@@ -2117,7 +2329,29 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(signal8:search_learn_guides)",
       "Mcp(signal8:search_sec_filings)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(signal8:get_borrow_history)",
+      "Mcp(signal8:get_catalyst_calendar)",
+      "Mcp(signal8:get_delisting_determinations)",
+      "Mcp(signal8:get_dilution_coverage_list)",
+      "Mcp(signal8:get_distress_watch)",
+      "Mcp(signal8:get_domicile_history)",
+      "Mcp(signal8:get_domicile_moves)",
+      "Mcp(signal8:get_ipo_lockup)",
+      "Mcp(signal8:get_listing_events)",
+      "Mcp(signal8:get_listing_notices)",
+      "Mcp(signal8:get_live_rvol)",
+      "Mcp(signal8:get_market_regime_history)",
+      "Mcp(signal8:get_offering_statistics)",
+      "Mcp(signal8:get_offshore_domicile_moves)",
+      "Mcp(signal8:get_pending_suspension_list)",
+      "Mcp(signal8:get_recently_delisted)",
+      "Mcp(signal8:get_ssr_list)",
+      "Mcp(signal8:get_stock_offerings)",
+      "Mcp(signal8:get_stream_events)",
+      "Mcp(signal8:get_underwriter_stats)",
+      "Mcp(signal8:screen_listing_risk)"
+    ]
   }
 }
 ```
@@ -2706,18 +2940,25 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_analyst_estimates` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_analyst_grades` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_baby_shelf_capacity` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_borrow_history` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_cash_history` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_cash_position` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_cash_runway_calendar` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_catalyst_calendar` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_clinical_trials` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_company_profile` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_compliance` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_delisting_determinations` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_dilution_coverage` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_dilution_coverage_list` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_dilution_history` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_dilution_instruments` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_dilution_performance` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_dilution_risk` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_dilution_snapshot` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_distress_watch` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `get_domicile_history` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `get_domicile_moves` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_donor_aggregates` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_earnings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_earnings_calendar` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2752,13 +2993,21 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_institutions` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_institutions_leaderboards` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_intraday_bars` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_ipo_lockup` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_learn_guide` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_legislative_calendar` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_listing_events` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `get_listing_notices` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `get_live_rvol` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_market_breadth` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_market_metrics` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_market_news` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_market_regime_history` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_news` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_offering_statistics` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `get_offshore_domicile_moves` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_ownership` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_pending_suspension_list` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_policy_events` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_policy_trade_leaderboard` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_policy_trade_overlap` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2787,6 +3036,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_recent_congressional_votes` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_recent_material_filings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_recent_uplistings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_recently_delisted` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_recently_sponsored_bills` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_reverse_split_authority` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_reverse_split_lifecycle` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2796,13 +3046,18 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_short_interest` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_split_history` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_split_performance` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_ssr_list` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `get_stock_offerings` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_stock_price_change` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_stream_events` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_top_movers` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_trading_halts` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_underwriter_stats` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_upcoming_reverse_splits` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_volume_profile` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `lookup_accession_number` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `screen_companies` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `screen_listing_risk` | destructive | deny | deny | ask | added by drift detection in 0.26.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `screen_must_raise` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `screen_sec_filings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `screen_sec_filings_performance` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |

@@ -119,7 +119,29 @@ enabled_tools = [
   "search_learn_guides",
   "search_sec_filings",
 ]
-disabled_tools = []
+disabled_tools = [
+  "get_borrow_history",
+  "get_catalyst_calendar",
+  "get_delisting_determinations",
+  "get_dilution_coverage_list",
+  "get_distress_watch",
+  "get_domicile_history",
+  "get_domicile_moves",
+  "get_ipo_lockup",
+  "get_listing_events",
+  "get_listing_notices",
+  "get_live_rvol",
+  "get_market_regime_history",
+  "get_offering_statistics",
+  "get_offshore_domicile_moves",
+  "get_pending_suspension_list",
+  "get_recently_delisted",
+  "get_ssr_list",
+  "get_stock_offerings",
+  "get_stream_events",
+  "get_underwriter_stats",
+  "screen_listing_risk",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.define_term]

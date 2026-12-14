@@ -9,6 +9,7 @@ enabled_tools = [
   "get_javadoc_symbol",
   "get_latest_version",
   "get_source_file",
+  "get_symbol_source",
   "list_javadoc_symbols",
   "list_source_files",
   "search_artifacts",
@@ -28,6 +29,9 @@ approval_mode = "auto"
 
 [mcp_servers.javadocs.tools.get_source_file]
 approval_mode = "auto"
+
+[mcp_servers.javadocs.tools.get_symbol_source]
+approval_mode = "prompt"
 
 [mcp_servers.javadocs.tools.list_javadoc_symbols]
 approval_mode = "auto"

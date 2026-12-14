@@ -53,6 +53,7 @@
       "mcp__besidka__delete_project_knowledge_items",
       "mcp__besidka__delete_skills",
       "mcp__besidka__disconnect_google",
+      "mcp__besidka__import_skill",
       "mcp__besidka__move_chats_to_project",
       "mcp__besidka__rename_file",
       "mcp__besidka__rename_skill",

@@ -12,7 +12,8 @@
     "deny": [
       "mcp__buzzsearch__ask",
       "mcp__buzzsearch__generate_hooks",
-      "mcp__buzzsearch__search"
+      "mcp__buzzsearch__search",
+      "mcp__buzzsearch__write_ad"
     ]
   }
 }

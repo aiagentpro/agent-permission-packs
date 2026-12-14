@@ -11,7 +11,7 @@ Least-privilege permissions for the AdLoop MCP server, ready to paste into your 
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 145 | 14 | 0 | pypi `adloop` (>=0.48.0,<1.0.0) |
+| needs review | 165 | 34 | 0 | pypi `adloop` (>=0.48.0,<1.0.0) |
 
 ## Profiles
 
@@ -136,6 +136,9 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__adloop__draft_asset_group_signals",
       "mcp__adloop__draft_assign_custom_conversion_goal",
       "mcp__adloop__draft_audience_attachment",
+      "mcp__adloop__draft_bid_adjustments",
+      "mcp__adloop__draft_bid_strategy",
+      "mcp__adloop__draft_bid_strategy_assignment",
       "mcp__adloop__draft_business_name_asset",
       "mcp__adloop__draft_call_asset",
       "mcp__adloop__draft_callouts",
@@ -144,8 +147,11 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__adloop__draft_conversion_tracking_setup",
       "mcp__adloop__draft_create_conversion_action",
       "mcp__adloop__draft_custom_conversion_goal",
+      "mcp__adloop__draft_custom_segment",
       "mcp__adloop__draft_delete_gtm_entity",
       "mcp__adloop__draft_delete_key_event",
+      "mcp__adloop__draft_demand_gen_ad",
+      "mcp__adloop__draft_demand_gen_audience",
       "mcp__adloop__draft_demographic_targeting",
       "mcp__adloop__draft_dismiss_recommendations",
       "mcp__adloop__draft_ga4_annotation",
@@ -159,6 +165,11 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__adloop__draft_image_assets",
       "mcp__adloop__draft_key_event",
       "mcp__adloop__draft_keywords",
+      "mcp__adloop__draft_label",
+      "mcp__adloop__draft_label_assignment",
+      "mcp__adloop__draft_library_image_assets",
+      "mcp__adloop__draft_lookalike_list",
+      "mcp__adloop__draft_pmax_campaign",
       "mcp__adloop__draft_pmax_product_exclusions",
       "mcp__adloop__draft_prepare_brand_exclusions",
       "mcp__adloop__draft_price_asset",
@@ -168,6 +179,8 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__adloop__draft_remove_conversion_action",
       "mcp__adloop__draft_responsive_search_ad",
       "mcp__adloop__draft_rollback_gtm_version",
+      "mcp__adloop__draft_shared_budget",
+      "mcp__adloop__draft_shared_budget_assignment",
       "mcp__adloop__draft_shopping_campaign",
       "mcp__adloop__draft_sitelinks",
       "mcp__adloop__draft_structured_snippets",
@@ -176,6 +189,12 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__adloop__draft_upload_call_conversions",
       "mcp__adloop__draft_upload_enhanced_conversions_for_leads",
       "mcp__adloop__enable_entity",
+      "mcp__adloop__get_bid_adjustments",
+      "mcp__adloop__get_bid_strategies",
+      "mcp__adloop__get_gaql_reference",
+      "mcp__adloop__get_keyword_bids",
+      "mcp__adloop__get_labels",
+      "mcp__adloop__get_shared_budgets",
       "mcp__adloop__link_asset_to_customer",
       "mcp__adloop__pause_entity",
       "mcp__adloop__propose_brand_list",
@@ -186,6 +205,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__adloop__update_call_asset",
       "mcp__adloop__update_callout",
       "mcp__adloop__update_campaign",
+      "mcp__adloop__update_keyword_bids",
       "mcp__adloop__update_promotion",
       "mcp__adloop__update_responsive_search_ad",
       "mcp__adloop__update_sitelink",
@@ -344,18 +364,38 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     "deny": [
       "mcp__adloop__confirm_and_apply",
       "mcp__adloop__detach_brand_list_from_campaigns",
+      "mcp__adloop__draft_bid_adjustments",
+      "mcp__adloop__draft_bid_strategy",
+      "mcp__adloop__draft_bid_strategy_assignment",
+      "mcp__adloop__draft_custom_segment",
       "mcp__adloop__draft_delete_gtm_entity",
       "mcp__adloop__draft_delete_key_event",
+      "mcp__adloop__draft_demand_gen_ad",
+      "mcp__adloop__draft_demand_gen_audience",
       "mcp__adloop__draft_ga4_annotation",
       "mcp__adloop__draft_ga4_audience",
       "mcp__adloop__draft_ga4_custom_dimension",
       "mcp__adloop__draft_ga4_custom_metric",
       "mcp__adloop__draft_ga4_data_retention",
+      "mcp__adloop__draft_label",
+      "mcp__adloop__draft_label_assignment",
+      "mcp__adloop__draft_library_image_assets",
+      "mcp__adloop__draft_lookalike_list",
+      "mcp__adloop__draft_pmax_campaign",
       "mcp__adloop__draft_publish_gtm_workspace",
       "mcp__adloop__draft_remove_conversion_action",
       "mcp__adloop__draft_rollback_gtm_version",
+      "mcp__adloop__draft_shared_budget",
+      "mcp__adloop__draft_shared_budget_assignment",
+      "mcp__adloop__get_bid_adjustments",
+      "mcp__adloop__get_bid_strategies",
+      "mcp__adloop__get_gaql_reference",
+      "mcp__adloop__get_keyword_bids",
+      "mcp__adloop__get_labels",
+      "mcp__adloop__get_shared_budgets",
       "mcp__adloop__remove_entity",
-      "mcp__adloop__remove_from_brand_list"
+      "mcp__adloop__remove_from_brand_list",
+      "mcp__adloop__update_keyword_bids"
     ]
   }
 }
@@ -466,6 +506,9 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__adloop__draft_asset_group_signals",
       "mcp__adloop__draft_assign_custom_conversion_goal",
       "mcp__adloop__draft_audience_attachment",
+      "mcp__adloop__draft_bid_adjustments",
+      "mcp__adloop__draft_bid_strategy",
+      "mcp__adloop__draft_bid_strategy_assignment",
       "mcp__adloop__draft_business_name_asset",
       "mcp__adloop__draft_call_asset",
       "mcp__adloop__draft_callouts",
@@ -474,8 +517,11 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__adloop__draft_conversion_tracking_setup",
       "mcp__adloop__draft_create_conversion_action",
       "mcp__adloop__draft_custom_conversion_goal",
+      "mcp__adloop__draft_custom_segment",
       "mcp__adloop__draft_delete_gtm_entity",
       "mcp__adloop__draft_delete_key_event",
+      "mcp__adloop__draft_demand_gen_ad",
+      "mcp__adloop__draft_demand_gen_audience",
       "mcp__adloop__draft_demographic_targeting",
       "mcp__adloop__draft_dismiss_recommendations",
       "mcp__adloop__draft_ga4_annotation",
@@ -489,6 +535,11 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__adloop__draft_image_assets",
       "mcp__adloop__draft_key_event",
       "mcp__adloop__draft_keywords",
+      "mcp__adloop__draft_label",
+      "mcp__adloop__draft_label_assignment",
+      "mcp__adloop__draft_library_image_assets",
+      "mcp__adloop__draft_lookalike_list",
+      "mcp__adloop__draft_pmax_campaign",
       "mcp__adloop__draft_pmax_product_exclusions",
       "mcp__adloop__draft_prepare_brand_exclusions",
       "mcp__adloop__draft_price_asset",
@@ -498,6 +549,8 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__adloop__draft_remove_conversion_action",
       "mcp__adloop__draft_responsive_search_ad",
       "mcp__adloop__draft_rollback_gtm_version",
+      "mcp__adloop__draft_shared_budget",
+      "mcp__adloop__draft_shared_budget_assignment",
       "mcp__adloop__draft_shopping_campaign",
       "mcp__adloop__draft_sitelinks",
       "mcp__adloop__draft_structured_snippets",
@@ -506,6 +559,12 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__adloop__draft_upload_call_conversions",
       "mcp__adloop__draft_upload_enhanced_conversions_for_leads",
       "mcp__adloop__enable_entity",
+      "mcp__adloop__get_bid_adjustments",
+      "mcp__adloop__get_bid_strategies",
+      "mcp__adloop__get_gaql_reference",
+      "mcp__adloop__get_keyword_bids",
+      "mcp__adloop__get_labels",
+      "mcp__adloop__get_shared_budgets",
       "mcp__adloop__link_asset_to_customer",
       "mcp__adloop__pause_entity",
       "mcp__adloop__propose_brand_list",
@@ -516,6 +575,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__adloop__update_call_asset",
       "mcp__adloop__update_callout",
       "mcp__adloop__update_campaign",
+      "mcp__adloop__update_keyword_bids",
       "mcp__adloop__update_promotion",
       "mcp__adloop__update_responsive_search_ad",
       "mcp__adloop__update_sitelink",
@@ -642,6 +702,9 @@ disabled_tools = [
   "draft_asset_group_signals",
   "draft_assign_custom_conversion_goal",
   "draft_audience_attachment",
+  "draft_bid_adjustments",
+  "draft_bid_strategy",
+  "draft_bid_strategy_assignment",
   "draft_business_name_asset",
   "draft_call_asset",
   "draft_callouts",
@@ -650,8 +713,11 @@ disabled_tools = [
   "draft_conversion_tracking_setup",
   "draft_create_conversion_action",
   "draft_custom_conversion_goal",
+  "draft_custom_segment",
   "draft_delete_gtm_entity",
   "draft_delete_key_event",
+  "draft_demand_gen_ad",
+  "draft_demand_gen_audience",
   "draft_demographic_targeting",
   "draft_dismiss_recommendations",
   "draft_ga4_annotation",
@@ -665,6 +731,11 @@ disabled_tools = [
   "draft_image_assets",
   "draft_key_event",
   "draft_keywords",
+  "draft_label",
+  "draft_label_assignment",
+  "draft_library_image_assets",
+  "draft_lookalike_list",
+  "draft_pmax_campaign",
   "draft_pmax_product_exclusions",
   "draft_prepare_brand_exclusions",
   "draft_price_asset",
@@ -674,6 +745,8 @@ disabled_tools = [
   "draft_remove_conversion_action",
   "draft_responsive_search_ad",
   "draft_rollback_gtm_version",
+  "draft_shared_budget",
+  "draft_shared_budget_assignment",
   "draft_shopping_campaign",
   "draft_sitelinks",
   "draft_structured_snippets",
@@ -682,6 +755,12 @@ disabled_tools = [
   "draft_upload_call_conversions",
   "draft_upload_enhanced_conversions_for_leads",
   "enable_entity",
+  "get_bid_adjustments",
+  "get_bid_strategies",
+  "get_gaql_reference",
+  "get_keyword_bids",
+  "get_labels",
+  "get_shared_budgets",
   "link_asset_to_customer",
   "pause_entity",
   "propose_brand_list",
@@ -692,6 +771,7 @@ disabled_tools = [
   "update_call_asset",
   "update_callout",
   "update_campaign",
+  "update_keyword_bids",
   "update_promotion",
   "update_responsive_search_ad",
   "update_sitelink",
@@ -1076,18 +1156,38 @@ enabled_tools = [
 disabled_tools = [
   "confirm_and_apply",
   "detach_brand_list_from_campaigns",
+  "draft_bid_adjustments",
+  "draft_bid_strategy",
+  "draft_bid_strategy_assignment",
+  "draft_custom_segment",
   "draft_delete_gtm_entity",
   "draft_delete_key_event",
+  "draft_demand_gen_ad",
+  "draft_demand_gen_audience",
   "draft_ga4_annotation",
   "draft_ga4_audience",
   "draft_ga4_custom_dimension",
   "draft_ga4_custom_metric",
   "draft_ga4_data_retention",
+  "draft_label",
+  "draft_label_assignment",
+  "draft_library_image_assets",
+  "draft_lookalike_list",
+  "draft_pmax_campaign",
   "draft_publish_gtm_workspace",
   "draft_remove_conversion_action",
   "draft_rollback_gtm_version",
+  "draft_shared_budget",
+  "draft_shared_budget_assignment",
+  "get_bid_adjustments",
+  "get_bid_strategies",
+  "get_gaql_reference",
+  "get_keyword_bids",
+  "get_labels",
+  "get_shared_budgets",
   "remove_entity",
   "remove_from_brand_list",
+  "update_keyword_bids",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -1525,6 +1625,9 @@ enabled_tools = [
   "draft_asset_group_signals",
   "draft_assign_custom_conversion_goal",
   "draft_audience_attachment",
+  "draft_bid_adjustments",
+  "draft_bid_strategy",
+  "draft_bid_strategy_assignment",
   "draft_business_name_asset",
   "draft_call_asset",
   "draft_callouts",
@@ -1533,8 +1636,11 @@ enabled_tools = [
   "draft_conversion_tracking_setup",
   "draft_create_conversion_action",
   "draft_custom_conversion_goal",
+  "draft_custom_segment",
   "draft_delete_gtm_entity",
   "draft_delete_key_event",
+  "draft_demand_gen_ad",
+  "draft_demand_gen_audience",
   "draft_demographic_targeting",
   "draft_dismiss_recommendations",
   "draft_ga4_annotation",
@@ -1548,6 +1654,11 @@ enabled_tools = [
   "draft_image_assets",
   "draft_key_event",
   "draft_keywords",
+  "draft_label",
+  "draft_label_assignment",
+  "draft_library_image_assets",
+  "draft_lookalike_list",
+  "draft_pmax_campaign",
   "draft_pmax_product_exclusions",
   "draft_prepare_brand_exclusions",
   "draft_price_asset",
@@ -1557,6 +1668,8 @@ enabled_tools = [
   "draft_remove_conversion_action",
   "draft_responsive_search_ad",
   "draft_rollback_gtm_version",
+  "draft_shared_budget",
+  "draft_shared_budget_assignment",
   "draft_shopping_campaign",
   "draft_sitelinks",
   "draft_structured_snippets",
@@ -1574,6 +1687,8 @@ enabled_tools = [
   "get_audience_lists",
   "get_audience_performance",
   "get_audience_targeting",
+  "get_bid_adjustments",
+  "get_bid_strategies",
   "get_brand_list_brands",
   "get_brand_list_campaigns",
   "get_brand_lists",
@@ -1584,12 +1699,15 @@ enabled_tools = [
   "get_demographic_targeting",
   "get_detailed_asset_performance",
   "get_ga4_property",
+  "get_gaql_reference",
   "get_gtm_tag",
   "get_gtm_trigger",
   "get_gtm_version",
   "get_gtm_version_diff",
   "get_gtm_workspace_diff",
+  "get_keyword_bids",
   "get_keyword_performance",
+  "get_labels",
   "get_merchant_feed_health",
   "get_merchant_product_issues",
   "get_negative_keyword_list_campaigns",
@@ -1601,6 +1719,7 @@ enabled_tools = [
   "get_recommendation_subscriptions",
   "get_recommendations",
   "get_search_terms",
+  "get_shared_budgets",
   "get_shopping_product_performance",
   "get_tracking_events",
   "health_check",
@@ -1639,6 +1758,7 @@ enabled_tools = [
   "update_call_asset",
   "update_callout",
   "update_campaign",
+  "update_keyword_bids",
   "update_promotion",
   "update_responsive_search_ad",
   "update_sitelink",
@@ -1722,6 +1842,15 @@ approval_mode = "prompt"
 [mcp_servers.adloop.tools.draft_audience_attachment]
 approval_mode = "prompt"
 
+[mcp_servers.adloop.tools.draft_bid_adjustments]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_bid_strategy]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_bid_strategy_assignment]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.draft_business_name_asset]
 approval_mode = "prompt"
 
@@ -1746,10 +1875,19 @@ approval_mode = "prompt"
 [mcp_servers.adloop.tools.draft_custom_conversion_goal]
 approval_mode = "prompt"
 
+[mcp_servers.adloop.tools.draft_custom_segment]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.draft_delete_gtm_entity]
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.draft_delete_key_event]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_demand_gen_ad]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_demand_gen_audience]
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.draft_demographic_targeting]
@@ -1791,6 +1929,21 @@ approval_mode = "prompt"
 [mcp_servers.adloop.tools.draft_keywords]
 approval_mode = "prompt"
 
+[mcp_servers.adloop.tools.draft_label]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_label_assignment]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_library_image_assets]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_lookalike_list]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_pmax_campaign]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.draft_pmax_product_exclusions]
 approval_mode = "prompt"
 
@@ -1816,6 +1969,12 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.draft_rollback_gtm_version]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_shared_budget]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.draft_shared_budget_assignment]
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.draft_shopping_campaign]
@@ -1869,6 +2028,12 @@ approval_mode = "auto"
 [mcp_servers.adloop.tools.get_audience_targeting]
 approval_mode = "auto"
 
+[mcp_servers.adloop.tools.get_bid_adjustments]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.get_bid_strategies]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.get_brand_list_brands]
 approval_mode = "auto"
 
@@ -1899,6 +2064,9 @@ approval_mode = "auto"
 [mcp_servers.adloop.tools.get_ga4_property]
 approval_mode = "auto"
 
+[mcp_servers.adloop.tools.get_gaql_reference]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.get_gtm_tag]
 approval_mode = "auto"
 
@@ -1914,8 +2082,14 @@ approval_mode = "auto"
 [mcp_servers.adloop.tools.get_gtm_workspace_diff]
 approval_mode = "auto"
 
+[mcp_servers.adloop.tools.get_keyword_bids]
+approval_mode = "prompt"
+
 [mcp_servers.adloop.tools.get_keyword_performance]
 approval_mode = "auto"
+
+[mcp_servers.adloop.tools.get_labels]
+approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.get_merchant_feed_health]
 approval_mode = "auto"
@@ -1949,6 +2123,9 @@ approval_mode = "auto"
 
 [mcp_servers.adloop.tools.get_search_terms]
 approval_mode = "auto"
+
+[mcp_servers.adloop.tools.get_shared_budgets]
+approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.get_shopping_product_performance]
 approval_mode = "auto"
@@ -2062,6 +2239,9 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.update_campaign]
+approval_mode = "prompt"
+
+[mcp_servers.adloop.tools.update_keyword_bids]
 approval_mode = "prompt"
 
 [mcp_servers.adloop.tools.update_promotion]
@@ -2198,6 +2378,9 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(adloop:draft_asset_group_signals)",
       "Mcp(adloop:draft_assign_custom_conversion_goal)",
       "Mcp(adloop:draft_audience_attachment)",
+      "Mcp(adloop:draft_bid_adjustments)",
+      "Mcp(adloop:draft_bid_strategy)",
+      "Mcp(adloop:draft_bid_strategy_assignment)",
       "Mcp(adloop:draft_business_name_asset)",
       "Mcp(adloop:draft_call_asset)",
       "Mcp(adloop:draft_callouts)",
@@ -2206,8 +2389,11 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(adloop:draft_conversion_tracking_setup)",
       "Mcp(adloop:draft_create_conversion_action)",
       "Mcp(adloop:draft_custom_conversion_goal)",
+      "Mcp(adloop:draft_custom_segment)",
       "Mcp(adloop:draft_delete_gtm_entity)",
       "Mcp(adloop:draft_delete_key_event)",
+      "Mcp(adloop:draft_demand_gen_ad)",
+      "Mcp(adloop:draft_demand_gen_audience)",
       "Mcp(adloop:draft_demographic_targeting)",
       "Mcp(adloop:draft_dismiss_recommendations)",
       "Mcp(adloop:draft_ga4_annotation)",
@@ -2221,6 +2407,11 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(adloop:draft_image_assets)",
       "Mcp(adloop:draft_key_event)",
       "Mcp(adloop:draft_keywords)",
+      "Mcp(adloop:draft_label)",
+      "Mcp(adloop:draft_label_assignment)",
+      "Mcp(adloop:draft_library_image_assets)",
+      "Mcp(adloop:draft_lookalike_list)",
+      "Mcp(adloop:draft_pmax_campaign)",
       "Mcp(adloop:draft_pmax_product_exclusions)",
       "Mcp(adloop:draft_prepare_brand_exclusions)",
       "Mcp(adloop:draft_price_asset)",
@@ -2230,6 +2421,8 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(adloop:draft_remove_conversion_action)",
       "Mcp(adloop:draft_responsive_search_ad)",
       "Mcp(adloop:draft_rollback_gtm_version)",
+      "Mcp(adloop:draft_shared_budget)",
+      "Mcp(adloop:draft_shared_budget_assignment)",
       "Mcp(adloop:draft_shopping_campaign)",
       "Mcp(adloop:draft_sitelinks)",
       "Mcp(adloop:draft_structured_snippets)",
@@ -2238,6 +2431,12 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(adloop:draft_upload_call_conversions)",
       "Mcp(adloop:draft_upload_enhanced_conversions_for_leads)",
       "Mcp(adloop:enable_entity)",
+      "Mcp(adloop:get_bid_adjustments)",
+      "Mcp(adloop:get_bid_strategies)",
+      "Mcp(adloop:get_gaql_reference)",
+      "Mcp(adloop:get_keyword_bids)",
+      "Mcp(adloop:get_labels)",
+      "Mcp(adloop:get_shared_budgets)",
       "Mcp(adloop:link_asset_to_customer)",
       "Mcp(adloop:pause_entity)",
       "Mcp(adloop:propose_brand_list)",
@@ -2248,6 +2447,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(adloop:update_call_asset)",
       "Mcp(adloop:update_callout)",
       "Mcp(adloop:update_campaign)",
+      "Mcp(adloop:update_keyword_bids)",
       "Mcp(adloop:update_promotion)",
       "Mcp(adloop:update_responsive_search_ad)",
       "Mcp(adloop:update_sitelink)",
@@ -2348,18 +2548,38 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
     "deny": [
       "Mcp(adloop:confirm_and_apply)",
       "Mcp(adloop:detach_brand_list_from_campaigns)",
+      "Mcp(adloop:draft_bid_adjustments)",
+      "Mcp(adloop:draft_bid_strategy)",
+      "Mcp(adloop:draft_bid_strategy_assignment)",
+      "Mcp(adloop:draft_custom_segment)",
       "Mcp(adloop:draft_delete_gtm_entity)",
       "Mcp(adloop:draft_delete_key_event)",
+      "Mcp(adloop:draft_demand_gen_ad)",
+      "Mcp(adloop:draft_demand_gen_audience)",
       "Mcp(adloop:draft_ga4_annotation)",
       "Mcp(adloop:draft_ga4_audience)",
       "Mcp(adloop:draft_ga4_custom_dimension)",
       "Mcp(adloop:draft_ga4_custom_metric)",
       "Mcp(adloop:draft_ga4_data_retention)",
+      "Mcp(adloop:draft_label)",
+      "Mcp(adloop:draft_label_assignment)",
+      "Mcp(adloop:draft_library_image_assets)",
+      "Mcp(adloop:draft_lookalike_list)",
+      "Mcp(adloop:draft_pmax_campaign)",
       "Mcp(adloop:draft_publish_gtm_workspace)",
       "Mcp(adloop:draft_remove_conversion_action)",
       "Mcp(adloop:draft_rollback_gtm_version)",
+      "Mcp(adloop:draft_shared_budget)",
+      "Mcp(adloop:draft_shared_budget_assignment)",
+      "Mcp(adloop:get_bid_adjustments)",
+      "Mcp(adloop:get_bid_strategies)",
+      "Mcp(adloop:get_gaql_reference)",
+      "Mcp(adloop:get_keyword_bids)",
+      "Mcp(adloop:get_labels)",
+      "Mcp(adloop:get_shared_budgets)",
       "Mcp(adloop:remove_entity)",
-      "Mcp(adloop:remove_from_brand_list)"
+      "Mcp(adloop:remove_from_brand_list)",
+      "Mcp(adloop:update_keyword_bids)"
     ]
   }
 }
@@ -2818,6 +3038,9 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `draft_asset_group_signals` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_assign_custom_conversion_goal` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_audience_attachment` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `draft_bid_adjustments` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `draft_bid_strategy` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `draft_bid_strategy_assignment` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `draft_business_name_asset` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_call_asset` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_callouts` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2826,8 +3049,11 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `draft_conversion_tracking_setup` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_create_conversion_action` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_custom_conversion_goal` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `draft_custom_segment` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `draft_delete_gtm_entity` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_delete_key_event` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `draft_demand_gen_ad` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `draft_demand_gen_audience` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `draft_demographic_targeting` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_dismiss_recommendations` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_ga4_annotation` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2841,6 +3067,11 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `draft_image_assets` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_key_event` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_keywords` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `draft_label` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `draft_label_assignment` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `draft_library_image_assets` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `draft_lookalike_list` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `draft_pmax_campaign` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `draft_pmax_product_exclusions` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_prepare_brand_exclusions` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_price_asset` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2850,6 +3081,8 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `draft_remove_conversion_action` | destructive | deny | deny | ask | heuristic: destructive keyword 'remove' _Classed from a naming heuristic; not yet reviewed._ |
 | `draft_responsive_search_ad` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_rollback_gtm_version` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `draft_shared_budget` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `draft_shared_budget_assignment` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `draft_shopping_campaign` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_sitelinks` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `draft_structured_snippets` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2867,6 +3100,8 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_audience_lists` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_audience_performance` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_audience_targeting` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_bid_adjustments` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `get_bid_strategies` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_brand_list_brands` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_brand_list_campaigns` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_brand_lists` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2877,12 +3112,15 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_demographic_targeting` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_detailed_asset_performance` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_ga4_property` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_gaql_reference` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_gtm_tag` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_gtm_trigger` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_gtm_version` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_gtm_version_diff` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_gtm_workspace_diff` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_keyword_bids` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_keyword_performance` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_labels` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_merchant_feed_health` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_merchant_product_issues` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_negative_keyword_list_campaigns` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2894,6 +3132,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_recommendation_subscriptions` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_recommendations` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_search_terms` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_shared_budgets` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_shopping_product_performance` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_tracking_events` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `health_check` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2932,6 +3171,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `update_call_asset` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `update_callout` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `update_campaign` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `update_keyword_bids` | destructive | deny | deny | ask | added by drift detection in 0.53.1; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `update_promotion` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `update_responsive_search_ad` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `update_sitelink` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |

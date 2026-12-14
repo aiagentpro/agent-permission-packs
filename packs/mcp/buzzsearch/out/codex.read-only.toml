@@ -16,6 +16,7 @@ disabled_tools = [
   "ask",
   "generate_hooks",
   "search",
+  "write_ad",
 ]
 default_tools_approval_mode = "prompt"
 

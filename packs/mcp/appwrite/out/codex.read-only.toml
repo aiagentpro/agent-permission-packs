@@ -13,6 +13,8 @@ enabled_tools = [
 disabled_tools = [
   "appwrite_call_write_tool",
   "appwrite_create_zero_project",
+  "appwrite_delete_zero_project",
+  "appwrite_extend_zero_project",
 ]
 default_tools_approval_mode = "prompt"
 

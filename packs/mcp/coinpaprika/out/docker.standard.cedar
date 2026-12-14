@@ -3,7 +3,7 @@
 // Target: Docker AI Governance (format cedar_v1 mcp/v0). Profile: standard. Status: draft.
 
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"coinpaprika" && ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPeopleById", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status"].contains(resource.name) };
+when { resource in MCP::Server::"coinpaprika" && ["getCapabilities", "getChangelogIDs", "getCoinById", "getCoinEvents", "getCoinExchanges", "getCoinMarkets", "getCoinOHLCVHistorical", "getCoinOHLCVLatest", "getCoinOHLCVToday", "getCoins", "getContracts", "getExchangeByID", "getExchangeMarkets", "getExchanges", "getGlobal", "getHistoricalTickerByContract", "getMappings", "getPlatforms", "getTagById", "getTags", "getTickerByContract", "getTickers", "getTickersById", "getTickersHistoricalById", "keyInfo", "priceConverter", "resolveId", "search", "status"].contains(resource.name) };
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)

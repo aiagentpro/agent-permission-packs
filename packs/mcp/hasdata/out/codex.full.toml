@@ -8,19 +8,22 @@ enabled_tools = [
   "hasdata_airbnb_listing_getAirbnbListings",
   "hasdata_airbnb_property_getAirbnbPropertyDetails",
   "hasdata_amazon_product_getProductDetails",
-  "hasdata_amazon_reviews_getProductReviews",
   "hasdata_amazon_search_getSearchResults",
   "hasdata_amazon_seller_getSellerDetails",
   "hasdata_amazon_seller_products_getSellerProducts",
+  "hasdata_baidu_serp_getBaiduSearchResults",
   "hasdata_bing_serp_getSearchResults",
   "hasdata_booking_place_getBookingPlaceDetails",
   "hasdata_booking_search_getBookingSearchResults",
   "hasdata_chatgpt_chat_getChatgptAnswer",
   "hasdata_duckduckgo_serp_getSearchResults",
   "hasdata_facebook_profile_getFacebookProfile",
+  "hasdata_facebook_reel_getFacebookReel",
+  "hasdata_facebook_reels_getFacebookReels",
   "hasdata_gemini_chat_getGeminiAnswer",
   "hasdata_glassdoor_job_getJobDetails",
   "hasdata_glassdoor_listing_getJobListings",
+  "hasdata_glassdoor_reviews_getGlassdoorReviews",
   "hasdata_google_finance_finance_getGoogleFinanceQuote",
   "hasdata_google_images_images_getImageSearchResults",
   "hasdata_google_maps_contributor_reviews_getMapReviews",
@@ -37,7 +40,6 @@ enabled_tools = [
   "hasdata_google_serp_events_getEventInformation",
   "hasdata_google_serp_immersive_product_getImmersive_e29f691177",
   "hasdata_google_serp_news_getGoogleNews",
-  "hasdata_google_serp_product_getProductInformation",
   "hasdata_google_serp_serp_getSearchResults",
   "hasdata_google_serp_serp_light_getSearchResults",
   "hasdata_google_serp_shopping_getSearchResults",
@@ -49,9 +51,12 @@ enabled_tools = [
   "hasdata_indeed_job_getJobDetails",
   "hasdata_indeed_listing_getJobListings",
   "hasdata_instagram_comments_getInstagramComments",
+  "hasdata_instagram_location_getInstagramLocation",
+  "hasdata_instagram_popular_getInstagramPopular",
   "hasdata_instagram_posts_getInstagramPosts",
   "hasdata_instagram_profile_getInstagramProfile",
   "hasdata_instagram_reels_getInstagramReels",
+  "hasdata_instagram_trending_getInstagramTrending",
   "hasdata_monitoring_monitors_createMonitor",
   "hasdata_monitoring_monitors_deleteMonitor",
   "hasdata_monitoring_monitors_getCheck",
@@ -70,13 +75,25 @@ enabled_tools = [
   "hasdata_redfin_property_getPropertyDetails",
   "hasdata_shopify_collections_getCollections",
   "hasdata_shopify_products_getProducts",
+  "hasdata_skyscanner_flights_getSkyscannerFlights",
+  "hasdata_skyscanner_hotels_getSkyscannerHotels",
+  "hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
   "hasdata_tiktok_comments_getTikTokComments",
+  "hasdata_tiktok_discover_getTikTokDiscover",
   "hasdata_tiktok_posts_getTikTokPosts",
   "hasdata_tiktok_profile_getTikTokProfile",
   "hasdata_tiktok_search_getTikTokSearch",
+  "hasdata_tiktok_shop_category_getTikTokShopCategory",
+  "hasdata_tiktok_shop_product_getTikTokShopProduct",
+  "hasdata_tiktok_shop_search_searchTikTokShop",
+  "hasdata_tiktok_shop_store_getTikTokShopStore",
+  "hasdata_tiktok_transcript_getTikTokTranscript",
   "hasdata_tripadvisor_place_getTripadvisorPlace",
   "hasdata_tripadvisor_reviews_getTripadvisorReviews",
   "hasdata_tripadvisor_search_getTripadvisorSearchResults",
+  "hasdata_trustpilot_company_getTrustpilotCompany",
+  "hasdata_trustpilot_reviews_getTrustpilotReviews",
+  "hasdata_trustpilot_search_getTrustpilotSearch",
   "hasdata_walmart_product_getWalmartProduct",
   "hasdata_walmart_reviews_getWalmartReviews",
   "hasdata_walmart_search_getSearchResults",
@@ -106,9 +123,6 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_amazon_product_getProductDetails]
 approval_mode = "auto"
 
-[mcp_servers.hasdata.tools.hasdata_amazon_reviews_getProductReviews]
-approval_mode = "auto"
-
 [mcp_servers.hasdata.tools.hasdata_amazon_search_getSearchResults]
 approval_mode = "auto"
 
@@ -117,6 +131,9 @@ approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_amazon_seller_products_getSellerProducts]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_baidu_serp_getBaiduSearchResults]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_bing_serp_getSearchResults]
 approval_mode = "auto"
@@ -136,6 +153,12 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_facebook_profile_getFacebookProfile]
 approval_mode = "auto"
 
+[mcp_servers.hasdata.tools.hasdata_facebook_reel_getFacebookReel]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_facebook_reels_getFacebookReels]
+approval_mode = "prompt"
+
 [mcp_servers.hasdata.tools.hasdata_gemini_chat_getGeminiAnswer]
 approval_mode = "auto"
 
@@ -144,6 +167,9 @@ approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_glassdoor_listing_getJobListings]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_glassdoor_reviews_getGlassdoorReviews]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_google_finance_finance_getGoogleFinanceQuote]
 approval_mode = "auto"
@@ -193,9 +219,6 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_google_serp_news_getGoogleNews]
 approval_mode = "auto"
 
-[mcp_servers.hasdata.tools.hasdata_google_serp_product_getProductInformation]
-approval_mode = "auto"
-
 [mcp_servers.hasdata.tools.hasdata_google_serp_serp_getSearchResults]
 approval_mode = "auto"
 
@@ -229,6 +252,12 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_instagram_comments_getInstagramComments]
 approval_mode = "auto"
 
+[mcp_servers.hasdata.tools.hasdata_instagram_location_getInstagramLocation]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_instagram_popular_getInstagramPopular]
+approval_mode = "prompt"
+
 [mcp_servers.hasdata.tools.hasdata_instagram_posts_getInstagramPosts]
 approval_mode = "auto"
 
@@ -237,6 +266,9 @@ approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_instagram_reels_getInstagramReels]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_instagram_trending_getInstagramTrending]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_monitoring_monitors_createMonitor]
 approval_mode = "auto"
@@ -292,8 +324,20 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_shopify_products_getProducts]
 approval_mode = "auto"
 
+[mcp_servers.hasdata.tools.hasdata_skyscanner_flights_getSkyscannerFlights]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_skyscanner_hotels_getSkyscannerHotels]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace]
+approval_mode = "prompt"
+
 [mcp_servers.hasdata.tools.hasdata_tiktok_comments_getTikTokComments]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_discover_getTikTokDiscover]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_tiktok_posts_getTikTokPosts]
 approval_mode = "auto"
@@ -304,6 +348,21 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_tiktok_search_getTikTokSearch]
 approval_mode = "auto"
 
+[mcp_servers.hasdata.tools.hasdata_tiktok_shop_category_getTikTokShopCategory]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_shop_product_getTikTokShopProduct]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_shop_search_searchTikTokShop]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_shop_store_getTikTokShopStore]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_transcript_getTikTokTranscript]
+approval_mode = "prompt"
+
 [mcp_servers.hasdata.tools.hasdata_tripadvisor_place_getTripadvisorPlace]
 approval_mode = "auto"
 
@@ -312,6 +371,15 @@ approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_tripadvisor_search_getTripadvisorSearchResults]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_trustpilot_company_getTrustpilotCompany]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_trustpilot_reviews_getTrustpilotReviews]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_trustpilot_search_getTrustpilotSearch]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_walmart_product_getWalmartProduct]
 approval_mode = "auto"

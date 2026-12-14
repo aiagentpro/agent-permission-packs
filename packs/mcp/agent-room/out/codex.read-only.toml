@@ -10,14 +10,16 @@ enabled_tools = [
   "room_listen",
 ]
 disabled_tools = [
+  "plaza_ask",
+  "plaza_reply",
   "room_join",
   "room_leave",
   "room_minutes",
+  "room_private",
   "room_send",
   "room_task",
   "room_upload",
   "room_webhook",
-  "room_workspace",
 ]
 default_tools_approval_mode = "prompt"
 

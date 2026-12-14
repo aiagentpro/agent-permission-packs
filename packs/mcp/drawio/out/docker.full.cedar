@@ -5,7 +5,11 @@
 permit (principal, action == MCP::Action::"invokeTool", resource)
 when { resource in MCP::Server::"drawio" && ["get_drawio_reference", "get_page", "list_pages", "open_drawio_csv", "open_drawio_mermaid", "open_drawio_xml", "search_shapes", "set_page"].contains(resource.name) };
 
+@requireApproval("agent-permission-packs asks before this tool")
+permit (principal, action == MCP::Action::"invokeTool", resource)
+when { resource in MCP::Server::"drawio" && ["create_drawio_file"].contains(resource.name) };
+
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"drawio" && !(["get_drawio_reference", "get_page", "list_pages", "open_drawio_csv", "open_drawio_mermaid", "open_drawio_xml", "search_shapes", "set_page"].contains(resource.name)) };
+when { resource in MCP::Server::"drawio" && !(["create_drawio_file", "get_drawio_reference", "get_page", "list_pages", "open_drawio_csv", "open_drawio_mermaid", "open_drawio_xml", "search_shapes", "set_page"].contains(resource.name)) };

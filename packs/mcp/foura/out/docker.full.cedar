@@ -5,7 +5,11 @@
 permit (principal, action == MCP::Action::"invokeTool", resource)
 when { resource in MCP::Server::"foura" && ["foura_auto", "foura_browser", "foura_proxy", "foura_serp", "foura_single"].contains(resource.name) };
 
+@requireApproval("agent-permission-packs asks before this tool")
+permit (principal, action == MCP::Action::"invokeTool", resource)
+when { resource in MCP::Server::"foura" && ["foura_next_part", "foura_send"].contains(resource.name) };
+
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"foura" && !(["foura_auto", "foura_browser", "foura_proxy", "foura_serp", "foura_single"].contains(resource.name)) };
+when { resource in MCP::Server::"foura" && !(["foura_auto", "foura_browser", "foura_next_part", "foura_proxy", "foura_send", "foura_serp", "foura_single"].contains(resource.name)) };

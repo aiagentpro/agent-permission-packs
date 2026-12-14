@@ -11,7 +11,7 @@ Least-privilege permissions for the drawio-mcp MCP server, ready to paste into y
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 8 | 0 | 0 | npm `@drawio/mcp` (>=1.13.1 <2.0.0) |
+| needs review | 9 | 1 | 0 | npm `@drawio/mcp` (>=1.13.1 <2.0.0) |
 
 ## Profiles
 
@@ -44,6 +44,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     "allow": [],
     "ask": [],
     "deny": [
+      "mcp__drawio__create_drawio_file",
       "mcp__drawio__get_drawio_reference",
       "mcp__drawio__get_page",
       "mcp__drawio__list_pages",
@@ -79,7 +80,9 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__drawio__search_shapes",
       "mcp__drawio__set_page"
     ],
-    "deny": []
+    "deny": [
+      "mcp__drawio__create_drawio_file"
+    ]
   }
 }
 ```
@@ -105,7 +108,9 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__drawio__search_shapes",
       "mcp__drawio__set_page"
     ],
-    "ask": [],
+    "ask": [
+      "mcp__drawio__create_drawio_file"
+    ],
     "deny": []
   }
 }
@@ -135,6 +140,7 @@ Or paste [`out/codex.read-only.toml`](./out/codex.read-only.toml) into your sett
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = []
 disabled_tools = [
+  "create_drawio_file",
   "get_drawio_reference",
   "get_page",
   "list_pages",
@@ -172,7 +178,9 @@ enabled_tools = [
   "search_shapes",
   "set_page",
 ]
-disabled_tools = []
+disabled_tools = [
+  "create_drawio_file",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.drawio.tools.get_drawio_reference]
@@ -216,6 +224,7 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 [mcp_servers.drawio]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
+  "create_drawio_file",
   "get_drawio_reference",
   "get_page",
   "list_pages",
@@ -227,6 +236,9 @@ enabled_tools = [
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
+
+[mcp_servers.drawio.tools.create_drawio_file]
+approval_mode = "prompt"
 
 [mcp_servers.drawio.tools.get_drawio_reference]
 approval_mode = "auto"
@@ -273,6 +285,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
   "permissions": {
     "allow": [],
     "deny": [
+      "Mcp(drawio:create_drawio_file)",
       "Mcp(drawio:get_drawio_reference)",
       "Mcp(drawio:get_page)",
       "Mcp(drawio:list_pages)",
@@ -298,7 +311,9 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
 {
   "permissions": {
     "allow": [],
-    "deny": []
+    "deny": [
+      "Mcp(drawio:create_drawio_file)"
+    ]
   }
 }
 ```
@@ -445,6 +460,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
+| `create_drawio_file` | destructive | deny | deny | ask | added by drift detection in 1.14.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_drawio_reference` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `get_page` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `list_pages` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |

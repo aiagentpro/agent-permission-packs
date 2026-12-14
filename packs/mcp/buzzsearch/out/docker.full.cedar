@@ -7,9 +7,9 @@ when { resource in MCP::Server::"buzzsearch" && ["ask", "generate_hooks", "get_b
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"buzzsearch" && ["search"].contains(resource.name) };
+when { resource in MCP::Server::"buzzsearch" && ["search", "write_ad"].contains(resource.name) };
 
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"buzzsearch" && !(["ask", "generate_hooks", "get_balance", "get_comments", "get_quotes", "get_search", "get_sources", "list_searches", "search"].contains(resource.name)) };
+when { resource in MCP::Server::"buzzsearch" && !(["ask", "generate_hooks", "get_balance", "get_comments", "get_quotes", "get_search", "get_sources", "list_searches", "search", "write_ad"].contains(resource.name)) };

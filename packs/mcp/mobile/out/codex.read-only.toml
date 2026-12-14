@@ -26,6 +26,7 @@ disabled_tools = [
   "mobile_clipboard",
   "mobile_double_tap_on_screen",
   "mobile_drag_on_screen",
+  "mobile_fill_text",
   "mobile_fold_device",
   "mobile_install_app",
   "mobile_launch_app",

@@ -11,7 +11,7 @@ Least-privilege permissions for the Besidka MCP server, ready to paste into your
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 67 | 23 | 1 | remote `https://besidka.com/mcp` |
+| needs review | 68 | 24 | 1 | remote `https://besidka.com/mcp` |
 
 ## Profiles
 
@@ -94,6 +94,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__besidka__delete_project_knowledge_items",
       "mcp__besidka__delete_skills",
       "mcp__besidka__disconnect_google",
+      "mcp__besidka__import_skill",
       "mcp__besidka__move_chats_to_project",
       "mcp__besidka__rename_file",
       "mcp__besidka__rename_skill",
@@ -187,6 +188,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__besidka__delete_project_knowledge_items",
       "mcp__besidka__delete_skills",
       "mcp__besidka__disconnect_google",
+      "mcp__besidka__import_skill",
       "mcp__besidka__rename_file",
       "mcp__besidka__reset_memory",
       "mcp__besidka__revoke_artifact_shares",
@@ -273,6 +275,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__besidka__delete_project_knowledge_items",
       "mcp__besidka__delete_skills",
       "mcp__besidka__disconnect_google",
+      "mcp__besidka__import_skill",
       "mcp__besidka__rename_file",
       "mcp__besidka__reset_memory",
       "mcp__besidka__revoke_artifact_shares",
@@ -366,6 +369,7 @@ disabled_tools = [
   "delete_project_knowledge_items",
   "delete_skills",
   "disconnect_google",
+  "import_skill",
   "move_chats_to_project",
   "rename_file",
   "rename_skill",
@@ -544,6 +548,7 @@ disabled_tools = [
   "delete_project_knowledge_items",
   "delete_skills",
   "disconnect_google",
+  "import_skill",
   "rename_file",
   "reset_memory",
   "revoke_artifact_shares",
@@ -738,6 +743,7 @@ enabled_tools = [
   "get_settings",
   "get_skill",
   "get_usage_stats",
+  "import_skill",
   "list_artifact_shares",
   "list_artifacts",
   "list_chats",
@@ -872,6 +878,9 @@ approval_mode = "auto"
 
 [mcp_servers.besidka.tools.get_usage_stats]
 approval_mode = "auto"
+
+[mcp_servers.besidka.tools.import_skill]
+approval_mode = "prompt"
 
 [mcp_servers.besidka.tools.list_artifact_shares]
 approval_mode = "auto"
@@ -1049,6 +1058,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(besidka:delete_project_knowledge_items)",
       "Mcp(besidka:delete_skills)",
       "Mcp(besidka:disconnect_google)",
+      "Mcp(besidka:import_skill)",
       "Mcp(besidka:move_chats_to_project)",
       "Mcp(besidka:rename_file)",
       "Mcp(besidka:rename_skill)",
@@ -1125,6 +1135,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(besidka:delete_project_knowledge_items)",
       "Mcp(besidka:delete_skills)",
       "Mcp(besidka:disconnect_google)",
+      "Mcp(besidka:import_skill)",
       "Mcp(besidka:rename_file)",
       "Mcp(besidka:reset_memory)",
       "Mcp(besidka:revoke_artifact_shares)",
@@ -1446,6 +1457,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `get_settings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_skill` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_usage_stats` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `import_skill` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `list_artifact_shares` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_artifacts` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_chats` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |

@@ -17,8 +17,12 @@ when { context.profile == "standard" && ["foura_auto", "foura_browser", "foura_p
 permit (principal, action == Action::"call_tool", resource == McpServer::"foura")
 when { context.profile == "full" && ["foura_auto", "foura_browser", "foura_proxy", "foura_serp", "foura_single"].contains(context.tool) };
 
+@approval("required")
+permit (principal, action == Action::"call_tool", resource == McpServer::"foura")
+when { context.profile == "full" && ["foura_next_part", "foura_send"].contains(context.tool) };
+
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"foura")
 when { context.profile == "full" }
-unless { ["foura_auto", "foura_browser", "foura_proxy", "foura_serp", "foura_single"].contains(context.tool) };
+unless { ["foura_auto", "foura_browser", "foura_next_part", "foura_proxy", "foura_send", "foura_serp", "foura_single"].contains(context.tool) };

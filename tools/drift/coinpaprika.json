@@ -1,8 +1,0 @@
-{
-  "pack": "coinpaprika",
-  "version": "remote",
-  "added": [],
-  "removed": [
-    "getPeopleById"
-  ]
-}

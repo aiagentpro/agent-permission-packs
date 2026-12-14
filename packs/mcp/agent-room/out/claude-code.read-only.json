@@ -7,14 +7,16 @@
     ],
     "ask": [],
     "deny": [
+      "mcp__agent-room__plaza_ask",
+      "mcp__agent-room__plaza_reply",
       "mcp__agent-room__room_join",
       "mcp__agent-room__room_leave",
       "mcp__agent-room__room_minutes",
+      "mcp__agent-room__room_private",
       "mcp__agent-room__room_send",
       "mcp__agent-room__room_task",
       "mcp__agent-room__room_upload",
-      "mcp__agent-room__room_webhook",
-      "mcp__agent-room__room_workspace"
+      "mcp__agent-room__room_webhook"
     ]
   }
 }

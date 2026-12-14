@@ -12,19 +12,14 @@ default decision := "deny"
 default violated := false
 
 classes := {
-	"clearMastraCourseHistory": "write",
-	"getMastraCourseStatus": "write",
 	"getMastraExportDetails": "write",
 	"getMastraExports": "write",
 	"getMastraHelp": "write",
 	"listMastraPackages": "write",
 	"mastraDocs": "write",
 	"mastraMigration": "write",
-	"nextMastraCourseStep": "write",
 	"readMastraDocs": "write",
 	"searchMastraDocs": "write",
-	"startMastraCourse": "write",
-	"startMastraCourseLesson": "write",
 }
 
 profiles := {

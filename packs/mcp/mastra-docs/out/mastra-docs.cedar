@@ -8,15 +8,15 @@
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"mastra-docs")
-when { context.profile == "standard" && ["clearMastraCourseHistory", "getMastraCourseStatus", "getMastraExportDetails", "getMastraExports", "getMastraHelp", "listMastraPackages", "mastraDocs", "mastraMigration", "nextMastraCourseStep", "readMastraDocs", "searchMastraDocs", "startMastraCourse", "startMastraCourseLesson"].contains(context.tool) };
+when { context.profile == "standard" && ["getMastraExportDetails", "getMastraExports", "getMastraHelp", "listMastraPackages", "mastraDocs", "mastraMigration", "readMastraDocs", "searchMastraDocs"].contains(context.tool) };
 
 // Profile: full
 
 permit (principal, action == Action::"call_tool", resource == McpServer::"mastra-docs")
-when { context.profile == "full" && ["clearMastraCourseHistory", "getMastraCourseStatus", "getMastraExportDetails", "getMastraExports", "getMastraHelp", "listMastraPackages", "mastraDocs", "mastraMigration", "nextMastraCourseStep", "readMastraDocs", "searchMastraDocs", "startMastraCourse", "startMastraCourseLesson"].contains(context.tool) };
+when { context.profile == "full" && ["getMastraExportDetails", "getMastraExports", "getMastraHelp", "listMastraPackages", "mastraDocs", "mastraMigration", "readMastraDocs", "searchMastraDocs"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"mastra-docs")
 when { context.profile == "full" }
-unless { ["clearMastraCourseHistory", "getMastraCourseStatus", "getMastraExportDetails", "getMastraExports", "getMastraHelp", "listMastraPackages", "mastraDocs", "mastraMigration", "nextMastraCourseStep", "readMastraDocs", "searchMastraDocs", "startMastraCourse", "startMastraCourseLesson"].contains(context.tool) };
+unless { ["getMastraExportDetails", "getMastraExports", "getMastraHelp", "listMastraPackages", "mastraDocs", "mastraMigration", "readMastraDocs", "searchMastraDocs"].contains(context.tool) };

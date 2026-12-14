@@ -4,4 +4,4 @@
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"mastra-docs" && ["clearMastraCourseHistory", "getMastraCourseStatus", "getMastraExportDetails", "getMastraExports", "getMastraHelp", "listMastraPackages", "mastraDocs", "mastraMigration", "nextMastraCourseStep", "readMastraDocs", "searchMastraDocs", "startMastraCourse", "startMastraCourseLesson"].contains(resource.name) };
+when { resource in MCP::Server::"mastra-docs" && ["getMastraExportDetails", "getMastraExports", "getMastraHelp", "listMastraPackages", "mastraDocs", "mastraMigration", "readMastraDocs", "searchMastraDocs"].contains(resource.name) };

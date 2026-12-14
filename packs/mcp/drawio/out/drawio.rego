@@ -12,6 +12,7 @@ default decision := "deny"
 default violated := false
 
 classes := {
+	"create_drawio_file": "destructive",
 	"get_drawio_reference": "write",
 	"get_page": "write",
 	"list_pages": "write",

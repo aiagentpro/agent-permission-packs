@@ -11,7 +11,7 @@ Least-privilege permissions for the Ekwo OS - open source accounting: ledger, in
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 90 | 21 | 5 | npm `@ekwo-ai/mcp` (>=0.29.0 <1.0.0) |
+| needs review | 96 | 27 | 5 | npm `@ekwo-ai/mcp` (>=0.29.0 <1.0.0) |
 
 ## Profiles
 
@@ -99,6 +99,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__ekwo__create_document",
       "mcp__ekwo__create_product",
       "mcp__ekwo__decline_document",
+      "mcp__ekwo__document_counts",
       "mcp__ekwo__import_bank_statement",
       "mcp__ekwo__import_books",
       "mcp__ekwo__invite_member",
@@ -106,7 +107,9 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__ekwo__lock_period",
       "mcp__ekwo__merge_contacts",
       "mcp__ekwo__opening_balance",
+      "mcp__ekwo__owed_on_documents",
       "mcp__ekwo__pin_accounts",
+      "mcp__ekwo__portfolio_lines",
       "mcp__ekwo__post_document",
       "mcp__ekwo__reconcile",
       "mcp__ekwo__reconcile_many",
@@ -122,7 +125,10 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__ekwo__revoke_share",
       "mcp__ekwo__set_closing_rate",
       "mcp__ekwo__set_contact_territory",
+      "mcp__ekwo__set_document_analytics",
       "mcp__ekwo__set_line_contact",
+      "mcp__ekwo__set_line_product",
+      "mcp__ekwo__set_line_products",
       "mcp__ekwo__set_member_role",
       "mcp__ekwo__set_number_prefix",
       "mcp__ekwo__set_preferences",
@@ -226,11 +232,14 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__ekwo__close_fiscal_year_finally",
       "mcp__ekwo__create_api_key",
       "mcp__ekwo__decline_document",
+      "mcp__ekwo__document_counts",
       "mcp__ekwo__import_books",
       "mcp__ekwo__invite_member",
       "mcp__ekwo__lock_period",
       "mcp__ekwo__merge_contacts",
       "mcp__ekwo__opening_balance",
+      "mcp__ekwo__owed_on_documents",
+      "mcp__ekwo__portfolio_lines",
       "mcp__ekwo__post_document",
       "mcp__ekwo__reconcile_with_difference",
       "mcp__ekwo__record_payment",
@@ -240,6 +249,9 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__ekwo__revoke_api_key",
       "mcp__ekwo__revoke_invitation",
       "mcp__ekwo__revoke_share",
+      "mcp__ekwo__set_document_analytics",
+      "mcp__ekwo__set_line_product",
+      "mcp__ekwo__set_line_products",
       "mcp__ekwo__set_member_role",
       "mcp__ekwo__settle_from_statement",
       "mcp__ekwo__share_document",
@@ -334,11 +346,14 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__ekwo__close_fiscal_year_finally",
       "mcp__ekwo__create_api_key",
       "mcp__ekwo__decline_document",
+      "mcp__ekwo__document_counts",
       "mcp__ekwo__import_books",
       "mcp__ekwo__invite_member",
       "mcp__ekwo__lock_period",
       "mcp__ekwo__merge_contacts",
       "mcp__ekwo__opening_balance",
+      "mcp__ekwo__owed_on_documents",
+      "mcp__ekwo__portfolio_lines",
       "mcp__ekwo__post_document",
       "mcp__ekwo__reconcile_with_difference",
       "mcp__ekwo__record_payment",
@@ -349,6 +364,9 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__ekwo__revoke_api_key",
       "mcp__ekwo__revoke_invitation",
       "mcp__ekwo__revoke_share",
+      "mcp__ekwo__set_document_analytics",
+      "mcp__ekwo__set_line_product",
+      "mcp__ekwo__set_line_products",
       "mcp__ekwo__set_member_role",
       "mcp__ekwo__settle_from_statement",
       "mcp__ekwo__share_document",
@@ -440,6 +458,7 @@ disabled_tools = [
   "create_document",
   "create_product",
   "decline_document",
+  "document_counts",
   "import_bank_statement",
   "import_books",
   "invite_member",
@@ -447,7 +466,9 @@ disabled_tools = [
   "lock_period",
   "merge_contacts",
   "opening_balance",
+  "owed_on_documents",
   "pin_accounts",
+  "portfolio_lines",
   "post_document",
   "reconcile",
   "reconcile_many",
@@ -463,7 +484,10 @@ disabled_tools = [
   "revoke_share",
   "set_closing_rate",
   "set_contact_territory",
+  "set_document_analytics",
   "set_line_contact",
+  "set_line_product",
+  "set_line_products",
   "set_member_role",
   "set_number_prefix",
   "set_preferences",
@@ -691,11 +715,14 @@ disabled_tools = [
   "close_fiscal_year_finally",
   "create_api_key",
   "decline_document",
+  "document_counts",
   "import_books",
   "invite_member",
   "lock_period",
   "merge_contacts",
   "opening_balance",
+  "owed_on_documents",
+  "portfolio_lines",
   "post_document",
   "reconcile_with_difference",
   "record_payment",
@@ -705,6 +732,9 @@ disabled_tools = [
   "revoke_api_key",
   "revoke_invitation",
   "revoke_share",
+  "set_document_analytics",
+  "set_line_product",
+  "set_line_products",
   "set_member_role",
   "settle_from_statement",
   "share_document",
@@ -941,6 +971,7 @@ enabled_tools = [
   "currency_revaluation",
   "decline_document",
   "describe_pack",
+  "document_counts",
   "ec_sales_list",
   "financial_analysis",
   "financial_statement",
@@ -971,8 +1002,10 @@ enabled_tools = [
   "matching_difference_options",
   "merge_contacts",
   "opening_balance",
+  "owed_on_documents",
   "pin_accounts",
   "portfolio_filings_touched_since",
+  "portfolio_lines",
   "portfolio_overview",
   "portfolio_upcoming_filings",
   "post_document",
@@ -993,7 +1026,10 @@ enabled_tools = [
   "search_products",
   "set_closing_rate",
   "set_contact_territory",
+  "set_document_analytics",
   "set_line_contact",
+  "set_line_product",
+  "set_line_products",
   "set_member_role",
   "set_number_prefix",
   "set_preferences",
@@ -1070,6 +1106,9 @@ approval_mode = "prompt"
 
 [mcp_servers.ekwo.tools.describe_pack]
 approval_mode = "auto"
+
+[mcp_servers.ekwo.tools.document_counts]
+approval_mode = "prompt"
 
 [mcp_servers.ekwo.tools.ec_sales_list]
 approval_mode = "auto"
@@ -1161,11 +1200,17 @@ approval_mode = "prompt"
 [mcp_servers.ekwo.tools.opening_balance]
 approval_mode = "prompt"
 
+[mcp_servers.ekwo.tools.owed_on_documents]
+approval_mode = "prompt"
+
 [mcp_servers.ekwo.tools.pin_accounts]
 approval_mode = "auto"
 
 [mcp_servers.ekwo.tools.portfolio_filings_touched_since]
 approval_mode = "auto"
+
+[mcp_servers.ekwo.tools.portfolio_lines]
+approval_mode = "prompt"
 
 [mcp_servers.ekwo.tools.portfolio_overview]
 approval_mode = "auto"
@@ -1227,8 +1272,17 @@ approval_mode = "auto"
 [mcp_servers.ekwo.tools.set_contact_territory]
 approval_mode = "auto"
 
+[mcp_servers.ekwo.tools.set_document_analytics]
+approval_mode = "prompt"
+
 [mcp_servers.ekwo.tools.set_line_contact]
 approval_mode = "auto"
+
+[mcp_servers.ekwo.tools.set_line_product]
+approval_mode = "prompt"
+
+[mcp_servers.ekwo.tools.set_line_products]
+approval_mode = "prompt"
 
 [mcp_servers.ekwo.tools.set_member_role]
 approval_mode = "prompt"
@@ -1363,6 +1417,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(ekwo:create_document)",
       "Mcp(ekwo:create_product)",
       "Mcp(ekwo:decline_document)",
+      "Mcp(ekwo:document_counts)",
       "Mcp(ekwo:import_bank_statement)",
       "Mcp(ekwo:import_books)",
       "Mcp(ekwo:invite_member)",
@@ -1370,7 +1425,9 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(ekwo:lock_period)",
       "Mcp(ekwo:merge_contacts)",
       "Mcp(ekwo:opening_balance)",
+      "Mcp(ekwo:owed_on_documents)",
       "Mcp(ekwo:pin_accounts)",
+      "Mcp(ekwo:portfolio_lines)",
       "Mcp(ekwo:post_document)",
       "Mcp(ekwo:reconcile)",
       "Mcp(ekwo:reconcile_many)",
@@ -1386,7 +1443,10 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(ekwo:revoke_share)",
       "Mcp(ekwo:set_closing_rate)",
       "Mcp(ekwo:set_contact_territory)",
+      "Mcp(ekwo:set_document_analytics)",
       "Mcp(ekwo:set_line_contact)",
+      "Mcp(ekwo:set_line_product)",
+      "Mcp(ekwo:set_line_products)",
       "Mcp(ekwo:set_member_role)",
       "Mcp(ekwo:set_number_prefix)",
       "Mcp(ekwo:set_preferences)",
@@ -1465,11 +1525,14 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(ekwo:close_fiscal_year_finally)",
       "Mcp(ekwo:create_api_key)",
       "Mcp(ekwo:decline_document)",
+      "Mcp(ekwo:document_counts)",
       "Mcp(ekwo:import_books)",
       "Mcp(ekwo:invite_member)",
       "Mcp(ekwo:lock_period)",
       "Mcp(ekwo:merge_contacts)",
       "Mcp(ekwo:opening_balance)",
+      "Mcp(ekwo:owed_on_documents)",
+      "Mcp(ekwo:portfolio_lines)",
       "Mcp(ekwo:post_document)",
       "Mcp(ekwo:reconcile_with_difference)",
       "Mcp(ekwo:record_payment)",
@@ -1479,6 +1542,9 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(ekwo:revoke_api_key)",
       "Mcp(ekwo:revoke_invitation)",
       "Mcp(ekwo:revoke_share)",
+      "Mcp(ekwo:set_document_analytics)",
+      "Mcp(ekwo:set_line_product)",
+      "Mcp(ekwo:set_line_products)",
       "Mcp(ekwo:set_member_role)",
       "Mcp(ekwo:settle_from_statement)",
       "Mcp(ekwo:share_document)",
@@ -1845,6 +1911,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `currency_revaluation` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `decline_document` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `describe_pack` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `document_counts` | destructive | deny | deny | ask | added by drift detection in 0.36.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `ec_sales_list` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `financial_analysis` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `financial_statement` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -1875,8 +1942,10 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `matching_difference_options` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `merge_contacts` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `opening_balance` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `owed_on_documents` | destructive | deny | deny | ask | added by drift detection in 0.36.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `pin_accounts` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `portfolio_filings_touched_since` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `portfolio_lines` | destructive | deny | deny | ask | added by drift detection in 0.36.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `portfolio_overview` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `portfolio_upcoming_filings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `post_document` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -1897,7 +1966,10 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `search_products` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `set_closing_rate` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `set_contact_territory` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `set_document_analytics` | destructive | deny | deny | ask | added by drift detection in 0.36.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `set_line_contact` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `set_line_product` | destructive | deny | deny | ask | added by drift detection in 0.36.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `set_line_products` | destructive | deny | deny | ask | added by drift detection in 0.36.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `set_member_role` | privilege | deny | deny | ask | heuristic: privilege keyword 'set member' _Classed from a naming heuristic; not yet reviewed._ |
 | `set_number_prefix` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `set_preferences` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |

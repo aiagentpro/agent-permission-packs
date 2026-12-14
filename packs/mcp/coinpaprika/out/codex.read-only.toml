@@ -22,7 +22,6 @@ enabled_tools = [
   "getGlobal",
   "getHistoricalTickerByContract",
   "getMappings",
-  "getPeopleById",
   "getPlatforms",
   "getTagById",
   "getTags",
@@ -90,9 +89,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.coinpaprika.tools.getMappings]
-approval_mode = "auto"
-
-[mcp_servers.coinpaprika.tools.getPeopleById]
 approval_mode = "auto"
 
 [mcp_servers.coinpaprika.tools.getPlatforms]

@@ -7,6 +7,9 @@
       "Mcp(foura:foura_serp)",
       "Mcp(foura:foura_single)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(foura:foura_next_part)",
+      "Mcp(foura:foura_send)"
+    ]
   }
 }

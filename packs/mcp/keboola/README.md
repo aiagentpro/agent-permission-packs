@@ -11,7 +11,7 @@ Least-privilege permissions for the Keboola MCP Server MCP server, ready to past
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 57 | 22 | 0 | pypi `keboola-mcp-server` (>=1.120.1,<2.0.0) |
+| needs review | 60 | 25 | 0 | pypi `keboola-mcp-server` (>=1.120.1,<2.0.0) |
 
 ## Profiles
 
@@ -71,6 +71,8 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     "deny": [
       "mcp__keboola__add_config_row",
       "mcp__keboola__approve_merge_request",
+      "mcp__keboola__change_data_app_git_repository",
+      "mcp__keboola__check_data_app_git_repository",
       "mcp__keboola__create_conditional_flow",
       "mcp__keboola__create_config",
       "mcp__keboola__create_flow",
@@ -101,7 +103,8 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__keboola__update_flow",
       "mcp__keboola__update_merge_request",
       "mcp__keboola__update_project_description",
-      "mcp__keboola__update_sql_transformation"
+      "mcp__keboola__update_sql_transformation",
+      "mcp__keboola__update_table_clustering"
     ]
   }
 }
@@ -159,6 +162,8 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     ],
     "deny": [
       "mcp__keboola__approve_merge_request",
+      "mcp__keboola__change_data_app_git_repository",
+      "mcp__keboola__check_data_app_git_repository",
       "mcp__keboola__create_merge_request",
       "mcp__keboola__delete_python_js_data_app_draft",
       "mcp__keboola__deploy_data_app",
@@ -179,7 +184,8 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__keboola__update_flow",
       "mcp__keboola__update_merge_request",
       "mcp__keboola__update_project_description",
-      "mcp__keboola__update_sql_transformation"
+      "mcp__keboola__update_sql_transformation",
+      "mcp__keboola__update_table_clustering"
     ]
   }
 }
@@ -234,6 +240,8 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
     ],
     "ask": [
       "mcp__keboola__approve_merge_request",
+      "mcp__keboola__change_data_app_git_repository",
+      "mcp__keboola__check_data_app_git_repository",
       "mcp__keboola__create_merge_request",
       "mcp__keboola__create_oauth_url",
       "mcp__keboola__delete_python_js_data_app_draft",
@@ -255,7 +263,8 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__keboola__update_flow",
       "mcp__keboola__update_merge_request",
       "mcp__keboola__update_project_description",
-      "mcp__keboola__update_sql_transformation"
+      "mcp__keboola__update_sql_transformation",
+      "mcp__keboola__update_table_clustering"
     ],
     "deny": []
   }
@@ -313,6 +322,8 @@ enabled_tools = [
 disabled_tools = [
   "add_config_row",
   "approve_merge_request",
+  "change_data_app_git_repository",
+  "check_data_app_git_repository",
   "create_conditional_flow",
   "create_config",
   "create_flow",
@@ -344,6 +355,7 @@ disabled_tools = [
   "update_merge_request",
   "update_project_description",
   "update_sql_transformation",
+  "update_table_clustering",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -474,6 +486,8 @@ enabled_tools = [
 ]
 disabled_tools = [
   "approve_merge_request",
+  "change_data_app_git_repository",
+  "check_data_app_git_repository",
   "create_merge_request",
   "delete_python_js_data_app_draft",
   "deploy_data_app",
@@ -495,6 +509,7 @@ disabled_tools = [
   "update_merge_request",
   "update_project_description",
   "update_sql_transformation",
+  "update_table_clustering",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -622,6 +637,8 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 enabled_tools = [
   "add_config_row",
   "approve_merge_request",
+  "change_data_app_git_repository",
+  "check_data_app_git_repository",
   "create_conditional_flow",
   "create_config",
   "create_flow",
@@ -676,6 +693,7 @@ enabled_tools = [
   "update_merge_request",
   "update_project_description",
   "update_sql_transformation",
+  "update_table_clustering",
   "validate_semantic_query",
 ]
 disabled_tools = []
@@ -685,6 +703,12 @@ default_tools_approval_mode = "prompt"
 approval_mode = "auto"
 
 [mcp_servers.keboola.tools.approve_merge_request]
+approval_mode = "prompt"
+
+[mcp_servers.keboola.tools.change_data_app_git_repository]
+approval_mode = "prompt"
+
+[mcp_servers.keboola.tools.check_data_app_git_repository]
 approval_mode = "prompt"
 
 [mcp_servers.keboola.tools.create_conditional_flow]
@@ -849,6 +873,9 @@ approval_mode = "prompt"
 [mcp_servers.keboola.tools.update_sql_transformation]
 approval_mode = "prompt"
 
+[mcp_servers.keboola.tools.update_table_clustering]
+approval_mode = "prompt"
+
 [mcp_servers.keboola.tools.validate_semantic_query]
 approval_mode = "auto"
 ```
@@ -900,6 +927,8 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
     "deny": [
       "Mcp(keboola:add_config_row)",
       "Mcp(keboola:approve_merge_request)",
+      "Mcp(keboola:change_data_app_git_repository)",
+      "Mcp(keboola:check_data_app_git_repository)",
       "Mcp(keboola:create_conditional_flow)",
       "Mcp(keboola:create_config)",
       "Mcp(keboola:create_flow)",
@@ -930,7 +959,8 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(keboola:update_flow)",
       "Mcp(keboola:update_merge_request)",
       "Mcp(keboola:update_project_description)",
-      "Mcp(keboola:update_sql_transformation)"
+      "Mcp(keboola:update_sql_transformation)",
+      "Mcp(keboola:update_table_clustering)"
     ]
   }
 }
@@ -975,6 +1005,8 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
     ],
     "deny": [
       "Mcp(keboola:approve_merge_request)",
+      "Mcp(keboola:change_data_app_git_repository)",
+      "Mcp(keboola:check_data_app_git_repository)",
       "Mcp(keboola:create_merge_request)",
       "Mcp(keboola:delete_python_js_data_app_draft)",
       "Mcp(keboola:deploy_data_app)",
@@ -995,7 +1027,8 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(keboola:update_flow)",
       "Mcp(keboola:update_merge_request)",
       "Mcp(keboola:update_project_description)",
-      "Mcp(keboola:update_sql_transformation)"
+      "Mcp(keboola:update_sql_transformation)",
+      "Mcp(keboola:update_table_clustering)"
     ]
   }
 }
@@ -1248,6 +1281,8 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | --- | --- | --- | --- | --- | --- |
 | `add_config_row` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `approve_merge_request` | destructive | deny | deny | ask | heuristic: destructive keyword 'merge' _Classed from a naming heuristic; not yet reviewed._ |
+| `change_data_app_git_repository` | destructive | deny | deny | ask | added by drift detection in 1.127.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `check_data_app_git_repository` | destructive | deny | deny | ask | added by drift detection in 1.127.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `create_conditional_flow` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `create_config` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `create_flow` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -1302,6 +1337,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `update_merge_request` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `update_project_description` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `update_sql_transformation` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `update_table_clustering` | destructive | deny | deny | ask | added by drift detection in 1.127.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `validate_semantic_query` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 
 ## Known limits by target

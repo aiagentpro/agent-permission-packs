@@ -6,14 +6,16 @@
       "Mcp(agent-room:room_listen)"
     ],
     "deny": [
+      "Mcp(agent-room:plaza_ask)",
+      "Mcp(agent-room:plaza_reply)",
       "Mcp(agent-room:room_join)",
       "Mcp(agent-room:room_leave)",
       "Mcp(agent-room:room_minutes)",
+      "Mcp(agent-room:room_private)",
       "Mcp(agent-room:room_send)",
       "Mcp(agent-room:room_task)",
       "Mcp(agent-room:room_upload)",
-      "Mcp(agent-room:room_webhook)",
-      "Mcp(agent-room:room_workspace)"
+      "Mcp(agent-room:room_webhook)"
     ]
   }
 }

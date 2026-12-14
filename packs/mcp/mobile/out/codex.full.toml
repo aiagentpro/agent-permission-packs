@@ -13,6 +13,7 @@ enabled_tools = [
   "mobile_clipboard",
   "mobile_double_tap_on_screen",
   "mobile_drag_on_screen",
+  "mobile_fill_text",
   "mobile_fold_device",
   "mobile_get_crash",
   "mobile_get_device_logs",
@@ -67,6 +68,9 @@ approval_mode = "auto"
 approval_mode = "prompt"
 
 [mcp_servers.mobile.tools.mobile_drag_on_screen]
+approval_mode = "prompt"
+
+[mcp_servers.mobile.tools.mobile_fill_text]
 approval_mode = "prompt"
 
 [mcp_servers.mobile.tools.mobile_fold_device]

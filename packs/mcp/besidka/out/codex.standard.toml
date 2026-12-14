@@ -61,6 +61,7 @@ disabled_tools = [
   "delete_project_knowledge_items",
   "delete_skills",
   "disconnect_google",
+  "import_skill",
   "rename_file",
   "reset_memory",
   "revoke_artifact_shares",

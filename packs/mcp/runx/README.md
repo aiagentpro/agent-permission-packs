@@ -11,7 +11,7 @@ Least-privilege permissions for the runx MCP server, ready to paste into your ag
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 2 | 0 | 0 | remote `https://api.runx.ai/mcp` |
+| needs review | 2 | 2 | 0 | remote `https://api.runx.ai/mcp` |
 
 ## Profiles
 
@@ -41,12 +41,12 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
 ```json
 {
   "permissions": {
-    "allow": [
-      "mcp__runx__get_skill",
-      "mcp__runx__search_skills"
-    ],
+    "allow": [],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__runx__skill_inspect",
+      "mcp__runx__skill_search"
+    ]
   }
 }
 ```
@@ -62,12 +62,12 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
 ```json
 {
   "permissions": {
-    "allow": [
-      "mcp__runx__get_skill",
-      "mcp__runx__search_skills"
-    ],
+    "allow": [],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__runx__skill_inspect",
+      "mcp__runx__skill_search"
+    ]
   }
 }
 ```
@@ -83,11 +83,11 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
 ```json
 {
   "permissions": {
-    "allow": [
-      "mcp__runx__get_skill",
-      "mcp__runx__search_skills"
+    "allow": [],
+    "ask": [
+      "mcp__runx__skill_inspect",
+      "mcp__runx__skill_search"
     ],
-    "ask": [],
     "deny": []
   }
 }
@@ -115,18 +115,12 @@ Or paste [`out/codex.read-only.toml`](./out/codex.read-only.toml) into your sett
 
 [mcp_servers.runx]
 # Only these tools are exposed; tools the server adds later stay disabled.
-enabled_tools = [
-  "get_skill",
-  "search_skills",
+enabled_tools = []
+disabled_tools = [
+  "skill_inspect",
+  "skill_search",
 ]
-disabled_tools = []
 default_tools_approval_mode = "prompt"
-
-[mcp_servers.runx.tools.get_skill]
-approval_mode = "auto"
-
-[mcp_servers.runx.tools.search_skills]
-approval_mode = "auto"
 ```
 
 #### Codex, standard
@@ -144,18 +138,12 @@ Or paste [`out/codex.standard.toml`](./out/codex.standard.toml) into your settin
 
 [mcp_servers.runx]
 # Only these tools are exposed; tools the server adds later stay disabled.
-enabled_tools = [
-  "get_skill",
-  "search_skills",
+enabled_tools = []
+disabled_tools = [
+  "skill_inspect",
+  "skill_search",
 ]
-disabled_tools = []
 default_tools_approval_mode = "prompt"
-
-[mcp_servers.runx.tools.get_skill]
-approval_mode = "auto"
-
-[mcp_servers.runx.tools.search_skills]
-approval_mode = "auto"
 ```
 
 #### Codex, full
@@ -174,17 +162,17 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 [mcp_servers.runx]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
-  "get_skill",
-  "search_skills",
+  "skill_inspect",
+  "skill_search",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
 
-[mcp_servers.runx.tools.get_skill]
-approval_mode = "auto"
+[mcp_servers.runx.tools.skill_inspect]
+approval_mode = "prompt"
 
-[mcp_servers.runx.tools.search_skills]
-approval_mode = "auto"
+[mcp_servers.runx.tools.skill_search]
+approval_mode = "prompt"
 ```
 
 Format reference: https://developers.openai.com/codex/mcp
@@ -205,11 +193,11 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
 ```json
 {
   "permissions": {
-    "allow": [
-      "Mcp(runx:get_skill)",
-      "Mcp(runx:search_skills)"
-    ],
-    "deny": []
+    "allow": [],
+    "deny": [
+      "Mcp(runx:skill_inspect)",
+      "Mcp(runx:skill_search)"
+    ]
   }
 }
 ```
@@ -225,11 +213,11 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
 ```json
 {
   "permissions": {
-    "allow": [
-      "Mcp(runx:get_skill)",
-      "Mcp(runx:search_skills)"
-    ],
-    "deny": []
+    "allow": [],
+    "deny": [
+      "Mcp(runx:skill_inspect)",
+      "Mcp(runx:skill_search)"
+    ]
   }
 }
 ```
@@ -245,10 +233,7 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
 ```json
 {
   "permissions": {
-    "allow": [
-      "Mcp(runx:get_skill)",
-      "Mcp(runx:search_skills)"
-    ],
+    "allow": [],
     "deny": []
   }
 }
@@ -271,10 +256,7 @@ Or paste [`out/cursor-ide.read-only.json`](./out/cursor-ide.read-only.json) into
 
 ```json
 {
-  "mcpAllowlist": [
-    "runx:get_skill",
-    "runx:search_skills"
-  ]
+  "mcpAllowlist": []
 }
 ```
 
@@ -288,10 +270,7 @@ Or paste [`out/cursor-ide.standard.json`](./out/cursor-ide.standard.json) into y
 
 ```json
 {
-  "mcpAllowlist": [
-    "runx:get_skill",
-    "runx:search_skills"
-  ]
+  "mcpAllowlist": []
 }
 ```
 
@@ -305,10 +284,7 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
 
 ```json
 {
-  "mcpAllowlist": [
-    "runx:get_skill",
-    "runx:search_skills"
-  ]
+  "mcpAllowlist": []
 }
 ```
 
@@ -348,7 +324,6 @@ Language reference: https://www.openpolicyagent.org/docs/policy-language
 One policy file per profile: [`read-only`](./out/docker.read-only.cedar), [`standard`](./out/docker.standard.cedar), [`full`](./out/docker.full.cedar).
 
 - Paste one profile's file into a policy in Docker Home (AI Platform, MCP access) or send it through the AI Governance API as `cedar_v1`, and assign it to an org or team.
-- Policies match tools of `MCP::Server::"runx"`, the name the server is registered under.
 - A permit annotated `@requireApproval` asks the user before the call runs.
 
 Language reference: https://docs.docker.com/ai/governance/reference/mcp-policy/
@@ -360,7 +335,7 @@ Language reference: https://docs.docker.com/ai/governance/reference/mcp-policy/
 
 One policy file per profile: [`read-only`](./out/toolhive.read-only.yaml), [`standard`](./out/toolhive.standard.yaml), [`full`](./out/toolhive.full.yaml).
 
-- Run the server with `thv run --name runx --authz-config <file>`, using the file for the profile you want.
+- Run the server with `thv run --name <server> --authz-config <file>`, using the file for the profile you want.
 - ToolHive has no approval step, so tools that would ask are denied.
 
 Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
@@ -371,8 +346,8 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `get_skill` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `search_skills` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `skill_inspect` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `skill_search` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 
 ## Known limits by target
 

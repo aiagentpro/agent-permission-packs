@@ -23,10 +23,10 @@ when { context.profile == "full" && ["project_knowledge", "project_memory", "roo
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"agent-room")
-when { context.profile == "full" && ["room_send", "room_task", "room_webhook", "room_workspace"].contains(context.tool) };
+when { context.profile == "full" && ["plaza_ask", "plaza_reply", "room_private", "room_send", "room_task", "room_webhook"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"agent-room")
 when { context.profile == "full" }
-unless { ["project_knowledge", "project_memory", "room_join", "room_leave", "room_listen", "room_minutes", "room_send", "room_task", "room_upload", "room_webhook", "room_workspace"].contains(context.tool) };
+unless { ["plaza_ask", "plaza_reply", "project_knowledge", "project_memory", "room_join", "room_leave", "room_listen", "room_minutes", "room_private", "room_send", "room_task", "room_upload", "room_webhook"].contains(context.tool) };

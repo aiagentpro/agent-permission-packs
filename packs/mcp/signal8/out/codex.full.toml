@@ -12,18 +12,25 @@ enabled_tools = [
   "get_analyst_estimates",
   "get_analyst_grades",
   "get_baby_shelf_capacity",
+  "get_borrow_history",
   "get_cash_history",
   "get_cash_position",
   "get_cash_runway_calendar",
+  "get_catalyst_calendar",
   "get_clinical_trials",
   "get_company_profile",
   "get_compliance",
+  "get_delisting_determinations",
   "get_dilution_coverage",
+  "get_dilution_coverage_list",
   "get_dilution_history",
   "get_dilution_instruments",
   "get_dilution_performance",
   "get_dilution_risk",
   "get_dilution_snapshot",
+  "get_distress_watch",
+  "get_domicile_history",
+  "get_domicile_moves",
   "get_donor_aggregates",
   "get_earnings",
   "get_earnings_calendar",
@@ -58,13 +65,21 @@ enabled_tools = [
   "get_institutions",
   "get_institutions_leaderboards",
   "get_intraday_bars",
+  "get_ipo_lockup",
   "get_learn_guide",
   "get_legislative_calendar",
+  "get_listing_events",
+  "get_listing_notices",
+  "get_live_rvol",
   "get_market_breadth",
   "get_market_metrics",
   "get_market_news",
+  "get_market_regime_history",
   "get_news",
+  "get_offering_statistics",
+  "get_offshore_domicile_moves",
   "get_ownership",
+  "get_pending_suspension_list",
   "get_policy_events",
   "get_policy_trade_leaderboard",
   "get_policy_trade_overlap",
@@ -93,6 +108,7 @@ enabled_tools = [
   "get_recent_congressional_votes",
   "get_recent_material_filings",
   "get_recent_uplistings",
+  "get_recently_delisted",
   "get_recently_sponsored_bills",
   "get_reverse_split_authority",
   "get_reverse_split_lifecycle",
@@ -102,13 +118,18 @@ enabled_tools = [
   "get_short_interest",
   "get_split_history",
   "get_split_performance",
+  "get_ssr_list",
+  "get_stock_offerings",
   "get_stock_price_change",
+  "get_stream_events",
   "get_top_movers",
   "get_trading_halts",
+  "get_underwriter_stats",
   "get_upcoming_reverse_splits",
   "get_volume_profile",
   "lookup_accession_number",
   "screen_companies",
+  "screen_listing_risk",
   "screen_must_raise",
   "screen_sec_filings",
   "screen_sec_filings_performance",
@@ -143,6 +164,9 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_baby_shelf_capacity]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_borrow_history]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_cash_history]
 approval_mode = "auto"
 
@@ -151,6 +175,9 @@ approval_mode = "auto"
 
 [mcp_servers.signal8.tools.get_cash_runway_calendar]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_catalyst_calendar]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_clinical_trials]
 approval_mode = "auto"
@@ -161,8 +188,14 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_compliance]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_delisting_determinations]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_dilution_coverage]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_dilution_coverage_list]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_dilution_history]
 approval_mode = "auto"
@@ -178,6 +211,15 @@ approval_mode = "auto"
 
 [mcp_servers.signal8.tools.get_dilution_snapshot]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_distress_watch]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_domicile_history]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_domicile_moves]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_donor_aggregates]
 approval_mode = "auto"
@@ -281,11 +323,23 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_intraday_bars]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_ipo_lockup]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_learn_guide]
 approval_mode = "auto"
 
 [mcp_servers.signal8.tools.get_legislative_calendar]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_listing_events]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_listing_notices]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_live_rvol]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_market_breadth]
 approval_mode = "auto"
@@ -296,11 +350,23 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_market_news]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_market_regime_history]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_news]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_offering_statistics]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_offshore_domicile_moves]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_ownership]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_pending_suspension_list]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_policy_events]
 approval_mode = "auto"
@@ -386,6 +452,9 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_recent_uplistings]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_recently_delisted]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_recently_sponsored_bills]
 approval_mode = "auto"
 
@@ -413,14 +482,26 @@ approval_mode = "auto"
 [mcp_servers.signal8.tools.get_split_performance]
 approval_mode = "auto"
 
+[mcp_servers.signal8.tools.get_ssr_list]
+approval_mode = "prompt"
+
+[mcp_servers.signal8.tools.get_stock_offerings]
+approval_mode = "prompt"
+
 [mcp_servers.signal8.tools.get_stock_price_change]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_stream_events]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_top_movers]
 approval_mode = "auto"
 
 [mcp_servers.signal8.tools.get_trading_halts]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.get_underwriter_stats]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.get_upcoming_reverse_splits]
 approval_mode = "auto"
@@ -433,6 +514,9 @@ approval_mode = "auto"
 
 [mcp_servers.signal8.tools.screen_companies]
 approval_mode = "auto"
+
+[mcp_servers.signal8.tools.screen_listing_risk]
+approval_mode = "prompt"
 
 [mcp_servers.signal8.tools.screen_must_raise]
 approval_mode = "auto"

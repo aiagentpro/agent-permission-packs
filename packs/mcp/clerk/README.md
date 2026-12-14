@@ -11,7 +11,7 @@ Least-privilege permissions for the Clerk MCP server, ready to paste into your a
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 43 | 5 | 0 | remote `https://mcp.clerk.com/mcp` |
+| needs review | 49 | 11 | 0 | remote `https://mcp.clerk.com/mcp` |
 
 ## Profiles
 
@@ -70,6 +70,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     "deny": [
       "mcp__clerk__check_domain_dns",
       "mcp__clerk__check_mcp_server",
+      "mcp__clerk__claim_application",
       "mcp__clerk__configure_mcp_server",
       "mcp__clerk__create_android_application",
       "mcp__clerk__create_application",
@@ -81,6 +82,11 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__clerk__create_test_session",
       "mcp__clerk__create_user",
       "mcp__clerk__enable_native_api",
+      "mcp__clerk__get_agent_activity",
+      "mcp__clerk__get_mcp_analytics_report",
+      "mcp__clerk__get_organization_activity",
+      "mcp__clerk__get_user_activity",
+      "mcp__clerk__list_mcp_analytics_events",
       "mcp__clerk__patch_instance_config",
       "mcp__clerk__put_instance_config",
       "mcp__clerk__reply_to_support_ticket",
@@ -147,8 +153,14 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__clerk__update_user"
     ],
     "deny": [
+      "mcp__clerk__claim_application",
       "mcp__clerk__configure_mcp_server",
       "mcp__clerk__create_production_instance",
+      "mcp__clerk__get_agent_activity",
+      "mcp__clerk__get_mcp_analytics_report",
+      "mcp__clerk__get_organization_activity",
+      "mcp__clerk__get_user_activity",
+      "mcp__clerk__list_mcp_analytics_events",
       "mcp__clerk__patch_instance_config",
       "mcp__clerk__put_instance_config",
       "mcp__clerk__update_user_metadata"
@@ -204,11 +216,17 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
     ],
     "ask": [
       "mcp__clerk__check_mcp_server",
+      "mcp__clerk__claim_application",
       "mcp__clerk__configure_mcp_server",
       "mcp__clerk__create_browser_session",
       "mcp__clerk__create_production_instance",
       "mcp__clerk__create_support_ticket",
       "mcp__clerk__create_test_session",
+      "mcp__clerk__get_agent_activity",
+      "mcp__clerk__get_mcp_analytics_report",
+      "mcp__clerk__get_organization_activity",
+      "mcp__clerk__get_user_activity",
+      "mcp__clerk__list_mcp_analytics_events",
       "mcp__clerk__patch_instance_config",
       "mcp__clerk__put_instance_config",
       "mcp__clerk__reply_to_support_ticket",
@@ -270,6 +288,7 @@ enabled_tools = [
 disabled_tools = [
   "check_domain_dns",
   "check_mcp_server",
+  "claim_application",
   "configure_mcp_server",
   "create_android_application",
   "create_application",
@@ -281,6 +300,11 @@ disabled_tools = [
   "create_test_session",
   "create_user",
   "enable_native_api",
+  "get_agent_activity",
+  "get_mcp_analytics_report",
+  "get_organization_activity",
+  "get_user_activity",
+  "list_mcp_analytics_events",
   "patch_instance_config",
   "put_instance_config",
   "reply_to_support_ticket",
@@ -417,8 +441,14 @@ enabled_tools = [
   "whoami",
 ]
 disabled_tools = [
+  "claim_application",
   "configure_mcp_server",
   "create_production_instance",
+  "get_agent_activity",
+  "get_mcp_analytics_report",
+  "get_organization_activity",
+  "get_user_activity",
+  "list_mcp_analytics_events",
   "patch_instance_config",
   "put_instance_config",
   "update_user_metadata",
@@ -558,6 +588,7 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 enabled_tools = [
   "check_domain_dns",
   "check_mcp_server",
+  "claim_application",
   "clerk_sdk_snippet",
   "configure_mcp_server",
   "create_android_application",
@@ -570,20 +601,25 @@ enabled_tools = [
   "create_test_session",
   "create_user",
   "enable_native_api",
+  "get_agent_activity",
   "get_application",
   "get_deploy_oauth_providers",
   "get_domain_status",
   "get_instance_config",
   "get_instance_config_schema",
+  "get_mcp_analytics_report",
   "get_organization",
+  "get_organization_activity",
   "get_support_ticket",
   "get_user",
+  "get_user_activity",
   "list_application_feedback",
   "list_applications",
   "list_clerk_sdk_snippets",
   "list_domains",
   "list_log_group_events",
   "list_logs",
+  "list_mcp_analytics_events",
   "list_native_applications",
   "list_organization_memberships",
   "list_organizations",
@@ -607,6 +643,9 @@ default_tools_approval_mode = "prompt"
 approval_mode = "auto"
 
 [mcp_servers.clerk.tools.check_mcp_server]
+approval_mode = "prompt"
+
+[mcp_servers.clerk.tools.claim_application]
 approval_mode = "prompt"
 
 [mcp_servers.clerk.tools.clerk_sdk_snippet]
@@ -645,6 +684,9 @@ approval_mode = "auto"
 [mcp_servers.clerk.tools.enable_native_api]
 approval_mode = "auto"
 
+[mcp_servers.clerk.tools.get_agent_activity]
+approval_mode = "prompt"
+
 [mcp_servers.clerk.tools.get_application]
 approval_mode = "auto"
 
@@ -660,14 +702,23 @@ approval_mode = "auto"
 [mcp_servers.clerk.tools.get_instance_config_schema]
 approval_mode = "auto"
 
+[mcp_servers.clerk.tools.get_mcp_analytics_report]
+approval_mode = "prompt"
+
 [mcp_servers.clerk.tools.get_organization]
 approval_mode = "auto"
+
+[mcp_servers.clerk.tools.get_organization_activity]
+approval_mode = "prompt"
 
 [mcp_servers.clerk.tools.get_support_ticket]
 approval_mode = "auto"
 
 [mcp_servers.clerk.tools.get_user]
 approval_mode = "auto"
+
+[mcp_servers.clerk.tools.get_user_activity]
+approval_mode = "prompt"
 
 [mcp_servers.clerk.tools.list_application_feedback]
 approval_mode = "auto"
@@ -686,6 +737,9 @@ approval_mode = "auto"
 
 [mcp_servers.clerk.tools.list_logs]
 approval_mode = "auto"
+
+[mcp_servers.clerk.tools.list_mcp_analytics_events]
+approval_mode = "prompt"
 
 [mcp_servers.clerk.tools.list_native_applications]
 approval_mode = "auto"
@@ -779,6 +833,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
     "deny": [
       "Mcp(clerk:check_domain_dns)",
       "Mcp(clerk:check_mcp_server)",
+      "Mcp(clerk:claim_application)",
       "Mcp(clerk:configure_mcp_server)",
       "Mcp(clerk:create_android_application)",
       "Mcp(clerk:create_application)",
@@ -790,6 +845,11 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(clerk:create_test_session)",
       "Mcp(clerk:create_user)",
       "Mcp(clerk:enable_native_api)",
+      "Mcp(clerk:get_agent_activity)",
+      "Mcp(clerk:get_mcp_analytics_report)",
+      "Mcp(clerk:get_organization_activity)",
+      "Mcp(clerk:get_user_activity)",
+      "Mcp(clerk:list_mcp_analytics_events)",
       "Mcp(clerk:patch_instance_config)",
       "Mcp(clerk:put_instance_config)",
       "Mcp(clerk:reply_to_support_ticket)",
@@ -839,8 +899,14 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(clerk:whoami)"
     ],
     "deny": [
+      "Mcp(clerk:claim_application)",
       "Mcp(clerk:configure_mcp_server)",
       "Mcp(clerk:create_production_instance)",
+      "Mcp(clerk:get_agent_activity)",
+      "Mcp(clerk:get_mcp_analytics_report)",
+      "Mcp(clerk:get_organization_activity)",
+      "Mcp(clerk:get_user_activity)",
+      "Mcp(clerk:list_mcp_analytics_events)",
       "Mcp(clerk:patch_instance_config)",
       "Mcp(clerk:put_instance_config)",
       "Mcp(clerk:update_user_metadata)"
@@ -1090,6 +1156,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | --- | --- | --- | --- | --- | --- |
 | `check_domain_dns` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `check_mcp_server` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `claim_application` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `clerk_sdk_snippet` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `configure_mcp_server` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `create_android_application` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -1102,20 +1169,25 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `create_test_session` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `create_user` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `enable_native_api` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_agent_activity` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_application` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_deploy_oauth_providers` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_domain_status` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_instance_config` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_instance_config_schema` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_mcp_analytics_report` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_organization` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_organization_activity` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get_support_ticket` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get_user` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `get_user_activity` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `list_application_feedback` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_applications` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_clerk_sdk_snippets` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_domains` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_log_group_events` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_logs` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `list_mcp_analytics_events` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `list_native_applications` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_organization_memberships` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list_organizations` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
