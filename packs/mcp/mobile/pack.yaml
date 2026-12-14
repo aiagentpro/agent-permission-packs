@@ -44,3 +44,4 @@ tools:
   mobile_terminate_app: { class: destructive, notes: "heuristic: destructive keyword 'terminate'", source: heuristic }
   mobile_type_keys: { class: egress, source: annotation }
   mobile_uninstall_app: { class: destructive, source: annotation }
+  mobile_fill_text: { class: destructive, notes: "added by drift detection in 1.0.22; not yet classed", source: drift }
