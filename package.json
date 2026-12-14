@@ -71,7 +71,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@cedar-policy/cedar-wasm": "4.14.0",
+    "@cedar-policy/cedar-wasm": "4.15.0",
     "@decimalturn/toml-patch": "^3.3.5",
     "ajv": "^8.20.0",
     "diff": "9.0.0",
