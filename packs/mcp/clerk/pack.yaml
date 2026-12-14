@@ -51,3 +51,9 @@ tools:
   update_user: { class: write, source: annotation }
   update_user_metadata: { class: destructive, source: annotation }
   whoami: { class: read, source: annotation }
+  claim_application: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  get_agent_activity: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  get_mcp_analytics_report: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  get_organization_activity: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  get_user_activity: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  list_mcp_analytics_events: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
