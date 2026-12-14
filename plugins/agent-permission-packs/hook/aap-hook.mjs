@@ -9637,6 +9637,17 @@ var expandHome = (p, ctx) => {
   if (m) return path.join(home, m[1] ?? "");
   return ctx.platform === "win32" ? path.normalize(p) : p;
 };
+var relocate = (p, dirs, ctx) => {
+  const path = pathModule(ctx.platform);
+  for (const d of dirs) {
+    const target = ctx.env[d.env]?.trim();
+    if (!target) continue;
+    if (p === d.home) return target;
+    if (p.startsWith(`${d.home}/`)) return path.join(target, p.slice(d.home.length + 1));
+    if (d.files?.includes(p)) return path.join(target, path.basename(p));
+  }
+  return p;
+};
 var resolvePath = (p, base, ctx) => {
   const path = pathModule(ctx.platform);
   const expanded = expandHome(p, ctx);
@@ -12069,7 +12080,7 @@ var parseServerFile = (abs, text, label) => abs.endsWith(".toml") ? parseToml(te
 var readSources = (io, config) => {
   const out = { servers: [], rules: [], warnings: [] };
   for (const spec of config.sources) {
-    const abs = resolvePath(spec.path, io.cwd, io);
+    const abs = resolvePath(relocate(spec.path, config.config_dirs ?? [], io), io.cwd, io);
     if (!existsSync2(abs) || !statSync(abs).isFile()) continue;
     const label = displayPath(abs, io.cwd, io);
     let text;

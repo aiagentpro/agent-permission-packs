@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-14
+
+### Fixed
+
+- Codex plugin: the manifest moved to `.codex-plugin/plugin.json`, where Codex reads it. In 1.1.0 Codex installed the plugin but loaded none of its hooks, so no call was checked. A test now installs the plugin into a real Codex and asks Codex which hooks it loaded.
+- `scan`, `add` and the plugin hook follow `CODEX_HOME` and `CLAUDE_CONFIG_DIR` when the agent's config folder was moved (set in `config/scan.yaml` under `config_dirs`). Before, servers configured there were not found and the hook gave no decision.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
