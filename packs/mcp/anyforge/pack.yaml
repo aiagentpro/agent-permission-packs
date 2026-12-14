@@ -476,3 +476,17 @@ tools:
   anyforge_withdraw_program_join_request: { class: destructive, source: annotation }
   anyforge_withdraw_status_page_publication: { class: destructive, source: annotation }
   anyforge_write_studio_workspace_file: { class: destructive, source: annotation }
+  anyforge_acknowledge_spec_change: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_answer_feedback: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_clone_program: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_comment_feedback: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_comment_on_program_decision: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_delete_codebase: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_exclude_repo_from_index: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_get_program_decisions: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_include_repo_in_index: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_link_feedback: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_list_repo_index_exclusions: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_reopen_feedback: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_update_feedback: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
+  anyforge_withdraw_feedback: { class: destructive, notes: "added by drift detection in 3.31.0; not yet classed", source: drift }
