@@ -11,6 +11,8 @@
       "mcp__drawio__search_shapes",
       "mcp__drawio__set_page"
     ],
-    "deny": []
+    "deny": [
+      "mcp__drawio__create_drawio_file"
+    ]
   }
 }

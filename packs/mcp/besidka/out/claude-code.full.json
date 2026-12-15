@@ -57,6 +57,7 @@
       "mcp__besidka__delete_project_knowledge_items",
       "mcp__besidka__delete_skills",
       "mcp__besidka__disconnect_google",
+      "mcp__besidka__import_skill",
       "mcp__besidka__rename_file",
       "mcp__besidka__reset_memory",
       "mcp__besidka__revoke_artifact_shares",

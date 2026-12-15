@@ -8,6 +8,8 @@ enabled_tools = [
   "appwrite_call_tool",
   "appwrite_call_write_tool",
   "appwrite_create_zero_project",
+  "appwrite_delete_zero_project",
+  "appwrite_extend_zero_project",
   "appwrite_get_context",
   "appwrite_get_zero_project",
   "appwrite_search_tools",
@@ -22,6 +24,12 @@ approval_mode = "auto"
 approval_mode = "prompt"
 
 [mcp_servers.appwrite.tools.appwrite_create_zero_project]
+approval_mode = "prompt"
+
+[mcp_servers.appwrite.tools.appwrite_delete_zero_project]
+approval_mode = "prompt"
+
+[mcp_servers.appwrite.tools.appwrite_extend_zero_project]
 approval_mode = "prompt"
 
 [mcp_servers.appwrite.tools.appwrite_get_context]

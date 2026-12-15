@@ -163,6 +163,31 @@ describe("add", () => {
     expect(Object.keys(doc.mcp_servers)).toEqual(["work-tracker"]);
   });
 
+  it("writes the user scope into the folder CODEX_HOME names", async () => {
+    const t = setup();
+    const moved = join(t.home, "elsewhere");
+    mkdirSync(moved);
+    const r = await run(
+      [
+        "add",
+        "fixture",
+        "--profile",
+        "read-only",
+        "--target",
+        "codex",
+        "--scope",
+        "user",
+        "--yes",
+        "--packs-dir",
+        t.packs,
+      ],
+      { ...t.io, env: { ...t.io.env, CODEX_HOME: moved } },
+    );
+    expect(r.code).toBe(EXIT.ok);
+    expect(existsSync(join(moved, "config.toml"))).toBe(true);
+    expect(existsSync(join(t.home, ".codex/config.toml"))).toBe(false);
+  });
+
   it("refuses draft packs unless --allow-draft is passed", async () => {
     const t = setup();
     const refused = await t.add(

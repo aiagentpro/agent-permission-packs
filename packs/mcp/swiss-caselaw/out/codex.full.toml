@@ -21,8 +21,10 @@ enabled_tools = [
   "generate_exam_question",
   "get_article_history",
   "get_article_purpose",
+  "get_business",
   "get_case_brief",
   "get_commentary",
+  "get_debate",
   "get_decision",
   "get_decision_structure",
   "get_decisions",
@@ -41,6 +43,7 @@ enabled_tools = [
   "search",
   "search_botschaft",
   "search_commentaries",
+  "search_debates",
   "search_decisions",
   "search_laws",
   "search_legislation",
@@ -99,11 +102,17 @@ approval_mode = "auto"
 [mcp_servers.swiss-caselaw.tools.get_article_purpose]
 approval_mode = "auto"
 
+[mcp_servers.swiss-caselaw.tools.get_business]
+approval_mode = "prompt"
+
 [mcp_servers.swiss-caselaw.tools.get_case_brief]
 approval_mode = "auto"
 
 [mcp_servers.swiss-caselaw.tools.get_commentary]
 approval_mode = "auto"
+
+[mcp_servers.swiss-caselaw.tools.get_debate]
+approval_mode = "prompt"
 
 [mcp_servers.swiss-caselaw.tools.get_decision]
 approval_mode = "auto"
@@ -158,6 +167,9 @@ approval_mode = "auto"
 
 [mcp_servers.swiss-caselaw.tools.search_commentaries]
 approval_mode = "auto"
+
+[mcp_servers.swiss-caselaw.tools.search_debates]
+approval_mode = "prompt"
 
 [mcp_servers.swiss-caselaw.tools.search_decisions]
 approval_mode = "auto"

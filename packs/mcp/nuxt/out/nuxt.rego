@@ -12,6 +12,7 @@ default decision := "deny"
 default violated := false
 
 classes := {
+	"create-reproduction": "destructive",
 	"get-blog-post": "egress",
 	"get-changelog": "read",
 	"get-deploy-provider": "read",
@@ -25,6 +26,7 @@ classes := {
 	"list-modules": "read",
 	"list-nuxters": "read",
 	"search-documentation": "read",
+	"send-feedback": "destructive",
 }
 
 profiles := {

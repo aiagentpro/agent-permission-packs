@@ -43,6 +43,8 @@ enabled_tools = [
 ]
 disabled_tools = [
   "approve_merge_request",
+  "change_data_app_git_repository",
+  "check_data_app_git_repository",
   "create_merge_request",
   "delete_python_js_data_app_draft",
   "deploy_data_app",
@@ -64,6 +66,7 @@ disabled_tools = [
   "update_merge_request",
   "update_project_description",
   "update_sql_transformation",
+  "update_table_clustering",
 ]
 default_tools_approval_mode = "prompt"
 

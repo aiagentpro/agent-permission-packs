@@ -18,7 +18,6 @@
       "Mcp(coinpaprika:getGlobal)",
       "Mcp(coinpaprika:getHistoricalTickerByContract)",
       "Mcp(coinpaprika:getMappings)",
-      "Mcp(coinpaprika:getPeopleById)",
       "Mcp(coinpaprika:getPlatforms)",
       "Mcp(coinpaprika:getTagById)",
       "Mcp(coinpaprika:getTags)",

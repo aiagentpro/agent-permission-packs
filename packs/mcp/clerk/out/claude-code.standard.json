@@ -43,8 +43,14 @@
       "mcp__clerk__update_user"
     ],
     "deny": [
+      "mcp__clerk__claim_application",
       "mcp__clerk__configure_mcp_server",
       "mcp__clerk__create_production_instance",
+      "mcp__clerk__get_agent_activity",
+      "mcp__clerk__get_mcp_analytics_report",
+      "mcp__clerk__get_organization_activity",
+      "mcp__clerk__get_user_activity",
+      "mcp__clerk__list_mcp_analytics_events",
       "mcp__clerk__patch_instance_config",
       "mcp__clerk__put_instance_config",
       "mcp__clerk__update_user_metadata"

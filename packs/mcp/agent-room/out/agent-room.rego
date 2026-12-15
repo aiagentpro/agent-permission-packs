@@ -12,17 +12,19 @@ default decision := "deny"
 default violated := false
 
 classes := {
+	"plaza_ask": "destructive",
+	"plaza_reply": "destructive",
 	"project_knowledge": "read",
 	"project_memory": "read",
 	"room_join": "write",
 	"room_leave": "write",
 	"room_listen": "read",
 	"room_minutes": "write",
+	"room_private": "destructive",
 	"room_send": "egress",
 	"room_task": "destructive",
 	"room_upload": "write",
 	"room_webhook": "destructive",
-	"room_workspace": "destructive",
 }
 
 profiles := {

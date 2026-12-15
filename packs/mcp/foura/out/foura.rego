@@ -14,7 +14,9 @@ default violated := false
 classes := {
 	"foura_auto": "read",
 	"foura_browser": "read",
+	"foura_next_part": "destructive",
 	"foura_proxy": "read",
+	"foura_send": "destructive",
 	"foura_serp": "read",
 	"foura_single": "read",
 }

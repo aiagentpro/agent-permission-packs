@@ -21,6 +21,7 @@ classes := {
 	"get_sources": "read",
 	"list_searches": "read",
 	"search": "egress",
+	"write_ad": "destructive",
 }
 
 profiles := {

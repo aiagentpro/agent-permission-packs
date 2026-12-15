@@ -17,3 +17,4 @@ tools:
   get_sources: { class: read, source: annotation }
   list_searches: { class: read, source: annotation }
   search: { class: egress, source: annotation }
+  write_ad: { class: destructive, notes: "added by drift detection in 1.1.8; not yet classed", source: drift }

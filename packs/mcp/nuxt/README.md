@@ -11,7 +11,7 @@ Least-privilege permissions for the Nuxt MCP server, ready to paste into your ag
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 13 | 0 | 0 | remote `https://nuxt.com/mcp` |
+| needs review | 15 | 2 | 0 | remote `https://nuxt.com/mcp` |
 
 ## Profiles
 
@@ -57,7 +57,9 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     ],
     "ask": [],
     "deny": [
-      "mcp__nuxt__get-blog-post"
+      "mcp__nuxt__create-reproduction",
+      "mcp__nuxt__get-blog-post",
+      "mcp__nuxt__send-feedback"
     ]
   }
 }
@@ -91,7 +93,10 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     "ask": [
       "mcp__nuxt__get-blog-post"
     ],
-    "deny": []
+    "deny": [
+      "mcp__nuxt__create-reproduction",
+      "mcp__nuxt__send-feedback"
+    ]
   }
 }
 ```
@@ -122,7 +127,9 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__nuxt__search-documentation"
     ],
     "ask": [
-      "mcp__nuxt__get-blog-post"
+      "mcp__nuxt__create-reproduction",
+      "mcp__nuxt__get-blog-post",
+      "mcp__nuxt__send-feedback"
     ],
     "deny": []
   }
@@ -166,7 +173,9 @@ enabled_tools = [
   "search-documentation",
 ]
 disabled_tools = [
+  "create-reproduction",
   "get-blog-post",
+  "send-feedback",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -237,7 +246,10 @@ enabled_tools = [
   "list-nuxters",
   "search-documentation",
 ]
-disabled_tools = []
+disabled_tools = [
+  "create-reproduction",
+  "send-feedback",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.nuxt.tools.get-blog-post]
@@ -296,6 +308,7 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 [mcp_servers.nuxt]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
+  "create-reproduction",
   "get-blog-post",
   "get-changelog",
   "get-deploy-provider",
@@ -309,9 +322,13 @@ enabled_tools = [
   "list-modules",
   "list-nuxters",
   "search-documentation",
+  "send-feedback",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
+
+[mcp_servers.nuxt.tools.create-reproduction]
+approval_mode = "prompt"
 
 [mcp_servers.nuxt.tools.get-blog-post]
 approval_mode = "prompt"
@@ -351,6 +368,9 @@ approval_mode = "auto"
 
 [mcp_servers.nuxt.tools.search-documentation]
 approval_mode = "auto"
+
+[mcp_servers.nuxt.tools.send-feedback]
+approval_mode = "prompt"
 ```
 
 Format reference: https://developers.openai.com/codex/mcp
@@ -386,7 +406,9 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(nuxt:search-documentation)"
     ],
     "deny": [
-      "Mcp(nuxt:get-blog-post)"
+      "Mcp(nuxt:create-reproduction)",
+      "Mcp(nuxt:get-blog-post)",
+      "Mcp(nuxt:send-feedback)"
     ]
   }
 }
@@ -417,7 +439,10 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(nuxt:list-nuxters)",
       "Mcp(nuxt:search-documentation)"
     ],
-    "deny": []
+    "deny": [
+      "Mcp(nuxt:create-reproduction)",
+      "Mcp(nuxt:send-feedback)"
+    ]
   }
 }
 ```
@@ -599,6 +624,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 
 | Tool | Class | read-only | standard | full | Notes |
 | --- | --- | --- | --- | --- | --- |
+| `create-reproduction` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `get-blog-post` | egress | deny | ask | ask | heuristic: egress keyword 'post'; conflicts with readOnlyHint _Classed from a naming heuristic; not yet reviewed._ |
 | `get-changelog` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `get-deploy-provider` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -612,6 +638,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `list-modules` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `list-nuxters` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `search-documentation` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `send-feedback` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 
 ## Known limits by target
 

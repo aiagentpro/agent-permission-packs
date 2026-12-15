@@ -8,7 +8,7 @@ import { parse } from "yaml";
 interface Update {
   "package-ecosystem": string;
   "target-branch"?: string;
-  ignore?: { "dependency-name": string; "update-types"?: string[] }[];
+  ignore?: { "dependency-name": string; "update-types"?: string[]; versions?: string[] }[];
 }
 
 const config = parse(
@@ -25,5 +25,12 @@ describe("dependabot", () => {
     const npm = config.updates.find((u) => u["package-ecosystem"] === "npm");
     const rule = npm?.ignore?.find((i) => i["dependency-name"] === "@types/node");
     expect(rule?.["update-types"]).toContain("version-update:semver-major");
+  });
+
+  it("skips vitest releases that need a newer Node than package.json supports", () => {
+    // vitest 5 needs Node 22.12 or later; package.json and CI support Node 20.
+    const npm = config.updates.find((u) => u["package-ecosystem"] === "npm");
+    const rule = npm?.ignore?.find((i) => i["dependency-name"] === "vitest");
+    expect(rule?.versions).toContain(">=5");
   });
 });

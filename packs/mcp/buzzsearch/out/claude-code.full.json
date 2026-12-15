@@ -11,7 +11,8 @@
       "mcp__buzzsearch__list_searches"
     ],
     "ask": [
-      "mcp__buzzsearch__search"
+      "mcp__buzzsearch__search",
+      "mcp__buzzsearch__write_ad"
     ],
     "deny": []
   }

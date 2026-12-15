@@ -7,9 +7,9 @@ when { resource in MCP::Server::"nuxt" && ["get-changelog", "get-deploy-provider
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"nuxt" && ["get-blog-post"].contains(resource.name) };
+when { resource in MCP::Server::"nuxt" && ["create-reproduction", "get-blog-post", "send-feedback"].contains(resource.name) };
 
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"nuxt" && !(["get-blog-post", "get-changelog", "get-deploy-provider", "get-documentation-page", "get-getting-started-guide", "get-module", "get-nuxter", "list-blog-posts", "list-deploy-providers", "list-documentation-pages", "list-modules", "list-nuxters", "search-documentation"].contains(resource.name)) };
+when { resource in MCP::Server::"nuxt" && !(["create-reproduction", "get-blog-post", "get-changelog", "get-deploy-provider", "get-documentation-page", "get-getting-started-guide", "get-module", "get-nuxter", "list-blog-posts", "list-deploy-providers", "list-documentation-pages", "list-modules", "list-nuxters", "search-documentation", "send-feedback"].contains(resource.name)) };

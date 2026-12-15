@@ -15,7 +15,9 @@
       "Mcp(nuxt:search-documentation)"
     ],
     "deny": [
-      "Mcp(nuxt:get-blog-post)"
+      "Mcp(nuxt:create-reproduction)",
+      "Mcp(nuxt:get-blog-post)",
+      "Mcp(nuxt:send-feedback)"
     ]
   }
 }

@@ -2,6 +2,7 @@
   "permissions": {
     "allow": [],
     "deny": [
+      "Mcp(drawio:create_drawio_file)",
       "Mcp(drawio:get_drawio_reference)",
       "Mcp(drawio:get_page)",
       "Mcp(drawio:list_pages)",

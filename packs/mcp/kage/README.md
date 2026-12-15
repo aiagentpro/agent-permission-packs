@@ -11,7 +11,7 @@ Least-privilege permissions for the kage-graph MCP server, ready to paste into y
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 66 | 1 | 0 | npm `@kage-core/kage-graph-mcp` (>=2.3.0 <3.0.0) |
+| needs review | 67 | 2 | 0 | npm `@kage-core/kage-graph-mcp` (>=2.3.0 <3.0.0) |
 
 ## Profiles
 
@@ -101,6 +101,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__kage__kage_sessions",
       "mcp__kage__kage_setup_agent",
       "mcp__kage__kage_setup_doctor",
+      "mcp__kage__kage_skills",
       "mcp__kage__kage_structural_index",
       "mcp__kage__kage_supersede",
       "mcp__kage__kage_validate",
@@ -195,7 +196,8 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__kage__kage_xray"
     ],
     "deny": [
-      "mcp__kage__kage_context_slot_delete"
+      "mcp__kage__kage_context_slot_delete",
+      "mcp__kage__kage_skills"
     ]
   }
 }
@@ -280,7 +282,8 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__kage__kage_xray"
     ],
     "ask": [
-      "mcp__kage__kage_context_slot_delete"
+      "mcp__kage__kage_context_slot_delete",
+      "mcp__kage__kage_skills"
     ],
     "deny": []
   }
@@ -368,6 +371,7 @@ disabled_tools = [
   "kage_sessions",
   "kage_setup_agent",
   "kage_setup_doctor",
+  "kage_skills",
   "kage_structural_index",
   "kage_supersede",
   "kage_validate",
@@ -465,6 +469,7 @@ enabled_tools = [
 ]
 disabled_tools = [
   "kage_context_slot_delete",
+  "kage_skills",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -737,6 +742,7 @@ enabled_tools = [
   "kage_sessions",
   "kage_setup_agent",
   "kage_setup_doctor",
+  "kage_skills",
   "kage_structural_index",
   "kage_supersede",
   "kage_validate",
@@ -921,6 +927,9 @@ approval_mode = "auto"
 [mcp_servers.kage.tools.kage_setup_doctor]
 approval_mode = "auto"
 
+[mcp_servers.kage.tools.kage_skills]
+approval_mode = "prompt"
+
 [mcp_servers.kage.tools.kage_structural_index]
 approval_mode = "auto"
 
@@ -1026,6 +1035,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(kage:kage_sessions)",
       "Mcp(kage:kage_setup_agent)",
       "Mcp(kage:kage_setup_doctor)",
+      "Mcp(kage:kage_skills)",
       "Mcp(kage:kage_structural_index)",
       "Mcp(kage:kage_supersede)",
       "Mcp(kage:kage_validate)",
@@ -1053,7 +1063,8 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
   "permissions": {
     "allow": [],
     "deny": [
-      "Mcp(kage:kage_context_slot_delete)"
+      "Mcp(kage:kage_context_slot_delete)",
+      "Mcp(kage:kage_skills)"
     ]
   }
 }
@@ -1372,6 +1383,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `kage_sessions` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `kage_setup_agent` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `kage_setup_doctor` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
+| `kage_skills` | destructive | deny | deny | ask | added by drift detection in 2.5.7; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `kage_structural_index` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `kage_supersede` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |
 | `kage_validate` | write | deny | ask | allow | no annotations; defaulted to write _Classed from the default for unannotated tools; not yet reviewed._ |

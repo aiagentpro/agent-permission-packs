@@ -11,7 +11,7 @@ Least-privilege permissions for the HasData MCP server, ready to paste into your
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 88 | 3 | 0 | remote `https://mcp.hasdata.com/mcp` |
+| needs review | 105 | 22 | 0 | remote `https://mcp.hasdata.com/mcp` |
 
 ## Profiles
 
@@ -45,7 +45,6 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__hasdata__hasdata_airbnb_listing_getAirbnbListings",
       "mcp__hasdata__hasdata_airbnb_property_getAirbnbPropertyDetails",
       "mcp__hasdata__hasdata_amazon_product_getProductDetails",
-      "mcp__hasdata__hasdata_amazon_reviews_getProductReviews",
       "mcp__hasdata__hasdata_amazon_search_getSearchResults",
       "mcp__hasdata__hasdata_amazon_seller_getSellerDetails",
       "mcp__hasdata__hasdata_amazon_seller_products_getSellerProducts",
@@ -74,7 +73,6 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__hasdata__hasdata_google_serp_events_getEventInformation",
       "mcp__hasdata__hasdata_google_serp_immersive_product_getImmersive_e29f691177",
       "mcp__hasdata__hasdata_google_serp_news_getGoogleNews",
-      "mcp__hasdata__hasdata_google_serp_product_getProductInformation",
       "mcp__hasdata__hasdata_google_serp_serp_getSearchResults",
       "mcp__hasdata__hasdata_google_serp_serp_light_getSearchResults",
       "mcp__hasdata__hasdata_google_serp_shopping_getSearchResults",
@@ -126,12 +124,31 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     ],
     "ask": [],
     "deny": [
+      "mcp__hasdata__hasdata_baidu_serp_getBaiduSearchResults",
+      "mcp__hasdata__hasdata_facebook_reel_getFacebookReel",
+      "mcp__hasdata__hasdata_facebook_reels_getFacebookReels",
+      "mcp__hasdata__hasdata_glassdoor_reviews_getGlassdoorReviews",
+      "mcp__hasdata__hasdata_instagram_location_getInstagramLocation",
+      "mcp__hasdata__hasdata_instagram_popular_getInstagramPopular",
+      "mcp__hasdata__hasdata_instagram_trending_getInstagramTrending",
       "mcp__hasdata__hasdata_monitoring_monitors_createMonitor",
       "mcp__hasdata__hasdata_monitoring_monitors_deleteMonitor",
       "mcp__hasdata__hasdata_monitoring_monitors_pauseMonitor",
       "mcp__hasdata__hasdata_monitoring_monitors_resumeMonitor",
       "mcp__hasdata__hasdata_monitoring_monitors_runCheck",
       "mcp__hasdata__hasdata_monitoring_monitors_updateMonitor",
+      "mcp__hasdata__hasdata_skyscanner_flights_getSkyscannerFlights",
+      "mcp__hasdata__hasdata_skyscanner_hotels_getSkyscannerHotels",
+      "mcp__hasdata__hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
+      "mcp__hasdata__hasdata_tiktok_discover_getTikTokDiscover",
+      "mcp__hasdata__hasdata_tiktok_shop_category_getTikTokShopCategory",
+      "mcp__hasdata__hasdata_tiktok_shop_product_getTikTokShopProduct",
+      "mcp__hasdata__hasdata_tiktok_shop_search_searchTikTokShop",
+      "mcp__hasdata__hasdata_tiktok_shop_store_getTikTokShopStore",
+      "mcp__hasdata__hasdata_tiktok_transcript_getTikTokTranscript",
+      "mcp__hasdata__hasdata_trustpilot_company_getTrustpilotCompany",
+      "mcp__hasdata__hasdata_trustpilot_reviews_getTrustpilotReviews",
+      "mcp__hasdata__hasdata_trustpilot_search_getTrustpilotSearch",
       "mcp__hasdata__hasdata_web_scraping_web_scraping_scrapeWebPage"
     ]
   }
@@ -153,7 +170,6 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__hasdata__hasdata_airbnb_listing_getAirbnbListings",
       "mcp__hasdata__hasdata_airbnb_property_getAirbnbPropertyDetails",
       "mcp__hasdata__hasdata_amazon_product_getProductDetails",
-      "mcp__hasdata__hasdata_amazon_reviews_getProductReviews",
       "mcp__hasdata__hasdata_amazon_search_getSearchResults",
       "mcp__hasdata__hasdata_amazon_seller_getSellerDetails",
       "mcp__hasdata__hasdata_amazon_seller_products_getSellerProducts",
@@ -182,7 +198,6 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__hasdata__hasdata_google_serp_events_getEventInformation",
       "mcp__hasdata__hasdata_google_serp_immersive_product_getImmersive_e29f691177",
       "mcp__hasdata__hasdata_google_serp_news_getGoogleNews",
-      "mcp__hasdata__hasdata_google_serp_product_getProductInformation",
       "mcp__hasdata__hasdata_google_serp_serp_getSearchResults",
       "mcp__hasdata__hasdata_google_serp_serp_light_getSearchResults",
       "mcp__hasdata__hasdata_google_serp_shopping_getSearchResults",
@@ -239,8 +254,27 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__hasdata__hasdata_monitoring_monitors_runCheck"
     ],
     "deny": [
+      "mcp__hasdata__hasdata_baidu_serp_getBaiduSearchResults",
+      "mcp__hasdata__hasdata_facebook_reel_getFacebookReel",
+      "mcp__hasdata__hasdata_facebook_reels_getFacebookReels",
+      "mcp__hasdata__hasdata_glassdoor_reviews_getGlassdoorReviews",
+      "mcp__hasdata__hasdata_instagram_location_getInstagramLocation",
+      "mcp__hasdata__hasdata_instagram_popular_getInstagramPopular",
+      "mcp__hasdata__hasdata_instagram_trending_getInstagramTrending",
       "mcp__hasdata__hasdata_monitoring_monitors_deleteMonitor",
       "mcp__hasdata__hasdata_monitoring_monitors_updateMonitor",
+      "mcp__hasdata__hasdata_skyscanner_flights_getSkyscannerFlights",
+      "mcp__hasdata__hasdata_skyscanner_hotels_getSkyscannerHotels",
+      "mcp__hasdata__hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
+      "mcp__hasdata__hasdata_tiktok_discover_getTikTokDiscover",
+      "mcp__hasdata__hasdata_tiktok_shop_category_getTikTokShopCategory",
+      "mcp__hasdata__hasdata_tiktok_shop_product_getTikTokShopProduct",
+      "mcp__hasdata__hasdata_tiktok_shop_search_searchTikTokShop",
+      "mcp__hasdata__hasdata_tiktok_shop_store_getTikTokShopStore",
+      "mcp__hasdata__hasdata_tiktok_transcript_getTikTokTranscript",
+      "mcp__hasdata__hasdata_trustpilot_company_getTrustpilotCompany",
+      "mcp__hasdata__hasdata_trustpilot_reviews_getTrustpilotReviews",
+      "mcp__hasdata__hasdata_trustpilot_search_getTrustpilotSearch",
       "mcp__hasdata__hasdata_web_scraping_web_scraping_scrapeWebPage"
     ]
   }
@@ -262,7 +296,6 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__hasdata__hasdata_airbnb_listing_getAirbnbListings",
       "mcp__hasdata__hasdata_airbnb_property_getAirbnbPropertyDetails",
       "mcp__hasdata__hasdata_amazon_product_getProductDetails",
-      "mcp__hasdata__hasdata_amazon_reviews_getProductReviews",
       "mcp__hasdata__hasdata_amazon_search_getSearchResults",
       "mcp__hasdata__hasdata_amazon_seller_getSellerDetails",
       "mcp__hasdata__hasdata_amazon_seller_products_getSellerProducts",
@@ -291,7 +324,6 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__hasdata__hasdata_google_serp_events_getEventInformation",
       "mcp__hasdata__hasdata_google_serp_immersive_product_getImmersive_e29f691177",
       "mcp__hasdata__hasdata_google_serp_news_getGoogleNews",
-      "mcp__hasdata__hasdata_google_serp_product_getProductInformation",
       "mcp__hasdata__hasdata_google_serp_serp_getSearchResults",
       "mcp__hasdata__hasdata_google_serp_serp_light_getSearchResults",
       "mcp__hasdata__hasdata_google_serp_shopping_getSearchResults",
@@ -345,9 +377,28 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__hasdata__hasdata_zillow_property_getPropertyDetails"
     ],
     "ask": [
+      "mcp__hasdata__hasdata_baidu_serp_getBaiduSearchResults",
+      "mcp__hasdata__hasdata_facebook_reel_getFacebookReel",
+      "mcp__hasdata__hasdata_facebook_reels_getFacebookReels",
+      "mcp__hasdata__hasdata_glassdoor_reviews_getGlassdoorReviews",
+      "mcp__hasdata__hasdata_instagram_location_getInstagramLocation",
+      "mcp__hasdata__hasdata_instagram_popular_getInstagramPopular",
+      "mcp__hasdata__hasdata_instagram_trending_getInstagramTrending",
       "mcp__hasdata__hasdata_monitoring_monitors_deleteMonitor",
       "mcp__hasdata__hasdata_monitoring_monitors_runCheck",
       "mcp__hasdata__hasdata_monitoring_monitors_updateMonitor",
+      "mcp__hasdata__hasdata_skyscanner_flights_getSkyscannerFlights",
+      "mcp__hasdata__hasdata_skyscanner_hotels_getSkyscannerHotels",
+      "mcp__hasdata__hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
+      "mcp__hasdata__hasdata_tiktok_discover_getTikTokDiscover",
+      "mcp__hasdata__hasdata_tiktok_shop_category_getTikTokShopCategory",
+      "mcp__hasdata__hasdata_tiktok_shop_product_getTikTokShopProduct",
+      "mcp__hasdata__hasdata_tiktok_shop_search_searchTikTokShop",
+      "mcp__hasdata__hasdata_tiktok_shop_store_getTikTokShopStore",
+      "mcp__hasdata__hasdata_tiktok_transcript_getTikTokTranscript",
+      "mcp__hasdata__hasdata_trustpilot_company_getTrustpilotCompany",
+      "mcp__hasdata__hasdata_trustpilot_reviews_getTrustpilotReviews",
+      "mcp__hasdata__hasdata_trustpilot_search_getTrustpilotSearch",
       "mcp__hasdata__hasdata_web_scraping_web_scraping_scrapeWebPage"
     ],
     "deny": []
@@ -381,7 +432,6 @@ enabled_tools = [
   "hasdata_airbnb_listing_getAirbnbListings",
   "hasdata_airbnb_property_getAirbnbPropertyDetails",
   "hasdata_amazon_product_getProductDetails",
-  "hasdata_amazon_reviews_getProductReviews",
   "hasdata_amazon_search_getSearchResults",
   "hasdata_amazon_seller_getSellerDetails",
   "hasdata_amazon_seller_products_getSellerProducts",
@@ -410,7 +460,6 @@ enabled_tools = [
   "hasdata_google_serp_events_getEventInformation",
   "hasdata_google_serp_immersive_product_getImmersive_e29f691177",
   "hasdata_google_serp_news_getGoogleNews",
-  "hasdata_google_serp_product_getProductInformation",
   "hasdata_google_serp_serp_getSearchResults",
   "hasdata_google_serp_serp_light_getSearchResults",
   "hasdata_google_serp_shopping_getSearchResults",
@@ -461,12 +510,31 @@ enabled_tools = [
   "hasdata_zillow_property_getPropertyDetails",
 ]
 disabled_tools = [
+  "hasdata_baidu_serp_getBaiduSearchResults",
+  "hasdata_facebook_reel_getFacebookReel",
+  "hasdata_facebook_reels_getFacebookReels",
+  "hasdata_glassdoor_reviews_getGlassdoorReviews",
+  "hasdata_instagram_location_getInstagramLocation",
+  "hasdata_instagram_popular_getInstagramPopular",
+  "hasdata_instagram_trending_getInstagramTrending",
   "hasdata_monitoring_monitors_createMonitor",
   "hasdata_monitoring_monitors_deleteMonitor",
   "hasdata_monitoring_monitors_pauseMonitor",
   "hasdata_monitoring_monitors_resumeMonitor",
   "hasdata_monitoring_monitors_runCheck",
   "hasdata_monitoring_monitors_updateMonitor",
+  "hasdata_skyscanner_flights_getSkyscannerFlights",
+  "hasdata_skyscanner_hotels_getSkyscannerHotels",
+  "hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
+  "hasdata_tiktok_discover_getTikTokDiscover",
+  "hasdata_tiktok_shop_category_getTikTokShopCategory",
+  "hasdata_tiktok_shop_product_getTikTokShopProduct",
+  "hasdata_tiktok_shop_search_searchTikTokShop",
+  "hasdata_tiktok_shop_store_getTikTokShopStore",
+  "hasdata_tiktok_transcript_getTikTokTranscript",
+  "hasdata_trustpilot_company_getTrustpilotCompany",
+  "hasdata_trustpilot_reviews_getTrustpilotReviews",
+  "hasdata_trustpilot_search_getTrustpilotSearch",
   "hasdata_web_scraping_web_scraping_scrapeWebPage",
 ]
 default_tools_approval_mode = "prompt"
@@ -478,9 +546,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_amazon_product_getProductDetails]
-approval_mode = "auto"
-
-[mcp_servers.hasdata.tools.hasdata_amazon_reviews_getProductReviews]
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_amazon_search_getSearchResults]
@@ -565,9 +630,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_google_serp_news_getGoogleNews]
-approval_mode = "auto"
-
-[mcp_servers.hasdata.tools.hasdata_google_serp_product_getProductInformation]
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_google_serp_serp_getSearchResults]
@@ -734,7 +796,6 @@ enabled_tools = [
   "hasdata_airbnb_listing_getAirbnbListings",
   "hasdata_airbnb_property_getAirbnbPropertyDetails",
   "hasdata_amazon_product_getProductDetails",
-  "hasdata_amazon_reviews_getProductReviews",
   "hasdata_amazon_search_getSearchResults",
   "hasdata_amazon_seller_getSellerDetails",
   "hasdata_amazon_seller_products_getSellerProducts",
@@ -763,7 +824,6 @@ enabled_tools = [
   "hasdata_google_serp_events_getEventInformation",
   "hasdata_google_serp_immersive_product_getImmersive_e29f691177",
   "hasdata_google_serp_news_getGoogleNews",
-  "hasdata_google_serp_product_getProductInformation",
   "hasdata_google_serp_serp_getSearchResults",
   "hasdata_google_serp_serp_light_getSearchResults",
   "hasdata_google_serp_shopping_getSearchResults",
@@ -818,8 +878,27 @@ enabled_tools = [
   "hasdata_zillow_property_getPropertyDetails",
 ]
 disabled_tools = [
+  "hasdata_baidu_serp_getBaiduSearchResults",
+  "hasdata_facebook_reel_getFacebookReel",
+  "hasdata_facebook_reels_getFacebookReels",
+  "hasdata_glassdoor_reviews_getGlassdoorReviews",
+  "hasdata_instagram_location_getInstagramLocation",
+  "hasdata_instagram_popular_getInstagramPopular",
+  "hasdata_instagram_trending_getInstagramTrending",
   "hasdata_monitoring_monitors_deleteMonitor",
   "hasdata_monitoring_monitors_updateMonitor",
+  "hasdata_skyscanner_flights_getSkyscannerFlights",
+  "hasdata_skyscanner_hotels_getSkyscannerHotels",
+  "hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
+  "hasdata_tiktok_discover_getTikTokDiscover",
+  "hasdata_tiktok_shop_category_getTikTokShopCategory",
+  "hasdata_tiktok_shop_product_getTikTokShopProduct",
+  "hasdata_tiktok_shop_search_searchTikTokShop",
+  "hasdata_tiktok_shop_store_getTikTokShopStore",
+  "hasdata_tiktok_transcript_getTikTokTranscript",
+  "hasdata_trustpilot_company_getTrustpilotCompany",
+  "hasdata_trustpilot_reviews_getTrustpilotReviews",
+  "hasdata_trustpilot_search_getTrustpilotSearch",
   "hasdata_web_scraping_web_scraping_scrapeWebPage",
 ]
 default_tools_approval_mode = "prompt"
@@ -831,9 +910,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_amazon_product_getProductDetails]
-approval_mode = "auto"
-
-[mcp_servers.hasdata.tools.hasdata_amazon_reviews_getProductReviews]
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_amazon_search_getSearchResults]
@@ -918,9 +994,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_google_serp_news_getGoogleNews]
-approval_mode = "auto"
-
-[mcp_servers.hasdata.tools.hasdata_google_serp_product_getProductInformation]
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_google_serp_serp_getSearchResults]
@@ -1099,19 +1172,22 @@ enabled_tools = [
   "hasdata_airbnb_listing_getAirbnbListings",
   "hasdata_airbnb_property_getAirbnbPropertyDetails",
   "hasdata_amazon_product_getProductDetails",
-  "hasdata_amazon_reviews_getProductReviews",
   "hasdata_amazon_search_getSearchResults",
   "hasdata_amazon_seller_getSellerDetails",
   "hasdata_amazon_seller_products_getSellerProducts",
+  "hasdata_baidu_serp_getBaiduSearchResults",
   "hasdata_bing_serp_getSearchResults",
   "hasdata_booking_place_getBookingPlaceDetails",
   "hasdata_booking_search_getBookingSearchResults",
   "hasdata_chatgpt_chat_getChatgptAnswer",
   "hasdata_duckduckgo_serp_getSearchResults",
   "hasdata_facebook_profile_getFacebookProfile",
+  "hasdata_facebook_reel_getFacebookReel",
+  "hasdata_facebook_reels_getFacebookReels",
   "hasdata_gemini_chat_getGeminiAnswer",
   "hasdata_glassdoor_job_getJobDetails",
   "hasdata_glassdoor_listing_getJobListings",
+  "hasdata_glassdoor_reviews_getGlassdoorReviews",
   "hasdata_google_finance_finance_getGoogleFinanceQuote",
   "hasdata_google_images_images_getImageSearchResults",
   "hasdata_google_maps_contributor_reviews_getMapReviews",
@@ -1128,7 +1204,6 @@ enabled_tools = [
   "hasdata_google_serp_events_getEventInformation",
   "hasdata_google_serp_immersive_product_getImmersive_e29f691177",
   "hasdata_google_serp_news_getGoogleNews",
-  "hasdata_google_serp_product_getProductInformation",
   "hasdata_google_serp_serp_getSearchResults",
   "hasdata_google_serp_serp_light_getSearchResults",
   "hasdata_google_serp_shopping_getSearchResults",
@@ -1140,9 +1215,12 @@ enabled_tools = [
   "hasdata_indeed_job_getJobDetails",
   "hasdata_indeed_listing_getJobListings",
   "hasdata_instagram_comments_getInstagramComments",
+  "hasdata_instagram_location_getInstagramLocation",
+  "hasdata_instagram_popular_getInstagramPopular",
   "hasdata_instagram_posts_getInstagramPosts",
   "hasdata_instagram_profile_getInstagramProfile",
   "hasdata_instagram_reels_getInstagramReels",
+  "hasdata_instagram_trending_getInstagramTrending",
   "hasdata_monitoring_monitors_createMonitor",
   "hasdata_monitoring_monitors_deleteMonitor",
   "hasdata_monitoring_monitors_getCheck",
@@ -1161,13 +1239,25 @@ enabled_tools = [
   "hasdata_redfin_property_getPropertyDetails",
   "hasdata_shopify_collections_getCollections",
   "hasdata_shopify_products_getProducts",
+  "hasdata_skyscanner_flights_getSkyscannerFlights",
+  "hasdata_skyscanner_hotels_getSkyscannerHotels",
+  "hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
   "hasdata_tiktok_comments_getTikTokComments",
+  "hasdata_tiktok_discover_getTikTokDiscover",
   "hasdata_tiktok_posts_getTikTokPosts",
   "hasdata_tiktok_profile_getTikTokProfile",
   "hasdata_tiktok_search_getTikTokSearch",
+  "hasdata_tiktok_shop_category_getTikTokShopCategory",
+  "hasdata_tiktok_shop_product_getTikTokShopProduct",
+  "hasdata_tiktok_shop_search_searchTikTokShop",
+  "hasdata_tiktok_shop_store_getTikTokShopStore",
+  "hasdata_tiktok_transcript_getTikTokTranscript",
   "hasdata_tripadvisor_place_getTripadvisorPlace",
   "hasdata_tripadvisor_reviews_getTripadvisorReviews",
   "hasdata_tripadvisor_search_getTripadvisorSearchResults",
+  "hasdata_trustpilot_company_getTrustpilotCompany",
+  "hasdata_trustpilot_reviews_getTrustpilotReviews",
+  "hasdata_trustpilot_search_getTrustpilotSearch",
   "hasdata_walmart_product_getWalmartProduct",
   "hasdata_walmart_reviews_getWalmartReviews",
   "hasdata_walmart_search_getSearchResults",
@@ -1197,9 +1287,6 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_amazon_product_getProductDetails]
 approval_mode = "auto"
 
-[mcp_servers.hasdata.tools.hasdata_amazon_reviews_getProductReviews]
-approval_mode = "auto"
-
 [mcp_servers.hasdata.tools.hasdata_amazon_search_getSearchResults]
 approval_mode = "auto"
 
@@ -1208,6 +1295,9 @@ approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_amazon_seller_products_getSellerProducts]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_baidu_serp_getBaiduSearchResults]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_bing_serp_getSearchResults]
 approval_mode = "auto"
@@ -1227,6 +1317,12 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_facebook_profile_getFacebookProfile]
 approval_mode = "auto"
 
+[mcp_servers.hasdata.tools.hasdata_facebook_reel_getFacebookReel]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_facebook_reels_getFacebookReels]
+approval_mode = "prompt"
+
 [mcp_servers.hasdata.tools.hasdata_gemini_chat_getGeminiAnswer]
 approval_mode = "auto"
 
@@ -1235,6 +1331,9 @@ approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_glassdoor_listing_getJobListings]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_glassdoor_reviews_getGlassdoorReviews]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_google_finance_finance_getGoogleFinanceQuote]
 approval_mode = "auto"
@@ -1284,9 +1383,6 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_google_serp_news_getGoogleNews]
 approval_mode = "auto"
 
-[mcp_servers.hasdata.tools.hasdata_google_serp_product_getProductInformation]
-approval_mode = "auto"
-
 [mcp_servers.hasdata.tools.hasdata_google_serp_serp_getSearchResults]
 approval_mode = "auto"
 
@@ -1320,6 +1416,12 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_instagram_comments_getInstagramComments]
 approval_mode = "auto"
 
+[mcp_servers.hasdata.tools.hasdata_instagram_location_getInstagramLocation]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_instagram_popular_getInstagramPopular]
+approval_mode = "prompt"
+
 [mcp_servers.hasdata.tools.hasdata_instagram_posts_getInstagramPosts]
 approval_mode = "auto"
 
@@ -1328,6 +1430,9 @@ approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_instagram_reels_getInstagramReels]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_instagram_trending_getInstagramTrending]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_monitoring_monitors_createMonitor]
 approval_mode = "auto"
@@ -1383,8 +1488,20 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_shopify_products_getProducts]
 approval_mode = "auto"
 
+[mcp_servers.hasdata.tools.hasdata_skyscanner_flights_getSkyscannerFlights]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_skyscanner_hotels_getSkyscannerHotels]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace]
+approval_mode = "prompt"
+
 [mcp_servers.hasdata.tools.hasdata_tiktok_comments_getTikTokComments]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_discover_getTikTokDiscover]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_tiktok_posts_getTikTokPosts]
 approval_mode = "auto"
@@ -1395,6 +1512,21 @@ approval_mode = "auto"
 [mcp_servers.hasdata.tools.hasdata_tiktok_search_getTikTokSearch]
 approval_mode = "auto"
 
+[mcp_servers.hasdata.tools.hasdata_tiktok_shop_category_getTikTokShopCategory]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_shop_product_getTikTokShopProduct]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_shop_search_searchTikTokShop]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_shop_store_getTikTokShopStore]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_tiktok_transcript_getTikTokTranscript]
+approval_mode = "prompt"
+
 [mcp_servers.hasdata.tools.hasdata_tripadvisor_place_getTripadvisorPlace]
 approval_mode = "auto"
 
@@ -1403,6 +1535,15 @@ approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_tripadvisor_search_getTripadvisorSearchResults]
 approval_mode = "auto"
+
+[mcp_servers.hasdata.tools.hasdata_trustpilot_company_getTrustpilotCompany]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_trustpilot_reviews_getTrustpilotReviews]
+approval_mode = "prompt"
+
+[mcp_servers.hasdata.tools.hasdata_trustpilot_search_getTrustpilotSearch]
+approval_mode = "prompt"
 
 [mcp_servers.hasdata.tools.hasdata_walmart_product_getWalmartProduct]
 approval_mode = "auto"
@@ -1475,7 +1616,6 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(hasdata:hasdata_airbnb_listing_getAirbnbListings)",
       "Mcp(hasdata:hasdata_airbnb_property_getAirbnbPropertyDetails)",
       "Mcp(hasdata:hasdata_amazon_product_getProductDetails)",
-      "Mcp(hasdata:hasdata_amazon_reviews_getProductReviews)",
       "Mcp(hasdata:hasdata_amazon_search_getSearchResults)",
       "Mcp(hasdata:hasdata_amazon_seller_getSellerDetails)",
       "Mcp(hasdata:hasdata_amazon_seller_products_getSellerProducts)",
@@ -1504,7 +1644,6 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(hasdata:hasdata_google_serp_events_getEventInformation)",
       "Mcp(hasdata:hasdata_google_serp_immersive_product_getImmersive_e29f691177)",
       "Mcp(hasdata:hasdata_google_serp_news_getGoogleNews)",
-      "Mcp(hasdata:hasdata_google_serp_product_getProductInformation)",
       "Mcp(hasdata:hasdata_google_serp_serp_getSearchResults)",
       "Mcp(hasdata:hasdata_google_serp_serp_light_getSearchResults)",
       "Mcp(hasdata:hasdata_google_serp_shopping_getSearchResults)",
@@ -1555,12 +1694,31 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(hasdata:hasdata_zillow_property_getPropertyDetails)"
     ],
     "deny": [
+      "Mcp(hasdata:hasdata_baidu_serp_getBaiduSearchResults)",
+      "Mcp(hasdata:hasdata_facebook_reel_getFacebookReel)",
+      "Mcp(hasdata:hasdata_facebook_reels_getFacebookReels)",
+      "Mcp(hasdata:hasdata_glassdoor_reviews_getGlassdoorReviews)",
+      "Mcp(hasdata:hasdata_instagram_location_getInstagramLocation)",
+      "Mcp(hasdata:hasdata_instagram_popular_getInstagramPopular)",
+      "Mcp(hasdata:hasdata_instagram_trending_getInstagramTrending)",
       "Mcp(hasdata:hasdata_monitoring_monitors_createMonitor)",
       "Mcp(hasdata:hasdata_monitoring_monitors_deleteMonitor)",
       "Mcp(hasdata:hasdata_monitoring_monitors_pauseMonitor)",
       "Mcp(hasdata:hasdata_monitoring_monitors_resumeMonitor)",
       "Mcp(hasdata:hasdata_monitoring_monitors_runCheck)",
       "Mcp(hasdata:hasdata_monitoring_monitors_updateMonitor)",
+      "Mcp(hasdata:hasdata_skyscanner_flights_getSkyscannerFlights)",
+      "Mcp(hasdata:hasdata_skyscanner_hotels_getSkyscannerHotels)",
+      "Mcp(hasdata:hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace)",
+      "Mcp(hasdata:hasdata_tiktok_discover_getTikTokDiscover)",
+      "Mcp(hasdata:hasdata_tiktok_shop_category_getTikTokShopCategory)",
+      "Mcp(hasdata:hasdata_tiktok_shop_product_getTikTokShopProduct)",
+      "Mcp(hasdata:hasdata_tiktok_shop_search_searchTikTokShop)",
+      "Mcp(hasdata:hasdata_tiktok_shop_store_getTikTokShopStore)",
+      "Mcp(hasdata:hasdata_tiktok_transcript_getTikTokTranscript)",
+      "Mcp(hasdata:hasdata_trustpilot_company_getTrustpilotCompany)",
+      "Mcp(hasdata:hasdata_trustpilot_reviews_getTrustpilotReviews)",
+      "Mcp(hasdata:hasdata_trustpilot_search_getTrustpilotSearch)",
       "Mcp(hasdata:hasdata_web_scraping_web_scraping_scrapeWebPage)"
     ]
   }
@@ -1582,7 +1740,6 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(hasdata:hasdata_airbnb_listing_getAirbnbListings)",
       "Mcp(hasdata:hasdata_airbnb_property_getAirbnbPropertyDetails)",
       "Mcp(hasdata:hasdata_amazon_product_getProductDetails)",
-      "Mcp(hasdata:hasdata_amazon_reviews_getProductReviews)",
       "Mcp(hasdata:hasdata_amazon_search_getSearchResults)",
       "Mcp(hasdata:hasdata_amazon_seller_getSellerDetails)",
       "Mcp(hasdata:hasdata_amazon_seller_products_getSellerProducts)",
@@ -1611,7 +1768,6 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(hasdata:hasdata_google_serp_events_getEventInformation)",
       "Mcp(hasdata:hasdata_google_serp_immersive_product_getImmersive_e29f691177)",
       "Mcp(hasdata:hasdata_google_serp_news_getGoogleNews)",
-      "Mcp(hasdata:hasdata_google_serp_product_getProductInformation)",
       "Mcp(hasdata:hasdata_google_serp_serp_getSearchResults)",
       "Mcp(hasdata:hasdata_google_serp_serp_light_getSearchResults)",
       "Mcp(hasdata:hasdata_google_serp_shopping_getSearchResults)",
@@ -1662,8 +1818,27 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(hasdata:hasdata_zillow_property_getPropertyDetails)"
     ],
     "deny": [
+      "Mcp(hasdata:hasdata_baidu_serp_getBaiduSearchResults)",
+      "Mcp(hasdata:hasdata_facebook_reel_getFacebookReel)",
+      "Mcp(hasdata:hasdata_facebook_reels_getFacebookReels)",
+      "Mcp(hasdata:hasdata_glassdoor_reviews_getGlassdoorReviews)",
+      "Mcp(hasdata:hasdata_instagram_location_getInstagramLocation)",
+      "Mcp(hasdata:hasdata_instagram_popular_getInstagramPopular)",
+      "Mcp(hasdata:hasdata_instagram_trending_getInstagramTrending)",
       "Mcp(hasdata:hasdata_monitoring_monitors_deleteMonitor)",
       "Mcp(hasdata:hasdata_monitoring_monitors_updateMonitor)",
+      "Mcp(hasdata:hasdata_skyscanner_flights_getSkyscannerFlights)",
+      "Mcp(hasdata:hasdata_skyscanner_hotels_getSkyscannerHotels)",
+      "Mcp(hasdata:hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace)",
+      "Mcp(hasdata:hasdata_tiktok_discover_getTikTokDiscover)",
+      "Mcp(hasdata:hasdata_tiktok_shop_category_getTikTokShopCategory)",
+      "Mcp(hasdata:hasdata_tiktok_shop_product_getTikTokShopProduct)",
+      "Mcp(hasdata:hasdata_tiktok_shop_search_searchTikTokShop)",
+      "Mcp(hasdata:hasdata_tiktok_shop_store_getTikTokShopStore)",
+      "Mcp(hasdata:hasdata_tiktok_transcript_getTikTokTranscript)",
+      "Mcp(hasdata:hasdata_trustpilot_company_getTrustpilotCompany)",
+      "Mcp(hasdata:hasdata_trustpilot_reviews_getTrustpilotReviews)",
+      "Mcp(hasdata:hasdata_trustpilot_search_getTrustpilotSearch)",
       "Mcp(hasdata:hasdata_web_scraping_web_scraping_scrapeWebPage)"
     ]
   }
@@ -1685,7 +1860,6 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
       "Mcp(hasdata:hasdata_airbnb_listing_getAirbnbListings)",
       "Mcp(hasdata:hasdata_airbnb_property_getAirbnbPropertyDetails)",
       "Mcp(hasdata:hasdata_amazon_product_getProductDetails)",
-      "Mcp(hasdata:hasdata_amazon_reviews_getProductReviews)",
       "Mcp(hasdata:hasdata_amazon_search_getSearchResults)",
       "Mcp(hasdata:hasdata_amazon_seller_getSellerDetails)",
       "Mcp(hasdata:hasdata_amazon_seller_products_getSellerProducts)",
@@ -1714,7 +1888,6 @@ Or paste [`out/cursor-cli.full.json`](./out/cursor-cli.full.json) into your sett
       "Mcp(hasdata:hasdata_google_serp_events_getEventInformation)",
       "Mcp(hasdata:hasdata_google_serp_immersive_product_getImmersive_e29f691177)",
       "Mcp(hasdata:hasdata_google_serp_news_getGoogleNews)",
-      "Mcp(hasdata:hasdata_google_serp_product_getProductInformation)",
       "Mcp(hasdata:hasdata_google_serp_serp_getSearchResults)",
       "Mcp(hasdata:hasdata_google_serp_serp_light_getSearchResults)",
       "Mcp(hasdata:hasdata_google_serp_shopping_getSearchResults)",
@@ -1793,7 +1966,6 @@ Or paste [`out/cursor-ide.read-only.json`](./out/cursor-ide.read-only.json) into
     "hasdata:hasdata_airbnb_listing_getAirbnbListings",
     "hasdata:hasdata_airbnb_property_getAirbnbPropertyDetails",
     "hasdata:hasdata_amazon_product_getProductDetails",
-    "hasdata:hasdata_amazon_reviews_getProductReviews",
     "hasdata:hasdata_amazon_search_getSearchResults",
     "hasdata:hasdata_amazon_seller_getSellerDetails",
     "hasdata:hasdata_amazon_seller_products_getSellerProducts",
@@ -1822,7 +1994,6 @@ Or paste [`out/cursor-ide.read-only.json`](./out/cursor-ide.read-only.json) into
     "hasdata:hasdata_google_serp_events_getEventInformation",
     "hasdata:hasdata_google_serp_immersive_product_getImmersive_e29f691177",
     "hasdata:hasdata_google_serp_news_getGoogleNews",
-    "hasdata:hasdata_google_serp_product_getProductInformation",
     "hasdata:hasdata_google_serp_serp_getSearchResults",
     "hasdata:hasdata_google_serp_serp_light_getSearchResults",
     "hasdata:hasdata_google_serp_shopping_getSearchResults",
@@ -1889,7 +2060,6 @@ Or paste [`out/cursor-ide.standard.json`](./out/cursor-ide.standard.json) into y
     "hasdata:hasdata_airbnb_listing_getAirbnbListings",
     "hasdata:hasdata_airbnb_property_getAirbnbPropertyDetails",
     "hasdata:hasdata_amazon_product_getProductDetails",
-    "hasdata:hasdata_amazon_reviews_getProductReviews",
     "hasdata:hasdata_amazon_search_getSearchResults",
     "hasdata:hasdata_amazon_seller_getSellerDetails",
     "hasdata:hasdata_amazon_seller_products_getSellerProducts",
@@ -1918,7 +2088,6 @@ Or paste [`out/cursor-ide.standard.json`](./out/cursor-ide.standard.json) into y
     "hasdata:hasdata_google_serp_events_getEventInformation",
     "hasdata:hasdata_google_serp_immersive_product_getImmersive_e29f691177",
     "hasdata:hasdata_google_serp_news_getGoogleNews",
-    "hasdata:hasdata_google_serp_product_getProductInformation",
     "hasdata:hasdata_google_serp_serp_getSearchResults",
     "hasdata:hasdata_google_serp_serp_light_getSearchResults",
     "hasdata:hasdata_google_serp_shopping_getSearchResults",
@@ -1985,7 +2154,6 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
     "hasdata:hasdata_airbnb_listing_getAirbnbListings",
     "hasdata:hasdata_airbnb_property_getAirbnbPropertyDetails",
     "hasdata:hasdata_amazon_product_getProductDetails",
-    "hasdata:hasdata_amazon_reviews_getProductReviews",
     "hasdata:hasdata_amazon_search_getSearchResults",
     "hasdata:hasdata_amazon_seller_getSellerDetails",
     "hasdata:hasdata_amazon_seller_products_getSellerProducts",
@@ -2014,7 +2182,6 @@ Or paste [`out/cursor-ide.full.json`](./out/cursor-ide.full.json) into your sett
     "hasdata:hasdata_google_serp_events_getEventInformation",
     "hasdata:hasdata_google_serp_immersive_product_getImmersive_e29f691177",
     "hasdata:hasdata_google_serp_news_getGoogleNews",
-    "hasdata:hasdata_google_serp_product_getProductInformation",
     "hasdata:hasdata_google_serp_serp_getSearchResults",
     "hasdata:hasdata_google_serp_serp_light_getSearchResults",
     "hasdata:hasdata_google_serp_shopping_getSearchResults",
@@ -2132,19 +2299,22 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `hasdata_airbnb_listing_getAirbnbListings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_airbnb_property_getAirbnbPropertyDetails` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_amazon_product_getProductDetails` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `hasdata_amazon_reviews_getProductReviews` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_amazon_search_getSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_amazon_seller_getSellerDetails` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_amazon_seller_products_getSellerProducts` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `hasdata_baidu_serp_getBaiduSearchResults` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `hasdata_bing_serp_getSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_booking_place_getBookingPlaceDetails` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_booking_search_getBookingSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_chatgpt_chat_getChatgptAnswer` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_duckduckgo_serp_getSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_facebook_profile_getFacebookProfile` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `hasdata_facebook_reel_getFacebookReel` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_facebook_reels_getFacebookReels` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `hasdata_gemini_chat_getGeminiAnswer` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_glassdoor_job_getJobDetails` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_glassdoor_listing_getJobListings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `hasdata_glassdoor_reviews_getGlassdoorReviews` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `hasdata_google_finance_finance_getGoogleFinanceQuote` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_google_images_images_getImageSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_google_maps_contributor_reviews_getMapReviews` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2161,7 +2331,6 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `hasdata_google_serp_events_getEventInformation` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_google_serp_immersive_product_getImmersive_e29f691177` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_google_serp_news_getGoogleNews` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
-| `hasdata_google_serp_product_getProductInformation` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_google_serp_serp_getSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_google_serp_serp_light_getSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_google_serp_shopping_getSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2173,9 +2342,12 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `hasdata_indeed_job_getJobDetails` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_indeed_listing_getJobListings` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_instagram_comments_getInstagramComments` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `hasdata_instagram_location_getInstagramLocation` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_instagram_popular_getInstagramPopular` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `hasdata_instagram_posts_getInstagramPosts` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_instagram_profile_getInstagramProfile` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_instagram_reels_getInstagramReels` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `hasdata_instagram_trending_getInstagramTrending` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `hasdata_monitoring_monitors_createMonitor` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_monitoring_monitors_deleteMonitor` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_monitoring_monitors_getCheck` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -2194,13 +2366,25 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `hasdata_redfin_property_getPropertyDetails` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_shopify_collections_getCollections` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_shopify_products_getProducts` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `hasdata_skyscanner_flights_getSkyscannerFlights` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_skyscanner_hotels_getSkyscannerHotels` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `hasdata_tiktok_comments_getTikTokComments` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `hasdata_tiktok_discover_getTikTokDiscover` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `hasdata_tiktok_posts_getTikTokPosts` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_tiktok_profile_getTikTokProfile` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_tiktok_search_getTikTokSearch` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `hasdata_tiktok_shop_category_getTikTokShopCategory` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_tiktok_shop_product_getTikTokShopProduct` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_tiktok_shop_search_searchTikTokShop` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_tiktok_shop_store_getTikTokShopStore` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_tiktok_transcript_getTikTokTranscript` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `hasdata_tripadvisor_place_getTripadvisorPlace` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_tripadvisor_reviews_getTripadvisorReviews` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_tripadvisor_search_getTripadvisorSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `hasdata_trustpilot_company_getTrustpilotCompany` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_trustpilot_reviews_getTrustpilotReviews` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `hasdata_trustpilot_search_getTrustpilotSearch` | destructive | deny | deny | ask | added by drift detection in remote; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `hasdata_walmart_product_getWalmartProduct` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_walmart_reviews_getWalmartReviews` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `hasdata_walmart_search_getSearchResults` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |

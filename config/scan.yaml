@@ -17,6 +17,16 @@ command: npx agent-permission-packs
 suggested_profile: read-only
 request_pack_url: https://github.com/aiagentpro/agent-permission-packs/issues/new?template=pack-request.yml
 
+# Agents that let the user move their config folder with an environment variable. When the
+# variable is set, a user path below `home` (and each path in `files`) is read and written in the
+# folder the variable names instead. Used by scan, add and the plugin hook.
+config_dirs:
+  - env: CODEX_HOME
+    home: ~/.codex
+  - env: CLAUDE_CONFIG_DIR
+    home: ~/.claude
+    files: [~/.claude.json]
+
 agents:
   claude-code: [claude-code]
   codex: [codex]

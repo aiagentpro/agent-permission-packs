@@ -7,9 +7,9 @@ when { resource in MCP::Server::"appwrite" && ["appwrite_call_tool", "appwrite_g
 
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"appwrite" && ["appwrite_call_write_tool", "appwrite_create_zero_project"].contains(resource.name) };
+when { resource in MCP::Server::"appwrite" && ["appwrite_call_write_tool", "appwrite_create_zero_project", "appwrite_delete_zero_project", "appwrite_extend_zero_project"].contains(resource.name) };
 
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"appwrite" && !(["appwrite_call_tool", "appwrite_call_write_tool", "appwrite_create_zero_project", "appwrite_get_context", "appwrite_get_zero_project", "appwrite_search_tools"].contains(resource.name)) };
+when { resource in MCP::Server::"appwrite" && !(["appwrite_call_tool", "appwrite_call_write_tool", "appwrite_create_zero_project", "appwrite_delete_zero_project", "appwrite_extend_zero_project", "appwrite_get_context", "appwrite_get_zero_project", "appwrite_search_tools"].contains(resource.name)) };

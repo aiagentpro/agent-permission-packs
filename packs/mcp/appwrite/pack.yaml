@@ -14,3 +14,5 @@ tools:
   appwrite_get_context: { class: read, source: annotation }
   appwrite_get_zero_project: { class: read, source: annotation }
   appwrite_search_tools: { class: read, source: annotation }
+  appwrite_delete_zero_project: { class: destructive, notes: "added by drift detection in 2.17.0; not yet classed", source: drift }
+  appwrite_extend_zero_project: { class: destructive, notes: "added by drift detection in 2.17.0; not yet classed", source: drift }

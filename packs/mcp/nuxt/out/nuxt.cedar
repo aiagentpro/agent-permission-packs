@@ -23,10 +23,10 @@ when { context.profile == "full" && ["get-changelog", "get-deploy-provider", "ge
 
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"nuxt")
-when { context.profile == "full" && ["get-blog-post"].contains(context.tool) };
+when { context.profile == "full" && ["create-reproduction", "get-blog-post", "send-feedback"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"nuxt")
 when { context.profile == "full" }
-unless { ["get-blog-post", "get-changelog", "get-deploy-provider", "get-documentation-page", "get-getting-started-guide", "get-module", "get-nuxter", "list-blog-posts", "list-deploy-providers", "list-documentation-pages", "list-modules", "list-nuxters", "search-documentation"].contains(context.tool) };
+unless { ["create-reproduction", "get-blog-post", "get-changelog", "get-deploy-provider", "get-documentation-page", "get-getting-started-guide", "get-module", "get-nuxter", "list-blog-posts", "list-deploy-providers", "list-documentation-pages", "list-modules", "list-nuxters", "search-documentation", "send-feedback"].contains(context.tool) };

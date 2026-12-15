@@ -63,6 +63,7 @@ disabled_tools = [
   "kage_sessions",
   "kage_setup_agent",
   "kage_setup_doctor",
+  "kage_skills",
   "kage_structural_index",
   "kage_supersede",
   "kage_validate",

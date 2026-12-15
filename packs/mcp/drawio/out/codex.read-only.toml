@@ -6,6 +6,7 @@
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = []
 disabled_tools = [
+  "create_drawio_file",
   "get_drawio_reference",
   "get_page",
   "list_pages",

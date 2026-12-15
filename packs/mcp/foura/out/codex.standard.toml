@@ -11,7 +11,10 @@ enabled_tools = [
   "foura_serp",
   "foura_single",
 ]
-disabled_tools = []
+disabled_tools = [
+  "foura_next_part",
+  "foura_send",
+]
 default_tools_approval_mode = "prompt"
 
 [mcp_servers.foura.tools.foura_auto]

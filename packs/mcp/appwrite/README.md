@@ -11,7 +11,7 @@ Least-privilege permissions for the Appwrite MCP Server MCP server, ready to pas
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 6 | 1 | 0 | pypi `mcp-server-appwrite` (>=2.9.5,<3.0.0) |
+| needs review | 8 | 3 | 0 | pypi `mcp-server-appwrite` (>=2.9.5,<3.0.0) |
 
 ## Profiles
 
@@ -50,7 +50,9 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     "ask": [],
     "deny": [
       "mcp__appwrite__appwrite_call_write_tool",
-      "mcp__appwrite__appwrite_create_zero_project"
+      "mcp__appwrite__appwrite_create_zero_project",
+      "mcp__appwrite__appwrite_delete_zero_project",
+      "mcp__appwrite__appwrite_extend_zero_project"
     ]
   }
 }
@@ -77,7 +79,9 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__appwrite__appwrite_create_zero_project"
     ],
     "deny": [
-      "mcp__appwrite__appwrite_call_write_tool"
+      "mcp__appwrite__appwrite_call_write_tool",
+      "mcp__appwrite__appwrite_delete_zero_project",
+      "mcp__appwrite__appwrite_extend_zero_project"
     ]
   }
 }
@@ -102,7 +106,9 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
     ],
     "ask": [
       "mcp__appwrite__appwrite_call_write_tool",
-      "mcp__appwrite__appwrite_create_zero_project"
+      "mcp__appwrite__appwrite_create_zero_project",
+      "mcp__appwrite__appwrite_delete_zero_project",
+      "mcp__appwrite__appwrite_extend_zero_project"
     ],
     "deny": []
   }
@@ -140,6 +146,8 @@ enabled_tools = [
 disabled_tools = [
   "appwrite_call_write_tool",
   "appwrite_create_zero_project",
+  "appwrite_delete_zero_project",
+  "appwrite_extend_zero_project",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -180,6 +188,8 @@ enabled_tools = [
 ]
 disabled_tools = [
   "appwrite_call_write_tool",
+  "appwrite_delete_zero_project",
+  "appwrite_extend_zero_project",
 ]
 default_tools_approval_mode = "prompt"
 
@@ -218,6 +228,8 @@ enabled_tools = [
   "appwrite_call_tool",
   "appwrite_call_write_tool",
   "appwrite_create_zero_project",
+  "appwrite_delete_zero_project",
+  "appwrite_extend_zero_project",
   "appwrite_get_context",
   "appwrite_get_zero_project",
   "appwrite_search_tools",
@@ -232,6 +244,12 @@ approval_mode = "auto"
 approval_mode = "prompt"
 
 [mcp_servers.appwrite.tools.appwrite_create_zero_project]
+approval_mode = "prompt"
+
+[mcp_servers.appwrite.tools.appwrite_delete_zero_project]
+approval_mode = "prompt"
+
+[mcp_servers.appwrite.tools.appwrite_extend_zero_project]
 approval_mode = "prompt"
 
 [mcp_servers.appwrite.tools.appwrite_get_context]
@@ -270,7 +288,9 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
     ],
     "deny": [
       "Mcp(appwrite:appwrite_call_write_tool)",
-      "Mcp(appwrite:appwrite_create_zero_project)"
+      "Mcp(appwrite:appwrite_create_zero_project)",
+      "Mcp(appwrite:appwrite_delete_zero_project)",
+      "Mcp(appwrite:appwrite_extend_zero_project)"
     ]
   }
 }
@@ -294,7 +314,9 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(appwrite:appwrite_search_tools)"
     ],
     "deny": [
-      "Mcp(appwrite:appwrite_call_write_tool)"
+      "Mcp(appwrite:appwrite_call_write_tool)",
+      "Mcp(appwrite:appwrite_delete_zero_project)",
+      "Mcp(appwrite:appwrite_extend_zero_project)"
     ]
   }
 }
@@ -448,6 +470,8 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `appwrite_call_tool` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `appwrite_call_write_tool` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `appwrite_create_zero_project` | egress | deny | ask | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `appwrite_delete_zero_project` | destructive | deny | deny | ask | added by drift detection in 2.17.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `appwrite_extend_zero_project` | destructive | deny | deny | ask | added by drift detection in 2.17.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `appwrite_get_context` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `appwrite_get_zero_project` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `appwrite_search_tools` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |

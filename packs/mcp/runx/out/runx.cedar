@@ -4,21 +4,16 @@
 
 // Profile: read-only
 
-permit (principal, action == Action::"call_tool", resource == McpServer::"runx")
-when { context.profile == "read-only" && ["get_skill", "search_skills"].contains(context.tool) };
-
 // Profile: standard
-
-permit (principal, action == Action::"call_tool", resource == McpServer::"runx")
-when { context.profile == "standard" && ["get_skill", "search_skills"].contains(context.tool) };
 
 // Profile: full
 
+@approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"runx")
-when { context.profile == "full" && ["get_skill", "search_skills"].contains(context.tool) };
+when { context.profile == "full" && ["skill_inspect", "skill_search"].contains(context.tool) };
 
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"runx")
 when { context.profile == "full" }
-unless { ["get_skill", "search_skills"].contains(context.tool) };
+unless { ["skill_inspect", "skill_search"].contains(context.tool) };

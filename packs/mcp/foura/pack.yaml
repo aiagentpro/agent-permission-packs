@@ -13,3 +13,5 @@ tools:
   foura_proxy: { class: read, source: annotation }
   foura_serp: { class: read, source: annotation }
   foura_single: { class: read, source: annotation }
+  foura_next_part: { class: destructive, notes: "added by drift detection in 0.12.3; not yet classed", source: drift }
+  foura_send: { class: destructive, notes: "added by drift detection in 0.12.3; not yet classed", source: drift }

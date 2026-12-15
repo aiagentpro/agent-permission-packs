@@ -40,6 +40,7 @@ enabled_tools = [
 disabled_tools = [
   "mobile_batch_commands",
   "mobile_clear_app_data",
+  "mobile_fill_text",
   "mobile_release_remote_device",
   "mobile_terminate_app",
   "mobile_uninstall_app",

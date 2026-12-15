@@ -7,6 +7,8 @@
 enabled_tools = [
   "add_config_row",
   "approve_merge_request",
+  "change_data_app_git_repository",
+  "check_data_app_git_repository",
   "create_conditional_flow",
   "create_config",
   "create_flow",
@@ -61,6 +63,7 @@ enabled_tools = [
   "update_merge_request",
   "update_project_description",
   "update_sql_transformation",
+  "update_table_clustering",
   "validate_semantic_query",
 ]
 disabled_tools = []
@@ -70,6 +73,12 @@ default_tools_approval_mode = "prompt"
 approval_mode = "auto"
 
 [mcp_servers.keboola.tools.approve_merge_request]
+approval_mode = "prompt"
+
+[mcp_servers.keboola.tools.change_data_app_git_repository]
+approval_mode = "prompt"
+
+[mcp_servers.keboola.tools.check_data_app_git_repository]
 approval_mode = "prompt"
 
 [mcp_servers.keboola.tools.create_conditional_flow]
@@ -232,6 +241,9 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.keboola.tools.update_sql_transformation]
+approval_mode = "prompt"
+
+[mcp_servers.keboola.tools.update_table_clustering]
 approval_mode = "prompt"
 
 [mcp_servers.keboola.tools.validate_semantic_query]

@@ -60,6 +60,7 @@
       "mcp__kage__kage_sessions",
       "mcp__kage__kage_setup_agent",
       "mcp__kage__kage_setup_doctor",
+      "mcp__kage__kage_skills",
       "mcp__kage__kage_structural_index",
       "mcp__kage__kage_supersede",
       "mcp__kage__kage_validate",

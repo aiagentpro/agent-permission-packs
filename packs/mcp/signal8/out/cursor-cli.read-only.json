@@ -115,7 +115,28 @@
       "Mcp(signal8:search_sec_filings)"
     ],
     "deny": [
-      "Mcp(signal8:get_post_earnings_movers)"
+      "Mcp(signal8:get_borrow_history)",
+      "Mcp(signal8:get_catalyst_calendar)",
+      "Mcp(signal8:get_delisting_determinations)",
+      "Mcp(signal8:get_dilution_coverage_list)",
+      "Mcp(signal8:get_distress_watch)",
+      "Mcp(signal8:get_domicile_history)",
+      "Mcp(signal8:get_domicile_moves)",
+      "Mcp(signal8:get_ipo_lockup)",
+      "Mcp(signal8:get_listing_events)",
+      "Mcp(signal8:get_listing_notices)",
+      "Mcp(signal8:get_live_rvol)",
+      "Mcp(signal8:get_market_regime_history)",
+      "Mcp(signal8:get_offering_statistics)",
+      "Mcp(signal8:get_offshore_domicile_moves)",
+      "Mcp(signal8:get_pending_suspension_list)",
+      "Mcp(signal8:get_post_earnings_movers)",
+      "Mcp(signal8:get_recently_delisted)",
+      "Mcp(signal8:get_ssr_list)",
+      "Mcp(signal8:get_stock_offerings)",
+      "Mcp(signal8:get_stream_events)",
+      "Mcp(signal8:get_underwriter_stats)",
+      "Mcp(signal8:screen_listing_risk)"
     ]
   }
 }

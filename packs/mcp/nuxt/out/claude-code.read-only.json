@@ -16,7 +16,9 @@
     ],
     "ask": [],
     "deny": [
-      "mcp__nuxt__get-blog-post"
+      "mcp__nuxt__create-reproduction",
+      "mcp__nuxt__get-blog-post",
+      "mcp__nuxt__send-feedback"
     ]
   }
 }

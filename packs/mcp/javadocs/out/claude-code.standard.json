@@ -11,6 +11,8 @@
       "mcp__javadocs__symbol_to_artifact"
     ],
     "ask": [],
-    "deny": []
+    "deny": [
+      "mcp__javadocs__get_symbol_source"
+    ]
   }
 }

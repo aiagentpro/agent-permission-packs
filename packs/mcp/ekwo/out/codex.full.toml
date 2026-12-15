@@ -23,6 +23,7 @@ enabled_tools = [
   "currency_revaluation",
   "decline_document",
   "describe_pack",
+  "document_counts",
   "ec_sales_list",
   "financial_analysis",
   "financial_statement",
@@ -53,8 +54,10 @@ enabled_tools = [
   "matching_difference_options",
   "merge_contacts",
   "opening_balance",
+  "owed_on_documents",
   "pin_accounts",
   "portfolio_filings_touched_since",
+  "portfolio_lines",
   "portfolio_overview",
   "portfolio_upcoming_filings",
   "post_document",
@@ -75,7 +78,10 @@ enabled_tools = [
   "search_products",
   "set_closing_rate",
   "set_contact_territory",
+  "set_document_analytics",
   "set_line_contact",
+  "set_line_product",
+  "set_line_products",
   "set_member_role",
   "set_number_prefix",
   "set_preferences",
@@ -152,6 +158,9 @@ approval_mode = "prompt"
 
 [mcp_servers.ekwo.tools.describe_pack]
 approval_mode = "auto"
+
+[mcp_servers.ekwo.tools.document_counts]
+approval_mode = "prompt"
 
 [mcp_servers.ekwo.tools.ec_sales_list]
 approval_mode = "auto"
@@ -243,11 +252,17 @@ approval_mode = "prompt"
 [mcp_servers.ekwo.tools.opening_balance]
 approval_mode = "prompt"
 
+[mcp_servers.ekwo.tools.owed_on_documents]
+approval_mode = "prompt"
+
 [mcp_servers.ekwo.tools.pin_accounts]
 approval_mode = "auto"
 
 [mcp_servers.ekwo.tools.portfolio_filings_touched_since]
 approval_mode = "auto"
+
+[mcp_servers.ekwo.tools.portfolio_lines]
+approval_mode = "prompt"
 
 [mcp_servers.ekwo.tools.portfolio_overview]
 approval_mode = "auto"
@@ -309,8 +324,17 @@ approval_mode = "auto"
 [mcp_servers.ekwo.tools.set_contact_territory]
 approval_mode = "auto"
 
+[mcp_servers.ekwo.tools.set_document_analytics]
+approval_mode = "prompt"
+
 [mcp_servers.ekwo.tools.set_line_contact]
 approval_mode = "auto"
+
+[mcp_servers.ekwo.tools.set_line_product]
+approval_mode = "prompt"
+
+[mcp_servers.ekwo.tools.set_line_products]
+approval_mode = "prompt"
 
 [mcp_servers.ekwo.tools.set_member_role]
 approval_mode = "prompt"

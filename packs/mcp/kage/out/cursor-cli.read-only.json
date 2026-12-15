@@ -59,6 +59,7 @@
       "Mcp(kage:kage_sessions)",
       "Mcp(kage:kage_setup_agent)",
       "Mcp(kage:kage_setup_doctor)",
+      "Mcp(kage:kage_skills)",
       "Mcp(kage:kage_structural_index)",
       "Mcp(kage:kage_supersede)",
       "Mcp(kage:kage_validate)",

@@ -117,6 +117,28 @@
     "ask": [
       "mcp__signal8__get_post_earnings_movers"
     ],
-    "deny": []
+    "deny": [
+      "mcp__signal8__get_borrow_history",
+      "mcp__signal8__get_catalyst_calendar",
+      "mcp__signal8__get_delisting_determinations",
+      "mcp__signal8__get_dilution_coverage_list",
+      "mcp__signal8__get_distress_watch",
+      "mcp__signal8__get_domicile_history",
+      "mcp__signal8__get_domicile_moves",
+      "mcp__signal8__get_ipo_lockup",
+      "mcp__signal8__get_listing_events",
+      "mcp__signal8__get_listing_notices",
+      "mcp__signal8__get_live_rvol",
+      "mcp__signal8__get_market_regime_history",
+      "mcp__signal8__get_offering_statistics",
+      "mcp__signal8__get_offshore_domicile_moves",
+      "mcp__signal8__get_pending_suspension_list",
+      "mcp__signal8__get_recently_delisted",
+      "mcp__signal8__get_ssr_list",
+      "mcp__signal8__get_stock_offerings",
+      "mcp__signal8__get_stream_events",
+      "mcp__signal8__get_underwriter_stats",
+      "mcp__signal8__screen_listing_risk"
+    ]
   }
 }

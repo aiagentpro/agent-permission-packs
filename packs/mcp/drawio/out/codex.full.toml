@@ -5,6 +5,7 @@
 [mcp_servers.drawio]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
+  "create_drawio_file",
   "get_drawio_reference",
   "get_page",
   "list_pages",
@@ -16,6 +17,9 @@ enabled_tools = [
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
+
+[mcp_servers.drawio.tools.create_drawio_file]
+approval_mode = "prompt"
 
 [mcp_servers.drawio.tools.get_drawio_reference]
 approval_mode = "auto"

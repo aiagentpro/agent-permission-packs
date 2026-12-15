@@ -5,7 +5,11 @@
 permit (principal, action == MCP::Action::"invokeTool", resource)
 when { resource in MCP::Server::"javadocs" && ["get_javadoc_index", "get_javadoc_symbol", "get_latest_version", "get_source_file", "list_javadoc_symbols", "list_source_files", "search_artifacts", "symbol_to_artifact"].contains(resource.name) };
 
+@requireApproval("agent-permission-packs asks before this tool")
+permit (principal, action == MCP::Action::"invokeTool", resource)
+when { resource in MCP::Server::"javadocs" && ["get_symbol_source"].contains(resource.name) };
+
 // Tools not in this pack are treated as destructive.
 @requireApproval("agent-permission-packs asks before this tool")
 permit (principal, action == MCP::Action::"invokeTool", resource)
-when { resource in MCP::Server::"javadocs" && !(["get_javadoc_index", "get_javadoc_symbol", "get_latest_version", "get_source_file", "list_javadoc_symbols", "list_source_files", "search_artifacts", "symbol_to_artifact"].contains(resource.name)) };
+when { resource in MCP::Server::"javadocs" && !(["get_javadoc_index", "get_javadoc_symbol", "get_latest_version", "get_source_file", "get_symbol_source", "list_javadoc_symbols", "list_source_files", "search_artifacts", "symbol_to_artifact"].contains(resource.name)) };

@@ -8,7 +8,6 @@ enabled_tools = [
   "hasdata_airbnb_listing_getAirbnbListings",
   "hasdata_airbnb_property_getAirbnbPropertyDetails",
   "hasdata_amazon_product_getProductDetails",
-  "hasdata_amazon_reviews_getProductReviews",
   "hasdata_amazon_search_getSearchResults",
   "hasdata_amazon_seller_getSellerDetails",
   "hasdata_amazon_seller_products_getSellerProducts",
@@ -37,7 +36,6 @@ enabled_tools = [
   "hasdata_google_serp_events_getEventInformation",
   "hasdata_google_serp_immersive_product_getImmersive_e29f691177",
   "hasdata_google_serp_news_getGoogleNews",
-  "hasdata_google_serp_product_getProductInformation",
   "hasdata_google_serp_serp_getSearchResults",
   "hasdata_google_serp_serp_light_getSearchResults",
   "hasdata_google_serp_shopping_getSearchResults",
@@ -88,12 +86,31 @@ enabled_tools = [
   "hasdata_zillow_property_getPropertyDetails",
 ]
 disabled_tools = [
+  "hasdata_baidu_serp_getBaiduSearchResults",
+  "hasdata_facebook_reel_getFacebookReel",
+  "hasdata_facebook_reels_getFacebookReels",
+  "hasdata_glassdoor_reviews_getGlassdoorReviews",
+  "hasdata_instagram_location_getInstagramLocation",
+  "hasdata_instagram_popular_getInstagramPopular",
+  "hasdata_instagram_trending_getInstagramTrending",
   "hasdata_monitoring_monitors_createMonitor",
   "hasdata_monitoring_monitors_deleteMonitor",
   "hasdata_monitoring_monitors_pauseMonitor",
   "hasdata_monitoring_monitors_resumeMonitor",
   "hasdata_monitoring_monitors_runCheck",
   "hasdata_monitoring_monitors_updateMonitor",
+  "hasdata_skyscanner_flights_getSkyscannerFlights",
+  "hasdata_skyscanner_hotels_getSkyscannerHotels",
+  "hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
+  "hasdata_tiktok_discover_getTikTokDiscover",
+  "hasdata_tiktok_shop_category_getTikTokShopCategory",
+  "hasdata_tiktok_shop_product_getTikTokShopProduct",
+  "hasdata_tiktok_shop_search_searchTikTokShop",
+  "hasdata_tiktok_shop_store_getTikTokShopStore",
+  "hasdata_tiktok_transcript_getTikTokTranscript",
+  "hasdata_trustpilot_company_getTrustpilotCompany",
+  "hasdata_trustpilot_reviews_getTrustpilotReviews",
+  "hasdata_trustpilot_search_getTrustpilotSearch",
   "hasdata_web_scraping_web_scraping_scrapeWebPage",
 ]
 default_tools_approval_mode = "prompt"
@@ -105,9 +122,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_amazon_product_getProductDetails]
-approval_mode = "auto"
-
-[mcp_servers.hasdata.tools.hasdata_amazon_reviews_getProductReviews]
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_amazon_search_getSearchResults]
@@ -192,9 +206,6 @@ approval_mode = "auto"
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_google_serp_news_getGoogleNews]
-approval_mode = "auto"
-
-[mcp_servers.hasdata.tools.hasdata_google_serp_product_getProductInformation]
 approval_mode = "auto"
 
 [mcp_servers.hasdata.tools.hasdata_google_serp_serp_getSearchResults]

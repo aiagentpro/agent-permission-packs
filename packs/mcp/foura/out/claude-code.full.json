@@ -7,7 +7,10 @@
       "mcp__foura__foura_serp",
       "mcp__foura__foura_single"
     ],
-    "ask": [],
+    "ask": [
+      "mcp__foura__foura_next_part",
+      "mcp__foura__foura_send"
+    ],
     "deny": []
   }
 }

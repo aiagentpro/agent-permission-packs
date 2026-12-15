@@ -17,8 +17,12 @@ when { context.profile == "standard" && ["get_javadoc_index", "get_javadoc_symbo
 permit (principal, action == Action::"call_tool", resource == McpServer::"javadocs")
 when { context.profile == "full" && ["get_javadoc_index", "get_javadoc_symbol", "get_latest_version", "get_source_file", "list_javadoc_symbols", "list_source_files", "search_artifacts", "symbol_to_artifact"].contains(context.tool) };
 
+@approval("required")
+permit (principal, action == Action::"call_tool", resource == McpServer::"javadocs")
+when { context.profile == "full" && ["get_symbol_source"].contains(context.tool) };
+
 // Tools not in this pack are treated as destructive.
 @approval("required")
 permit (principal, action == Action::"call_tool", resource == McpServer::"javadocs")
 when { context.profile == "full" }
-unless { ["get_javadoc_index", "get_javadoc_symbol", "get_latest_version", "get_source_file", "list_javadoc_symbols", "list_source_files", "search_artifacts", "symbol_to_artifact"].contains(context.tool) };
+unless { ["get_javadoc_index", "get_javadoc_symbol", "get_latest_version", "get_source_file", "get_symbol_source", "list_javadoc_symbols", "list_source_files", "search_artifacts", "symbol_to_artifact"].contains(context.tool) };

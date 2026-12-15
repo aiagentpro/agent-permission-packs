@@ -1,6 +1,8 @@
 {
   "permissions": {
     "allow": [],
-    "deny": []
+    "deny": [
+      "Mcp(drawio:create_drawio_file)"
+    ]
   }
 }

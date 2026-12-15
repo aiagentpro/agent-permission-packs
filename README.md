@@ -67,7 +67,7 @@ Shortened here: 90 more rules in the [full file](./packs/mcp/github/out/claude-c
 **Packs checked against the server's source cover 59% of servers in public MCP configs** (install scan of 2026-11-30); 48% are also verified.
 <!-- coverage:end -->
 
-> **Status: 1.1.0.** New: a [Claude Code and Codex plugin](#1-install-the-plugin-claude-code-or-codex) that applies the packs to every MCP tool call. 25 packs, covering widely used MCP servers, are verified: every tool's class is confirmed by a behaviour test on the real server or by a person. Other packs are marked AI-checked or draft in the [pack table](#packs); `add` refuses drafts unless you pass `--allow-draft`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
+> **Status: 1.1.1.** New: a [Claude Code and Codex plugin](#1-install-the-plugin-claude-code-or-codex) that applies the packs to every MCP tool call. 25 packs, covering widely used MCP servers, are verified: every tool's class is confirmed by a behaviour test on the real server or by a person. Other packs are marked AI-checked or draft in the [pack table](#packs); `add` refuses drafts unless you pass `--allow-draft`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## What's inside
 
@@ -95,7 +95,7 @@ Claude Code:
 /plugin install agent-permission-packs@agent-permission-packs
 ```
 
-Codex: `codex plugin marketplace add aiagentpro/agent-permission-packs`, install it from `/plugins`, then approve its hooks in `/hooks`.
+Codex: `codex plugin marketplace add aiagentpro/agent-permission-packs`, then `codex plugin add agent-permission-packs@agent-permission-packs` (or install it from `/plugins`), then approve its two hooks in `/hooks`.
 
 The default profile is `standard`: reads run, writes ask, destructive and access-granting tools are blocked. Change it in `/config` (Claude Code) or with `AAP_PROFILE` (Codex). The hook only decides calls to servers it can match to a checked or verified pack; everything else goes through your agent's normal permission prompts. Details, settings and limits: [plugin README](plugins/agent-permission-packs/README.md).
 
@@ -239,7 +239,7 @@ Every pack compiles to each target's native format, and the same test cases run 
 | [Casama](./packs/mcp/casama/README.md) | draft | 25 | 2 | 0 | [out/](./packs/mcp/casama/out/) |
 | [Business Contact Finder](./packs/mcp/business-contact-finder/README.md) `business-contact-finder` | draft | 1 | 0 | 0 | [out/](./packs/mcp/business-contact-finder/out/) |
 | [MR Office](./packs/mcp/office/README.md) `office` | draft | 11 | 2 | 0 | [out/](./packs/mcp/office/out/) |
-| [AnyForge](./packs/mcp/anyforge/README.md) | draft | 468 | 300 | 6 | [out/](./packs/mcp/anyforge/out/) |
+| [AnyForge](./packs/mcp/anyforge/README.md) | needs review | 482 | 314 | 6 | [out/](./packs/mcp/anyforge/out/) |
 | [Affiliate Networks MCP](./packs/mcp/affiliate-networks/README.md) `affiliate-networks` | draft | 682 | 0 | 0 | [out/](./packs/mcp/affiliate-networks/out/) |
 | [Bootpay](./packs/mcp/bootpay/README.md) | draft | 42 | 2 | 1 | [out/](./packs/mcp/bootpay/out/) |
 | [Does It ARM](./packs/mcp/doesitarm/README.md) `doesitarm` | draft | 8 | 0 | 0 | [out/](./packs/mcp/doesitarm/out/) |
@@ -247,7 +247,7 @@ Every pack compiles to each target's native format, and the same test cases run 
 | [EXTREMELY agency](./packs/mcp/agency/README.md) `agency` | draft | 31 | 6 | 0 | [out/](./packs/mcp/agency/out/) |
 | [Reasonbook](./packs/mcp/reasonbook/README.md) | draft | 15 | 15 | 0 | [out/](./packs/mcp/reasonbook/out/) |
 | [Global law](./packs/mcp/global-law/README.md) `global-law` | draft | 18 | 0 | 0 | [out/](./packs/mcp/global-law/out/) |
-| [BuzzSearch](./packs/mcp/buzzsearch/README.md) | draft | 9 | 0 | 0 | [out/](./packs/mcp/buzzsearch/out/) |
+| [BuzzSearch](./packs/mcp/buzzsearch/README.md) | needs review | 10 | 1 | 0 | [out/](./packs/mcp/buzzsearch/out/) |
 | [Sosumi](./packs/mcp/sosumi/README.md) | draft | 4 | 0 | 0 | [out/](./packs/mcp/sosumi/out/) |
 | [CertScore.ai](./packs/mcp/certscore/README.md) `certscore` | draft | 14 | 0 | 0 | [out/](./packs/mcp/certscore/out/) |
 | [example-servers/puppeteer](./packs/mcp/puppeteer/README.md) `puppeteer` | draft | 7 | 0 | 0 | [out/](./packs/mcp/puppeteer/out/) |

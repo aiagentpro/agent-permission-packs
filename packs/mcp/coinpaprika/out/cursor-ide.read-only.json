@@ -17,7 +17,6 @@
     "coinpaprika:getGlobal",
     "coinpaprika:getHistoricalTickerByContract",
     "coinpaprika:getMappings",
-    "coinpaprika:getPeopleById",
     "coinpaprika:getPlatforms",
     "coinpaprika:getTagById",
     "coinpaprika:getTags",

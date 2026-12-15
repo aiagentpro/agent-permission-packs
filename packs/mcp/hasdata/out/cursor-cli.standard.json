@@ -4,7 +4,6 @@
       "Mcp(hasdata:hasdata_airbnb_listing_getAirbnbListings)",
       "Mcp(hasdata:hasdata_airbnb_property_getAirbnbPropertyDetails)",
       "Mcp(hasdata:hasdata_amazon_product_getProductDetails)",
-      "Mcp(hasdata:hasdata_amazon_reviews_getProductReviews)",
       "Mcp(hasdata:hasdata_amazon_search_getSearchResults)",
       "Mcp(hasdata:hasdata_amazon_seller_getSellerDetails)",
       "Mcp(hasdata:hasdata_amazon_seller_products_getSellerProducts)",
@@ -33,7 +32,6 @@
       "Mcp(hasdata:hasdata_google_serp_events_getEventInformation)",
       "Mcp(hasdata:hasdata_google_serp_immersive_product_getImmersive_e29f691177)",
       "Mcp(hasdata:hasdata_google_serp_news_getGoogleNews)",
-      "Mcp(hasdata:hasdata_google_serp_product_getProductInformation)",
       "Mcp(hasdata:hasdata_google_serp_serp_getSearchResults)",
       "Mcp(hasdata:hasdata_google_serp_serp_light_getSearchResults)",
       "Mcp(hasdata:hasdata_google_serp_shopping_getSearchResults)",
@@ -84,8 +82,27 @@
       "Mcp(hasdata:hasdata_zillow_property_getPropertyDetails)"
     ],
     "deny": [
+      "Mcp(hasdata:hasdata_baidu_serp_getBaiduSearchResults)",
+      "Mcp(hasdata:hasdata_facebook_reel_getFacebookReel)",
+      "Mcp(hasdata:hasdata_facebook_reels_getFacebookReels)",
+      "Mcp(hasdata:hasdata_glassdoor_reviews_getGlassdoorReviews)",
+      "Mcp(hasdata:hasdata_instagram_location_getInstagramLocation)",
+      "Mcp(hasdata:hasdata_instagram_popular_getInstagramPopular)",
+      "Mcp(hasdata:hasdata_instagram_trending_getInstagramTrending)",
       "Mcp(hasdata:hasdata_monitoring_monitors_deleteMonitor)",
       "Mcp(hasdata:hasdata_monitoring_monitors_updateMonitor)",
+      "Mcp(hasdata:hasdata_skyscanner_flights_getSkyscannerFlights)",
+      "Mcp(hasdata:hasdata_skyscanner_hotels_getSkyscannerHotels)",
+      "Mcp(hasdata:hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace)",
+      "Mcp(hasdata:hasdata_tiktok_discover_getTikTokDiscover)",
+      "Mcp(hasdata:hasdata_tiktok_shop_category_getTikTokShopCategory)",
+      "Mcp(hasdata:hasdata_tiktok_shop_product_getTikTokShopProduct)",
+      "Mcp(hasdata:hasdata_tiktok_shop_search_searchTikTokShop)",
+      "Mcp(hasdata:hasdata_tiktok_shop_store_getTikTokShopStore)",
+      "Mcp(hasdata:hasdata_tiktok_transcript_getTikTokTranscript)",
+      "Mcp(hasdata:hasdata_trustpilot_company_getTrustpilotCompany)",
+      "Mcp(hasdata:hasdata_trustpilot_reviews_getTrustpilotReviews)",
+      "Mcp(hasdata:hasdata_trustpilot_search_getTrustpilotSearch)",
       "Mcp(hasdata:hasdata_web_scraping_web_scraping_scrapeWebPage)"
     ]
   }

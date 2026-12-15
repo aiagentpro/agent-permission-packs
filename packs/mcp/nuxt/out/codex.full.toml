@@ -5,6 +5,7 @@
 [mcp_servers.nuxt]
 # Only these tools are exposed; tools the server adds later stay disabled.
 enabled_tools = [
+  "create-reproduction",
   "get-blog-post",
   "get-changelog",
   "get-deploy-provider",
@@ -18,9 +19,13 @@ enabled_tools = [
   "list-modules",
   "list-nuxters",
   "search-documentation",
+  "send-feedback",
 ]
 disabled_tools = []
 default_tools_approval_mode = "prompt"
+
+[mcp_servers.nuxt.tools.create-reproduction]
+approval_mode = "prompt"
 
 [mcp_servers.nuxt.tools.get-blog-post]
 approval_mode = "prompt"
@@ -60,3 +65,6 @@ approval_mode = "auto"
 
 [mcp_servers.nuxt.tools.search-documentation]
 approval_mode = "auto"
+
+[mcp_servers.nuxt.tools.send-feedback]
+approval_mode = "prompt"

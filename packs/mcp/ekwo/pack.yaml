@@ -98,3 +98,9 @@ tools:
   update_document_lines: { class: destructive, source: annotation }
   update_product: { class: write, source: annotation }
   vat_return: { class: read, source: annotation }
+  document_counts: { class: destructive, notes: "added by drift detection in 0.36.0; not yet classed", source: drift }
+  owed_on_documents: { class: destructive, notes: "added by drift detection in 0.36.0; not yet classed", source: drift }
+  portfolio_lines: { class: destructive, notes: "added by drift detection in 0.36.0; not yet classed", source: drift }
+  set_document_analytics: { class: destructive, notes: "added by drift detection in 0.36.0; not yet classed", source: drift }
+  set_line_product: { class: destructive, notes: "added by drift detection in 0.36.0; not yet classed", source: drift }
+  set_line_products: { class: destructive, notes: "added by drift detection in 0.36.0; not yet classed", source: drift }

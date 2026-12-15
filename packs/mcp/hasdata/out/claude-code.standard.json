@@ -4,7 +4,6 @@
       "mcp__hasdata__hasdata_airbnb_listing_getAirbnbListings",
       "mcp__hasdata__hasdata_airbnb_property_getAirbnbPropertyDetails",
       "mcp__hasdata__hasdata_amazon_product_getProductDetails",
-      "mcp__hasdata__hasdata_amazon_reviews_getProductReviews",
       "mcp__hasdata__hasdata_amazon_search_getSearchResults",
       "mcp__hasdata__hasdata_amazon_seller_getSellerDetails",
       "mcp__hasdata__hasdata_amazon_seller_products_getSellerProducts",
@@ -33,7 +32,6 @@
       "mcp__hasdata__hasdata_google_serp_events_getEventInformation",
       "mcp__hasdata__hasdata_google_serp_immersive_product_getImmersive_e29f691177",
       "mcp__hasdata__hasdata_google_serp_news_getGoogleNews",
-      "mcp__hasdata__hasdata_google_serp_product_getProductInformation",
       "mcp__hasdata__hasdata_google_serp_serp_getSearchResults",
       "mcp__hasdata__hasdata_google_serp_serp_light_getSearchResults",
       "mcp__hasdata__hasdata_google_serp_shopping_getSearchResults",
@@ -90,8 +88,27 @@
       "mcp__hasdata__hasdata_monitoring_monitors_runCheck"
     ],
     "deny": [
+      "mcp__hasdata__hasdata_baidu_serp_getBaiduSearchResults",
+      "mcp__hasdata__hasdata_facebook_reel_getFacebookReel",
+      "mcp__hasdata__hasdata_facebook_reels_getFacebookReels",
+      "mcp__hasdata__hasdata_glassdoor_reviews_getGlassdoorReviews",
+      "mcp__hasdata__hasdata_instagram_location_getInstagramLocation",
+      "mcp__hasdata__hasdata_instagram_popular_getInstagramPopular",
+      "mcp__hasdata__hasdata_instagram_trending_getInstagramTrending",
       "mcp__hasdata__hasdata_monitoring_monitors_deleteMonitor",
       "mcp__hasdata__hasdata_monitoring_monitors_updateMonitor",
+      "mcp__hasdata__hasdata_skyscanner_flights_getSkyscannerFlights",
+      "mcp__hasdata__hasdata_skyscanner_hotels_getSkyscannerHotels",
+      "mcp__hasdata__hasdata_skyscanner_hotels_place_getSkyscannerHotelPlace",
+      "mcp__hasdata__hasdata_tiktok_discover_getTikTokDiscover",
+      "mcp__hasdata__hasdata_tiktok_shop_category_getTikTokShopCategory",
+      "mcp__hasdata__hasdata_tiktok_shop_product_getTikTokShopProduct",
+      "mcp__hasdata__hasdata_tiktok_shop_search_searchTikTokShop",
+      "mcp__hasdata__hasdata_tiktok_shop_store_getTikTokShopStore",
+      "mcp__hasdata__hasdata_tiktok_transcript_getTikTokTranscript",
+      "mcp__hasdata__hasdata_trustpilot_company_getTrustpilotCompany",
+      "mcp__hasdata__hasdata_trustpilot_reviews_getTrustpilotReviews",
+      "mcp__hasdata__hasdata_trustpilot_search_getTrustpilotSearch",
       "mcp__hasdata__hasdata_web_scraping_web_scraping_scrapeWebPage"
     ]
   }

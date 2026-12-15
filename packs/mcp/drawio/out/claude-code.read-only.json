@@ -3,6 +3,7 @@
     "allow": [],
     "ask": [],
     "deny": [
+      "mcp__drawio__create_drawio_file",
       "mcp__drawio__get_drawio_reference",
       "mcp__drawio__get_page",
       "mcp__drawio__list_pages",

@@ -16,3 +16,4 @@ tools:
   open_drawio_xml: { class: write, notes: "no annotations; defaulted to write", source: default }
   search_shapes: { class: write, notes: "no annotations; defaulted to write", source: default }
   set_page: { class: write, notes: "no annotations; defaulted to write", source: default }
+  create_drawio_file: { class: destructive, notes: "added by drift detection in 1.14.0; not yet classed", source: drift }

@@ -11,7 +11,7 @@ Least-privilege permissions for the AnyForge MCP server, ready to paste into you
 
 | Status | Tools | Destructive | Privilege | Server |
 | --- | --- | --- | --- | --- |
-| draft | 468 | 300 | 6 | npm `@anyforge/mcp-server` (>=3.28.0 <4.0.0) |
+| needs review | 482 | 314 | 6 | npm `@anyforge/mcp-server` (>=3.28.0 <4.0.0) |
 
 ## Profiles
 
@@ -195,12 +195,14 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
     "deny": [
       "mcp__anyforge__anyforge_accept_crew_ci_check",
       "mcp__anyforge__anyforge_accept_observability_signal",
+      "mcp__anyforge__anyforge_acknowledge_spec_change",
       "mcp__anyforge__anyforge_add_my_availability",
       "mcp__anyforge__anyforge_add_studio_context",
       "mcp__anyforge__anyforge_add_work_item_files",
       "mcp__anyforge__anyforge_advance_page_import",
       "mcp__anyforge__anyforge_amend_crew",
       "mcp__anyforge__anyforge_analyze_repos",
+      "mcp__anyforge__anyforge_answer_feedback",
       "mcp__anyforge__anyforge_apply_program_capacity_lever",
       "mcp__anyforge__anyforge_apply_program_intake_template",
       "mcp__anyforge__anyforge_approve_backlog",
@@ -229,11 +231,14 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__anyforge__anyforge_change_initiative_open_questions",
       "mcp__anyforge__anyforge_change_security_fix_schedule",
       "mcp__anyforge__anyforge_clear_program_roster",
+      "mcp__anyforge__anyforge_clone_program",
       "mcp__anyforge__anyforge_clone_work_item",
       "mcp__anyforge__anyforge_close_initiative",
       "mcp__anyforge__anyforge_close_initiative_with_reason",
       "mcp__anyforge__anyforge_close_program_initiative",
       "mcp__anyforge__anyforge_close_program_work_items_as_fixed",
+      "mcp__anyforge__anyforge_comment_feedback",
+      "mcp__anyforge__anyforge_comment_on_program_decision",
       "mcp__anyforge__anyforge_commit_studio_files",
       "mcp__anyforge__anyforge_compact_studio_session",
       "mcp__anyforge__anyforge_complete_evidence_upload",
@@ -276,6 +281,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__anyforge__anyforge_decline_initiative_backlog_refinement",
       "mcp__anyforge__anyforge_decline_initiative_task_proposal",
       "mcp__anyforge__anyforge_decline_work_item",
+      "mcp__anyforge__anyforge_delete_codebase",
       "mcp__anyforge__anyforge_delete_file",
       "mcp__anyforge__anyforge_delete_initiative",
       "mcp__anyforge__anyforge_delete_key_result",
@@ -309,20 +315,25 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__anyforge__anyforge_edit_intake_request_details",
       "mcp__anyforge__anyforge_edit_work_item_comment",
       "mcp__anyforge__anyforge_escrow_scoping_report",
+      "mcp__anyforge__anyforge_exclude_repo_from_index",
       "mcp__anyforge__anyforge_fix_crew_ci",
       "mcp__anyforge__anyforge_flag_initiative_conflict",
       "mcp__anyforge__anyforge_follow_initiative",
       "mcp__anyforge__anyforge_forecast_initiative_cost",
       "mcp__anyforge__anyforge_forward_request",
       "mcp__anyforge__anyforge_generate_escrow_deposit",
+      "mcp__anyforge__anyforge_get_program_decisions",
       "mcp__anyforge__anyforge_halt_crew",
       "mcp__anyforge__anyforge_hand_off_to_oip",
       "mcp__anyforge__anyforge_handback_work",
       "mcp__anyforge__anyforge_import_page_images",
       "mcp__anyforge__anyforge_import_program_intake_definition",
       "mcp__anyforge__anyforge_import_security_findings",
+      "mcp__anyforge__anyforge_include_repo_in_index",
       "mcp__anyforge__anyforge_install_security_fix_schedule",
       "mcp__anyforge__anyforge_invite_person",
+      "mcp__anyforge__anyforge_link_feedback",
+      "mcp__anyforge__anyforge_list_repo_index_exclusions",
       "mcp__anyforge__anyforge_mark_page_reviewed",
       "mcp__anyforge__anyforge_merge_work_items",
       "mcp__anyforge__anyforge_message_crew",
@@ -372,6 +383,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__anyforge__anyforge_rekey_team_codes",
       "mcp__anyforge__anyforge_remediate_initiative_closure_gap",
       "mcp__anyforge__anyforge_rename_studio_symbol",
+      "mcp__anyforge__anyforge_reopen_feedback",
       "mcp__anyforge__anyforge_reopen_initiative",
       "mcp__anyforge__anyforge_reply_to_oip",
       "mcp__anyforge__anyforge_request_initiative_task_proposal",
@@ -477,6 +489,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__anyforge__anyforge_unblock_initiative",
       "mcp__anyforge__anyforge_undo_client_verification",
       "mcp__anyforge__anyforge_update_crm_record",
+      "mcp__anyforge__anyforge_update_feedback",
       "mcp__anyforge__anyforge_update_initiative",
       "mcp__anyforge__anyforge_update_key_result",
       "mcp__anyforge__anyforge_update_label_group",
@@ -508,6 +521,7 @@ Or paste [`out/claude-code.read-only.json`](./out/claude-code.read-only.json) in
       "mcp__anyforge__anyforge_upload_library_documents",
       "mcp__anyforge__anyforge_upload_local_file",
       "mcp__anyforge__anyforge_upsert_triage_eval_cases",
+      "mcp__anyforge__anyforge_withdraw_feedback",
       "mcp__anyforge__anyforge_withdraw_initiative_acceptance_request",
       "mcp__anyforge__anyforge_withdraw_person_invitation",
       "mcp__anyforge__anyforge_withdraw_program_join_request",
@@ -698,11 +712,13 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
     "deny": [
       "mcp__anyforge__anyforge_accept_crew_ci_check",
       "mcp__anyforge__anyforge_accept_observability_signal",
+      "mcp__anyforge__anyforge_acknowledge_spec_change",
       "mcp__anyforge__anyforge_add_my_availability",
       "mcp__anyforge__anyforge_add_studio_context",
       "mcp__anyforge__anyforge_advance_page_import",
       "mcp__anyforge__anyforge_amend_crew",
       "mcp__anyforge__anyforge_analyze_repos",
+      "mcp__anyforge__anyforge_answer_feedback",
       "mcp__anyforge__anyforge_apply_program_capacity_lever",
       "mcp__anyforge__anyforge_apply_program_intake_template",
       "mcp__anyforge__anyforge_approve_backlog",
@@ -729,11 +745,14 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__anyforge__anyforge_change_initiative_open_questions",
       "mcp__anyforge__anyforge_change_security_fix_schedule",
       "mcp__anyforge__anyforge_clear_program_roster",
+      "mcp__anyforge__anyforge_clone_program",
       "mcp__anyforge__anyforge_clone_work_item",
       "mcp__anyforge__anyforge_close_initiative",
       "mcp__anyforge__anyforge_close_initiative_with_reason",
       "mcp__anyforge__anyforge_close_program_initiative",
       "mcp__anyforge__anyforge_close_program_work_items_as_fixed",
+      "mcp__anyforge__anyforge_comment_feedback",
+      "mcp__anyforge__anyforge_comment_on_program_decision",
       "mcp__anyforge__anyforge_commit_studio_files",
       "mcp__anyforge__anyforge_compact_studio_session",
       "mcp__anyforge__anyforge_complete_evidence_upload",
@@ -773,6 +792,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__anyforge__anyforge_decline_initiative_backlog_refinement",
       "mcp__anyforge__anyforge_decline_initiative_task_proposal",
       "mcp__anyforge__anyforge_decline_work_item",
+      "mcp__anyforge__anyforge_delete_codebase",
       "mcp__anyforge__anyforge_delete_file",
       "mcp__anyforge__anyforge_delete_initiative",
       "mcp__anyforge__anyforge_delete_key_result",
@@ -806,20 +826,25 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__anyforge__anyforge_edit_intake_request_details",
       "mcp__anyforge__anyforge_edit_work_item_comment",
       "mcp__anyforge__anyforge_escrow_scoping_report",
+      "mcp__anyforge__anyforge_exclude_repo_from_index",
       "mcp__anyforge__anyforge_fix_crew_ci",
       "mcp__anyforge__anyforge_flag_initiative_conflict",
       "mcp__anyforge__anyforge_follow_initiative",
       "mcp__anyforge__anyforge_forecast_initiative_cost",
       "mcp__anyforge__anyforge_forward_request",
       "mcp__anyforge__anyforge_generate_escrow_deposit",
+      "mcp__anyforge__anyforge_get_program_decisions",
       "mcp__anyforge__anyforge_halt_crew",
       "mcp__anyforge__anyforge_hand_off_to_oip",
       "mcp__anyforge__anyforge_handback_work",
       "mcp__anyforge__anyforge_import_page_images",
       "mcp__anyforge__anyforge_import_program_intake_definition",
       "mcp__anyforge__anyforge_import_security_findings",
+      "mcp__anyforge__anyforge_include_repo_in_index",
       "mcp__anyforge__anyforge_install_security_fix_schedule",
       "mcp__anyforge__anyforge_invite_person",
+      "mcp__anyforge__anyforge_link_feedback",
+      "mcp__anyforge__anyforge_list_repo_index_exclusions",
       "mcp__anyforge__anyforge_mark_page_reviewed",
       "mcp__anyforge__anyforge_merge_work_items",
       "mcp__anyforge__anyforge_message_crew",
@@ -865,6 +890,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__anyforge__anyforge_rekey_team_codes",
       "mcp__anyforge__anyforge_remediate_initiative_closure_gap",
       "mcp__anyforge__anyforge_rename_studio_symbol",
+      "mcp__anyforge__anyforge_reopen_feedback",
       "mcp__anyforge__anyforge_reopen_initiative",
       "mcp__anyforge__anyforge_reply_to_oip",
       "mcp__anyforge__anyforge_request_initiative_task_proposal",
@@ -967,6 +993,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__anyforge__anyforge_unblock_initiative",
       "mcp__anyforge__anyforge_undo_client_verification",
       "mcp__anyforge__anyforge_update_crm_record",
+      "mcp__anyforge__anyforge_update_feedback",
       "mcp__anyforge__anyforge_update_initiative",
       "mcp__anyforge__anyforge_update_key_result",
       "mcp__anyforge__anyforge_update_label_group",
@@ -997,6 +1024,7 @@ Or paste [`out/claude-code.standard.json`](./out/claude-code.standard.json) into
       "mcp__anyforge__anyforge_upload_coverage",
       "mcp__anyforge__anyforge_upload_library_documents",
       "mcp__anyforge__anyforge_upsert_triage_eval_cases",
+      "mcp__anyforge__anyforge_withdraw_feedback",
       "mcp__anyforge__anyforge_withdraw_initiative_acceptance_request",
       "mcp__anyforge__anyforge_withdraw_person_invitation",
       "mcp__anyforge__anyforge_withdraw_program_join_request",
@@ -1179,11 +1207,13 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
     "ask": [
       "mcp__anyforge__anyforge_accept_crew_ci_check",
       "mcp__anyforge__anyforge_accept_observability_signal",
+      "mcp__anyforge__anyforge_acknowledge_spec_change",
       "mcp__anyforge__anyforge_add_my_availability",
       "mcp__anyforge__anyforge_add_studio_context",
       "mcp__anyforge__anyforge_advance_page_import",
       "mcp__anyforge__anyforge_amend_crew",
       "mcp__anyforge__anyforge_analyze_repos",
+      "mcp__anyforge__anyforge_answer_feedback",
       "mcp__anyforge__anyforge_apply_program_capacity_lever",
       "mcp__anyforge__anyforge_apply_program_intake_template",
       "mcp__anyforge__anyforge_approve_backlog",
@@ -1211,11 +1241,14 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__anyforge__anyforge_change_initiative_open_questions",
       "mcp__anyforge__anyforge_change_security_fix_schedule",
       "mcp__anyforge__anyforge_clear_program_roster",
+      "mcp__anyforge__anyforge_clone_program",
       "mcp__anyforge__anyforge_clone_work_item",
       "mcp__anyforge__anyforge_close_initiative",
       "mcp__anyforge__anyforge_close_initiative_with_reason",
       "mcp__anyforge__anyforge_close_program_initiative",
       "mcp__anyforge__anyforge_close_program_work_items_as_fixed",
+      "mcp__anyforge__anyforge_comment_feedback",
+      "mcp__anyforge__anyforge_comment_on_program_decision",
       "mcp__anyforge__anyforge_commit_studio_files",
       "mcp__anyforge__anyforge_compact_studio_session",
       "mcp__anyforge__anyforge_complete_evidence_upload",
@@ -1256,6 +1289,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__anyforge__anyforge_decline_initiative_backlog_refinement",
       "mcp__anyforge__anyforge_decline_initiative_task_proposal",
       "mcp__anyforge__anyforge_decline_work_item",
+      "mcp__anyforge__anyforge_delete_codebase",
       "mcp__anyforge__anyforge_delete_file",
       "mcp__anyforge__anyforge_delete_initiative",
       "mcp__anyforge__anyforge_delete_key_result",
@@ -1289,20 +1323,25 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__anyforge__anyforge_edit_intake_request_details",
       "mcp__anyforge__anyforge_edit_work_item_comment",
       "mcp__anyforge__anyforge_escrow_scoping_report",
+      "mcp__anyforge__anyforge_exclude_repo_from_index",
       "mcp__anyforge__anyforge_fix_crew_ci",
       "mcp__anyforge__anyforge_flag_initiative_conflict",
       "mcp__anyforge__anyforge_follow_initiative",
       "mcp__anyforge__anyforge_forecast_initiative_cost",
       "mcp__anyforge__anyforge_forward_request",
       "mcp__anyforge__anyforge_generate_escrow_deposit",
+      "mcp__anyforge__anyforge_get_program_decisions",
       "mcp__anyforge__anyforge_halt_crew",
       "mcp__anyforge__anyforge_hand_off_to_oip",
       "mcp__anyforge__anyforge_handback_work",
       "mcp__anyforge__anyforge_import_page_images",
       "mcp__anyforge__anyforge_import_program_intake_definition",
       "mcp__anyforge__anyforge_import_security_findings",
+      "mcp__anyforge__anyforge_include_repo_in_index",
       "mcp__anyforge__anyforge_install_security_fix_schedule",
       "mcp__anyforge__anyforge_invite_person",
+      "mcp__anyforge__anyforge_link_feedback",
+      "mcp__anyforge__anyforge_list_repo_index_exclusions",
       "mcp__anyforge__anyforge_mark_page_reviewed",
       "mcp__anyforge__anyforge_merge_work_items",
       "mcp__anyforge__anyforge_message_crew",
@@ -1352,6 +1391,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__anyforge__anyforge_rekey_team_codes",
       "mcp__anyforge__anyforge_remediate_initiative_closure_gap",
       "mcp__anyforge__anyforge_rename_studio_symbol",
+      "mcp__anyforge__anyforge_reopen_feedback",
       "mcp__anyforge__anyforge_reopen_initiative",
       "mcp__anyforge__anyforge_reply_to_oip",
       "mcp__anyforge__anyforge_request_initiative_task_proposal",
@@ -1454,6 +1494,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__anyforge__anyforge_unblock_initiative",
       "mcp__anyforge__anyforge_undo_client_verification",
       "mcp__anyforge__anyforge_update_crm_record",
+      "mcp__anyforge__anyforge_update_feedback",
       "mcp__anyforge__anyforge_update_initiative",
       "mcp__anyforge__anyforge_update_key_result",
       "mcp__anyforge__anyforge_update_label_group",
@@ -1484,6 +1525,7 @@ Or paste [`out/claude-code.full.json`](./out/claude-code.full.json) into your se
       "mcp__anyforge__anyforge_upload_coverage",
       "mcp__anyforge__anyforge_upload_library_documents",
       "mcp__anyforge__anyforge_upsert_triage_eval_cases",
+      "mcp__anyforge__anyforge_withdraw_feedback",
       "mcp__anyforge__anyforge_withdraw_initiative_acceptance_request",
       "mcp__anyforge__anyforge_withdraw_person_invitation",
       "mcp__anyforge__anyforge_withdraw_program_join_request",
@@ -1670,12 +1712,14 @@ enabled_tools = [
 disabled_tools = [
   "anyforge_accept_crew_ci_check",
   "anyforge_accept_observability_signal",
+  "anyforge_acknowledge_spec_change",
   "anyforge_add_my_availability",
   "anyforge_add_studio_context",
   "anyforge_add_work_item_files",
   "anyforge_advance_page_import",
   "anyforge_amend_crew",
   "anyforge_analyze_repos",
+  "anyforge_answer_feedback",
   "anyforge_apply_program_capacity_lever",
   "anyforge_apply_program_intake_template",
   "anyforge_approve_backlog",
@@ -1704,11 +1748,14 @@ disabled_tools = [
   "anyforge_change_initiative_open_questions",
   "anyforge_change_security_fix_schedule",
   "anyforge_clear_program_roster",
+  "anyforge_clone_program",
   "anyforge_clone_work_item",
   "anyforge_close_initiative",
   "anyforge_close_initiative_with_reason",
   "anyforge_close_program_initiative",
   "anyforge_close_program_work_items_as_fixed",
+  "anyforge_comment_feedback",
+  "anyforge_comment_on_program_decision",
   "anyforge_commit_studio_files",
   "anyforge_compact_studio_session",
   "anyforge_complete_evidence_upload",
@@ -1751,6 +1798,7 @@ disabled_tools = [
   "anyforge_decline_initiative_backlog_refinement",
   "anyforge_decline_initiative_task_proposal",
   "anyforge_decline_work_item",
+  "anyforge_delete_codebase",
   "anyforge_delete_file",
   "anyforge_delete_initiative",
   "anyforge_delete_key_result",
@@ -1784,20 +1832,25 @@ disabled_tools = [
   "anyforge_edit_intake_request_details",
   "anyforge_edit_work_item_comment",
   "anyforge_escrow_scoping_report",
+  "anyforge_exclude_repo_from_index",
   "anyforge_fix_crew_ci",
   "anyforge_flag_initiative_conflict",
   "anyforge_follow_initiative",
   "anyforge_forecast_initiative_cost",
   "anyforge_forward_request",
   "anyforge_generate_escrow_deposit",
+  "anyforge_get_program_decisions",
   "anyforge_halt_crew",
   "anyforge_hand_off_to_oip",
   "anyforge_handback_work",
   "anyforge_import_page_images",
   "anyforge_import_program_intake_definition",
   "anyforge_import_security_findings",
+  "anyforge_include_repo_in_index",
   "anyforge_install_security_fix_schedule",
   "anyforge_invite_person",
+  "anyforge_link_feedback",
+  "anyforge_list_repo_index_exclusions",
   "anyforge_mark_page_reviewed",
   "anyforge_merge_work_items",
   "anyforge_message_crew",
@@ -1847,6 +1900,7 @@ disabled_tools = [
   "anyforge_rekey_team_codes",
   "anyforge_remediate_initiative_closure_gap",
   "anyforge_rename_studio_symbol",
+  "anyforge_reopen_feedback",
   "anyforge_reopen_initiative",
   "anyforge_reply_to_oip",
   "anyforge_request_initiative_task_proposal",
@@ -1952,6 +2006,7 @@ disabled_tools = [
   "anyforge_unblock_initiative",
   "anyforge_undo_client_verification",
   "anyforge_update_crm_record",
+  "anyforge_update_feedback",
   "anyforge_update_initiative",
   "anyforge_update_key_result",
   "anyforge_update_label_group",
@@ -1983,6 +2038,7 @@ disabled_tools = [
   "anyforge_upload_library_documents",
   "anyforge_upload_local_file",
   "anyforge_upsert_triage_eval_cases",
+  "anyforge_withdraw_feedback",
   "anyforge_withdraw_initiative_acceptance_request",
   "anyforge_withdraw_person_invitation",
   "anyforge_withdraw_program_join_request",
@@ -2618,11 +2674,13 @@ enabled_tools = [
 disabled_tools = [
   "anyforge_accept_crew_ci_check",
   "anyforge_accept_observability_signal",
+  "anyforge_acknowledge_spec_change",
   "anyforge_add_my_availability",
   "anyforge_add_studio_context",
   "anyforge_advance_page_import",
   "anyforge_amend_crew",
   "anyforge_analyze_repos",
+  "anyforge_answer_feedback",
   "anyforge_apply_program_capacity_lever",
   "anyforge_apply_program_intake_template",
   "anyforge_approve_backlog",
@@ -2649,11 +2707,14 @@ disabled_tools = [
   "anyforge_change_initiative_open_questions",
   "anyforge_change_security_fix_schedule",
   "anyforge_clear_program_roster",
+  "anyforge_clone_program",
   "anyforge_clone_work_item",
   "anyforge_close_initiative",
   "anyforge_close_initiative_with_reason",
   "anyforge_close_program_initiative",
   "anyforge_close_program_work_items_as_fixed",
+  "anyforge_comment_feedback",
+  "anyforge_comment_on_program_decision",
   "anyforge_commit_studio_files",
   "anyforge_compact_studio_session",
   "anyforge_complete_evidence_upload",
@@ -2693,6 +2754,7 @@ disabled_tools = [
   "anyforge_decline_initiative_backlog_refinement",
   "anyforge_decline_initiative_task_proposal",
   "anyforge_decline_work_item",
+  "anyforge_delete_codebase",
   "anyforge_delete_file",
   "anyforge_delete_initiative",
   "anyforge_delete_key_result",
@@ -2726,20 +2788,25 @@ disabled_tools = [
   "anyforge_edit_intake_request_details",
   "anyforge_edit_work_item_comment",
   "anyforge_escrow_scoping_report",
+  "anyforge_exclude_repo_from_index",
   "anyforge_fix_crew_ci",
   "anyforge_flag_initiative_conflict",
   "anyforge_follow_initiative",
   "anyforge_forecast_initiative_cost",
   "anyforge_forward_request",
   "anyforge_generate_escrow_deposit",
+  "anyforge_get_program_decisions",
   "anyforge_halt_crew",
   "anyforge_hand_off_to_oip",
   "anyforge_handback_work",
   "anyforge_import_page_images",
   "anyforge_import_program_intake_definition",
   "anyforge_import_security_findings",
+  "anyforge_include_repo_in_index",
   "anyforge_install_security_fix_schedule",
   "anyforge_invite_person",
+  "anyforge_link_feedback",
+  "anyforge_list_repo_index_exclusions",
   "anyforge_mark_page_reviewed",
   "anyforge_merge_work_items",
   "anyforge_message_crew",
@@ -2785,6 +2852,7 @@ disabled_tools = [
   "anyforge_rekey_team_codes",
   "anyforge_remediate_initiative_closure_gap",
   "anyforge_rename_studio_symbol",
+  "anyforge_reopen_feedback",
   "anyforge_reopen_initiative",
   "anyforge_reply_to_oip",
   "anyforge_request_initiative_task_proposal",
@@ -2887,6 +2955,7 @@ disabled_tools = [
   "anyforge_unblock_initiative",
   "anyforge_undo_client_verification",
   "anyforge_update_crm_record",
+  "anyforge_update_feedback",
   "anyforge_update_initiative",
   "anyforge_update_key_result",
   "anyforge_update_label_group",
@@ -2917,6 +2986,7 @@ disabled_tools = [
   "anyforge_upload_coverage",
   "anyforge_upload_library_documents",
   "anyforge_upsert_triage_eval_cases",
+  "anyforge_withdraw_feedback",
   "anyforge_withdraw_initiative_acceptance_request",
   "anyforge_withdraw_person_invitation",
   "anyforge_withdraw_program_join_request",
@@ -3430,12 +3500,14 @@ Or paste [`out/codex.full.toml`](./out/codex.full.toml) into your settings by ha
 enabled_tools = [
   "anyforge_accept_crew_ci_check",
   "anyforge_accept_observability_signal",
+  "anyforge_acknowledge_spec_change",
   "anyforge_add_my_availability",
   "anyforge_add_studio_context",
   "anyforge_add_work_item_files",
   "anyforge_advance_page_import",
   "anyforge_amend_crew",
   "anyforge_analyze_repos",
+  "anyforge_answer_feedback",
   "anyforge_apply_program_capacity_lever",
   "anyforge_apply_program_intake_template",
   "anyforge_approve_backlog",
@@ -3466,11 +3538,14 @@ enabled_tools = [
   "anyforge_change_security_fix_schedule",
   "anyforge_check_dispatch_readiness",
   "anyforge_clear_program_roster",
+  "anyforge_clone_program",
   "anyforge_clone_work_item",
   "anyforge_close_initiative",
   "anyforge_close_initiative_with_reason",
   "anyforge_close_program_initiative",
   "anyforge_close_program_work_items_as_fixed",
+  "anyforge_comment_feedback",
+  "anyforge_comment_on_program_decision",
   "anyforge_commit_studio_files",
   "anyforge_compact_studio_session",
   "anyforge_complete_evidence_upload",
@@ -3513,6 +3588,7 @@ enabled_tools = [
   "anyforge_decline_initiative_backlog_refinement",
   "anyforge_decline_initiative_task_proposal",
   "anyforge_decline_work_item",
+  "anyforge_delete_codebase",
   "anyforge_delete_file",
   "anyforge_delete_initiative",
   "anyforge_delete_key_result",
@@ -3548,6 +3624,7 @@ enabled_tools = [
   "anyforge_edit_intake_request_details",
   "anyforge_edit_work_item_comment",
   "anyforge_escrow_scoping_report",
+  "anyforge_exclude_repo_from_index",
   "anyforge_fix_crew_ci",
   "anyforge_flag_initiative_conflict",
   "anyforge_follow_initiative",
@@ -3582,6 +3659,7 @@ enabled_tools = [
   "anyforge_get_program_access",
   "anyforge_get_program_architecture",
   "anyforge_get_program_brief_context",
+  "anyforge_get_program_decisions",
   "anyforge_get_program_intake_definition",
   "anyforge_get_program_rollup",
   "anyforge_get_release_attribution",
@@ -3629,10 +3707,12 @@ enabled_tools = [
   "anyforge_import_page_images",
   "anyforge_import_program_intake_definition",
   "anyforge_import_security_findings",
+  "anyforge_include_repo_in_index",
   "anyforge_inspect_studio_code",
   "anyforge_install_security_fix_schedule",
   "anyforge_investigate_repository",
   "anyforge_invite_person",
+  "anyforge_link_feedback",
   "anyforge_list_audit_events",
   "anyforge_list_connected_tools",
   "anyforge_list_crews",
@@ -3667,6 +3747,7 @@ enabled_tools = [
   "anyforge_list_programs",
   "anyforge_list_release_watch_plans",
   "anyforge_list_repo_index",
+  "anyforge_list_repo_index_exclusions",
   "anyforge_list_report_filter_values",
   "anyforge_list_reports",
   "anyforge_list_risks",
@@ -3749,6 +3830,7 @@ enabled_tools = [
   "anyforge_rekey_team_codes",
   "anyforge_remediate_initiative_closure_gap",
   "anyforge_rename_studio_symbol",
+  "anyforge_reopen_feedback",
   "anyforge_reopen_initiative",
   "anyforge_reply_to_oip",
   "anyforge_request_initiative_task_proposal",
@@ -3858,6 +3940,7 @@ enabled_tools = [
   "anyforge_unblock_initiative",
   "anyforge_undo_client_verification",
   "anyforge_update_crm_record",
+  "anyforge_update_feedback",
   "anyforge_update_initiative",
   "anyforge_update_key_result",
   "anyforge_update_label_group",
@@ -3891,6 +3974,7 @@ enabled_tools = [
   "anyforge_upsert_triage_eval_cases",
   "anyforge_what_needs_me",
   "anyforge_whoami",
+  "anyforge_withdraw_feedback",
   "anyforge_withdraw_initiative_acceptance_request",
   "anyforge_withdraw_person_invitation",
   "anyforge_withdraw_program_join_request",
@@ -3904,6 +3988,9 @@ default_tools_approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_accept_observability_signal]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_acknowledge_spec_change]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_add_my_availability]
@@ -3922,6 +4009,9 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_analyze_repos]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_answer_feedback]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_apply_program_capacity_lever]
@@ -4014,6 +4104,9 @@ approval_mode = "auto"
 [mcp_servers.anyforge.tools.anyforge_clear_program_roster]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_clone_program]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_clone_work_item]
 approval_mode = "prompt"
 
@@ -4027,6 +4120,12 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_close_program_work_items_as_fixed]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_comment_feedback]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_comment_on_program_decision]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_commit_studio_files]
@@ -4155,6 +4254,9 @@ approval_mode = "prompt"
 [mcp_servers.anyforge.tools.anyforge_decline_work_item]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_delete_codebase]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_delete_file]
 approval_mode = "prompt"
 
@@ -4260,6 +4362,9 @@ approval_mode = "prompt"
 [mcp_servers.anyforge.tools.anyforge_escrow_scoping_report]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_exclude_repo_from_index]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_fix_crew_ci]
 approval_mode = "prompt"
 
@@ -4361,6 +4466,9 @@ approval_mode = "auto"
 
 [mcp_servers.anyforge.tools.anyforge_get_program_brief_context]
 approval_mode = "auto"
+
+[mcp_servers.anyforge.tools.anyforge_get_program_decisions]
+approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_get_program_intake_definition]
 approval_mode = "auto"
@@ -4503,6 +4611,9 @@ approval_mode = "prompt"
 [mcp_servers.anyforge.tools.anyforge_import_security_findings]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_include_repo_in_index]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_inspect_studio_code]
 approval_mode = "auto"
 
@@ -4513,6 +4624,9 @@ approval_mode = "prompt"
 approval_mode = "auto"
 
 [mcp_servers.anyforge.tools.anyforge_invite_person]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_link_feedback]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_list_audit_events]
@@ -4616,6 +4730,9 @@ approval_mode = "auto"
 
 [mcp_servers.anyforge.tools.anyforge_list_repo_index]
 approval_mode = "auto"
+
+[mcp_servers.anyforge.tools.anyforge_list_repo_index_exclusions]
+approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_list_report_filter_values]
 approval_mode = "auto"
@@ -4861,6 +4978,9 @@ approval_mode = "prompt"
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_rename_studio_symbol]
+approval_mode = "prompt"
+
+[mcp_servers.anyforge.tools.anyforge_reopen_feedback]
 approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_reopen_initiative]
@@ -5190,6 +5310,9 @@ approval_mode = "prompt"
 [mcp_servers.anyforge.tools.anyforge_update_crm_record]
 approval_mode = "prompt"
 
+[mcp_servers.anyforge.tools.anyforge_update_feedback]
+approval_mode = "prompt"
+
 [mcp_servers.anyforge.tools.anyforge_update_initiative]
 approval_mode = "prompt"
 
@@ -5288,6 +5411,9 @@ approval_mode = "auto"
 
 [mcp_servers.anyforge.tools.anyforge_whoami]
 approval_mode = "auto"
+
+[mcp_servers.anyforge.tools.anyforge_withdraw_feedback]
+approval_mode = "prompt"
 
 [mcp_servers.anyforge.tools.anyforge_withdraw_initiative_acceptance_request]
 approval_mode = "prompt"
@@ -5476,12 +5602,14 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
     "deny": [
       "Mcp(anyforge:anyforge_accept_crew_ci_check)",
       "Mcp(anyforge:anyforge_accept_observability_signal)",
+      "Mcp(anyforge:anyforge_acknowledge_spec_change)",
       "Mcp(anyforge:anyforge_add_my_availability)",
       "Mcp(anyforge:anyforge_add_studio_context)",
       "Mcp(anyforge:anyforge_add_work_item_files)",
       "Mcp(anyforge:anyforge_advance_page_import)",
       "Mcp(anyforge:anyforge_amend_crew)",
       "Mcp(anyforge:anyforge_analyze_repos)",
+      "Mcp(anyforge:anyforge_answer_feedback)",
       "Mcp(anyforge:anyforge_apply_program_capacity_lever)",
       "Mcp(anyforge:anyforge_apply_program_intake_template)",
       "Mcp(anyforge:anyforge_approve_backlog)",
@@ -5510,11 +5638,14 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(anyforge:anyforge_change_initiative_open_questions)",
       "Mcp(anyforge:anyforge_change_security_fix_schedule)",
       "Mcp(anyforge:anyforge_clear_program_roster)",
+      "Mcp(anyforge:anyforge_clone_program)",
       "Mcp(anyforge:anyforge_clone_work_item)",
       "Mcp(anyforge:anyforge_close_initiative)",
       "Mcp(anyforge:anyforge_close_initiative_with_reason)",
       "Mcp(anyforge:anyforge_close_program_initiative)",
       "Mcp(anyforge:anyforge_close_program_work_items_as_fixed)",
+      "Mcp(anyforge:anyforge_comment_feedback)",
+      "Mcp(anyforge:anyforge_comment_on_program_decision)",
       "Mcp(anyforge:anyforge_commit_studio_files)",
       "Mcp(anyforge:anyforge_compact_studio_session)",
       "Mcp(anyforge:anyforge_complete_evidence_upload)",
@@ -5557,6 +5688,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(anyforge:anyforge_decline_initiative_backlog_refinement)",
       "Mcp(anyforge:anyforge_decline_initiative_task_proposal)",
       "Mcp(anyforge:anyforge_decline_work_item)",
+      "Mcp(anyforge:anyforge_delete_codebase)",
       "Mcp(anyforge:anyforge_delete_file)",
       "Mcp(anyforge:anyforge_delete_initiative)",
       "Mcp(anyforge:anyforge_delete_key_result)",
@@ -5590,20 +5722,25 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(anyforge:anyforge_edit_intake_request_details)",
       "Mcp(anyforge:anyforge_edit_work_item_comment)",
       "Mcp(anyforge:anyforge_escrow_scoping_report)",
+      "Mcp(anyforge:anyforge_exclude_repo_from_index)",
       "Mcp(anyforge:anyforge_fix_crew_ci)",
       "Mcp(anyforge:anyforge_flag_initiative_conflict)",
       "Mcp(anyforge:anyforge_follow_initiative)",
       "Mcp(anyforge:anyforge_forecast_initiative_cost)",
       "Mcp(anyforge:anyforge_forward_request)",
       "Mcp(anyforge:anyforge_generate_escrow_deposit)",
+      "Mcp(anyforge:anyforge_get_program_decisions)",
       "Mcp(anyforge:anyforge_halt_crew)",
       "Mcp(anyforge:anyforge_hand_off_to_oip)",
       "Mcp(anyforge:anyforge_handback_work)",
       "Mcp(anyforge:anyforge_import_page_images)",
       "Mcp(anyforge:anyforge_import_program_intake_definition)",
       "Mcp(anyforge:anyforge_import_security_findings)",
+      "Mcp(anyforge:anyforge_include_repo_in_index)",
       "Mcp(anyforge:anyforge_install_security_fix_schedule)",
       "Mcp(anyforge:anyforge_invite_person)",
+      "Mcp(anyforge:anyforge_link_feedback)",
+      "Mcp(anyforge:anyforge_list_repo_index_exclusions)",
       "Mcp(anyforge:anyforge_mark_page_reviewed)",
       "Mcp(anyforge:anyforge_merge_work_items)",
       "Mcp(anyforge:anyforge_message_crew)",
@@ -5653,6 +5790,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(anyforge:anyforge_rekey_team_codes)",
       "Mcp(anyforge:anyforge_remediate_initiative_closure_gap)",
       "Mcp(anyforge:anyforge_rename_studio_symbol)",
+      "Mcp(anyforge:anyforge_reopen_feedback)",
       "Mcp(anyforge:anyforge_reopen_initiative)",
       "Mcp(anyforge:anyforge_reply_to_oip)",
       "Mcp(anyforge:anyforge_request_initiative_task_proposal)",
@@ -5758,6 +5896,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(anyforge:anyforge_unblock_initiative)",
       "Mcp(anyforge:anyforge_undo_client_verification)",
       "Mcp(anyforge:anyforge_update_crm_record)",
+      "Mcp(anyforge:anyforge_update_feedback)",
       "Mcp(anyforge:anyforge_update_initiative)",
       "Mcp(anyforge:anyforge_update_key_result)",
       "Mcp(anyforge:anyforge_update_label_group)",
@@ -5789,6 +5928,7 @@ Or paste [`out/cursor-cli.read-only.json`](./out/cursor-cli.read-only.json) into
       "Mcp(anyforge:anyforge_upload_library_documents)",
       "Mcp(anyforge:anyforge_upload_local_file)",
       "Mcp(anyforge:anyforge_upsert_triage_eval_cases)",
+      "Mcp(anyforge:anyforge_withdraw_feedback)",
       "Mcp(anyforge:anyforge_withdraw_initiative_acceptance_request)",
       "Mcp(anyforge:anyforge_withdraw_person_invitation)",
       "Mcp(anyforge:anyforge_withdraw_program_join_request)",
@@ -5963,11 +6103,13 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
     "deny": [
       "Mcp(anyforge:anyforge_accept_crew_ci_check)",
       "Mcp(anyforge:anyforge_accept_observability_signal)",
+      "Mcp(anyforge:anyforge_acknowledge_spec_change)",
       "Mcp(anyforge:anyforge_add_my_availability)",
       "Mcp(anyforge:anyforge_add_studio_context)",
       "Mcp(anyforge:anyforge_advance_page_import)",
       "Mcp(anyforge:anyforge_amend_crew)",
       "Mcp(anyforge:anyforge_analyze_repos)",
+      "Mcp(anyforge:anyforge_answer_feedback)",
       "Mcp(anyforge:anyforge_apply_program_capacity_lever)",
       "Mcp(anyforge:anyforge_apply_program_intake_template)",
       "Mcp(anyforge:anyforge_approve_backlog)",
@@ -5994,11 +6136,14 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(anyforge:anyforge_change_initiative_open_questions)",
       "Mcp(anyforge:anyforge_change_security_fix_schedule)",
       "Mcp(anyforge:anyforge_clear_program_roster)",
+      "Mcp(anyforge:anyforge_clone_program)",
       "Mcp(anyforge:anyforge_clone_work_item)",
       "Mcp(anyforge:anyforge_close_initiative)",
       "Mcp(anyforge:anyforge_close_initiative_with_reason)",
       "Mcp(anyforge:anyforge_close_program_initiative)",
       "Mcp(anyforge:anyforge_close_program_work_items_as_fixed)",
+      "Mcp(anyforge:anyforge_comment_feedback)",
+      "Mcp(anyforge:anyforge_comment_on_program_decision)",
       "Mcp(anyforge:anyforge_commit_studio_files)",
       "Mcp(anyforge:anyforge_compact_studio_session)",
       "Mcp(anyforge:anyforge_complete_evidence_upload)",
@@ -6038,6 +6183,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(anyforge:anyforge_decline_initiative_backlog_refinement)",
       "Mcp(anyforge:anyforge_decline_initiative_task_proposal)",
       "Mcp(anyforge:anyforge_decline_work_item)",
+      "Mcp(anyforge:anyforge_delete_codebase)",
       "Mcp(anyforge:anyforge_delete_file)",
       "Mcp(anyforge:anyforge_delete_initiative)",
       "Mcp(anyforge:anyforge_delete_key_result)",
@@ -6071,20 +6217,25 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(anyforge:anyforge_edit_intake_request_details)",
       "Mcp(anyforge:anyforge_edit_work_item_comment)",
       "Mcp(anyforge:anyforge_escrow_scoping_report)",
+      "Mcp(anyforge:anyforge_exclude_repo_from_index)",
       "Mcp(anyforge:anyforge_fix_crew_ci)",
       "Mcp(anyforge:anyforge_flag_initiative_conflict)",
       "Mcp(anyforge:anyforge_follow_initiative)",
       "Mcp(anyforge:anyforge_forecast_initiative_cost)",
       "Mcp(anyforge:anyforge_forward_request)",
       "Mcp(anyforge:anyforge_generate_escrow_deposit)",
+      "Mcp(anyforge:anyforge_get_program_decisions)",
       "Mcp(anyforge:anyforge_halt_crew)",
       "Mcp(anyforge:anyforge_hand_off_to_oip)",
       "Mcp(anyforge:anyforge_handback_work)",
       "Mcp(anyforge:anyforge_import_page_images)",
       "Mcp(anyforge:anyforge_import_program_intake_definition)",
       "Mcp(anyforge:anyforge_import_security_findings)",
+      "Mcp(anyforge:anyforge_include_repo_in_index)",
       "Mcp(anyforge:anyforge_install_security_fix_schedule)",
       "Mcp(anyforge:anyforge_invite_person)",
+      "Mcp(anyforge:anyforge_link_feedback)",
+      "Mcp(anyforge:anyforge_list_repo_index_exclusions)",
       "Mcp(anyforge:anyforge_mark_page_reviewed)",
       "Mcp(anyforge:anyforge_merge_work_items)",
       "Mcp(anyforge:anyforge_message_crew)",
@@ -6130,6 +6281,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(anyforge:anyforge_rekey_team_codes)",
       "Mcp(anyforge:anyforge_remediate_initiative_closure_gap)",
       "Mcp(anyforge:anyforge_rename_studio_symbol)",
+      "Mcp(anyforge:anyforge_reopen_feedback)",
       "Mcp(anyforge:anyforge_reopen_initiative)",
       "Mcp(anyforge:anyforge_reply_to_oip)",
       "Mcp(anyforge:anyforge_request_initiative_task_proposal)",
@@ -6232,6 +6384,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(anyforge:anyforge_unblock_initiative)",
       "Mcp(anyforge:anyforge_undo_client_verification)",
       "Mcp(anyforge:anyforge_update_crm_record)",
+      "Mcp(anyforge:anyforge_update_feedback)",
       "Mcp(anyforge:anyforge_update_initiative)",
       "Mcp(anyforge:anyforge_update_key_result)",
       "Mcp(anyforge:anyforge_update_label_group)",
@@ -6262,6 +6415,7 @@ Or paste [`out/cursor-cli.standard.json`](./out/cursor-cli.standard.json) into y
       "Mcp(anyforge:anyforge_upload_coverage)",
       "Mcp(anyforge:anyforge_upload_library_documents)",
       "Mcp(anyforge:anyforge_upsert_triage_eval_cases)",
+      "Mcp(anyforge:anyforge_withdraw_feedback)",
       "Mcp(anyforge:anyforge_withdraw_initiative_acceptance_request)",
       "Mcp(anyforge:anyforge_withdraw_person_invitation)",
       "Mcp(anyforge:anyforge_withdraw_program_join_request)",
@@ -7011,12 +7165,14 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | --- | --- | --- | --- | --- | --- |
 | `anyforge_accept_crew_ci_check` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_accept_observability_signal` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_acknowledge_spec_change` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_add_my_availability` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_add_studio_context` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_add_work_item_files` | write | deny | ask | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_advance_page_import` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_amend_crew` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_analyze_repos` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_answer_feedback` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_apply_program_capacity_lever` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_apply_program_intake_template` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_approve_backlog` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -7047,11 +7203,14 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `anyforge_change_security_fix_schedule` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_check_dispatch_readiness` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_clear_program_roster` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_clone_program` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_clone_work_item` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_close_initiative` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_close_initiative_with_reason` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_close_program_initiative` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_close_program_work_items_as_fixed` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_comment_feedback` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
+| `anyforge_comment_on_program_decision` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_commit_studio_files` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_compact_studio_session` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_complete_evidence_upload` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -7094,6 +7253,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `anyforge_decline_initiative_backlog_refinement` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_decline_initiative_task_proposal` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_decline_work_item` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_delete_codebase` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_delete_file` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_delete_initiative` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_delete_key_result` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -7129,6 +7289,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `anyforge_edit_intake_request_details` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_edit_work_item_comment` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_escrow_scoping_report` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_exclude_repo_from_index` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_fix_crew_ci` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_flag_initiative_conflict` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_follow_initiative` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -7163,6 +7324,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `anyforge_get_program_access` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_get_program_architecture` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_get_program_brief_context` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_get_program_decisions` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_get_program_intake_definition` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_get_program_rollup` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_get_release_attribution` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -7210,10 +7372,12 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `anyforge_import_page_images` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_import_program_intake_definition` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_import_security_findings` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_include_repo_in_index` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_inspect_studio_code` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_install_security_fix_schedule` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_investigate_repository` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_invite_person` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_link_feedback` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_list_audit_events` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_list_connected_tools` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_list_crews` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -7248,6 +7412,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `anyforge_list_programs` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_list_release_watch_plans` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_list_repo_index` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_list_repo_index_exclusions` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_list_report_filter_values` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_list_reports` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_list_risks` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -7330,6 +7495,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `anyforge_rekey_team_codes` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_remediate_initiative_closure_gap` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_rename_studio_symbol` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_reopen_feedback` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_reopen_initiative` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_reply_to_oip` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_request_initiative_task_proposal` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -7439,6 +7605,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `anyforge_unblock_initiative` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_undo_client_verification` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_update_crm_record` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_update_feedback` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_update_initiative` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_update_key_result` | privilege | deny | deny | ask | heuristic: privilege keyword 'update key' _Classed from a naming heuristic; not yet reviewed._ |
 | `anyforge_update_label_group` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
@@ -7472,6 +7639,7 @@ Language reference: https://github.com/stacklok/toolhive/blob/main/docs/authz.md
 | `anyforge_upsert_triage_eval_cases` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_what_needs_me` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_whoami` | read | allow | allow | allow | _Classed from the server's tool annotations; not yet reviewed._ |
+| `anyforge_withdraw_feedback` | destructive | deny | deny | ask | added by drift detection in 3.31.0; not yet classed _Classed from drift detection; not yet reviewed._ |
 | `anyforge_withdraw_initiative_acceptance_request` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_withdraw_person_invitation` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |
 | `anyforge_withdraw_program_join_request` | destructive | deny | deny | ask | _Classed from the server's tool annotations; not yet reviewed._ |

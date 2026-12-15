@@ -45,8 +45,14 @@ enabled_tools = [
   "whoami",
 ]
 disabled_tools = [
+  "claim_application",
   "configure_mcp_server",
   "create_production_instance",
+  "get_agent_activity",
+  "get_mcp_analytics_report",
+  "get_organization_activity",
+  "get_user_activity",
+  "list_mcp_analytics_events",
   "patch_instance_config",
   "put_instance_config",
   "update_user_metadata",
