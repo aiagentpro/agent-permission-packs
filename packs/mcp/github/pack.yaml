@@ -112,6 +112,7 @@ tools:
   update_pull_request: { class: write, source: tested }
   update_pull_request_branch: { class: destructive, notes: "Destructive, from a behaviour test: it merges the base branch into the pull request's branch, replacing files at that branch's tip with the base's versions, like merge_pull_request in the other direction (see behaviour.yaml).", source: tested }
   update_secret_scanning_alert: { class: destructive, notes: "Dismissing a leaked-secret alert hides an exposed credential.", source: assisted }
+  update_issue_status: { class: destructive, notes: "added by drift detection in v2.4.1; not yet classed", source: drift }
 constraints:
   create_or_update_file:
     branch: { not_in: [main, master] }
