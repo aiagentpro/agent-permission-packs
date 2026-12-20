@@ -20,3 +20,4 @@ tools:
   look: { class: write, notes: "no annotations; defaulted to write", source: default }
   record_trajectory_feedback: { class: write, notes: "no annotations; defaulted to write", source: default }
   search_assets: { class: write, notes: "no annotations; defaulted to write", source: default }
+  render_cloud: { class: destructive, notes: "added by drift detection in 2.0.0; not yet classed", source: drift }
