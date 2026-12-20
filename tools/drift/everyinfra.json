@@ -1,0 +1,9 @@
+{
+  "pack": "everyinfra",
+  "version": "remote",
+  "added": [],
+  "removed": [
+    "everyinfra_list_captcha_types",
+    "everyinfra_solve_captcha"
+  ]
+}
