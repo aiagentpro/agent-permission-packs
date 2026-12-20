@@ -173,3 +173,22 @@ tools:
   get_labels: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
   get_shared_budgets: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
   update_keyword_bids: { class: destructive, notes: "added by drift detection in 0.53.1; not yet classed", source: drift }
+  check_gsc_indexing: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  compare_gsc_periods: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  diagnose_gsc_traffic_drop: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  draft_asset_group: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  draft_conversion_value_rule: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  draft_data_exclusion: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  draft_end_experiment: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  draft_experiment: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  draft_feature_experiment: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  draft_gsc_sitemap: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  draft_seasonality_adjustment: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  draft_shopping_product_groups: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  get_conversion_value_rules: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  get_experiments: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  get_gsc_sitemap: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  get_shopping_product_groups: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  get_smart_bidding_events: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  inspect_gsc_url: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
+  list_gsc_sitemaps: { class: destructive, notes: "added by drift detection in 0.64.1; not yet classed", source: drift }
