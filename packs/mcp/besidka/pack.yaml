@@ -76,3 +76,6 @@ tools:
   update_settings: { class: destructive, source: annotation }
   update_skill: { class: destructive, source: annotation }
   import_skill: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  delete_profile_photo: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  send_feedback: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  set_profile_photo: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
