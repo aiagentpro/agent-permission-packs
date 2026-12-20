@@ -1,0 +1,11 @@
+{
+  "pack": "agent-room",
+  "version": "remote",
+  "added": [
+    "room_doc",
+    "room_secret"
+  ],
+  "removed": [
+    "room_webhook"
+  ]
+}

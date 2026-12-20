@@ -21,3 +21,5 @@ tools:
   plaza_ask: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
   plaza_reply: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
   room_private: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  room_doc: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  room_secret: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
