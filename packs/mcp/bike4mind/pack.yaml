@@ -17,3 +17,4 @@ tools:
   list_products: { class: read, source: annotation }
   search_blog_posts: { class: read, source: annotation }
   whats_new: { class: read, source: annotation }
+  get_brand_kit: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
