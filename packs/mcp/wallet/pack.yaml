@@ -14,3 +14,5 @@ tools:
   process_action: { class: write, notes: "no annotations; defaulted to write", source: default }
   wallet_balance: { class: write, notes: "no annotations; defaulted to write", source: default }
   wallet_setup: { class: write, notes: "no annotations; defaulted to write", source: default }
+  call_api: { class: destructive, notes: "added by drift detection in 0.0.5; not yet classed", source: drift }
+  describe_api: { class: destructive, notes: "added by drift detection in 0.0.5; not yet classed", source: drift }
