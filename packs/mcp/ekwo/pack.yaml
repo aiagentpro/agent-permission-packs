@@ -104,3 +104,7 @@ tools:
   set_document_analytics: { class: destructive, notes: "added by drift detection in 0.36.0; not yet classed", source: drift }
   set_line_product: { class: destructive, notes: "added by drift detection in 0.36.0; not yet classed", source: drift }
   set_line_products: { class: destructive, notes: "added by drift detection in 0.36.0; not yet classed", source: drift }
+  list_financial_statements: { class: destructive, notes: "added by drift detection in 0.37.0; not yet classed", source: drift }
+  settle_from_bank_statement: { class: destructive, notes: "added by drift detection in 0.37.0; not yet classed", source: drift }
+  statement_of_account: { class: destructive, notes: "added by drift detection in 0.37.0; not yet classed", source: drift }
+  tax_return: { class: destructive, notes: "added by drift detection in 0.37.0; not yet classed", source: drift }
