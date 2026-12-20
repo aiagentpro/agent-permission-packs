@@ -30,3 +30,5 @@ tools:
   review_cad: { class: egress, source: annotation }
   search_tools: { class: read, source: annotation }
   verify: { class: read, source: annotation }
+  run_fea: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  set_param: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
