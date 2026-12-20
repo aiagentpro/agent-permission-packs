@@ -10,3 +10,4 @@ status: draft
 tools:
   fetchDocs: { class: write, notes: "no annotations; defaulted to write", source: default }
   generateReactCode: { class: write, notes: "no annotations; defaulted to write", source: default }
+  useMuiDocs: { class: destructive, notes: "added by drift detection in 0.1.12; not yet classed", source: drift }
