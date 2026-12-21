@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(crisphive:getCustomer)",
+      "Mcp(crisphive:getJobRequest)",
+      "Mcp(crisphive:getJobRequestTimeline)",
+      "Mcp(crisphive:getJobType)",
+      "Mcp(crisphive:getServiceArea)",
+      "Mcp(crisphive:getTechnician)",
+      "Mcp(crisphive:getTechnicianSchedule)",
+      "Mcp(crisphive:getVehicle)",
+      "Mcp(crisphive:listAssignableGroups)",
+      "Mcp(crisphive:listCrewCandidates)",
+      "Mcp(crisphive:listCustomers)",
+      "Mcp(crisphive:listJobRequestBookingWindows)",
+      "Mcp(crisphive:listJobRequestChanges)",
+      "Mcp(crisphive:listJobRequests)",
+      "Mcp(crisphive:listJobTypes)",
+      "Mcp(crisphive:listMatchingSlots)",
+      "Mcp(crisphive:listNearbyTechnicians)",
+      "Mcp(crisphive:listServiceAreas)",
+      "Mcp(crisphive:listSkillCategories)",
+      "Mcp(crisphive:listSkills)",
+      "Mcp(crisphive:listSkillsByCategory)",
+      "Mcp(crisphive:listTechnicianSkills)",
+      "Mcp(crisphive:listTechnicianTimeOff)",
+      "Mcp(crisphive:listTechnicians)",
+      "Mcp(crisphive:listVehicles)",
+      "Mcp(crisphive:listWebhookEventTypes)"
+    ],
+    "deny": [
+      "Mcp(crisphive:deleteCustomer)",
+      "Mcp(crisphive:deleteJobType)",
+      "Mcp(crisphive:deleteServiceArea)",
+      "Mcp(crisphive:deleteSkill)",
+      "Mcp(crisphive:deleteSkillCategory)",
+      "Mcp(crisphive:deleteTechnician)",
+      "Mcp(crisphive:deleteTechnicianTimeOff)",
+      "Mcp(crisphive:deleteVehicle)",
+      "Mcp(crisphive:deleteWebhookEndpoint)"
+    ]
+  }
+}

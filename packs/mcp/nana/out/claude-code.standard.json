@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__nana__allergen_question",
+      "mcp__nana__ask_total",
+      "mcp__nana__compare_stores",
+      "mcp__nana__market_basket",
+      "mcp__nana__market_compare_regions",
+      "mcp__nana__market_coverage",
+      "mcp__nana__market_deals",
+      "mcp__nana__market_prices",
+      "mcp__nana__market_regions",
+      "mcp__nana__market_staple_prices",
+      "mcp__nana__market_stores",
+      "mcp__nana__my_savings",
+      "mcp__nana__product_lookup",
+      "mcp__nana__show_cart",
+      "mcp__nana__store_info"
+    ],
+    "ask": [
+      "mcp__nana__add_items",
+      "mcp__nana__report_issue"
+    ],
+    "deny": [
+      "mcp__nana__choose_stores",
+      "mcp__nana__edit_quantity",
+      "mcp__nana__remove_items",
+      "mcp__nana__replace_item",
+      "mcp__nana__set_location"
+    ]
+  }
+}

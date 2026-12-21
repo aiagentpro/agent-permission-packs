@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "chainstack:get_chainstack_pricing",
+    "chainstack:get_deployment_options",
+    "chainstack:get_doc_page",
+    "chainstack:get_node",
+    "chainstack:get_organization",
+    "chainstack:get_platform_status",
+    "chainstack:get_project",
+    "chainstack:list_node_access_rules",
+    "chainstack:list_nodes",
+    "chainstack:list_projects",
+    "chainstack:search_docs"
+  ]
+}

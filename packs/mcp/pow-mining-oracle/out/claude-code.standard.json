@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__pow-mining-oracle__calculate_solo_mining_odds",
+      "mcp__pow-mining-oracle__get_coin_oracle",
+      "mcp__pow-mining-oracle__get_cost_of_production",
+      "mcp__pow-mining-oracle__get_hardware_benchmarks",
+      "mcp__pow-mining-oracle__get_pow_news",
+      "mcp__pow-mining-oracle__list_pow_coins"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

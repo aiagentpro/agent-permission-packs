@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "crawlio-browser:cancel_job",
+    "crawlio-browser:connect_tab",
+    "crawlio-browser:execute",
+    "crawlio-browser:get_job_result",
+    "crawlio-browser:list_jobs",
+    "crawlio-browser:observe",
+    "crawlio-browser:search"
+  ]
+}

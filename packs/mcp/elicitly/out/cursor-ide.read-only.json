@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "elicitly:elicit_display",
+    "elicitly:elicit_doctor"
+  ]
+}

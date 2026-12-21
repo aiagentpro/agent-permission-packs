@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__challenge__blend_simulations",
+      "mcp__challenge__get_challenge_info",
+      "mcp__challenge__get_inference_data_info",
+      "mcp__challenge__get_inference_data_url",
+      "mcp__challenge__get_meta_model_url",
+      "mcp__challenge__get_performance",
+      "mcp__challenge__get_submission",
+      "mcp__challenge__get_training_dataset_info",
+      "mcp__challenge__get_training_dataset_url",
+      "mcp__challenge__list_all_challenges",
+      "mcp__challenge__list_submissions",
+      "mcp__challenge__list_training_datasets",
+      "mcp__challenge__run_simulation",
+      "mcp__challenge__sweep_simulations"
+    ],
+    "ask": [
+      "mcp__challenge__submit_predictions_from_dataframe"
+    ],
+    "deny": []
+  }
+}

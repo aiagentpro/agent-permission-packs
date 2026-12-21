@@ -1,0 +1,21 @@
+{
+  "mcpAllowlist": [
+    "nana:add_items",
+    "nana:allergen_question",
+    "nana:ask_total",
+    "nana:compare_stores",
+    "nana:market_basket",
+    "nana:market_compare_regions",
+    "nana:market_coverage",
+    "nana:market_deals",
+    "nana:market_prices",
+    "nana:market_regions",
+    "nana:market_staple_prices",
+    "nana:market_stores",
+    "nana:my_savings",
+    "nana:product_lookup",
+    "nana:report_issue",
+    "nana:show_cart",
+    "nana:store_info"
+  ]
+}

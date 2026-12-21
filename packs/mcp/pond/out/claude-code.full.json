@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__pond__pond_answers",
+      "mcp__pond__pond_candidates",
+      "mcp__pond__pond_feedback",
+      "mcp__pond__pond_followup",
+      "mcp__pond__pond_profile_link",
+      "mcp__pond__pond_setups"
+    ],
+    "ask": [
+      "mcp__pond__pond_agent",
+      "mcp__pond__pond_block",
+      "mcp__pond__pond_delete",
+      "mcp__pond__pond_profile",
+      "mcp__pond__pond_publish"
+    ],
+    "deny": []
+  }
+}

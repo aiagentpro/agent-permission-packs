@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "apogeoapi:geolocate_ip",
+    "apogeoapi:get_cities",
+    "apogeoapi:get_country",
+    "apogeoapi:get_currency_rate",
+    "apogeoapi:get_states",
+    "apogeoapi:global_search",
+    "apogeoapi:list_countries",
+    "apogeoapi:search_countries"
+  ]
+}

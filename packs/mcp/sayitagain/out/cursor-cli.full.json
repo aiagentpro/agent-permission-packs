@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(sayitagain:describe_presenter)",
+      "Mcp(sayitagain:get_balance)",
+      "Mcp(sayitagain:get_described)",
+      "Mcp(sayitagain:get_image_ads)",
+      "Mcp(sayitagain:get_product_video)",
+      "Mcp(sayitagain:get_scripts)",
+      "Mcp(sayitagain:get_video)",
+      "Mcp(sayitagain:list_ads)",
+      "Mcp(sayitagain:list_presenters)",
+      "Mcp(sayitagain:list_videos)",
+      "Mcp(sayitagain:other_sizes)",
+      "Mcp(sayitagain:quote_image_ads)",
+      "Mcp(sayitagain:quote_product_video)",
+      "Mcp(sayitagain:quote_video)",
+      "Mcp(sayitagain:set_presenter_voice)"
+    ],
+    "deny": []
+  }
+}

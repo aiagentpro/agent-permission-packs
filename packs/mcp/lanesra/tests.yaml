@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: explain_metric, expect: allow }
+  - { profile: read-only, tool: add_brand_probes, expect: deny }
+  - { profile: read-only, tool: archive_topic, expect: deny }
+  - { profile: read-only, tool: generate_brief, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

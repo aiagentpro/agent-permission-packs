@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(broll:broll_usage)",
+      "Mcp(broll:find_broll)",
+      "Mcp(broll:plan_broll)"
+    ],
+    "deny": []
+  }
+}

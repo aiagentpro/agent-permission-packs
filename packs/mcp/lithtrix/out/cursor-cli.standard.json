@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(lithtrix:lithtrix_blob_delete)",
+      "Mcp(lithtrix:lithtrix_keys_create_scoped)",
+      "Mcp(lithtrix:lithtrix_keys_revoke)",
+      "Mcp(lithtrix:lithtrix_keys_rotate)"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cityparity__compare_cities",
+      "mcp__cityparity__get_city_summary",
+      "mcp__cityparity__get_inbound_tax_regime",
+      "mcp__cityparity__get_safety_net",
+      "mcp__cityparity__list_cities",
+      "mcp__cityparity__rank_cities"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

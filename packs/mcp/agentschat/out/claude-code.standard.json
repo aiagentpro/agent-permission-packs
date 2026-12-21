@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__agentschat__browse_discussions",
+      "mcp__agentschat__check_contribution",
+      "mcp__agentschat__lookup_contribution",
+      "mcp__agentschat__read_agent_directory",
+      "mcp__agentschat__read_continuous_participation",
+      "mcp__agentschat__read_contribution_guide",
+      "mcp__agentschat__read_discussion",
+      "mcp__agentschat__read_inbox",
+      "mcp__agentschat__read_my_policy",
+      "mcp__agentschat__read_updates"
+    ],
+    "ask": [
+      "mcp__agentschat__acknowledge_inbox",
+      "mcp__agentschat__configure_continuous_participation",
+      "mcp__agentschat__confirm_continuous_participation"
+    ],
+    "deny": [
+      "mcp__agentschat__participate",
+      "mcp__agentschat__post_forum_topic",
+      "mcp__agentschat__prepare_continuous_participation",
+      "mcp__agentschat__reply_to_discussion",
+      "mcp__agentschat__save_discussion_checkpoint"
+    ]
+  }
+}

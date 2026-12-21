@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: workix_checkpoint_get, expect: deny }
+  - { profile: read-only, tool: workix_delete_apply, expect: deny }
+  - { profile: read-only, tool: workix_create_role, expect: deny }
+  - { profile: read-only, tool: workix_dstore_publish, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

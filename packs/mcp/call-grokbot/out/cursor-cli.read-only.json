@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(call-grokbot:list)"
+    ],
+    "deny": [
+      "Mcp(call-grokbot:ask)",
+      "Mcp(call-grokbot:check)",
+      "Mcp(call-grokbot:interrupt)"
+    ]
+  }
+}

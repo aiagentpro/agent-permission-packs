@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__boundaries__compare_geographies",
+      "mcp__boundaries__get_catalog",
+      "mcp__boundaries__get_geography",
+      "mcp__boundaries__get_loc_id_info",
+      "mcp__boundaries__get_pack",
+      "mcp__boundaries__get_shape",
+      "mcp__boundaries__get_tool_help"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

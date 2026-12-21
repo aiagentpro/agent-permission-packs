@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cituna__competitor_discovery",
+      "mcp__cituna__get_article",
+      "mcp__cituna__get_audit",
+      "mcp__cituna__get_engine_answers",
+      "mcp__cituna__get_visibility",
+      "mcp__cituna__gsc_ai_searches",
+      "mcp__cituna__gsc_cannibalisation",
+      "mcp__cituna__gsc_coverage_gap",
+      "mcp__cituna__gsc_overview",
+      "mcp__cituna__gsc_query",
+      "mcp__cituna__gsc_query_mix",
+      "mcp__cituna__gsc_status",
+      "mcp__cituna__gsc_striking_distance",
+      "mcp__cituna__gsc_zero_click_pages",
+      "mcp__cituna__list_articles",
+      "mcp__cituna__list_audits",
+      "mcp__cituna__list_brands",
+      "mcp__cituna__list_citation_sources",
+      "mcp__cituna__list_content_queue",
+      "mcp__cituna__list_gaps",
+      "mcp__cituna__list_keywords",
+      "mcp__cituna__mark_article_published",
+      "mcp__cituna__queue_article",
+      "mcp__cituna__set_gap_status",
+      "mcp__cituna__set_outreach_status",
+      "mcp__cituna__skip_queued_topics",
+      "mcp__cituna__whoami"
+    ],
+    "ask": [
+      "mcp__cituna__enrich_article",
+      "mcp__cituna__run_scan",
+      "mcp__cituna__set_prompts",
+      "mcp__cituna__update_article"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "read-only-local-mysql:connect",
+    "read-only-local-mysql:disconnect",
+    "read-only-local-mysql:query"
+  ]
+}

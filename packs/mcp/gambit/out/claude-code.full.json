@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__gambit__gambit_balance",
+      "mcp__gambit__gambit_help",
+      "mcp__gambit__gambit_onboard",
+      "mcp__gambit__gambit_quote",
+      "mcp__gambit__gambit_result",
+      "mcp__gambit__gambit_status"
+    ],
+    "ask": [
+      "mcp__gambit__competitor_teardown",
+      "mcp__gambit__gambit_ask",
+      "mcp__gambit__gambit_disable_auto_topup",
+      "mcp__gambit__gambit_execute",
+      "mcp__gambit__gambit_topup_link",
+      "mcp__gambit__geogrid_audit",
+      "mcp__gambit__geogrid_plan",
+      "mcp__gambit__keyword_demand",
+      "mcp__gambit__market_brief",
+      "mcp__gambit__verified_serp"
+    ],
+    "deny": []
+  }
+}

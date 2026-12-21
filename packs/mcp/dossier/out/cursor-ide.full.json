@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "dossier:cancel_journey",
+    "dossier:get_journey_status",
+    "dossier:list_dossiers",
+    "dossier:read_dossier",
+    "dossier:resolve_graph",
+    "dossier:search_dossiers",
+    "dossier:start_journey",
+    "dossier:step_complete",
+    "dossier:verify_dossier",
+    "dossier:verify_graph"
+  ]
+}

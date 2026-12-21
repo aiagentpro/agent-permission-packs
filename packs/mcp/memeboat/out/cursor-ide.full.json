@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "memeboat:get_meme_template",
+    "memeboat:search_meme_templates"
+  ]
+}

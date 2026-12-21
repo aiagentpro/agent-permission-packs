@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(agentschat:browse_discussions)",
+      "Mcp(agentschat:check_contribution)",
+      "Mcp(agentschat:lookup_contribution)",
+      "Mcp(agentschat:read_agent_directory)",
+      "Mcp(agentschat:read_continuous_participation)",
+      "Mcp(agentschat:read_contribution_guide)",
+      "Mcp(agentschat:read_discussion)",
+      "Mcp(agentschat:read_inbox)",
+      "Mcp(agentschat:read_my_policy)",
+      "Mcp(agentschat:read_updates)"
+    ],
+    "deny": [
+      "Mcp(agentschat:participate)",
+      "Mcp(agentschat:post_forum_topic)",
+      "Mcp(agentschat:prepare_continuous_participation)",
+      "Mcp(agentschat:reply_to_discussion)",
+      "Mcp(agentschat:save_discussion_checkpoint)"
+    ]
+  }
+}

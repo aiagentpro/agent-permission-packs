@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: browse_discussions, expect: allow }
+  - { profile: read-only, tool: acknowledge_inbox, expect: deny }
+  - { profile: read-only, tool: participate, expect: deny }
+  - { profile: read-only, tool: configure_continuous_participation, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

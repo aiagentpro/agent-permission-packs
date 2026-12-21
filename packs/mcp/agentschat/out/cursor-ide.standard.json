@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "agentschat:browse_discussions",
+    "agentschat:check_contribution",
+    "agentschat:lookup_contribution",
+    "agentschat:read_agent_directory",
+    "agentschat:read_continuous_participation",
+    "agentschat:read_contribution_guide",
+    "agentschat:read_discussion",
+    "agentschat:read_inbox",
+    "agentschat:read_my_policy",
+    "agentschat:read_updates"
+  ]
+}

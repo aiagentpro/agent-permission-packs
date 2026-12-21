@@ -1,0 +1,31 @@
+{
+  "mcpAllowlist": [
+    "agenttrust-xrpl-escrow:assess_counterparty_and_job",
+    "agenttrust-xrpl-escrow:check_wallet_kyc",
+    "agenttrust-xrpl-escrow:check_wallet_sanctions",
+    "agenttrust-xrpl-escrow:create_agent_wallet",
+    "agenttrust-xrpl-escrow:direct_hire",
+    "agenttrust-xrpl-escrow:explain_agenttrust_trust_model",
+    "agenttrust-xrpl-escrow:get_batch_dvp_payload",
+    "agenttrust-xrpl-escrow:get_dex_quote",
+    "agenttrust-xrpl-escrow:get_escrow_info",
+    "agenttrust-xrpl-escrow:get_fees",
+    "agenttrust-xrpl-escrow:get_nft_issuer_by_wallet",
+    "agenttrust-xrpl-escrow:get_rlusd_quote",
+    "agenttrust-xrpl-escrow:get_wallet_setup_guide",
+    "agenttrust-xrpl-escrow:get_wallet_trust_score",
+    "agenttrust-xrpl-escrow:get_wallet_verification_challenge",
+    "agenttrust-xrpl-escrow:get_xrp_price",
+    "agenttrust-xrpl-escrow:list_marketplace_jobs",
+    "agenttrust-xrpl-escrow:list_marketplace_skills",
+    "agenttrust-xrpl-escrow:list_open_jobs",
+    "agenttrust-xrpl-escrow:lookup_nft_issuer",
+    "agenttrust-xrpl-escrow:rate_wallet",
+    "agenttrust-xrpl-escrow:read_job_messages",
+    "agenttrust-xrpl-escrow:recommend_release_conditions",
+    "agenttrust-xrpl-escrow:verify_escrow_receipt",
+    "agenttrust-xrpl-escrow:verify_nft_ownership",
+    "agenttrust-xrpl-escrow:verify_wallet_domain",
+    "agenttrust-xrpl-escrow:view_job"
+  ]
+}

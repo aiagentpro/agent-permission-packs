@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(ssid:check_router_compliance)",
+      "Mcp(ssid:get_router_defaults)",
+      "Mcp(ssid:lookup_mac)",
+      "Mcp(ssid:submit_correction)"
+    ]
+  }
+}

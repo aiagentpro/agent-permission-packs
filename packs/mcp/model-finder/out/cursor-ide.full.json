@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "model-finder:modelfinder_audit_models",
+    "model-finder:modelfinder_check_output",
+    "model-finder:modelfinder_create_eval_config",
+    "model-finder:modelfinder_draft_eval_examples",
+    "model-finder:modelfinder_estimate_cost",
+    "model-finder:modelfinder_estimate_memory",
+    "model-finder:modelfinder_evidence_report",
+    "model-finder:modelfinder_generate_routing",
+    "model-finder:modelfinder_rank_eval_results",
+    "model-finder:modelfinder_scan_sensitive_data",
+    "model-finder:modelfinder_validate_eval_config"
+  ]
+}

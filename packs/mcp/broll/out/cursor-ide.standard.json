@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "broll:broll_usage",
+    "broll:find_broll",
+    "broll:plan_broll"
+  ]
+}

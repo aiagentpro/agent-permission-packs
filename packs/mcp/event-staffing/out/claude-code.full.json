@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__event-staffing__get_cities",
+      "mcp__event-staffing__get_compliance_by_state",
+      "mcp__event-staffing__get_lead_time_guidance",
+      "mcp__event-staffing__get_plan",
+      "mcp__event-staffing__get_policies",
+      "mcp__event-staffing__get_quote_request_status",
+      "mcp__event-staffing__get_rate_benchmark",
+      "mcp__event-staffing__get_role_pricing",
+      "mcp__event-staffing__get_roles",
+      "mcp__event-staffing__plan_staffing",
+      "mcp__event-staffing__prepare_quote_form",
+      "mcp__event-staffing__save_staffing_plan"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

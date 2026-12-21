@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__mathboard__mathboard_check_publication",
+      "mcp__mathboard__mathboard_get_document",
+      "mcp__mathboard__mathboard_help",
+      "mcp__mathboard__mathboard_observe",
+      "mcp__mathboard__mathboard_show_board"
+    ],
+    "ask": [
+      "mcp__mathboard__mathboard_boards_create",
+      "mcp__mathboard__mathboard_create_many"
+    ],
+    "deny": [
+      "mcp__mathboard__mathboard_delete",
+      "mcp__mathboard__mathboard_publish_share",
+      "mcp__mathboard__mathboard_update"
+    ]
+  }
+}

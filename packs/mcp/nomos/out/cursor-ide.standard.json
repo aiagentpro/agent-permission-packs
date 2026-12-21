@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "nomos:compare_governance_approaches",
+    "nomos:diagnose_nomos_error",
+    "nomos:inspect_dod_gates",
+    "nomos:recommend_adoption_plan",
+    "nomos:scaffold_nomos_config",
+    "nomos:search_nomos_corpus",
+    "nomos:xray_github_repo"
+  ]
+}

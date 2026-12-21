@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(ipforai:check_ai_weather)",
+      "Mcp(ipforai:check_my_ip)",
+      "Mcp(ipforai:generate_test_address)",
+      "Mcp(ipforai:lookup_asn)",
+      "Mcp(ipforai:lookup_ip)"
+    ],
+    "deny": []
+  }
+}

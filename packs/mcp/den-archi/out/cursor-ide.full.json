@@ -1,0 +1,17 @@
+{
+  "mcpAllowlist": [
+    "den-archi:answer_why",
+    "den-archi:compare",
+    "den-archi:define",
+    "den-archi:emotional_palette",
+    "den-archi:enumerate",
+    "den-archi:evidence_for",
+    "den-archi:feedback",
+    "den-archi:k_snippets",
+    "den-archi:path_between",
+    "den-archi:review_plan",
+    "den-archi:scenario",
+    "den-archi:site_context",
+    "den-archi:traverse"
+  ]
+}

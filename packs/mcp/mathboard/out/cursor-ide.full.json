@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "mathboard:mathboard_boards_create",
+    "mathboard:mathboard_check_publication",
+    "mathboard:mathboard_create_many",
+    "mathboard:mathboard_get_document",
+    "mathboard:mathboard_help",
+    "mathboard:mathboard_observe",
+    "mathboard:mathboard_show_board"
+  ]
+}

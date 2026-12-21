@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [
+      "mcp__read-only-local-mysql__connect",
+      "mcp__read-only-local-mysql__disconnect",
+      "mcp__read-only-local-mysql__query"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(antideploy:add_schedule)",
+      "Mcp(antideploy:ai_wallet)",
+      "Mcp(antideploy:api_info)",
+      "Mcp(antideploy:app_settings)",
+      "Mcp(antideploy:auth_create)",
+      "Mcp(antideploy:check_address)",
+      "Mcp(antideploy:create_application)",
+      "Mcp(antideploy:database_create)",
+      "Mcp(antideploy:database_info)",
+      "Mcp(antideploy:deployment_history)",
+      "Mcp(antideploy:deployment_status)",
+      "Mcp(antideploy:health)",
+      "Mcp(antideploy:link_application)",
+      "Mcp(antideploy:list_applications)",
+      "Mcp(antideploy:list_env)",
+      "Mcp(antideploy:list_schedules)",
+      "Mcp(antideploy:login)",
+      "Mcp(antideploy:logs)",
+      "Mcp(antideploy:metrics)",
+      "Mcp(antideploy:request_keys)",
+      "Mcp(antideploy:security_scan_status)",
+      "Mcp(antideploy:set_schedule_enabled)",
+      "Mcp(antideploy:storage_create)"
+    ],
+    "deny": []
+  }
+}

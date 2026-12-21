@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(dechonet:asn_lookup)",
+      "Mcp(dechonet:check_before_action)",
+      "Mcp(dechonet:crypto_check_before_sign)",
+      "Mcp(dechonet:crypto_dapp_check)",
+      "Mcp(dechonet:crypto_exchange_check)",
+      "Mcp(dechonet:dns_lookup)",
+      "Mcp(dechonet:dns_propagation)",
+      "Mcp(dechonet:domain_changes)",
+      "Mcp(dechonet:domain_history)",
+      "Mcp(dechonet:exposure_map)",
+      "Mcp(dechonet:golive_check)",
+      "Mcp(dechonet:http_security)",
+      "Mcp(dechonet:impersonation_exposure)",
+      "Mcp(dechonet:infrastructure_pivot)",
+      "Mcp(dechonet:ip_info)",
+      "Mcp(dechonet:lookalike_domains)",
+      "Mcp(dechonet:mcp_server_check)",
+      "Mcp(dechonet:owasp_check)",
+      "Mcp(dechonet:phishing_link_check)",
+      "Mcp(dechonet:port_scan)",
+      "Mcp(dechonet:pqc_readiness)",
+      "Mcp(dechonet:reverse_dns)",
+      "Mcp(dechonet:security_scan)",
+      "Mcp(dechonet:ssl_check)",
+      "Mcp(dechonet:subdomain_discovery)",
+      "Mcp(dechonet:subnet_calc)",
+      "Mcp(dechonet:wallet_address_check)",
+      "Mcp(dechonet:whois_lookup)"
+    ],
+    "deny": [
+      "Mcp(dechonet:email_auth)",
+      "Mcp(dechonet:email_header_analysis)",
+      "Mcp(dechonet:report_page)",
+      "Mcp(dechonet:set_expectations)",
+      "Mcp(dechonet:verify_expectations)",
+      "Mcp(dechonet:watch_domain)"
+    ]
+  }
+}

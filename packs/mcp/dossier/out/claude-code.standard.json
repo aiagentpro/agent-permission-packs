@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [
+      "mcp__dossier__cancel_journey",
+      "mcp__dossier__get_journey_status",
+      "mcp__dossier__list_dossiers",
+      "mcp__dossier__read_dossier",
+      "mcp__dossier__resolve_graph",
+      "mcp__dossier__search_dossiers",
+      "mcp__dossier__start_journey",
+      "mcp__dossier__step_complete",
+      "mcp__dossier__verify_dossier",
+      "mcp__dossier__verify_graph"
+    ],
+    "deny": []
+  }
+}

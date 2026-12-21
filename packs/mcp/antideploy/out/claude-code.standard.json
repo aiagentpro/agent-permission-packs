@@ -1,0 +1,58 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__antideploy__ai_wallet",
+      "mcp__antideploy__api_info",
+      "mcp__antideploy__app_settings",
+      "mcp__antideploy__check_address",
+      "mcp__antideploy__database_info",
+      "mcp__antideploy__deployment_history",
+      "mcp__antideploy__deployment_status",
+      "mcp__antideploy__health",
+      "mcp__antideploy__list_applications",
+      "mcp__antideploy__list_env",
+      "mcp__antideploy__list_schedules",
+      "mcp__antideploy__logs",
+      "mcp__antideploy__metrics",
+      "mcp__antideploy__security_scan_status"
+    ],
+    "ask": [
+      "mcp__antideploy__add_schedule",
+      "mcp__antideploy__auth_create",
+      "mcp__antideploy__create_application",
+      "mcp__antideploy__database_create",
+      "mcp__antideploy__email_activity",
+      "mcp__antideploy__email_create",
+      "mcp__antideploy__email_deliverability",
+      "mcp__antideploy__email_domain",
+      "mcp__antideploy__email_overview",
+      "mcp__antideploy__email_pause",
+      "mcp__antideploy__email_resume",
+      "mcp__antideploy__email_status",
+      "mcp__antideploy__email_test",
+      "mcp__antideploy__link_application",
+      "mcp__antideploy__login",
+      "mcp__antideploy__request_keys",
+      "mcp__antideploy__security_scan",
+      "mcp__antideploy__set_schedule_enabled",
+      "mcp__antideploy__storage_create"
+    ],
+    "deny": [
+      "mcp__antideploy__auth_env_to_file",
+      "mcp__antideploy__create_ai_key",
+      "mcp__antideploy__database_env_to_file",
+      "mcp__antideploy__deploy",
+      "mcp__antideploy__email_env_to_file",
+      "mcp__antideploy__email_remove",
+      "mcp__antideploy__logout",
+      "mcp__antideploy__redeploy",
+      "mcp__antideploy__remove_env",
+      "mcp__antideploy__remove_schedule",
+      "mcp__antideploy__rollback",
+      "mcp__antideploy__set_env",
+      "mcp__antideploy__set_env_from_file",
+      "mcp__antideploy__storage_env_to_file",
+      "mcp__antideploy__update_app_settings"
+    ]
+  }
+}

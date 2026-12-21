@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: get_embed_code, expect: allow }
+  - { profile: read-only, tool: set_camera_path, expect: deny }
+  - { profile: read-only, tool: delete_camera_path, expect: deny }
+  - { profile: read-only, tool: create_share_link, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

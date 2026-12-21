@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(testiv:approve_all)",
+      "Mcp(testiv:approve_snapshot)",
+      "Mcp(testiv:explain_snapshot)",
+      "Mcp(testiv:get_diff)",
+      "Mcp(testiv:get_report)",
+      "Mcp(testiv:get_snapshot_diff)",
+      "Mcp(testiv:get_visual_results)",
+      "Mcp(testiv:list_baselines)"
+    ]
+  }
+}

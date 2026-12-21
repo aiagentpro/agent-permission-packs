@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(logic:aggregate)",
+      "Mcp(logic:ask)",
+      "Mcp(logic:bulk_assert)",
+      "Mcp(logic:cleanup)",
+      "Mcp(logic:compress)",
+      "Mcp(logic:context)",
+      "Mcp(logic:delete_scope)",
+      "Mcp(logic:forget)",
+      "Mcp(logic:fork_scope)",
+      "Mcp(logic:list_scopes)",
+      "Mcp(logic:merge_scope)",
+      "Mcp(logic:predicates)",
+      "Mcp(logic:recall)",
+      "Mcp(logic:retract_pattern)",
+      "Mcp(logic:teach)",
+      "Mcp(logic:tell)"
+    ]
+  }
+}

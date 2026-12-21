@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cleanor__base64",
+      "mcp__cleanor__base_convert",
+      "mcp__cleanor__color",
+      "mcp__cleanor__color_palette",
+      "mcp__cleanor__count",
+      "mcp__cleanor__cron_describe",
+      "mcp__cleanor__datetime",
+      "mcp__cleanor__diff",
+      "mcp__cleanor__hash",
+      "mcp__cleanor__hmac",
+      "mcp__cleanor__image_format_savings",
+      "mcp__cleanor__json_format",
+      "mcp__cleanor__jwt_decode",
+      "mcp__cleanor__optimize_image",
+      "mcp__cleanor__placeholder_image",
+      "mcp__cleanor__qr_code",
+      "mcp__cleanor__regex_test",
+      "mcp__cleanor__slugify",
+      "mcp__cleanor__storage_capacity",
+      "mcp__cleanor__unit_convert",
+      "mcp__cleanor__url_parse",
+      "mcp__cleanor__uuid"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

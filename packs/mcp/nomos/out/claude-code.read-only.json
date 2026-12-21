@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__nomos__compare_governance_approaches",
+      "mcp__nomos__diagnose_nomos_error",
+      "mcp__nomos__inspect_dod_gates",
+      "mcp__nomos__recommend_adoption_plan",
+      "mcp__nomos__scaffold_nomos_config",
+      "mcp__nomos__search_nomos_corpus",
+      "mcp__nomos__xray_github_repo"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

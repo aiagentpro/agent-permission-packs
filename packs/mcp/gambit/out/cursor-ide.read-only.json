@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "gambit:gambit_balance",
+    "gambit:gambit_help",
+    "gambit:gambit_onboard",
+    "gambit:gambit_quote",
+    "gambit:gambit_result",
+    "gambit:gambit_status"
+  ]
+}

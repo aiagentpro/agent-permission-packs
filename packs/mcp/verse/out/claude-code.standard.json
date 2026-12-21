@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__verse__get_embed_code",
+      "mcp__verse__get_scene_status",
+      "mcp__verse__get_upload_link_status",
+      "mcp__verse__list_camera_paths",
+      "mcp__verse__list_scenes"
+    ],
+    "ask": [
+      "mcp__verse__create_share_link",
+      "mcp__verse__create_upload_link",
+      "mcp__verse__set_camera_path",
+      "mcp__verse__upload_scene"
+    ],
+    "deny": [
+      "mcp__verse__delete_camera_path",
+      "mcp__verse__reset_auto_camera_path",
+      "mcp__verse__revoke_share_link",
+      "mcp__verse__run_script"
+    ]
+  }
+}

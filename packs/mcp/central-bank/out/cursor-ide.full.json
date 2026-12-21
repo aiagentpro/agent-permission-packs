@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "central-bank:compare_official_rates",
+    "central-bank:get_official_rate_history",
+    "central-bank:get_official_rates",
+    "central-bank:get_publication_calendar",
+    "central-bank:list_central_banks"
+  ]
+}

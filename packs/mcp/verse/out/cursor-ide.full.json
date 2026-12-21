@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "verse:get_embed_code",
+    "verse:get_scene_status",
+    "verse:get_upload_link_status",
+    "verse:list_camera_paths",
+    "verse:list_scenes",
+    "verse:set_camera_path"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "mcpAllowlist": [
+    "antideploy:add_schedule",
+    "antideploy:ai_wallet",
+    "antideploy:api_info",
+    "antideploy:app_settings",
+    "antideploy:auth_create",
+    "antideploy:check_address",
+    "antideploy:create_application",
+    "antideploy:database_create",
+    "antideploy:database_info",
+    "antideploy:deployment_history",
+    "antideploy:deployment_status",
+    "antideploy:health",
+    "antideploy:link_application",
+    "antideploy:list_applications",
+    "antideploy:list_env",
+    "antideploy:list_schedules",
+    "antideploy:login",
+    "antideploy:logs",
+    "antideploy:metrics",
+    "antideploy:request_keys",
+    "antideploy:security_scan_status",
+    "antideploy:set_schedule_enabled",
+    "antideploy:storage_create"
+  ]
+}

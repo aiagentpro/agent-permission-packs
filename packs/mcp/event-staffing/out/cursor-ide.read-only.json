@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "event-staffing:get_cities",
+    "event-staffing:get_compliance_by_state",
+    "event-staffing:get_lead_time_guidance",
+    "event-staffing:get_plan",
+    "event-staffing:get_policies",
+    "event-staffing:get_quote_request_status",
+    "event-staffing:get_rate_benchmark",
+    "event-staffing:get_role_pricing",
+    "event-staffing:get_roles",
+    "event-staffing:prepare_quote_form"
+  ]
+}

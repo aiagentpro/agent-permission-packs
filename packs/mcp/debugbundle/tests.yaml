@@ -1,0 +1,8 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: get_analytics_filter_options, expect: allow }
+  - { profile: read-only, tool: accept_organization_invite, expect: deny }
+  - { profile: read-only, tool: accept_organization_ownership_transfer, expect: deny }
+  - { profile: read-only, tool: cancel_project_member_invite, expect: deny }
+  - { profile: read-only, tool: cancel_organization_ownership_transfer, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

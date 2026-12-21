@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(chainstack:get_chainstack_pricing)",
+      "Mcp(chainstack:get_deployment_options)",
+      "Mcp(chainstack:get_doc_page)",
+      "Mcp(chainstack:get_node)",
+      "Mcp(chainstack:get_organization)",
+      "Mcp(chainstack:get_platform_status)",
+      "Mcp(chainstack:get_project)",
+      "Mcp(chainstack:list_node_access_rules)",
+      "Mcp(chainstack:list_nodes)",
+      "Mcp(chainstack:list_projects)",
+      "Mcp(chainstack:search_docs)"
+    ],
+    "deny": [
+      "Mcp(chainstack:contact_chainstack)",
+      "Mcp(chainstack:create_node)",
+      "Mcp(chainstack:create_node_access_rule)",
+      "Mcp(chainstack:create_project)",
+      "Mcp(chainstack:delete_node)",
+      "Mcp(chainstack:delete_node_access_rule)",
+      "Mcp(chainstack:delete_project)",
+      "Mcp(chainstack:request_testnet_funds)",
+      "Mcp(chainstack:set_node_access_rules_status)",
+      "Mcp(chainstack:update_node)",
+      "Mcp(chainstack:update_node_access_rule)",
+      "Mcp(chainstack:update_project)"
+    ]
+  }
+}

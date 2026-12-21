@@ -1,0 +1,32 @@
+{
+  "mcpAllowlist": [
+    "dechonet:asn_lookup",
+    "dechonet:check_before_action",
+    "dechonet:crypto_check_before_sign",
+    "dechonet:crypto_dapp_check",
+    "dechonet:crypto_exchange_check",
+    "dechonet:dns_lookup",
+    "dechonet:dns_propagation",
+    "dechonet:domain_changes",
+    "dechonet:domain_history",
+    "dechonet:exposure_map",
+    "dechonet:golive_check",
+    "dechonet:http_security",
+    "dechonet:impersonation_exposure",
+    "dechonet:infrastructure_pivot",
+    "dechonet:ip_info",
+    "dechonet:lookalike_domains",
+    "dechonet:mcp_server_check",
+    "dechonet:owasp_check",
+    "dechonet:phishing_link_check",
+    "dechonet:port_scan",
+    "dechonet:pqc_readiness",
+    "dechonet:reverse_dns",
+    "dechonet:security_scan",
+    "dechonet:ssl_check",
+    "dechonet:subdomain_discovery",
+    "dechonet:subnet_calc",
+    "dechonet:wallet_address_check",
+    "dechonet:whois_lookup"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "mcpAllowlist": [
+    "antideploy:ai_wallet",
+    "antideploy:api_info",
+    "antideploy:app_settings",
+    "antideploy:check_address",
+    "antideploy:database_info",
+    "antideploy:deployment_history",
+    "antideploy:deployment_status",
+    "antideploy:health",
+    "antideploy:list_applications",
+    "antideploy:list_env",
+    "antideploy:list_schedules",
+    "antideploy:logs",
+    "antideploy:metrics",
+    "antideploy:security_scan_status"
+  ]
+}

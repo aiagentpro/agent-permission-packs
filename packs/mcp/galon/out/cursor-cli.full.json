@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(galon:check_domain)",
+      "Mcp(galon:commit_upload)",
+      "Mcp(galon:create_database)",
+      "Mcp(galon:galon_actions)",
+      "Mcp(galon:get_approval)",
+      "Mcp(galon:get_billing)",
+      "Mcp(galon:get_job)",
+      "Mcp(galon:get_status)",
+      "Mcp(galon:list_deploys)",
+      "Mcp(galon:query_search_index)",
+      "Mcp(galon:quote_domain)",
+      "Mcp(galon:read_web_page)",
+      "Mcp(galon:request_approval)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: get_chainstack_pricing, expect: allow }
+  - { profile: read-only, tool: contact_chainstack, expect: deny }
+  - { profile: read-only, tool: create_node_access_rule, expect: deny }
+  - { profile: read-only, tool: create_node, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

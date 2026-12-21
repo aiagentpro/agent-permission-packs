@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(den-archi:answer_why)",
+      "Mcp(den-archi:compare)",
+      "Mcp(den-archi:define)",
+      "Mcp(den-archi:emotional_palette)",
+      "Mcp(den-archi:enumerate)",
+      "Mcp(den-archi:evidence_for)",
+      "Mcp(den-archi:k_snippets)",
+      "Mcp(den-archi:path_between)",
+      "Mcp(den-archi:review_plan)",
+      "Mcp(den-archi:scenario)",
+      "Mcp(den-archi:site_context)",
+      "Mcp(den-archi:traverse)"
+    ],
+    "deny": []
+  }
+}

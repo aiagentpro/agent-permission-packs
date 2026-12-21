@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(challenge:blend_simulations)",
+      "Mcp(challenge:get_challenge_info)",
+      "Mcp(challenge:get_inference_data_info)",
+      "Mcp(challenge:get_inference_data_url)",
+      "Mcp(challenge:get_meta_model_url)",
+      "Mcp(challenge:get_performance)",
+      "Mcp(challenge:get_submission)",
+      "Mcp(challenge:get_training_dataset_info)",
+      "Mcp(challenge:get_training_dataset_url)",
+      "Mcp(challenge:list_all_challenges)",
+      "Mcp(challenge:list_submissions)",
+      "Mcp(challenge:list_training_datasets)",
+      "Mcp(challenge:run_simulation)",
+      "Mcp(challenge:sweep_simulations)"
+    ],
+    "deny": [
+      "Mcp(challenge:submit_predictions_from_dataframe)"
+    ]
+  }
+}

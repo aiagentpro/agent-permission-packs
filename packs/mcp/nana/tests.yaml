@@ -1,0 +1,6 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: allergen_question, expect: allow }
+  - { profile: read-only, tool: add_items, expect: deny }
+  - { profile: read-only, tool: choose_stores, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

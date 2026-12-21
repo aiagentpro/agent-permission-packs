@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__dechonet__asn_lookup",
+      "mcp__dechonet__check_before_action",
+      "mcp__dechonet__crypto_check_before_sign",
+      "mcp__dechonet__crypto_dapp_check",
+      "mcp__dechonet__crypto_exchange_check",
+      "mcp__dechonet__dns_lookup",
+      "mcp__dechonet__dns_propagation",
+      "mcp__dechonet__domain_changes",
+      "mcp__dechonet__domain_history",
+      "mcp__dechonet__exposure_map",
+      "mcp__dechonet__golive_check",
+      "mcp__dechonet__http_security",
+      "mcp__dechonet__impersonation_exposure",
+      "mcp__dechonet__infrastructure_pivot",
+      "mcp__dechonet__ip_info",
+      "mcp__dechonet__lookalike_domains",
+      "mcp__dechonet__mcp_server_check",
+      "mcp__dechonet__owasp_check",
+      "mcp__dechonet__phishing_link_check",
+      "mcp__dechonet__port_scan",
+      "mcp__dechonet__pqc_readiness",
+      "mcp__dechonet__reverse_dns",
+      "mcp__dechonet__security_scan",
+      "mcp__dechonet__ssl_check",
+      "mcp__dechonet__subdomain_discovery",
+      "mcp__dechonet__subnet_calc",
+      "mcp__dechonet__wallet_address_check",
+      "mcp__dechonet__whois_lookup"
+    ],
+    "ask": [
+      "mcp__dechonet__email_auth",
+      "mcp__dechonet__email_header_analysis",
+      "mcp__dechonet__report_page",
+      "mcp__dechonet__set_expectations",
+      "mcp__dechonet__verify_expectations",
+      "mcp__dechonet__watch_domain"
+    ],
+    "deny": []
+  }
+}

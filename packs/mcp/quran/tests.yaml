@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: fetch_grounding_rules, expect: allow }
+  - { profile: read-only, tool: interactive_study_auth_connect, expect: deny }
+  - { profile: read-only, tool: interactive_study, expect: deny }
+  - { profile: read-only, tool: relay_reader_debug_report, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

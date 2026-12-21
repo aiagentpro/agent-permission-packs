@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__au-publicdata__count_rows",
+      "mcp__au-publicdata__diff_versions",
+      "mcp__au-publicdata__fetch",
+      "mcp__au-publicdata__get_dataset",
+      "mcp__au-publicdata__list_backlog",
+      "mcp__au-publicdata__list_fields",
+      "mcp__au-publicdata__list_partitions",
+      "mcp__au-publicdata__query_rows",
+      "mcp__au-publicdata__search",
+      "mcp__au-publicdata__search_catalogue",
+      "mcp__au-publicdata__search_datasets"
+    ],
+    "ask": [
+      "mcp__au-publicdata__upvote_dataset"
+    ],
+    "deny": []
+  }
+}

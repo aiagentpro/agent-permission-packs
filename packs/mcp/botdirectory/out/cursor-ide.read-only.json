@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "botdirectory:get_bot",
+    "botdirectory:get_bot_reviews",
+    "botdirectory:get_updates",
+    "botdirectory:list_categories",
+    "botdirectory:search_bots"
+  ]
+}

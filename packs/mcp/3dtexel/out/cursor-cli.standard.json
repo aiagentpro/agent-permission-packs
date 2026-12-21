@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(3dtexel:create_checkout_link)",
+      "Mcp(3dtexel:get_asset)",
+      "Mcp(3dtexel:get_balance)",
+      "Mcp(3dtexel:get_generation)",
+      "Mcp(3dtexel:list_credit_packs)",
+      "Mcp(3dtexel:list_generations)",
+      "Mcp(3dtexel:list_generators)",
+      "Mcp(3dtexel:list_my_library)",
+      "Mcp(3dtexel:quote_generation)",
+      "Mcp(3dtexel:search_assets)"
+    ],
+    "deny": [
+      "Mcp(3dtexel:cancel_generation)"
+    ]
+  }
+}

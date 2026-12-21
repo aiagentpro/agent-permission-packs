@@ -1,0 +1,25 @@
+{
+  "mcpAllowlist": [
+    "quran:fetch_grounding_rules",
+    "quran:fetch_quran",
+    "quran:fetch_quran_metadata",
+    "quran:fetch_skills",
+    "quran:fetch_tafsir",
+    "quran:fetch_translation",
+    "quran:fetch_word_concordance",
+    "quran:fetch_word_morphology",
+    "quran:fetch_word_paradigm",
+    "quran:interactive_study_auth_account_read",
+    "quran:interactive_study_auth_connect_host",
+    "quran:interactive_study_context_read",
+    "quran:interactive_study_ledger_read",
+    "quran:interactive_study_link",
+    "quran:interactive_study_native_settings_read",
+    "quran:interactive_study_settings_open",
+    "quran:interactive_study_settings_read",
+    "quran:list_editions",
+    "quran:search_quran",
+    "quran:search_tafsir",
+    "quran:search_translation"
+  ]
+}

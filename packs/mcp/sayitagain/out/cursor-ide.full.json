@@ -1,0 +1,19 @@
+{
+  "mcpAllowlist": [
+    "sayitagain:describe_presenter",
+    "sayitagain:get_balance",
+    "sayitagain:get_described",
+    "sayitagain:get_image_ads",
+    "sayitagain:get_product_video",
+    "sayitagain:get_scripts",
+    "sayitagain:get_video",
+    "sayitagain:list_ads",
+    "sayitagain:list_presenters",
+    "sayitagain:list_videos",
+    "sayitagain:other_sizes",
+    "sayitagain:quote_image_ads",
+    "sayitagain:quote_product_video",
+    "sayitagain:quote_video",
+    "sayitagain:set_presenter_voice"
+  ]
+}

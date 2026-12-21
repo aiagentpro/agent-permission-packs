@@ -1,0 +1,30 @@
+{
+  "mcpAllowlist": [
+    "crisphive:getCustomer",
+    "crisphive:getJobRequest",
+    "crisphive:getJobRequestTimeline",
+    "crisphive:getJobType",
+    "crisphive:getServiceArea",
+    "crisphive:getTechnician",
+    "crisphive:getTechnicianSchedule",
+    "crisphive:getVehicle",
+    "crisphive:listAssignableGroups",
+    "crisphive:listCrewCandidates",
+    "crisphive:listCustomers",
+    "crisphive:listJobRequestBookingWindows",
+    "crisphive:listJobRequestChanges",
+    "crisphive:listJobRequests",
+    "crisphive:listJobTypes",
+    "crisphive:listMatchingSlots",
+    "crisphive:listNearbyTechnicians",
+    "crisphive:listServiceAreas",
+    "crisphive:listSkillCategories",
+    "crisphive:listSkills",
+    "crisphive:listSkillsByCategory",
+    "crisphive:listTechnicianSkills",
+    "crisphive:listTechnicianTimeOff",
+    "crisphive:listTechnicians",
+    "crisphive:listVehicles",
+    "crisphive:listWebhookEventTypes"
+  ]
+}

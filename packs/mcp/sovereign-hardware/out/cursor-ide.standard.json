@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "sovereign-hardware:calculate_roi",
+    "sovereign-hardware:query_hardware_specs",
+    "sovereign-hardware:query_partner_stats",
+    "sovereign-hardware:track_order_status"
+  ]
+}

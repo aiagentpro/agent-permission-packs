@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__tooldirectory-catalog__check_tool_status",
+      "mcp__tooldirectory-catalog__compare_tools",
+      "mcp__tooldirectory-catalog__find_alternatives",
+      "mcp__tooldirectory-catalog__get_tool",
+      "mcp__tooldirectory-catalog__list_tools",
+      "mcp__tooldirectory-catalog__search_tools"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

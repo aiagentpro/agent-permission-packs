@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "boundaries:compare_geographies",
+    "boundaries:get_catalog",
+    "boundaries:get_geography",
+    "boundaries:get_loc_id_info",
+    "boundaries:get_pack",
+    "boundaries:get_shape",
+    "boundaries:get_tool_help"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(pond:pond_setups)"
+    ],
+    "deny": [
+      "Mcp(pond:pond_agent)",
+      "Mcp(pond:pond_block)",
+      "Mcp(pond:pond_delete)",
+      "Mcp(pond:pond_profile)"
+    ]
+  }
+}
