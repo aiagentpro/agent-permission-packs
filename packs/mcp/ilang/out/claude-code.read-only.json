@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__ilang__ilang_audit",
+      "mcp__ilang__ilang_book_check",
+      "mcp__ilang__ilang_faq",
+      "mcp__ilang__ilang_full",
+      "mcp__ilang__ilang_lookup",
+      "mcp__ilang__ilang_mem_forever",
+      "mcp__ilang__ilang_route",
+      "mcp__ilang__ilang_runtime",
+      "mcp__ilang__ilang_runtime_lite",
+      "mcp__ilang__ilang_soul",
+      "mcp__ilang__ilang_source_book",
+      "mcp__ilang__ilang_validate",
+      "mcp__ilang__ilang_video"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

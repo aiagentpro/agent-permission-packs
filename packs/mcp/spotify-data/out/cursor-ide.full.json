@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "spotify-data:get_album",
+    "spotify-data:get_artist_insights",
+    "spotify-data:get_artist_overview",
+    "spotify-data:get_artists_stats",
+    "spotify-data:get_chart",
+    "spotify-data:get_playlist",
+    "spotify-data:get_related_artists",
+    "spotify-data:get_track_insights",
+    "spotify-data:get_track_play_count",
+    "spotify-data:get_tracks",
+    "spotify-data:isrc_lookup",
+    "spotify-data:search"
+  ]
+}

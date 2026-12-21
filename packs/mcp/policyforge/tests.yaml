@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: audit_compliance, expect: allow }
+  - { profile: read-only, tool: delete_policy, expect: deny }
+  - { profile: read-only, tool: update_policy, expect: deny }
+  - { profile: read-only, tool: generate_baa, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

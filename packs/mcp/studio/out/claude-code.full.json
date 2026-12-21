@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__studio__studio_cancel",
+      "mcp__studio__studio_caption",
+      "mcp__studio__studio_click",
+      "mcp__studio__studio_end_card",
+      "mcp__studio__studio_finish",
+      "mcp__studio__studio_goto",
+      "mcp__studio__studio_highlight",
+      "mcp__studio__studio_hold",
+      "mcp__studio__studio_narrate",
+      "mcp__studio__studio_screenshot",
+      "mcp__studio__studio_scroll",
+      "mcp__studio__studio_start",
+      "mcp__studio__studio_type",
+      "mcp__studio__studio_zoom"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

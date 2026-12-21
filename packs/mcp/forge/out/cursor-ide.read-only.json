@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "forge:ask_cited_answer",
+    "forge:forge_xray_audit",
+    "forge:query_verified_docs",
+    "forge:resolve_library_id",
+    "forge:search_verified_docs"
+  ]
+}

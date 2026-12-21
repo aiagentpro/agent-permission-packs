@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(quran:fetch_grounding_rules)",
+      "Mcp(quran:fetch_quran)",
+      "Mcp(quran:fetch_quran_metadata)",
+      "Mcp(quran:fetch_skills)",
+      "Mcp(quran:fetch_tafsir)",
+      "Mcp(quran:fetch_translation)",
+      "Mcp(quran:fetch_word_concordance)",
+      "Mcp(quran:fetch_word_morphology)",
+      "Mcp(quran:fetch_word_paradigm)",
+      "Mcp(quran:interactive_study_auth_account_read)",
+      "Mcp(quran:interactive_study_auth_connect)",
+      "Mcp(quran:interactive_study_auth_connect_host)",
+      "Mcp(quran:interactive_study_context_read)",
+      "Mcp(quran:interactive_study_control)",
+      "Mcp(quran:interactive_study_ledger_add)",
+      "Mcp(quran:interactive_study_ledger_ai_help)",
+      "Mcp(quran:interactive_study_ledger_read)",
+      "Mcp(quran:interactive_study_link)",
+      "Mcp(quran:interactive_study_native_settings_read)",
+      "Mcp(quran:interactive_study_native_settings_update)",
+      "Mcp(quran:interactive_study_settings_open)",
+      "Mcp(quran:interactive_study_settings_read)",
+      "Mcp(quran:list_editions)",
+      "Mcp(quran:search_quran)",
+      "Mcp(quran:search_tafsir)",
+      "Mcp(quran:search_translation)"
+    ],
+    "deny": []
+  }
+}

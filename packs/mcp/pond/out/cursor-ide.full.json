@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "pond:pond_answers",
+    "pond:pond_candidates",
+    "pond:pond_feedback",
+    "pond:pond_followup",
+    "pond:pond_profile_link",
+    "pond:pond_setups"
+  ]
+}

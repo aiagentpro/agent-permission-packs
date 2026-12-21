@@ -1,0 +1,13 @@
+{
+  "mcpAllowlist": [
+    "persuasion-taxonomy:check_headlines",
+    "persuasion-taxonomy:check_marketing_claims",
+    "persuasion-taxonomy:diagnose_marketing_copy",
+    "persuasion-taxonomy:explain_why_not_converting",
+    "persuasion-taxonomy:find_persuasion_techniques",
+    "persuasion-taxonomy:get_persuasion_technique",
+    "persuasion-taxonomy:plan_ab_test",
+    "persuasion-taxonomy:plan_marketing_copy",
+    "persuasion-taxonomy:read_ab_test_result"
+  ]
+}

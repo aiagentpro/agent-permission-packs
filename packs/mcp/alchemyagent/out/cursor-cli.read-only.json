@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(alchemyagent:agent_readiness)",
+      "Mcp(alchemyagent:ai_crawler_check)",
+      "Mcp(alchemyagent:ai_render_check)",
+      "Mcp(alchemyagent:authority_check)",
+      "Mcp(alchemyagent:cwv_trend)",
+      "Mcp(alchemyagent:data_connections)",
+      "Mcp(alchemyagent:entity_check)",
+      "Mcp(alchemyagent:gsc_query_classifier)",
+      "Mcp(alchemyagent:pagespeed_check)",
+      "Mcp(alchemyagent:schema_check)",
+      "Mcp(alchemyagent:security_headers)",
+      "Mcp(alchemyagent:wikipedia_presence)"
+    ],
+    "deny": []
+  }
+}

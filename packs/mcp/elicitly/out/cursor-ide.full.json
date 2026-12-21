@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "elicitly:elicit_confirm",
+    "elicitly:elicit_display",
+    "elicitly:elicit_doctor",
+    "elicitly:elicit_form"
+  ]
+}

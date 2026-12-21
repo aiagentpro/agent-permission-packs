@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(call-grokbot:list)"
+    ],
+    "deny": []
+  }
+}

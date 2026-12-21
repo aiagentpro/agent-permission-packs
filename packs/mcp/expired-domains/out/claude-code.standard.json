@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__expired-domains__get_stats",
+      "mcp__expired-domains__list_filters",
+      "mcp__expired-domains__search_domains"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

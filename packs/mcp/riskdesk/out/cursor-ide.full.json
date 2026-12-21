@@ -1,0 +1,33 @@
+{
+  "mcpAllowlist": [
+    "riskdesk:risk_backtest",
+    "riskdesk:risk_covariance",
+    "riskdesk:risk_credit_asrf",
+    "riskdesk:risk_credit_copula",
+    "riskdesk:risk_derivatives_greeks",
+    "riskdesk:risk_derivatives_grid",
+    "riskdesk:risk_derivatives_historical",
+    "riskdesk:risk_desk_status",
+    "riskdesk:risk_es_attribution",
+    "riskdesk:risk_exposure",
+    "riskdesk:risk_exposure_profile",
+    "riskdesk:risk_factor_exposure",
+    "riskdesk:risk_frtb_backtest",
+    "riskdesk:risk_frtb_ima_capital",
+    "riskdesk:risk_frtb_imcc",
+    "riskdesk:risk_frtb_pla",
+    "riskdesk:risk_frtb_sbm_fx",
+    "riskdesk:risk_limits",
+    "riskdesk:risk_liquidity",
+    "riskdesk:risk_reverse_stress",
+    "riskdesk:risk_saccr",
+    "riskdesk:risk_scenario_library",
+    "riskdesk:risk_scenario_scale",
+    "riskdesk:risk_stress",
+    "riskdesk:risk_stress_replay",
+    "riskdesk:risk_tail",
+    "riskdesk:risk_tail_models",
+    "riskdesk:risk_var_attribution",
+    "riskdesk:risk_what_if"
+  ]
+}

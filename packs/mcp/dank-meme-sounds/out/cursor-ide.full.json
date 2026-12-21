@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "dank-meme-sounds:find_reaction_sound",
+    "dank-meme-sounds:get_sound",
+    "dank-meme-sounds:get_trending_sounds",
+    "dank-meme-sounds:list_categories",
+    "dank-meme-sounds:play_sound",
+    "dank-meme-sounds:random_sound",
+    "dank-meme-sounds:search_sounds"
+  ]
+}

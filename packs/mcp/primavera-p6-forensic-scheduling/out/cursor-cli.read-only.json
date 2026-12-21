@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(primavera-p6-forensic-scheduling:claim_workbench_evidence_ledger)",
+      "Mcp(primavera-p6-forensic-scheduling:collapsed_as_built)",
+      "Mcp(primavera-p6-forensic-scheduling:concurrent_delay_matrix)",
+      "Mcp(primavera-p6-forensic-scheduling:critical_path_validator)",
+      "Mcp(primavera-p6-forensic-scheduling:dcma14_health_check)",
+      "Mcp(primavera-p6-forensic-scheduling:forensic_windows_analysis)",
+      "Mcp(primavera-p6-forensic-scheduling:impacted_as_planned)",
+      "Mcp(primavera-p6-forensic-scheduling:monte_carlo_p50_p80)",
+      "Mcp(primavera-p6-forensic-scheduling:path_explorer)",
+      "Mcp(primavera-p6-forensic-scheduling:qramm_maturity)",
+      "Mcp(primavera-p6-forensic-scheduling:slip_velocity)",
+      "Mcp(primavera-p6-forensic-scheduling:time_impact_analysis_fragnet)",
+      "Mcp(primavera-p6-forensic-scheduling:woet_classifier)",
+      "Mcp(primavera-p6-forensic-scheduling:xer_parser)"
+    ]
+  }
+}

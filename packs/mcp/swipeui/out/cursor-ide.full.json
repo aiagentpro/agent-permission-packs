@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "swipeui:audit_screen",
+    "swipeui:get_component",
+    "swipeui:get_install_command",
+    "swipeui:get_profile",
+    "swipeui:get_skill",
+    "swipeui:get_theme",
+    "swipeui:get_tokens",
+    "swipeui:list_components",
+    "swipeui:list_themes",
+    "swipeui:search_components"
+  ]
+}

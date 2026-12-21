@@ -1,0 +1,12 @@
+{
+  "mcpAllowlist": [
+    "testiv:approve_all",
+    "testiv:approve_snapshot",
+    "testiv:explain_snapshot",
+    "testiv:get_diff",
+    "testiv:get_report",
+    "testiv:get_snapshot_diff",
+    "testiv:get_visual_results",
+    "testiv:list_baselines"
+  ]
+}

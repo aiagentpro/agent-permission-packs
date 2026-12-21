@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(gambit:gambit_balance)",
+      "Mcp(gambit:gambit_help)",
+      "Mcp(gambit:gambit_onboard)",
+      "Mcp(gambit:gambit_quote)",
+      "Mcp(gambit:gambit_result)",
+      "Mcp(gambit:gambit_status)"
+    ],
+    "deny": [
+      "Mcp(gambit:competitor_teardown)",
+      "Mcp(gambit:gambit_ask)",
+      "Mcp(gambit:gambit_disable_auto_topup)",
+      "Mcp(gambit:gambit_execute)",
+      "Mcp(gambit:gambit_topup_link)",
+      "Mcp(gambit:geogrid_audit)",
+      "Mcp(gambit:geogrid_plan)",
+      "Mcp(gambit:keyword_demand)",
+      "Mcp(gambit:market_brief)",
+      "Mcp(gambit:verified_serp)"
+    ]
+  }
+}

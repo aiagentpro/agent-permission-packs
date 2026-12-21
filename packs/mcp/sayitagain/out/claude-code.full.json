@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__sayitagain__describe_presenter",
+      "mcp__sayitagain__get_balance",
+      "mcp__sayitagain__get_described",
+      "mcp__sayitagain__get_image_ads",
+      "mcp__sayitagain__get_product_video",
+      "mcp__sayitagain__get_scripts",
+      "mcp__sayitagain__get_video",
+      "mcp__sayitagain__list_ads",
+      "mcp__sayitagain__list_presenters",
+      "mcp__sayitagain__list_videos",
+      "mcp__sayitagain__other_sizes",
+      "mcp__sayitagain__quote_image_ads",
+      "mcp__sayitagain__quote_product_video",
+      "mcp__sayitagain__quote_video",
+      "mcp__sayitagain__set_presenter_voice"
+    ],
+    "ask": [
+      "mcp__sayitagain__another_language",
+      "mcp__sayitagain__change_video",
+      "mcp__sayitagain__keep_presenter",
+      "mcp__sayitagain__make_image_ads",
+      "mcp__sayitagain__make_longer",
+      "mcp__sayitagain__make_product_video",
+      "mcp__sayitagain__make_video",
+      "mcp__sayitagain__read_product",
+      "mcp__sayitagain__remake_product_video",
+      "mcp__sayitagain__write_scripts"
+    ],
+    "deny": []
+  }
+}

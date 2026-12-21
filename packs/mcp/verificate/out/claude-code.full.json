@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__verificate__analyze_code",
+      "mcp__verificate__generate_code",
+      "mcp__verificate__validate_ai_output",
+      "mcp__verificate__validate_artifact",
+      "mcp__verificate__validate_plan"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

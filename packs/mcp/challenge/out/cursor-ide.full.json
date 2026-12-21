@@ -1,0 +1,19 @@
+{
+  "mcpAllowlist": [
+    "challenge:blend_simulations",
+    "challenge:get_challenge_info",
+    "challenge:get_inference_data_info",
+    "challenge:get_inference_data_url",
+    "challenge:get_meta_model_url",
+    "challenge:get_performance",
+    "challenge:get_submission",
+    "challenge:get_training_dataset_info",
+    "challenge:get_training_dataset_url",
+    "challenge:list_all_challenges",
+    "challenge:list_submissions",
+    "challenge:list_training_datasets",
+    "challenge:run_simulation",
+    "challenge:submit_predictions_from_dataframe",
+    "challenge:sweep_simulations"
+  ]
+}

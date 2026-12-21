@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__chainstack__get_chainstack_pricing",
+      "mcp__chainstack__get_deployment_options",
+      "mcp__chainstack__get_doc_page",
+      "mcp__chainstack__get_node",
+      "mcp__chainstack__get_organization",
+      "mcp__chainstack__get_platform_status",
+      "mcp__chainstack__get_project",
+      "mcp__chainstack__list_node_access_rules",
+      "mcp__chainstack__list_nodes",
+      "mcp__chainstack__list_projects",
+      "mcp__chainstack__search_docs"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__chainstack__contact_chainstack",
+      "mcp__chainstack__create_node",
+      "mcp__chainstack__create_node_access_rule",
+      "mcp__chainstack__create_project",
+      "mcp__chainstack__delete_node",
+      "mcp__chainstack__delete_node_access_rule",
+      "mcp__chainstack__delete_project",
+      "mcp__chainstack__request_testnet_funds",
+      "mcp__chainstack__set_node_access_rules_status",
+      "mcp__chainstack__update_node",
+      "mcp__chainstack__update_node_access_rule",
+      "mcp__chainstack__update_project"
+    ]
+  }
+}

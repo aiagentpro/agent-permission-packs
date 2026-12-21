@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(palmyr:card_buy)",
+      "Mcp(palmyr:card_get)",
+      "Mcp(palmyr:card_list)",
+      "Mcp(palmyr:card_status)",
+      "Mcp(palmyr:compute_deploy)",
+      "Mcp(palmyr:domain_check)",
+      "Mcp(palmyr:domain_register)",
+      "Mcp(palmyr:email_create_inbox)",
+      "Mcp(palmyr:email_create_temp)",
+      "Mcp(palmyr:email_extend_temp)",
+      "Mcp(palmyr:email_read_messages)",
+      "Mcp(palmyr:email_send)",
+      "Mcp(palmyr:i402_plan)",
+      "Mcp(palmyr:palmyr_capabilities)",
+      "Mcp(palmyr:palmyr_pricing)",
+      "Mcp(palmyr:phone_buy_number)",
+      "Mcp(palmyr:phone_extend_temp)",
+      "Mcp(palmyr:phone_read_messages)",
+      "Mcp(palmyr:phone_send_sms)",
+      "Mcp(palmyr:phone_temp_number)",
+      "Mcp(palmyr:tiktok_accounts)",
+      "Mcp(palmyr:tiktok_analytics)",
+      "Mcp(palmyr:tiktok_cancel_scheduled)",
+      "Mcp(palmyr:tiktok_connect)",
+      "Mcp(palmyr:tiktok_connect_status)",
+      "Mcp(palmyr:tiktok_hooks)",
+      "Mcp(palmyr:tiktok_niches)",
+      "Mcp(palmyr:tiktok_operation_status)",
+      "Mcp(palmyr:tiktok_post)",
+      "Mcp(palmyr:tiktok_scheduled)",
+      "Mcp(palmyr:tiktok_series)",
+      "Mcp(palmyr:twitter_post)",
+      "Mcp(palmyr:wait_for_otp)"
+    ]
+  }
+}

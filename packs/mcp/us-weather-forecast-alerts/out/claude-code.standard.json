@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__us-weather-forecast-alerts__earthquakes",
+      "mcp__us-weather-forecast-alerts__elevation",
+      "mcp__us-weather-forecast-alerts__geocode",
+      "mcp__us-weather-forecast-alerts__weather_alerts",
+      "mcp__us-weather-forecast-alerts__weather_current",
+      "mcp__us-weather-forecast-alerts__weather_forecast"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__spotify-data__get_album",
+      "mcp__spotify-data__get_artist_insights",
+      "mcp__spotify-data__get_artist_overview",
+      "mcp__spotify-data__get_artists_stats",
+      "mcp__spotify-data__get_chart",
+      "mcp__spotify-data__get_playlist",
+      "mcp__spotify-data__get_related_artists",
+      "mcp__spotify-data__get_track_insights",
+      "mcp__spotify-data__get_track_play_count",
+      "mcp__spotify-data__get_tracks",
+      "mcp__spotify-data__isrc_lookup",
+      "mcp__spotify-data__search"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__edgepedia__connect",
+      "mcp__edgepedia__fetch",
+      "mcp__edgepedia__related",
+      "mcp__edgepedia__resolve",
+      "mcp__edgepedia__search"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

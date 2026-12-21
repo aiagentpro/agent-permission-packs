@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "tooldirectory-catalog:check_tool_status",
+    "tooldirectory-catalog:compare_tools",
+    "tooldirectory-catalog:find_alternatives",
+    "tooldirectory-catalog:get_tool",
+    "tooldirectory-catalog:list_tools",
+    "tooldirectory-catalog:search_tools"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "optiondesk:option_chain_snapshot",
+    "optiondesk:option_desk_status",
+    "optiondesk:option_import_snapshot",
+    "optiondesk:option_plots",
+    "optiondesk:option_plots_from_snapshot",
+    "optiondesk:option_positioning",
+    "optiondesk:option_private_dashboard",
+    "optiondesk:option_report_plots",
+    "optiondesk:option_snapshot_schema",
+    "optiondesk:option_strategy_from_snapshot",
+    "optiondesk:option_strategy_plot",
+    "optiondesk:option_validate_snapshot"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(forge:ask_cited_answer)",
+      "Mcp(forge:forge_xray_audit)",
+      "Mcp(forge:query_verified_docs)",
+      "Mcp(forge:resolve_library_id)",
+      "Mcp(forge:search_verified_docs)"
+    ],
+    "deny": []
+  }
+}

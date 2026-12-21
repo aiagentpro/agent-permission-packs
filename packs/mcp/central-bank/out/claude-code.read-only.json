@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__central-bank__compare_official_rates",
+      "mcp__central-bank__get_official_rate_history",
+      "mcp__central-bank__get_official_rates",
+      "mcp__central-bank__get_publication_calendar",
+      "mcp__central-bank__list_central_banks"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__central-bank__request_trial_key"
+    ]
+  }
+}

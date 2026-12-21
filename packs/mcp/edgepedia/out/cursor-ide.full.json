@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "edgepedia:connect",
+    "edgepedia:fetch",
+    "edgepedia:related",
+    "edgepedia:resolve",
+    "edgepedia:search"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(mathboard:mathboard_boards_create)",
+      "Mcp(mathboard:mathboard_check_publication)",
+      "Mcp(mathboard:mathboard_create_many)",
+      "Mcp(mathboard:mathboard_get_document)",
+      "Mcp(mathboard:mathboard_help)",
+      "Mcp(mathboard:mathboard_observe)",
+      "Mcp(mathboard:mathboard_show_board)"
+    ],
+    "deny": []
+  }
+}

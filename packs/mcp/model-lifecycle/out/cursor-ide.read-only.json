@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "model-lifecycle:check_model",
+    "model-lifecycle:list_retiring_models",
+    "model-lifecycle:recent_lifecycle_changes",
+    "model-lifecycle:search_models",
+    "model-lifecycle:suggest_replacement"
+  ]
+}

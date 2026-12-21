@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "mcp__crawlio-browser__cancel_job",
+      "mcp__crawlio-browser__connect_tab",
+      "mcp__crawlio-browser__execute",
+      "mcp__crawlio-browser__get_job_result",
+      "mcp__crawlio-browser__list_jobs",
+      "mcp__crawlio-browser__observe",
+      "mcp__crawlio-browser__search"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(check:check_repo_config)",
+      "Mcp(check:check_service)",
+      "Mcp(check:find_service)",
+      "Mcp(check:install_check)",
+      "Mcp(check:payment_status)",
+      "Mcp(check:preflight_payment)",
+      "Mcp(check:verify_tools)"
+    ],
+    "deny": [
+      "Mcp(check:report_purchase)"
+    ]
+  }
+}

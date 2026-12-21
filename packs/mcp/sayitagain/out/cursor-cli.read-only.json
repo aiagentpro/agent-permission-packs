@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(sayitagain:get_balance)",
+      "Mcp(sayitagain:get_described)",
+      "Mcp(sayitagain:get_image_ads)",
+      "Mcp(sayitagain:get_product_video)",
+      "Mcp(sayitagain:get_scripts)",
+      "Mcp(sayitagain:get_video)",
+      "Mcp(sayitagain:list_ads)",
+      "Mcp(sayitagain:list_presenters)",
+      "Mcp(sayitagain:list_videos)",
+      "Mcp(sayitagain:quote_image_ads)",
+      "Mcp(sayitagain:quote_product_video)",
+      "Mcp(sayitagain:quote_video)"
+    ],
+    "deny": [
+      "Mcp(sayitagain:another_language)",
+      "Mcp(sayitagain:change_video)",
+      "Mcp(sayitagain:describe_presenter)",
+      "Mcp(sayitagain:keep_presenter)",
+      "Mcp(sayitagain:make_image_ads)",
+      "Mcp(sayitagain:make_longer)",
+      "Mcp(sayitagain:make_product_video)",
+      "Mcp(sayitagain:make_video)",
+      "Mcp(sayitagain:other_sizes)",
+      "Mcp(sayitagain:read_product)",
+      "Mcp(sayitagain:remake_product_video)",
+      "Mcp(sayitagain:set_presenter_voice)",
+      "Mcp(sayitagain:write_scripts)"
+    ]
+  }
+}

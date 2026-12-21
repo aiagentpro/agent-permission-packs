@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(verse:get_embed_code)",
+      "Mcp(verse:get_scene_status)",
+      "Mcp(verse:get_upload_link_status)",
+      "Mcp(verse:list_camera_paths)",
+      "Mcp(verse:list_scenes)"
+    ],
+    "deny": [
+      "Mcp(verse:create_share_link)",
+      "Mcp(verse:create_upload_link)",
+      "Mcp(verse:delete_camera_path)",
+      "Mcp(verse:reset_auto_camera_path)",
+      "Mcp(verse:revoke_share_link)",
+      "Mcp(verse:run_script)",
+      "Mcp(verse:set_camera_path)",
+      "Mcp(verse:upload_scene)"
+    ]
+  }
+}

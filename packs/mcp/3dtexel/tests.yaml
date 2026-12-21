@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: create_checkout_link, expect: allow }
+  - { profile: read-only, tool: download_asset, expect: deny }
+  - { profile: read-only, tool: cancel_generation, expect: deny }
+  - { profile: read-only, tool: generate_hdri, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

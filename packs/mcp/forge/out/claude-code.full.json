@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__forge__ask_cited_answer",
+      "mcp__forge__forge_xray_audit",
+      "mcp__forge__query_verified_docs",
+      "mcp__forge__resolve_library_id",
+      "mcp__forge__search_verified_docs"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

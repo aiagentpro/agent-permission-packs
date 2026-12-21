@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(animatedwebs:get_account)",
+      "Mcp(animatedwebs:get_background)",
+      "Mcp(animatedwebs:get_component)",
+      "Mcp(animatedwebs:get_creator)",
+      "Mcp(animatedwebs:get_pricing)",
+      "Mcp(animatedwebs:get_style_reference)",
+      "Mcp(animatedwebs:get_template)",
+      "Mcp(animatedwebs:list_categories)",
+      "Mcp(animatedwebs:request_template)",
+      "Mcp(animatedwebs:save_item)",
+      "Mcp(animatedwebs:search_catalog)"
+    ],
+    "deny": []
+  }
+}

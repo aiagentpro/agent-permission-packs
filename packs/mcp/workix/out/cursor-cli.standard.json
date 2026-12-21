@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(workix:workix_create_role)",
+      "Mcp(workix:workix_delete_apply)",
+      "Mcp(workix:workix_hub_rotate_key)",
+      "Mcp(workix:workix_remove_platform)",
+      "Mcp(workix:workix_update_role)"
+    ]
+  }
+}

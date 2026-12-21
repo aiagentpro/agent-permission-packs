@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "painspotter:get_opportunity",
+    "painspotter:get_overview",
+    "painspotter:get_theme",
+    "painspotter:list_blog_posts",
+    "painspotter:list_trending_themes",
+    "painspotter:query_opportunities"
+  ]
+}

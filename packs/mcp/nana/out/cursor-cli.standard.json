@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(nana:allergen_question)",
+      "Mcp(nana:ask_total)",
+      "Mcp(nana:compare_stores)",
+      "Mcp(nana:market_basket)",
+      "Mcp(nana:market_compare_regions)",
+      "Mcp(nana:market_coverage)",
+      "Mcp(nana:market_deals)",
+      "Mcp(nana:market_prices)",
+      "Mcp(nana:market_regions)",
+      "Mcp(nana:market_staple_prices)",
+      "Mcp(nana:market_stores)",
+      "Mcp(nana:my_savings)",
+      "Mcp(nana:product_lookup)",
+      "Mcp(nana:show_cart)",
+      "Mcp(nana:store_info)"
+    ],
+    "deny": [
+      "Mcp(nana:choose_stores)",
+      "Mcp(nana:edit_quantity)",
+      "Mcp(nana:remove_items)",
+      "Mcp(nana:replace_item)",
+      "Mcp(nana:set_location)"
+    ]
+  }
+}

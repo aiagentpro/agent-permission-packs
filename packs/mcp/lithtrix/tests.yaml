@@ -1,0 +1,6 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: lithtrix_agent_vouch, expect: deny }
+  - { profile: read-only, tool: lithtrix_blob_delete, expect: deny }
+  - { profile: read-only, tool: lithtrix_keys_create_scoped, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

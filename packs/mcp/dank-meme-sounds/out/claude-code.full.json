@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__dank-meme-sounds__find_reaction_sound",
+      "mcp__dank-meme-sounds__get_sound",
+      "mcp__dank-meme-sounds__get_trending_sounds",
+      "mcp__dank-meme-sounds__list_categories",
+      "mcp__dank-meme-sounds__play_sound",
+      "mcp__dank-meme-sounds__random_sound",
+      "mcp__dank-meme-sounds__search_sounds"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

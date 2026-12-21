@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(gambit:gambit_balance)",
+      "Mcp(gambit:gambit_help)",
+      "Mcp(gambit:gambit_onboard)",
+      "Mcp(gambit:gambit_quote)",
+      "Mcp(gambit:gambit_result)",
+      "Mcp(gambit:gambit_status)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "us-weather-forecast-alerts:earthquakes",
+    "us-weather-forecast-alerts:elevation",
+    "us-weather-forecast-alerts:geocode",
+    "us-weather-forecast-alerts:weather_alerts",
+    "us-weather-forecast-alerts:weather_current",
+    "us-weather-forecast-alerts:weather_forecast"
+  ]
+}

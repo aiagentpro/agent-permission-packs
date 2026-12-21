@@ -1,0 +1,29 @@
+{
+  "mcpAllowlist": [
+    "palmyr:card_buy",
+    "palmyr:card_get",
+    "palmyr:card_list",
+    "palmyr:card_status",
+    "palmyr:compute_deploy",
+    "palmyr:domain_check",
+    "palmyr:domain_register",
+    "palmyr:i402_plan",
+    "palmyr:palmyr_capabilities",
+    "palmyr:palmyr_pricing",
+    "palmyr:phone_buy_number",
+    "palmyr:phone_extend_temp",
+    "palmyr:phone_read_messages",
+    "palmyr:phone_temp_number",
+    "palmyr:tiktok_accounts",
+    "palmyr:tiktok_analytics",
+    "palmyr:tiktok_cancel_scheduled",
+    "palmyr:tiktok_connect",
+    "palmyr:tiktok_connect_status",
+    "palmyr:tiktok_hooks",
+    "palmyr:tiktok_niches",
+    "palmyr:tiktok_operation_status",
+    "palmyr:tiktok_scheduled",
+    "palmyr:tiktok_series",
+    "palmyr:wait_for_otp"
+  ]
+}

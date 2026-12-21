@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__oathbreaker__get_balance",
+      "mcp__oathbreaker__list_models"
+    ],
+    "ask": [
+      "mcp__oathbreaker__ask"
+    ],
+    "deny": []
+  }
+}

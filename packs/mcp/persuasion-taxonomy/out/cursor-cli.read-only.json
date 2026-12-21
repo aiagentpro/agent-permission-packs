@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(persuasion-taxonomy:check_headlines)",
+      "Mcp(persuasion-taxonomy:check_marketing_claims)",
+      "Mcp(persuasion-taxonomy:diagnose_marketing_copy)",
+      "Mcp(persuasion-taxonomy:explain_why_not_converting)",
+      "Mcp(persuasion-taxonomy:find_persuasion_techniques)",
+      "Mcp(persuasion-taxonomy:get_persuasion_technique)",
+      "Mcp(persuasion-taxonomy:plan_ab_test)",
+      "Mcp(persuasion-taxonomy:plan_marketing_copy)",
+      "Mcp(persuasion-taxonomy:read_ab_test_result)"
+    ],
+    "deny": []
+  }
+}

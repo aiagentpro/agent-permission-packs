@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "oathbreaker:ask",
+    "oathbreaker:get_balance",
+    "oathbreaker:list_models"
+  ]
+}
