@@ -1,0 +1,9 @@
+{
+  "pack": "firecrawl",
+  "version": "3.47.0",
+  "added": [],
+  "removed": [
+    "firecrawl_agent",
+    "firecrawl_agent_status"
+  ]
+}
