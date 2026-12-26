@@ -28,6 +28,8 @@ tools:
   read_text_file: { class: read, notes: "Reads any file in the allowed folders, including secrets such as .env.", source: tested }
   search_files: { class: read, source: tested }
   write_file: { class: destructive, notes: "Overwrites an existing file without warning.", source: tested }
+  delete_directory: { class: destructive, notes: "added by drift detection in 2.6.0; not yet classed", source: drift }
+  delete_file: { class: destructive, notes: "added by drift detection in 2.6.0; not yet classed", source: drift }
 # A write into .git (for example .git/hooks) plants code that git runs later. Gateways block it.
 constraints:
   append_file:
