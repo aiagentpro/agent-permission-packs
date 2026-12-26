@@ -19,3 +19,4 @@ tools:
   bts_get_stack_guidance: { class: read, source: tested }
   bts_plan_addons: { class: read, notes: "Dry run: reads the project and previews changes without writing.", source: tested }
   bts_plan_project: { class: read, notes: "Dry run: validates the config and previews the project without writing files.", source: tested }
+  bts_search_stacks: { class: destructive, notes: "added by drift detection in 3.49.8; not yet classed", source: drift }
