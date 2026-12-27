@@ -142,3 +142,11 @@ tools:
   get_stream_events: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
   get_underwriter_stats: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
   screen_listing_risk: { class: destructive, notes: "added by drift detection in 0.26.0; not yet classed", source: drift }
+  ask_octo: { class: destructive, notes: "added by drift detection in 0.27.0; not yet classed", source: drift }
+  create_pro_crypto_payment: { class: destructive, notes: "added by drift detection in 0.27.0; not yet classed", source: drift }
+  draft_order: { class: destructive, notes: "added by drift detection in 0.27.0; not yet classed", source: drift }
+  get_crypto_payment_status: { class: destructive, notes: "added by drift detection in 0.27.0; not yet classed", source: drift }
+  get_expiring_restrictions: { class: destructive, notes: "added by drift detection in 0.27.0; not yet classed", source: drift }
+  get_financing_restrictions: { class: destructive, notes: "added by drift detection in 0.27.0; not yet classed", source: drift }
+  get_octo_answer: { class: destructive, notes: "added by drift detection in 0.27.0; not yet classed", source: drift }
+  get_premarket_watchlist: { class: destructive, notes: "added by drift detection in 0.27.0; not yet classed", source: drift }
