@@ -23,3 +23,5 @@ tools:
   search-documentation: { class: read, source: annotation }
   create-reproduction: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
   send-feedback: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  audit-nuxt-project: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  diagnose-nuxt-error: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
