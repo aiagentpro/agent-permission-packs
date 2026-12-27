@@ -1,0 +1,19 @@
+{
+  "pack": "kernelcad",
+  "version": "remote",
+  "added": [
+    "fetch_part",
+    "find_part",
+    "get_job",
+    "set_param"
+  ],
+  "removed": [
+    "call_tool",
+    "design_loop",
+    "dfm_review",
+    "hardware_pack",
+    "lookup_cookbook",
+    "review_cad",
+    "search_tools"
+  ]
+}
