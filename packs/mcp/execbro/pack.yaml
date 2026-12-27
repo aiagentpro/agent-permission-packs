@@ -76,3 +76,4 @@ tools:
   swipe: { class: write, notes: "no annotations; defaulted to write", source: default }
   tap: { class: write, notes: "no annotations; defaulted to write", source: default }
   vault_capture: { class: write, notes: "no annotations; defaulted to write", source: default }
+  wait_for: { class: destructive, notes: "added by drift detection in 2.31.1; not yet classed", source: drift }
