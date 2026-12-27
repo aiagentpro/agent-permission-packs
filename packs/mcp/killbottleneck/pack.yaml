@@ -43,3 +43,7 @@ tools:
   update_page: { class: write, notes: "no annotations; defaulted to write", source: default }
   update_rule: { class: write, notes: "no annotations; defaulted to write", source: default }
   who_is_away: { class: write, notes: "no annotations; defaulted to write", source: default }
+  delete_reminder: { class: destructive, notes: "added by drift detection in 1.22.0; not yet classed", source: drift }
+  list_reminders: { class: destructive, notes: "added by drift detection in 1.22.0; not yet classed", source: drift }
+  my_day: { class: destructive, notes: "added by drift detection in 1.22.0; not yet classed", source: drift }
+  search: { class: destructive, notes: "added by drift detection in 1.22.0; not yet classed", source: drift }
