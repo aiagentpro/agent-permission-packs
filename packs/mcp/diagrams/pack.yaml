@@ -9,3 +9,4 @@ server:
 status: draft
 tools:
   create_diagram: { class: read, source: annotation }
+  open_diagram_file: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
