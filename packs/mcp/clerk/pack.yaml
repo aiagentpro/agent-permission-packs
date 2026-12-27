@@ -57,3 +57,5 @@ tools:
   get_organization_activity: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
   get_user_activity: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
   list_mcp_analytics_events: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  get_application_branding: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  revoke_client: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
