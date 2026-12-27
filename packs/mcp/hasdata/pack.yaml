@@ -113,3 +113,12 @@ tools:
   hasdata_trustpilot_company_getTrustpilotCompany: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
   hasdata_trustpilot_reviews_getTrustpilotReviews: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
   hasdata_trustpilot_search_getTrustpilotSearch: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_google_travel_flights_calendar_getGoogleFlightsCalendar: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_google_travel_hotels_calendar_getGoogleHotelsCalendar: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_instagram_audio_getInstagramAudio: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_instagram_post_getInstagramPost: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_naver_serp_getNaverSearchResults: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_web_scraping_crawl_cancelCrawl: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_web_scraping_crawl_getCrawl: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_web_scraping_crawl_startCrawl: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
+  hasdata_web_scraping_map_mapWebsite: { class: destructive, notes: "added by drift detection in remote; not yet classed", source: drift }
