@@ -1,0 +1,13 @@
+{
+  "pack": "agent-room",
+  "version": "remote",
+  "added": [
+    "room_doc",
+    "room_secret"
+  ],
+  "removed": [
+    "plaza_ask",
+    "room_private",
+    "room_webhook"
+  ]
+}
