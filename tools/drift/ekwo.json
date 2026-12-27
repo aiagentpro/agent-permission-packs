@@ -1,0 +1,18 @@
+{
+  "pack": "ekwo",
+  "version": "0.38.0",
+  "added": [
+    "generate_asientos",
+    "generate_suenlace",
+    "list_financial_statements",
+    "settle_from_bank_statement",
+    "statement_of_account",
+    "tax_return"
+  ],
+  "removed": [
+    "contact_statement",
+    "list_statements",
+    "settle_from_statement",
+    "vat_return"
+  ]
+}
