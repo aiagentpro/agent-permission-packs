@@ -1,0 +1,18 @@
+{
+  "mcpAllowlist": [
+    "flaim:get_ancient_history",
+    "flaim:get_draft",
+    "flaim:get_flaim_fire",
+    "flaim:get_flaim_home_league",
+    "flaim:get_free_agents",
+    "flaim:get_league_info",
+    "flaim:get_matchups",
+    "flaim:get_players",
+    "flaim:get_roster",
+    "flaim:get_standings",
+    "flaim:get_transactions",
+    "flaim:get_user_session",
+    "flaim:open_flaim_home",
+    "flaim:open_flaim_home_tab"
+  ]
+}

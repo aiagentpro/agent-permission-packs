@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__painspotter__get_opportunity",
+      "mcp__painspotter__get_overview",
+      "mcp__painspotter__get_theme",
+      "mcp__painspotter__list_blog_posts",
+      "mcp__painspotter__list_trending_themes",
+      "mcp__painspotter__query_opportunities"
+    ],
+    "ask": [
+      "mcp__painspotter__get_blog_post"
+    ],
+    "deny": []
+  }
+}

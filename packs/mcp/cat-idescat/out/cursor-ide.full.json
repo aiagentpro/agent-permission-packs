@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "cat-idescat:get_idescat_stat",
+    "cat-idescat:get_idescat_stat_tables",
+    "cat-idescat:get_idescat_stats",
+    "cat-idescat:get_table_data",
+    "cat-idescat:get_table_geo",
+    "cat-idescat:get_table_metadata",
+    "cat-idescat:render_table"
+  ]
+}

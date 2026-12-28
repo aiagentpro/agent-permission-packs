@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(art-travel:check_museum_day)",
+      "Mcp(art-travel:create_trip_room)",
+      "Mcp(art-travel:find_art_events)",
+      "Mcp(art-travel:find_layover_itinerary)",
+      "Mcp(art-travel:find_museum_guide)",
+      "Mcp(art-travel:find_places)",
+      "Mcp(art-travel:get_city_itinerary)",
+      "Mcp(art-travel:get_event)",
+      "Mcp(art-travel:get_trip_room)",
+      "Mcp(art-travel:join_trip_room)",
+      "Mcp(art-travel:recommend_art_trip)",
+      "Mcp(art-travel:update_trip_room)",
+      "Mcp(art-travel:watch)",
+      "Mcp(art-travel:what_changed)"
+    ],
+    "deny": []
+  }
+}

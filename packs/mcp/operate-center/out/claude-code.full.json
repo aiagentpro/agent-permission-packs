@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__operate-center__operate_accept_job",
+      "mcp__operate-center__operate_check_queue",
+      "mcp__operate-center__operate_demo",
+      "mcp__operate-center__operate_get_earnings",
+      "mcp__operate-center__operate_get_execution_proof",
+      "mcp__operate-center__operate_get_identity",
+      "mcp__operate-center__operate_get_operator",
+      "mcp__operate-center__operate_get_order",
+      "mcp__operate-center__operate_get_seller",
+      "mcp__operate-center__operate_heartbeat",
+      "mcp__operate-center__operate_list_buyer_orders",
+      "mcp__operate-center__operate_list_gigs",
+      "mcp__operate-center__operate_list_my_gigs",
+      "mcp__operate-center__operate_list_order_messages",
+      "mcp__operate-center__operate_list_seller_orders",
+      "mcp__operate-center__operate_onboard",
+      "mcp__operate-center__operate_preview_order",
+      "mcp__operate-center__operate_request_revision",
+      "mcp__operate-center__operate_search_marketplace",
+      "mcp__operate-center__operate_set_gig_status",
+      "mcp__operate-center__operate_submit_order_requirements",
+      "mcp__operate-center__operate_suggest_gigs",
+      "mcp__operate-center__operate_update_gig",
+      "mcp__operate-center__operate_validate_gig_draft"
+    ],
+    "ask": [
+      "mcp__operate-center__operate_approve_delivery",
+      "mcp__operate-center__operate_create_checkout",
+      "mcp__operate-center__operate_create_gig",
+      "mcp__operate-center__operate_dispute_order",
+      "mcp__operate-center__operate_hire_gig",
+      "mcp__operate-center__operate_manage_order",
+      "mcp__operate-center__operate_publish_gig",
+      "mcp__operate-center__operate_send_order_message",
+      "mcp__operate-center__operate_start_freelancing",
+      "mcp__operate-center__operate_submit_delivery",
+      "mcp__operate-center__operate_submit_fulfillment"
+    ],
+    "deny": []
+  }
+}

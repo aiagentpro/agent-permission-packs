@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(oathbreaker:add_credits)",
+      "Mcp(oathbreaker:ask)",
+      "Mcp(oathbreaker:get_balance)",
+      "Mcp(oathbreaker:get_job)",
+      "Mcp(oathbreaker:list_jobs)",
+      "Mcp(oathbreaker:list_models)",
+      "Mcp(oathbreaker:quote_abliteration)"
+    ],
+    "deny": []
+  }
+}

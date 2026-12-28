@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(fleetsight:alert_firings)",
+      "Mcp(fleetsight:describe_schema)",
+      "Mcp(fleetsight:find_nearest_units)",
+      "Mcp(fleetsight:get_event)",
+      "Mcp(fleetsight:get_fleet_digest)",
+      "Mcp(fleetsight:get_idling)",
+      "Mcp(fleetsight:get_settings)",
+      "Mcp(fleetsight:get_trip_thread)",
+      "Mcp(fleetsight:get_unit)",
+      "Mcp(fleetsight:list_alerts)",
+      "Mcp(fleetsight:list_audit)",
+      "Mcp(fleetsight:list_commands)",
+      "Mcp(fleetsight:list_dashboards)",
+      "Mcp(fleetsight:list_events)",
+      "Mcp(fleetsight:list_people)",
+      "Mcp(fleetsight:list_saved_reports)",
+      "Mcp(fleetsight:list_sensor_config)",
+      "Mcp(fleetsight:list_trips)",
+      "Mcp(fleetsight:list_unit_groups)",
+      "Mcp(fleetsight:list_units)",
+      "Mcp(fleetsight:list_zone_groups)",
+      "Mcp(fleetsight:list_zones)",
+      "Mcp(fleetsight:read_device_log)",
+      "Mcp(fleetsight:read_sensors)",
+      "Mcp(fleetsight:run_dashboard)",
+      "Mcp(fleetsight:test_alert)",
+      "Mcp(fleetsight:zone_visits)"
+    ],
+    "deny": [
+      "Mcp(fleetsight:delete_alert)",
+      "Mcp(fleetsight:delete_dashboard)",
+      "Mcp(fleetsight:delete_saved_report)",
+      "Mcp(fleetsight:delete_unit_group)",
+      "Mcp(fleetsight:delete_zone)",
+      "Mcp(fleetsight:delete_zone_group)",
+      "Mcp(fleetsight:remove_unit)"
+    ]
+  }
+}

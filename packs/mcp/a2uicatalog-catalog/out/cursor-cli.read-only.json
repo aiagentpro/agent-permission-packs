@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(a2uicatalog-catalog:amiga)",
+      "Mcp(a2uicatalog-catalog:build_multi_page_surface)",
+      "Mcp(a2uicatalog-catalog:deck_schema)",
+      "Mcp(a2uicatalog-catalog:deck_validate)",
+      "Mcp(a2uicatalog-catalog:describe_playbook)",
+      "Mcp(a2uicatalog-catalog:diagram_studio)",
+      "Mcp(a2uicatalog-catalog:distill_document)",
+      "Mcp(a2uicatalog-catalog:draw_architecture)",
+      "Mcp(a2uicatalog-catalog:draw_sequence)",
+      "Mcp(a2uicatalog-catalog:emit_deployment)",
+      "Mcp(a2uicatalog-catalog:emit_runbook_surface)",
+      "Mcp(a2uicatalog-catalog:emit_training_runbook)",
+      "Mcp(a2uicatalog-catalog:export_reading)",
+      "Mcp(a2uicatalog-catalog:find_atoms)",
+      "Mcp(a2uicatalog-catalog:get_atom_schema)",
+      "Mcp(a2uicatalog-catalog:get_catalog)",
+      "Mcp(a2uicatalog-catalog:get_profile)",
+      "Mcp(a2uicatalog-catalog:identify_model)",
+      "Mcp(a2uicatalog-catalog:list_catalogs)",
+      "Mcp(a2uicatalog-catalog:list_readings)",
+      "Mcp(a2uicatalog-catalog:make_film)",
+      "Mcp(a2uicatalog-catalog:make_surface_url)",
+      "Mcp(a2uicatalog-catalog:open_workspace)",
+      "Mcp(a2uicatalog-catalog:preview_url)",
+      "Mcp(a2uicatalog-catalog:render_ping)",
+      "Mcp(a2uicatalog-catalog:render_surface)",
+      "Mcp(a2uicatalog-catalog:required_catalogs)",
+      "Mcp(a2uicatalog-catalog:sketch_agent_poll)",
+      "Mcp(a2uicatalog-catalog:wall_calc)",
+      "Mcp(a2uicatalog-catalog:wasm_spike)",
+      "Mcp(a2uicatalog-catalog:whoami)"
+    ],
+    "deny": [
+      "Mcp(a2uicatalog-catalog:deck_build)",
+      "Mcp(a2uicatalog-catalog:delete_reading)",
+      "Mcp(a2uicatalog-catalog:drawio_open)",
+      "Mcp(a2uicatalog-catalog:publish_url)",
+      "Mcp(a2uicatalog-catalog:read_article)",
+      "Mcp(a2uicatalog-catalog:render_reading_to_slack)",
+      "Mcp(a2uicatalog-catalog:save_profile)",
+      "Mcp(a2uicatalog-catalog:save_reading)",
+      "Mcp(a2uicatalog-catalog:sketch_agent_start)",
+      "Mcp(a2uicatalog-catalog:unlink_slack_account)",
+      "Mcp(a2uicatalog-catalog:unpublish_url)"
+    ]
+  }
+}

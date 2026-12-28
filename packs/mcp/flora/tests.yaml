@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: flora_app_check, expect: allow }
+  - { profile: read-only, tool: flora_add_action, expect: deny }
+  - { profile: read-only, tool: flora_app_data_write, expect: deny }
+  - { profile: read-only, tool: flora_add_to_canvas, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

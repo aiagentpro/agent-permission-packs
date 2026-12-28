@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cadforai-docs:fetch)",
+      "Mcp(cadforai-docs:search)"
+    ],
+    "deny": []
+  }
+}

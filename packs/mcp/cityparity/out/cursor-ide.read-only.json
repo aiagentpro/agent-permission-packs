@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "cityparity:compare_cities",
+    "cityparity:get_city_summary",
+    "cityparity:get_inbound_tax_regime",
+    "cityparity:get_safety_net",
+    "cityparity:list_cities",
+    "cityparity:rank_cities"
+  ]
+}

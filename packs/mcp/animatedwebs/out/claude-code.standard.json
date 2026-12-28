@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__animatedwebs__get_account",
+      "mcp__animatedwebs__get_background",
+      "mcp__animatedwebs__get_component",
+      "mcp__animatedwebs__get_creator",
+      "mcp__animatedwebs__get_pricing",
+      "mcp__animatedwebs__get_style_reference",
+      "mcp__animatedwebs__list_categories",
+      "mcp__animatedwebs__search_catalog"
+    ],
+    "ask": [
+      "mcp__animatedwebs__generate_component",
+      "mcp__animatedwebs__get_template",
+      "mcp__animatedwebs__open_builder",
+      "mcp__animatedwebs__refine_component",
+      "mcp__animatedwebs__request_template",
+      "mcp__animatedwebs__save_item",
+      "mcp__animatedwebs__send_feedback"
+    ],
+    "deny": [
+      "mcp__animatedwebs__manage_request"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: acdc_said_check, expect: allow }
+  - { profile: read-only, tool: build_evidence_pack, expect: deny }
+  - { profile: read-only, tool: check_force_placed_notice, expect: deny }
+  - { profile: read-only, tool: anchor_stamp, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__palmyr__card_buy",
+      "mcp__palmyr__card_get",
+      "mcp__palmyr__card_list",
+      "mcp__palmyr__card_status",
+      "mcp__palmyr__compute_deploy",
+      "mcp__palmyr__domain_check",
+      "mcp__palmyr__domain_register",
+      "mcp__palmyr__i402_plan",
+      "mcp__palmyr__palmyr_capabilities",
+      "mcp__palmyr__palmyr_pricing",
+      "mcp__palmyr__phone_buy_number",
+      "mcp__palmyr__phone_extend_temp",
+      "mcp__palmyr__phone_read_messages",
+      "mcp__palmyr__phone_temp_number",
+      "mcp__palmyr__tiktok_accounts",
+      "mcp__palmyr__tiktok_analytics",
+      "mcp__palmyr__tiktok_cancel_scheduled",
+      "mcp__palmyr__tiktok_connect",
+      "mcp__palmyr__tiktok_connect_status",
+      "mcp__palmyr__tiktok_hooks",
+      "mcp__palmyr__tiktok_niches",
+      "mcp__palmyr__tiktok_operation_status",
+      "mcp__palmyr__tiktok_scheduled",
+      "mcp__palmyr__tiktok_series",
+      "mcp__palmyr__wait_for_otp"
+    ],
+    "ask": [
+      "mcp__palmyr__email_create_inbox",
+      "mcp__palmyr__email_create_temp",
+      "mcp__palmyr__email_extend_temp",
+      "mcp__palmyr__email_read_messages",
+      "mcp__palmyr__email_send",
+      "mcp__palmyr__phone_send_sms",
+      "mcp__palmyr__tiktok_post",
+      "mcp__palmyr__twitter_post"
+    ],
+    "deny": []
+  }
+}

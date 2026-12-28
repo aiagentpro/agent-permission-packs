@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "au-publicdata:count_rows",
+    "au-publicdata:diff_versions",
+    "au-publicdata:fetch",
+    "au-publicdata:get_dataset",
+    "au-publicdata:list_backlog",
+    "au-publicdata:list_fields",
+    "au-publicdata:list_partitions",
+    "au-publicdata:query_rows",
+    "au-publicdata:search",
+    "au-publicdata:search_catalogue",
+    "au-publicdata:search_datasets",
+    "au-publicdata:upvote_dataset"
+  ]
+}

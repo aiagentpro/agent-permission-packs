@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(model-finder:modelfinder_audit_models)",
+      "Mcp(model-finder:modelfinder_check_output)",
+      "Mcp(model-finder:modelfinder_create_eval_config)",
+      "Mcp(model-finder:modelfinder_draft_eval_examples)",
+      "Mcp(model-finder:modelfinder_estimate_cost)",
+      "Mcp(model-finder:modelfinder_estimate_memory)",
+      "Mcp(model-finder:modelfinder_evidence_report)",
+      "Mcp(model-finder:modelfinder_generate_routing)",
+      "Mcp(model-finder:modelfinder_rank_eval_results)",
+      "Mcp(model-finder:modelfinder_scan_sensitive_data)",
+      "Mcp(model-finder:modelfinder_validate_eval_config)"
+    ],
+    "deny": []
+  }
+}

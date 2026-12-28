@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__optiondesk__option_chain_snapshot",
+      "mcp__optiondesk__option_desk_status",
+      "mcp__optiondesk__option_plots",
+      "mcp__optiondesk__option_plots_from_snapshot",
+      "mcp__optiondesk__option_positioning",
+      "mcp__optiondesk__option_report_plots",
+      "mcp__optiondesk__option_snapshot_schema",
+      "mcp__optiondesk__option_strategy_from_snapshot",
+      "mcp__optiondesk__option_strategy_plot",
+      "mcp__optiondesk__option_validate_snapshot"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__optiondesk__option_delete_snapshot",
+      "mcp__optiondesk__option_import_snapshot",
+      "mcp__optiondesk__option_private_dashboard"
+    ]
+  }
+}

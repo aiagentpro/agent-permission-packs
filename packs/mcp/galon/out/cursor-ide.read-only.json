@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "galon:check_domain",
+    "galon:galon_actions",
+    "galon:get_approval",
+    "galon:get_billing",
+    "galon:get_job",
+    "galon:get_status",
+    "galon:list_deploys",
+    "galon:query_search_index",
+    "galon:quote_domain",
+    "galon:read_web_page"
+  ]
+}

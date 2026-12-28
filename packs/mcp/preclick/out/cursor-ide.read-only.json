@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "preclick:url_scanner_async_scan",
+    "preclick:url_scanner_async_scan_with_intent",
+    "preclick:url_scanner_async_task_result",
+    "preclick:url_scanner_async_task_status",
+    "preclick:url_scanner_scan",
+    "preclick:url_scanner_scan_with_intent"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(swipeui:audit_screen)",
+      "Mcp(swipeui:get_component)",
+      "Mcp(swipeui:get_install_command)",
+      "Mcp(swipeui:get_profile)",
+      "Mcp(swipeui:get_skill)",
+      "Mcp(swipeui:get_theme)",
+      "Mcp(swipeui:get_tokens)",
+      "Mcp(swipeui:list_components)",
+      "Mcp(swipeui:list_themes)",
+      "Mcp(swipeui:search_components)"
+    ],
+    "deny": []
+  }
+}

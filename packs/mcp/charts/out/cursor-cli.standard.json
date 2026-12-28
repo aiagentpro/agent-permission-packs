@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(charts:get_changelog)",
+      "Mcp(charts:get_chart)",
+      "Mcp(charts:get_setup)",
+      "Mcp(charts:get_source)",
+      "Mcp(charts:list_charts)",
+      "Mcp(charts:search_charts)",
+      "Mcp(charts:show_chart)"
+    ],
+    "deny": []
+  }
+}

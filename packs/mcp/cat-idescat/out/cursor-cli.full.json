@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cat-idescat:get_idescat_stat)",
+      "Mcp(cat-idescat:get_idescat_stat_tables)",
+      "Mcp(cat-idescat:get_idescat_stats)",
+      "Mcp(cat-idescat:get_table_data)",
+      "Mcp(cat-idescat:get_table_geo)",
+      "Mcp(cat-idescat:get_table_metadata)",
+      "Mcp(cat-idescat:render_table)"
+    ],
+    "deny": []
+  }
+}

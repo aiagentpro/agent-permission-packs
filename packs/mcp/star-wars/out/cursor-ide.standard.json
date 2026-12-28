@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "star-wars:sw_get",
+    "star-wars:sw_list",
+    "star-wars:sw_random",
+    "star-wars:sw_search"
+  ]
+}

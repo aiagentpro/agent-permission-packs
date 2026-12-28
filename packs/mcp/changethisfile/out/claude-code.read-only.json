@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__changethisfile__check_job",
+      "mcp__changethisfile__list_conversions"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__changethisfile__compress_file",
+      "mcp__changethisfile__convert_file",
+      "mcp__changethisfile__do_file_job",
+      "mcp__changethisfile__extract_tables",
+      "mcp__changethisfile__translate_file"
+    ]
+  }
+}

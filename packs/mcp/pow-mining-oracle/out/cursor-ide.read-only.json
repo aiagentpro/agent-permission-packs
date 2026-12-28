@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "pow-mining-oracle:calculate_solo_mining_odds",
+    "pow-mining-oracle:get_coin_oracle",
+    "pow-mining-oracle:get_cost_of_production",
+    "pow-mining-oracle:get_hardware_benchmarks",
+    "pow-mining-oracle:get_pow_news",
+    "pow-mining-oracle:list_pow_coins"
+  ]
+}

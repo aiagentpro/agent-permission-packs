@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(logic:delete_scope)",
+      "Mcp(logic:merge_scope)"
+    ]
+  }
+}

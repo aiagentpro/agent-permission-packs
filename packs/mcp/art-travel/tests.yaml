@@ -1,0 +1,6 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: check_museum_day, expect: allow }
+  - { profile: read-only, tool: create_trip_room, expect: deny }
+  - { profile: read-only, tool: leave_trip_room, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

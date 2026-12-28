@@ -1,0 +1,8 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: design_postcard, expect: allow }
+  - { profile: read-only, tool: advance_test_batch_mail, expect: deny }
+  - { profile: read-only, tool: cancel_batch_mail, expect: deny }
+  - { profile: read-only, tool: rotate_webhook_endpoint_secret, expect: deny }
+  - { profile: read-only, tool: create_batch_mail, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(kash-buyer:buyer_get_capabilities)",
+      "Mcp(kash-buyer:get_shop)",
+      "Mcp(kash-buyer:get_shop_catalog)",
+      "Mcp(kash-buyer:get_shop_product)",
+      "Mcp(kash-buyer:search_shops)"
+    ],
+    "deny": []
+  }
+}

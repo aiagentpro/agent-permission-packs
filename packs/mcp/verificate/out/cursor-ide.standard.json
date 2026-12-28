@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "verificate:analyze_code",
+    "verificate:generate_code",
+    "verificate:validate_ai_output",
+    "verificate:validate_artifact",
+    "verificate:validate_plan"
+  ]
+}

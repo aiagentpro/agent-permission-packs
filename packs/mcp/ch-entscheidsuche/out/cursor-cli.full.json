@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(ch-entscheidsuche:fetch)",
+      "Mcp(ch-entscheidsuche:fetch_document)",
+      "Mcp(ch-entscheidsuche:keyword_search)",
+      "Mcp(ch-entscheidsuche:list_facets)",
+      "Mcp(ch-entscheidsuche:list_hierarchy)",
+      "Mcp(ch-entscheidsuche:search)",
+      "Mcp(ch-entscheidsuche:search_by_case_number)",
+      "Mcp(ch-entscheidsuche:semantic_search)",
+      "Mcp(ch-entscheidsuche:server_info)"
+    ],
+    "deny": []
+  }
+}

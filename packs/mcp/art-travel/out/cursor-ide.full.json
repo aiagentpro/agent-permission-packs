@@ -1,0 +1,18 @@
+{
+  "mcpAllowlist": [
+    "art-travel:check_museum_day",
+    "art-travel:create_trip_room",
+    "art-travel:find_art_events",
+    "art-travel:find_layover_itinerary",
+    "art-travel:find_museum_guide",
+    "art-travel:find_places",
+    "art-travel:get_city_itinerary",
+    "art-travel:get_event",
+    "art-travel:get_trip_room",
+    "art-travel:join_trip_room",
+    "art-travel:recommend_art_trip",
+    "art-travel:update_trip_room",
+    "art-travel:watch",
+    "art-travel:what_changed"
+  ]
+}

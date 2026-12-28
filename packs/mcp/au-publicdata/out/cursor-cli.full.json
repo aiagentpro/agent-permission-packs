@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(au-publicdata:count_rows)",
+      "Mcp(au-publicdata:diff_versions)",
+      "Mcp(au-publicdata:fetch)",
+      "Mcp(au-publicdata:get_dataset)",
+      "Mcp(au-publicdata:list_backlog)",
+      "Mcp(au-publicdata:list_fields)",
+      "Mcp(au-publicdata:list_partitions)",
+      "Mcp(au-publicdata:query_rows)",
+      "Mcp(au-publicdata:search)",
+      "Mcp(au-publicdata:search_catalogue)",
+      "Mcp(au-publicdata:search_datasets)",
+      "Mcp(au-publicdata:upvote_dataset)"
+    ],
+    "deny": []
+  }
+}

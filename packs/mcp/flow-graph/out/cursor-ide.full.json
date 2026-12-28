@@ -1,0 +1,28 @@
+{
+  "mcpAllowlist": [
+    "flow-graph:add_block",
+    "flow-graph:add_blocks_batch",
+    "flow-graph:clear_all",
+    "flow-graph:close_session",
+    "flow-graph:connect_data",
+    "flow-graph:connect_data_batch",
+    "flow-graph:connect_signal",
+    "flow-graph:connect_signals_batch",
+    "flow-graph:create_graph",
+    "flow-graph:describe_block",
+    "flow-graph:describe_graph",
+    "flow-graph:disconnect_data",
+    "flow-graph:disconnect_signal",
+    "flow-graph:export_graph_json",
+    "flow-graph:get_block_type_info",
+    "flow-graph:get_session_url",
+    "flow-graph:import_graph_json",
+    "flow-graph:list_block_types",
+    "flow-graph:list_graphs",
+    "flow-graph:set_block_config",
+    "flow-graph:set_variable",
+    "flow-graph:start_session",
+    "flow-graph:stop_session_server",
+    "flow-graph:validate_graph"
+  ]
+}

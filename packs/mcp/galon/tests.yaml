@@ -1,0 +1,7 @@
+# Starter cases generated with the draft. Add hand-written cases for every class before verifying.
+cases:
+  - { profile: read-only, tool: check_domain, expect: allow }
+  - { profile: read-only, tool: commit_upload, expect: deny }
+  - { profile: read-only, tool: deploy_archive, expect: deny }
+  - { profile: read-only, tool: create_chat_completion, expect: deny }
+  - { profile: standard, tool: __unknown_tool__, expect: deny }

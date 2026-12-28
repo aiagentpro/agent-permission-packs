@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(antideploy:ai_wallet)",
+      "Mcp(antideploy:api_info)",
+      "Mcp(antideploy:app_settings)",
+      "Mcp(antideploy:check_address)",
+      "Mcp(antideploy:database_info)",
+      "Mcp(antideploy:deployment_history)",
+      "Mcp(antideploy:deployment_status)",
+      "Mcp(antideploy:health)",
+      "Mcp(antideploy:list_applications)",
+      "Mcp(antideploy:list_env)",
+      "Mcp(antideploy:list_schedules)",
+      "Mcp(antideploy:logs)",
+      "Mcp(antideploy:metrics)",
+      "Mcp(antideploy:security_scan_status)"
+    ],
+    "deny": [
+      "Mcp(antideploy:auth_env_to_file)",
+      "Mcp(antideploy:create_ai_key)",
+      "Mcp(antideploy:database_env_to_file)",
+      "Mcp(antideploy:deploy)",
+      "Mcp(antideploy:email_env_to_file)",
+      "Mcp(antideploy:email_remove)",
+      "Mcp(antideploy:logout)",
+      "Mcp(antideploy:redeploy)",
+      "Mcp(antideploy:remove_env)",
+      "Mcp(antideploy:remove_schedule)",
+      "Mcp(antideploy:rollback)",
+      "Mcp(antideploy:set_env)",
+      "Mcp(antideploy:set_env_from_file)",
+      "Mcp(antideploy:storage_env_to_file)",
+      "Mcp(antideploy:update_app_settings)"
+    ]
+  }
+}

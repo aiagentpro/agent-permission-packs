@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "anysearch:batch_search",
+    "anysearch:extract",
+    "anysearch:get_sub_domains",
+    "anysearch:score",
+    "anysearch:search"
+  ]
+}

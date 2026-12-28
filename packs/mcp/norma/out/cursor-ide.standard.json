@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "norma:get_issues_by_standard",
+    "norma:get_open_issues",
+    "norma:get_rules_for_ruleset",
+    "norma:get_rulesets",
+    "norma:live_check"
+  ]
+}

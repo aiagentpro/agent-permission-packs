@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(warframe:account_builds_list)",
+      "Mcp(warframe:builder_arcanes_find)",
+      "Mcp(warframe:builder_board_read)",
+      "Mcp(warframe:builder_build_link)",
+      "Mcp(warframe:builder_evolutions_list)",
+      "Mcp(warframe:builder_modes_list)",
+      "Mcp(warframe:builder_mods_find)",
+      "Mcp(warframe:builder_rivens_read)",
+      "Mcp(warframe:builder_stats_read)",
+      "Mcp(warframe:builder_weapons_find)",
+      "Mcp(warframe:shell_method_read)"
+    ],
+    "deny": [
+      "Mcp(warframe:account_builds_save)"
+    ]
+  }
+}

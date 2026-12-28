@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "fusion-local:get_available_products",
+    "fusion-local:search_help_content"
+  ]
+}

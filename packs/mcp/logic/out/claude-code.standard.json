@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [
+      "mcp__logic__aggregate",
+      "mcp__logic__ask",
+      "mcp__logic__bulk_assert",
+      "mcp__logic__cleanup",
+      "mcp__logic__compress",
+      "mcp__logic__context",
+      "mcp__logic__forget",
+      "mcp__logic__fork_scope",
+      "mcp__logic__list_scopes",
+      "mcp__logic__predicates",
+      "mcp__logic__recall",
+      "mcp__logic__retract_pattern",
+      "mcp__logic__teach",
+      "mcp__logic__tell"
+    ],
+    "deny": [
+      "mcp__logic__delete_scope",
+      "mcp__logic__merge_scope"
+    ]
+  }
+}

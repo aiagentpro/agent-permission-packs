@@ -1,0 +1,18 @@
+{
+  "mcpAllowlist": [
+    "primavera-p6-forensic-scheduling:claim_workbench_evidence_ledger",
+    "primavera-p6-forensic-scheduling:collapsed_as_built",
+    "primavera-p6-forensic-scheduling:concurrent_delay_matrix",
+    "primavera-p6-forensic-scheduling:critical_path_validator",
+    "primavera-p6-forensic-scheduling:dcma14_health_check",
+    "primavera-p6-forensic-scheduling:forensic_windows_analysis",
+    "primavera-p6-forensic-scheduling:impacted_as_planned",
+    "primavera-p6-forensic-scheduling:monte_carlo_p50_p80",
+    "primavera-p6-forensic-scheduling:path_explorer",
+    "primavera-p6-forensic-scheduling:qramm_maturity",
+    "primavera-p6-forensic-scheduling:slip_velocity",
+    "primavera-p6-forensic-scheduling:time_impact_analysis_fragnet",
+    "primavera-p6-forensic-scheduling:woet_classifier",
+    "primavera-p6-forensic-scheduling:xer_parser"
+  ]
+}

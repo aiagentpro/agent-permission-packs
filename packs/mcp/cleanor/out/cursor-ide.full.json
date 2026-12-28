@@ -1,0 +1,26 @@
+{
+  "mcpAllowlist": [
+    "cleanor:base64",
+    "cleanor:base_convert",
+    "cleanor:color",
+    "cleanor:color_palette",
+    "cleanor:count",
+    "cleanor:cron_describe",
+    "cleanor:datetime",
+    "cleanor:diff",
+    "cleanor:hash",
+    "cleanor:hmac",
+    "cleanor:image_format_savings",
+    "cleanor:json_format",
+    "cleanor:jwt_decode",
+    "cleanor:optimize_image",
+    "cleanor:placeholder_image",
+    "cleanor:qr_code",
+    "cleanor:regex_test",
+    "cleanor:slugify",
+    "cleanor:storage_capacity",
+    "cleanor:unit_convert",
+    "cleanor:url_parse",
+    "cleanor:uuid"
+  ]
+}

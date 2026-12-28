@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(painspotter:get_opportunity)",
+      "Mcp(painspotter:get_overview)",
+      "Mcp(painspotter:get_theme)",
+      "Mcp(painspotter:list_blog_posts)",
+      "Mcp(painspotter:list_trending_themes)",
+      "Mcp(painspotter:query_opportunities)"
+    ],
+    "deny": [
+      "Mcp(painspotter:get_blog_post)"
+    ]
+  }
+}

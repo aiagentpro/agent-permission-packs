@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(norma:get_issues_by_standard)",
+      "Mcp(norma:get_open_issues)",
+      "Mcp(norma:get_rules_for_ruleset)",
+      "Mcp(norma:get_rulesets)",
+      "Mcp(norma:live_check)"
+    ],
+    "deny": []
+  }
+}

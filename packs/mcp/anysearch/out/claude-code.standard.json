@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__anysearch__batch_search",
+      "mcp__anysearch__extract",
+      "mcp__anysearch__get_sub_domains",
+      "mcp__anysearch__search"
+    ],
+    "ask": [
+      "mcp__anysearch__score"
+    ],
+    "deny": []
+  }
+}

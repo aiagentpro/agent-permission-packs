@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cookiy__get_interview",
+      "mcp__cookiy__get_study",
+      "mcp__cookiy__get_workspace_info",
+      "mcp__cookiy__list_interviews",
+      "mcp__cookiy__list_studies",
+      "mcp__cookiy__preview_recruitment",
+      "mcp__cookiy__voices_interview",
+      "mcp__cookiy__voices_query",
+      "mcp__cookiy__voices_search",
+      "mcp__cookiy__voices_studies"
+    ],
+    "ask": [
+      "mcp__cookiy__confirm_recruitment",
+      "mcp__cookiy__create_study",
+      "mcp__cookiy__generate_report",
+      "mcp__cookiy__update_guide"
+    ],
+    "deny": []
+  }
+}

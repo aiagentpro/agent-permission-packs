@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(chainstack:get_chainstack_pricing)",
+      "Mcp(chainstack:get_deployment_options)",
+      "Mcp(chainstack:get_doc_page)",
+      "Mcp(chainstack:get_node)",
+      "Mcp(chainstack:get_organization)",
+      "Mcp(chainstack:get_platform_status)",
+      "Mcp(chainstack:get_project)",
+      "Mcp(chainstack:list_node_access_rules)",
+      "Mcp(chainstack:list_nodes)",
+      "Mcp(chainstack:list_projects)",
+      "Mcp(chainstack:search_docs)"
+    ],
+    "deny": []
+  }
+}

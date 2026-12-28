@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "oathbreaker:add_credits",
+    "oathbreaker:get_balance",
+    "oathbreaker:get_job",
+    "oathbreaker:list_jobs",
+    "oathbreaker:list_models",
+    "oathbreaker:quote_abliteration"
+  ]
+}

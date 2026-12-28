@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__fusion-local__get_available_products",
+      "mcp__fusion-local__search_help_content"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

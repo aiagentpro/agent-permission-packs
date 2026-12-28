@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__mirastack-redfish__get_bios_attributes",
+      "mcp__mirastack-redfish__get_boot_config",
+      "mcp__mirastack-redfish__get_chassis",
+      "mcp__mirastack-redfish__get_component_inventory",
+      "mcp__mirastack-redfish__get_firmware_inventory",
+      "mcp__mirastack-redfish__get_health_summary",
+      "mcp__mirastack-redfish__get_log_entries",
+      "mcp__mirastack-redfish__get_manager",
+      "mcp__mirastack-redfish__get_power",
+      "mcp__mirastack-redfish__get_sensors",
+      "mcp__mirastack-redfish__get_system",
+      "mcp__mirastack-redfish__get_task",
+      "mcp__mirastack-redfish__get_thermal",
+      "mcp__mirastack-redfish__list_accounts",
+      "mcp__mirastack-redfish__list_chassis",
+      "mcp__mirastack-redfish__list_endpoints",
+      "mcp__mirastack-redfish__list_managers",
+      "mcp__mirastack-redfish__list_systems",
+      "mcp__mirastack-redfish__list_tasks",
+      "mcp__mirastack-redfish__list_virtual_media",
+      "mcp__mirastack-redfish__redfish_describe_schema",
+      "mcp__mirastack-redfish__redfish_get",
+      "mcp__mirastack-redfish__redfish_list_available_actions",
+      "mcp__mirastack-redfish__redfish_walk",
+      "mcp__mirastack-redfish__service_info"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

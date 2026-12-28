@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "beacio:beacio_detect_ios_support",
+    "beacio:beacio_example",
+    "beacio:beacio_install_plan",
+    "beacio:beacio_ios_extras_guide",
+    "beacio:beacio_patch_existing_app",
+    "beacio:beacio_prepare_registration_request",
+    "beacio:beacio_report_draft",
+    "beacio:beacio_spec_citation",
+    "beacio:beacio_troubleshoot",
+    "beacio:beacio_verify_integration"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mcpAllowlist": [
+    "xiaozhaobao:get_company_profile",
+    "xiaozhaobao:get_exam_insights",
+    "xiaozhaobao:get_job_detail",
+    "xiaozhaobao:get_stats",
+    "xiaozhaobao:list_urgent_deadlines",
+    "xiaozhaobao:search_campus_jobs"
+  ]
+}

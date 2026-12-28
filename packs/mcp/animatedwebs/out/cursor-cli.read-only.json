@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(animatedwebs:get_account)",
+      "Mcp(animatedwebs:get_background)",
+      "Mcp(animatedwebs:get_component)",
+      "Mcp(animatedwebs:get_creator)",
+      "Mcp(animatedwebs:get_pricing)",
+      "Mcp(animatedwebs:get_style_reference)",
+      "Mcp(animatedwebs:list_categories)",
+      "Mcp(animatedwebs:search_catalog)"
+    ],
+    "deny": [
+      "Mcp(animatedwebs:generate_component)",
+      "Mcp(animatedwebs:get_template)",
+      "Mcp(animatedwebs:manage_request)",
+      "Mcp(animatedwebs:open_builder)",
+      "Mcp(animatedwebs:refine_component)",
+      "Mcp(animatedwebs:request_template)",
+      "Mcp(animatedwebs:save_item)",
+      "Mcp(animatedwebs:send_feedback)"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(read-only-local-mysql:connect)",
+      "Mcp(read-only-local-mysql:disconnect)",
+      "Mcp(read-only-local-mysql:query)"
+    ],
+    "deny": []
+  }
+}

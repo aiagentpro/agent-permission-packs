@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__beacio__beacio_detect_ios_support",
+      "mcp__beacio__beacio_example",
+      "mcp__beacio__beacio_install_plan",
+      "mcp__beacio__beacio_ios_extras_guide",
+      "mcp__beacio__beacio_patch_existing_app",
+      "mcp__beacio__beacio_prepare_registration_request",
+      "mcp__beacio__beacio_report_draft",
+      "mcp__beacio__beacio_spec_citation",
+      "mcp__beacio__beacio_troubleshoot",
+      "mcp__beacio__beacio_verify_integration"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

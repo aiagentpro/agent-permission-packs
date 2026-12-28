@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__knowledge__answer_sources",
+      "mcp__knowledge__auction_history",
+      "mcp__knowledge__class_races",
+      "mcp__knowledge__collection_gap",
+      "mcp__knowledge__completion_progress",
+      "mcp__knowledge__coverage",
+      "mcp__knowledge__ecosystem_projects",
+      "mcp__knowledge__entity_relations",
+      "mcp__knowledge__everloot_plan",
+      "mcp__knowledge__fetch",
+      "mcp__knowledge__get_by_name",
+      "mcp__knowledge__get_entity",
+      "mcp__knowledge__gold_ledger",
+      "mcp__knowledge__guild_board",
+      "mcp__knowledge__guild_rankings",
+      "mcp__knowledge__guild_search",
+      "mcp__knowledge__item_categories",
+      "mcp__knowledge__item_page",
+      "mcp__knowledge__market_value",
+      "mcp__knowledge__npc_page",
+      "mcp__knowledge__object_page",
+      "mcp__knowledge__population",
+      "mcp__knowledge__profession_path",
+      "mcp__knowledge__quest_page",
+      "mcp__knowledge__recent_changes",
+      "mcp__knowledge__recipe_thresholds",
+      "mcp__knowledge__search",
+      "mcp__knowledge__search_knowledge",
+      "mcp__knowledge__talent_plan",
+      "mcp__knowledge__talent_tree",
+      "mcp__knowledge__vendor_page",
+      "mcp__knowledge__world_map_near"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

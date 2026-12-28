@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__edgepedia__connect",
+      "mcp__edgepedia__dictionary_define",
+      "mcp__edgepedia__dictionary_search",
+      "mcp__edgepedia__fetch",
+      "mcp__edgepedia__related",
+      "mcp__edgepedia__resolve",
+      "mcp__edgepedia__science_gene_fetch",
+      "mcp__edgepedia__science_gene_search",
+      "mcp__edgepedia__search"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

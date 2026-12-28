@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cookiy:get_interview)",
+      "Mcp(cookiy:get_study)",
+      "Mcp(cookiy:get_workspace_info)",
+      "Mcp(cookiy:list_interviews)",
+      "Mcp(cookiy:list_studies)",
+      "Mcp(cookiy:preview_recruitment)",
+      "Mcp(cookiy:voices_interview)",
+      "Mcp(cookiy:voices_query)",
+      "Mcp(cookiy:voices_search)",
+      "Mcp(cookiy:voices_studies)"
+    ],
+    "deny": []
+  }
+}

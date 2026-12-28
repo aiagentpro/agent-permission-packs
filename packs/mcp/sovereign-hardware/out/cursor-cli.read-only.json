@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(sovereign-hardware:calculate_roi)",
+      "Mcp(sovereign-hardware:query_hardware_specs)",
+      "Mcp(sovereign-hardware:query_partner_stats)",
+      "Mcp(sovereign-hardware:track_order_status)"
+    ],
+    "deny": [
+      "Mcp(sovereign-hardware:execute_procurement_order)",
+      "Mcp(sovereign-hardware:onboard_partner)"
+    ]
+  }
+}

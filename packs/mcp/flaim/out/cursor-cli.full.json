@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(flaim:get_ancient_history)",
+      "Mcp(flaim:get_draft)",
+      "Mcp(flaim:get_flaim_fire)",
+      "Mcp(flaim:get_flaim_home_league)",
+      "Mcp(flaim:get_free_agents)",
+      "Mcp(flaim:get_league_info)",
+      "Mcp(flaim:get_matchups)",
+      "Mcp(flaim:get_players)",
+      "Mcp(flaim:get_roster)",
+      "Mcp(flaim:get_standings)",
+      "Mcp(flaim:get_transactions)",
+      "Mcp(flaim:get_user_session)",
+      "Mcp(flaim:open_flaim_home)",
+      "Mcp(flaim:open_flaim_home_tab)",
+      "Mcp(flaim:refresh_flaim_fire)",
+      "Mcp(flaim:reorder_flaim_home_asks)",
+      "Mcp(flaim:save_flaim_home_ask)"
+    ],
+    "deny": []
+  }
+}

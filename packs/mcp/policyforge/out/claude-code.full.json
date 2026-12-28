@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__policyforge__audit_compliance",
+      "mcp__policyforge__check_generation",
+      "mcp__policyforge__check_policy_freshness",
+      "mcp__policyforge__get_disclosure_checklist",
+      "mcp__policyforge__get_integration_guide",
+      "mcp__policyforge__get_policy",
+      "mcp__policyforge__get_usage",
+      "mcp__policyforge__list_policies",
+      "mcp__policyforge__list_policy_types",
+      "mcp__policyforge__list_policy_versions"
+    ],
+    "ask": [
+      "mcp__policyforge__delete_policy",
+      "mcp__policyforge__generate_baa",
+      "mcp__policyforge__generate_policy",
+      "mcp__policyforge__regenerate_policy",
+      "mcp__policyforge__restore_policy_version",
+      "mcp__policyforge__update_policy"
+    ],
+    "deny": []
+  }
+}
