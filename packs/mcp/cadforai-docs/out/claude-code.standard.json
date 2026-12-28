@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__cadforai-docs__fetch",
+      "mcp__cadforai-docs__search"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

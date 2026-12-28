@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(edgepedia:connect)",
+      "Mcp(edgepedia:dictionary_define)",
+      "Mcp(edgepedia:dictionary_search)",
+      "Mcp(edgepedia:fetch)",
+      "Mcp(edgepedia:related)",
+      "Mcp(edgepedia:resolve)",
+      "Mcp(edgepedia:science_gene_fetch)",
+      "Mcp(edgepedia:science_gene_search)",
+      "Mcp(edgepedia:search)"
+    ],
+    "deny": []
+  }
+}

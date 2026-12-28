@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(elicitly:elicit_confirm)",
+      "Mcp(elicitly:elicit_display)",
+      "Mcp(elicitly:elicit_doctor)",
+      "Mcp(elicitly:elicit_form)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__art-travel__check_museum_day",
+      "mcp__art-travel__create_trip_room",
+      "mcp__art-travel__find_art_events",
+      "mcp__art-travel__find_layover_itinerary",
+      "mcp__art-travel__find_museum_guide",
+      "mcp__art-travel__find_places",
+      "mcp__art-travel__get_city_itinerary",
+      "mcp__art-travel__get_event",
+      "mcp__art-travel__get_trip_room",
+      "mcp__art-travel__join_trip_room",
+      "mcp__art-travel__recommend_art_trip",
+      "mcp__art-travel__update_trip_room",
+      "mcp__art-travel__watch",
+      "mcp__art-travel__what_changed"
+    ],
+    "ask": [
+      "mcp__art-travel__leave_trip_room"
+    ],
+    "deny": []
+  }
+}

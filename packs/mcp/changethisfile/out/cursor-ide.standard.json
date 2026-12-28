@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "changethisfile:check_job",
+    "changethisfile:list_conversions"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(agami-core:execute_sql)",
+      "Mcp(agami-core:get_datasource_schema)",
+      "Mcp(agami-core:get_prompt_examples)",
+      "Mcp(agami-core:list_datasources)"
+    ],
+    "deny": []
+  }
+}

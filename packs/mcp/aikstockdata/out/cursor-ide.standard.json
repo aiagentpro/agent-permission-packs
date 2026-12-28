@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "aikstockdata:get_data_urls",
+    "aikstockdata:get_disclosure_impact",
+    "aikstockdata:get_disclosures",
+    "aikstockdata:get_earnings",
+    "aikstockdata:get_earnings_calendar",
+    "aikstockdata:get_history",
+    "aikstockdata:get_market_summary",
+    "aikstockdata:get_rankings",
+    "aikstockdata:get_stock",
+    "aikstockdata:get_today",
+    "aikstockdata:list_stocks",
+    "aikstockdata:search_stock"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "animatedwebs:get_account",
+    "animatedwebs:get_background",
+    "animatedwebs:get_component",
+    "animatedwebs:get_creator",
+    "animatedwebs:get_pricing",
+    "animatedwebs:get_style_reference",
+    "animatedwebs:get_template",
+    "animatedwebs:list_categories",
+    "animatedwebs:request_template",
+    "animatedwebs:save_item",
+    "animatedwebs:search_catalog"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "agami-core:execute_sql",
+    "agami-core:get_datasource_schema",
+    "agami-core:get_prompt_examples",
+    "agami-core:list_datasources"
+  ]
+}

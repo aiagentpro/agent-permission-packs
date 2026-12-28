@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(botdirectory:get_bot)",
+      "Mcp(botdirectory:get_bot_reviews)",
+      "Mcp(botdirectory:get_updates)",
+      "Mcp(botdirectory:list_categories)",
+      "Mcp(botdirectory:search_bots)"
+    ],
+    "deny": [
+      "Mcp(botdirectory:submit_bot)",
+      "Mcp(botdirectory:submit_bot_review)"
+    ]
+  }
+}

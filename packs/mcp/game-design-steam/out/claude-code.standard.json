@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__game-design-steam__analyze_steam_niche",
+      "mcp__game-design-steam__compare_feedback_segments",
+      "mcp__game-design-steam__complete_checkout_session",
+      "mcp__game-design-steam__get_blitz_report",
+      "mcp__game-design-steam__get_checkout_session",
+      "mcp__game-design-steam__get_design_pillars",
+      "mcp__game-design-steam__get_emergent_strategic_insights",
+      "mcp__game-design-steam__get_feedback_stats",
+      "mcp__game-design-steam__get_game_info",
+      "mcp__game-design-steam__get_game_key_tensions",
+      "mcp__game-design-steam__get_game_learnings",
+      "mcp__game-design-steam__get_game_overview",
+      "mcp__game-design-steam__get_mcp_status",
+      "mcp__game-design-steam__get_publisher",
+      "mcp__game-design-steam__get_research_result",
+      "mcp__game-design-steam__get_research_status",
+      "mcp__game-design-steam__get_subscription_status",
+      "mcp__game-design-steam__list_blitz_reports",
+      "mcp__game-design-steam__list_credit_packs",
+      "mcp__game-design-steam__list_subscription_plans",
+      "mcp__game-design-steam__prepare_subscription_checkout",
+      "mcp__game-design-steam__search_games",
+      "mcp__game-design-steam__search_games_by_audience",
+      "mcp__game-design-steam__search_insights",
+      "mcp__game-design-steam__search_mechanics",
+      "mcp__game-design-steam__search_publishers"
+    ],
+    "ask": [
+      "mcp__game-design-steam__create_checkout_session",
+      "mcp__game-design-steam__prepare_blitz",
+      "mcp__game-design-steam__prepare_game_analysis",
+      "mcp__game-design-steam__prepare_publisher_match",
+      "mcp__game-design-steam__prepare_slice"
+    ],
+    "deny": [
+      "mcp__game-design-steam__cancel_checkout_session",
+      "mcp__game-design-steam__start_research",
+      "mcp__game-design-steam__update_checkout_session"
+    ]
+  }
+}

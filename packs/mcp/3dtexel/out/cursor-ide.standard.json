@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "3dtexel:create_checkout_link",
+    "3dtexel:get_asset",
+    "3dtexel:get_balance",
+    "3dtexel:get_generation",
+    "3dtexel:list_credit_packs",
+    "3dtexel:list_generations",
+    "3dtexel:list_generators",
+    "3dtexel:list_my_library",
+    "3dtexel:quote_generation",
+    "3dtexel:search_assets"
+  ]
+}

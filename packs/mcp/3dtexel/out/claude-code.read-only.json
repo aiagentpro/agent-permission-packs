@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__3dtexel__create_checkout_link",
+      "mcp__3dtexel__get_asset",
+      "mcp__3dtexel__get_balance",
+      "mcp__3dtexel__get_generation",
+      "mcp__3dtexel__list_credit_packs",
+      "mcp__3dtexel__list_generations",
+      "mcp__3dtexel__list_generators",
+      "mcp__3dtexel__list_my_library",
+      "mcp__3dtexel__quote_generation",
+      "mcp__3dtexel__search_assets"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__3dtexel__cancel_generation",
+      "mcp__3dtexel__download_asset",
+      "mcp__3dtexel__generate_hdri",
+      "mcp__3dtexel__generate_pbr_material",
+      "mcp__3dtexel__generate_texture",
+      "mcp__3dtexel__save_generation_to_library"
+    ]
+  }
+}

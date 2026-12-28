@@ -1,0 +1,13 @@
+{
+  "mcpAllowlist": [
+    "ch-entscheidsuche:fetch",
+    "ch-entscheidsuche:fetch_document",
+    "ch-entscheidsuche:keyword_search",
+    "ch-entscheidsuche:list_facets",
+    "ch-entscheidsuche:list_hierarchy",
+    "ch-entscheidsuche:search",
+    "ch-entscheidsuche:search_by_case_number",
+    "ch-entscheidsuche:semantic_search",
+    "ch-entscheidsuche:server_info"
+  ]
+}

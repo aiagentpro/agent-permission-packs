@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "pepys:ask_transcription",
+    "pepys:export_transcript",
+    "pepys:get_credit_balance",
+    "pepys:get_transcription",
+    "pepys:list_podcast_episodes",
+    "pepys:list_transcriptions",
+    "pepys:search_transcript"
+  ]
+}

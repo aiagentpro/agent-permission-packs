@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(fedlex-connector:get_article)",
+      "Mcp(fedlex-connector:get_law_text)",
+      "Mcp(fedlex-connector:list_amendments)",
+      "Mcp(fedlex-connector:search_by_title)"
+    ]
+  }
+}

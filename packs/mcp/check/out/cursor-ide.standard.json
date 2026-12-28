@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "check:check_repo_config",
+    "check:check_service",
+    "check:find_service",
+    "check:install_check",
+    "check:payment_status",
+    "check:preflight_payment",
+    "check:verify_tools"
+  ]
+}

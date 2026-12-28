@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(mail:certify_mailing)",
+      "Mcp(mail:create_mailing)",
+      "Mcp(mail:get_capabilities)",
+      "Mcp(mail:get_mailing)",
+      "Mcp(mail:get_mailing_options)",
+      "Mcp(mail:get_preview)",
+      "Mcp(mail:list_promo_codes)",
+      "Mcp(mail:list_templates)",
+      "Mcp(mail:organization_document_upload)",
+      "Mcp(mail:organization_get_capabilities)",
+      "Mcp(mail:organization_get_preparation)",
+      "Mcp(mail:organization_list_documents)",
+      "Mcp(mail:organization_list_preparations)",
+      "Mcp(mail:organization_prepare_mailing)",
+      "Mcp(mail:organization_search_contacts)",
+      "Mcp(mail:request_mailing_certification)",
+      "Mcp(mail:track_mailing)"
+    ],
+    "deny": []
+  }
+}

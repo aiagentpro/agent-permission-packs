@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(agent-firewall:get_firewall_policy_and_ledger)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "mcpAllowlist": [
+    "cituna:competitor_discovery",
+    "cituna:get_article",
+    "cituna:get_audit",
+    "cituna:get_engine_answers",
+    "cituna:get_visibility",
+    "cituna:gsc_ai_searches",
+    "cituna:gsc_cannibalisation",
+    "cituna:gsc_coverage_gap",
+    "cituna:gsc_overview",
+    "cituna:gsc_query",
+    "cituna:gsc_query_mix",
+    "cituna:gsc_status",
+    "cituna:gsc_striking_distance",
+    "cituna:gsc_zero_click_pages",
+    "cituna:list_articles",
+    "cituna:list_audits",
+    "cituna:list_brands",
+    "cituna:list_citation_sources",
+    "cituna:list_content_queue",
+    "cituna:list_gaps",
+    "cituna:list_keywords",
+    "cituna:whoami"
+  ]
+}

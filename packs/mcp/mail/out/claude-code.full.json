@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__mail__certify_mailing",
+      "mcp__mail__create_mailing",
+      "mcp__mail__get_capabilities",
+      "mcp__mail__get_mailing",
+      "mcp__mail__get_mailing_options",
+      "mcp__mail__get_preview",
+      "mcp__mail__list_promo_codes",
+      "mcp__mail__list_templates",
+      "mcp__mail__organization_document_upload",
+      "mcp__mail__organization_get_capabilities",
+      "mcp__mail__organization_get_preparation",
+      "mcp__mail__organization_list_documents",
+      "mcp__mail__organization_list_preparations",
+      "mcp__mail__organization_prepare_mailing",
+      "mcp__mail__organization_search_contacts",
+      "mcp__mail__request_mailing_certification",
+      "mcp__mail__track_mailing"
+    ],
+    "ask": [
+      "mcp__mail__cancel_mailing",
+      "mcp__mail__create_checkout",
+      "mcp__mail__create_upload",
+      "mcp__mail__pay_mailing",
+      "mcp__mail__update_mailing"
+    ],
+    "deny": []
+  }
+}

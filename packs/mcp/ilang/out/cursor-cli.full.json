@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(ilang:ilang_audit)",
+      "Mcp(ilang:ilang_book_check)",
+      "Mcp(ilang:ilang_faq)",
+      "Mcp(ilang:ilang_full)",
+      "Mcp(ilang:ilang_lookup)",
+      "Mcp(ilang:ilang_mem_forever)",
+      "Mcp(ilang:ilang_route)",
+      "Mcp(ilang:ilang_runtime)",
+      "Mcp(ilang:ilang_runtime_lite)",
+      "Mcp(ilang:ilang_soul)",
+      "Mcp(ilang:ilang_source_book)",
+      "Mcp(ilang:ilang_validate)",
+      "Mcp(ilang:ilang_video)"
+    ],
+    "deny": []
+  }
+}

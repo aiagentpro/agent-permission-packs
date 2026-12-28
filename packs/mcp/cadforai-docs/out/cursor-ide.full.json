@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "cadforai-docs:fetch",
+    "cadforai-docs:search"
+  ]
+}

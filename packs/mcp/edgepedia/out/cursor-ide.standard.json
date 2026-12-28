@@ -1,0 +1,13 @@
+{
+  "mcpAllowlist": [
+    "edgepedia:connect",
+    "edgepedia:dictionary_define",
+    "edgepedia:dictionary_search",
+    "edgepedia:fetch",
+    "edgepedia:related",
+    "edgepedia:resolve",
+    "edgepedia:science_gene_fetch",
+    "edgepedia:science_gene_search",
+    "edgepedia:search"
+  ]
+}

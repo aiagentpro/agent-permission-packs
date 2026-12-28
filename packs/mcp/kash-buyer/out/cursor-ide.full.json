@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "kash-buyer:buyer_get_capabilities",
+    "kash-buyer:get_shop",
+    "kash-buyer:get_shop_catalog",
+    "kash-buyer:get_shop_product",
+    "kash-buyer:search_shops"
+  ]
+}

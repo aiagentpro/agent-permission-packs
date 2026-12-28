@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "the-scribble-thing:get_scribble_service_info",
+    "the-scribble-thing:get_scribe_animation",
+    "the-scribble-thing:get_scribe_animation_download"
+  ]
+}

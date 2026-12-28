@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(studio:studio_cancel)",
+      "Mcp(studio:studio_caption)",
+      "Mcp(studio:studio_click)",
+      "Mcp(studio:studio_end_card)",
+      "Mcp(studio:studio_finish)",
+      "Mcp(studio:studio_goto)",
+      "Mcp(studio:studio_highlight)",
+      "Mcp(studio:studio_hold)",
+      "Mcp(studio:studio_narrate)",
+      "Mcp(studio:studio_screenshot)",
+      "Mcp(studio:studio_scroll)",
+      "Mcp(studio:studio_start)",
+      "Mcp(studio:studio_type)",
+      "Mcp(studio:studio_zoom)"
+    ]
+  }
+}

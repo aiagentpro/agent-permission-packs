@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__norma__get_issues_by_standard",
+      "mcp__norma__get_open_issues",
+      "mcp__norma__get_rules_for_ruleset",
+      "mcp__norma__get_rulesets",
+      "mcp__norma__live_check"
+    ],
+    "ask": [
+      "mcp__norma__import_repository",
+      "mcp__norma__register_applied_actions"
+    ],
+    "deny": []
+  }
+}

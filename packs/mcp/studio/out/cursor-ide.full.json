@@ -1,0 +1,18 @@
+{
+  "mcpAllowlist": [
+    "studio:studio_cancel",
+    "studio:studio_caption",
+    "studio:studio_click",
+    "studio:studio_end_card",
+    "studio:studio_finish",
+    "studio:studio_goto",
+    "studio:studio_highlight",
+    "studio:studio_hold",
+    "studio:studio_narrate",
+    "studio:studio_screenshot",
+    "studio:studio_scroll",
+    "studio:studio_start",
+    "studio:studio_type",
+    "studio:studio_zoom"
+  ]
+}

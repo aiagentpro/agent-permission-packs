@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__aikstockdata__get_data_urls",
+      "mcp__aikstockdata__get_disclosure_impact",
+      "mcp__aikstockdata__get_disclosures",
+      "mcp__aikstockdata__get_earnings",
+      "mcp__aikstockdata__get_earnings_calendar",
+      "mcp__aikstockdata__get_history",
+      "mcp__aikstockdata__get_market_summary",
+      "mcp__aikstockdata__get_rankings",
+      "mcp__aikstockdata__get_stock",
+      "mcp__aikstockdata__get_today",
+      "mcp__aikstockdata__list_stocks",
+      "mcp__aikstockdata__search_stock"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

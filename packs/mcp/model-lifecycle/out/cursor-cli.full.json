@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(model-lifecycle:check_model)",
+      "Mcp(model-lifecycle:list_retiring_models)",
+      "Mcp(model-lifecycle:recent_lifecycle_changes)",
+      "Mcp(model-lifecycle:search_models)",
+      "Mcp(model-lifecycle:suggest_replacement)"
+    ],
+    "deny": []
+  }
+}

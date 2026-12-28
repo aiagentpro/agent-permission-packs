@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "mcp__apogeoapi__geolocate_ip",
+      "mcp__apogeoapi__get_cities",
+      "mcp__apogeoapi__get_country",
+      "mcp__apogeoapi__get_currency_rate",
+      "mcp__apogeoapi__get_states",
+      "mcp__apogeoapi__global_search",
+      "mcp__apogeoapi__list_countries",
+      "mcp__apogeoapi__search_countries"
+    ]
+  }
+}

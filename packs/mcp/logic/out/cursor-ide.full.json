@@ -1,0 +1,18 @@
+{
+  "mcpAllowlist": [
+    "logic:aggregate",
+    "logic:ask",
+    "logic:bulk_assert",
+    "logic:cleanup",
+    "logic:compress",
+    "logic:context",
+    "logic:forget",
+    "logic:fork_scope",
+    "logic:list_scopes",
+    "logic:predicates",
+    "logic:recall",
+    "logic:retract_pattern",
+    "logic:teach",
+    "logic:tell"
+  ]
+}

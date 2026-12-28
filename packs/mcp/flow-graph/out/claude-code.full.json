@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__flow-graph__add_block",
+      "mcp__flow-graph__add_blocks_batch",
+      "mcp__flow-graph__clear_all",
+      "mcp__flow-graph__close_session",
+      "mcp__flow-graph__connect_data",
+      "mcp__flow-graph__connect_data_batch",
+      "mcp__flow-graph__connect_signal",
+      "mcp__flow-graph__connect_signals_batch",
+      "mcp__flow-graph__create_graph",
+      "mcp__flow-graph__describe_block",
+      "mcp__flow-graph__describe_graph",
+      "mcp__flow-graph__disconnect_data",
+      "mcp__flow-graph__disconnect_signal",
+      "mcp__flow-graph__export_graph_json",
+      "mcp__flow-graph__get_block_type_info",
+      "mcp__flow-graph__get_session_url",
+      "mcp__flow-graph__import_graph_json",
+      "mcp__flow-graph__list_block_types",
+      "mcp__flow-graph__list_graphs",
+      "mcp__flow-graph__set_block_config",
+      "mcp__flow-graph__set_variable",
+      "mcp__flow-graph__start_session",
+      "mcp__flow-graph__stop_session_server",
+      "mcp__flow-graph__validate_graph"
+    ],
+    "ask": [
+      "mcp__flow-graph__delete_graph",
+      "mcp__flow-graph__remove_block"
+    ],
+    "deny": []
+  }
+}

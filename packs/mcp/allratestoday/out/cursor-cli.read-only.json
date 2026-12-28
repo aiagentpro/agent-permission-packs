@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(allratestoday:compare_official_rates)",
+      "Mcp(allratestoday:get_exchange_rate)",
+      "Mcp(allratestoday:get_historical_rates)",
+      "Mcp(allratestoday:get_official_rate_history)",
+      "Mcp(allratestoday:get_official_rates)",
+      "Mcp(allratestoday:get_publication_calendar)",
+      "Mcp(allratestoday:get_rates_authenticated)",
+      "Mcp(allratestoday:get_reference_rate)",
+      "Mcp(allratestoday:list_central_banks)",
+      "Mcp(allratestoday:list_currencies)"
+    ],
+    "deny": [
+      "Mcp(allratestoday:request_trial_key)"
+    ]
+  }
+}

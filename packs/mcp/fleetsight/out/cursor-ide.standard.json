@@ -1,0 +1,31 @@
+{
+  "mcpAllowlist": [
+    "fleetsight:alert_firings",
+    "fleetsight:describe_schema",
+    "fleetsight:find_nearest_units",
+    "fleetsight:get_event",
+    "fleetsight:get_fleet_digest",
+    "fleetsight:get_idling",
+    "fleetsight:get_settings",
+    "fleetsight:get_trip_thread",
+    "fleetsight:get_unit",
+    "fleetsight:list_alerts",
+    "fleetsight:list_audit",
+    "fleetsight:list_commands",
+    "fleetsight:list_dashboards",
+    "fleetsight:list_events",
+    "fleetsight:list_people",
+    "fleetsight:list_saved_reports",
+    "fleetsight:list_sensor_config",
+    "fleetsight:list_trips",
+    "fleetsight:list_unit_groups",
+    "fleetsight:list_units",
+    "fleetsight:list_zone_groups",
+    "fleetsight:list_zones",
+    "fleetsight:read_device_log",
+    "fleetsight:read_sensors",
+    "fleetsight:run_dashboard",
+    "fleetsight:test_alert",
+    "fleetsight:zone_visits"
+  ]
+}

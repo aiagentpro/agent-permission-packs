@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__memeboat__get_meme_template",
+      "mcp__memeboat__search_meme_templates"
+    ],
+    "ask": [
+      "mcp__memeboat__create_meme"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "mcpAllowlist": [
+    "mail:get_capabilities",
+    "mail:get_mailing",
+    "mail:get_mailing_options",
+    "mail:get_preview",
+    "mail:list_promo_codes",
+    "mail:list_templates",
+    "mail:organization_document_upload",
+    "mail:organization_get_capabilities",
+    "mail:organization_get_preparation",
+    "mail:organization_list_documents",
+    "mail:organization_list_preparations",
+    "mail:organization_search_contacts",
+    "mail:track_mailing"
+  ]
+}

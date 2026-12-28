@@ -1,0 +1,15 @@
+{
+  "mcpAllowlist": [
+    "warframe:account_builds_list",
+    "warframe:builder_arcanes_find",
+    "warframe:builder_board_read",
+    "warframe:builder_build_link",
+    "warframe:builder_evolutions_list",
+    "warframe:builder_modes_list",
+    "warframe:builder_mods_find",
+    "warframe:builder_rivens_read",
+    "warframe:builder_stats_read",
+    "warframe:builder_weapons_find",
+    "warframe:shell_method_read"
+  ]
+}

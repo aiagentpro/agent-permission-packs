@@ -1,0 +1,25 @@
+{
+  "mcpAllowlist": [
+    "novence:get_account",
+    "novence:get_account_console_kit",
+    "novence:get_checks_results",
+    "novence:get_deployment_status",
+    "novence:get_domain_status",
+    "novence:get_file",
+    "novence:get_preview_url",
+    "novence:get_project",
+    "novence:get_project_analytics",
+    "novence:get_project_usage",
+    "novence:get_quotas_and_usage",
+    "novence:get_sending_domain",
+    "novence:get_site_brief",
+    "novence:get_spend_limit",
+    "novence:list_files",
+    "novence:list_form_submissions",
+    "novence:list_forms",
+    "novence:list_project_members",
+    "novence:list_projects",
+    "novence:list_sending_domains",
+    "novence:list_site_events"
+  ]
+}

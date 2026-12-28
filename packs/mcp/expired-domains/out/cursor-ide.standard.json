@@ -1,0 +1,7 @@
+{
+  "mcpAllowlist": [
+    "expired-domains:get_stats",
+    "expired-domains:list_filters",
+    "expired-domains:search_domains"
+  ]
+}

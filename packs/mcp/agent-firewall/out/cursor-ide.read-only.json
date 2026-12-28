@@ -1,0 +1,5 @@
+{
+  "mcpAllowlist": [
+    "agent-firewall:get_firewall_policy_and_ledger"
+  ]
+}

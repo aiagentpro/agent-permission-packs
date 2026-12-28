@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__vibefather__get_design_md",
+      "mcp__vibefather__get_prompt",
+      "mcp__vibefather__get_source",
+      "mcp__vibefather__get_style_tokens",
+      "mcp__vibefather__get_template",
+      "mcp__vibefather__list_styles",
+      "mcp__vibefather__list_tags",
+      "mcp__vibefather__search_components",
+      "mcp__vibefather__search_motion",
+      "mcp__vibefather__search_templates"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

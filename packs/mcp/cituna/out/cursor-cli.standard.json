@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cituna:competitor_discovery)",
+      "Mcp(cituna:get_article)",
+      "Mcp(cituna:get_audit)",
+      "Mcp(cituna:get_engine_answers)",
+      "Mcp(cituna:get_visibility)",
+      "Mcp(cituna:gsc_ai_searches)",
+      "Mcp(cituna:gsc_cannibalisation)",
+      "Mcp(cituna:gsc_coverage_gap)",
+      "Mcp(cituna:gsc_overview)",
+      "Mcp(cituna:gsc_query)",
+      "Mcp(cituna:gsc_query_mix)",
+      "Mcp(cituna:gsc_status)",
+      "Mcp(cituna:gsc_striking_distance)",
+      "Mcp(cituna:gsc_zero_click_pages)",
+      "Mcp(cituna:list_articles)",
+      "Mcp(cituna:list_audits)",
+      "Mcp(cituna:list_brands)",
+      "Mcp(cituna:list_citation_sources)",
+      "Mcp(cituna:list_content_queue)",
+      "Mcp(cituna:list_gaps)",
+      "Mcp(cituna:list_keywords)",
+      "Mcp(cituna:whoami)"
+    ],
+    "deny": [
+      "Mcp(cituna:enrich_article)",
+      "Mcp(cituna:set_prompts)",
+      "Mcp(cituna:update_article)"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(anysearch:batch_search)",
+      "Mcp(anysearch:extract)",
+      "Mcp(anysearch:get_sub_domains)",
+      "Mcp(anysearch:score)",
+      "Mcp(anysearch:search)"
+    ],
+    "deny": []
+  }
+}

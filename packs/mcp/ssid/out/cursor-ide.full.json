@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "ssid:check_router_compliance",
+    "ssid:get_router_defaults",
+    "ssid:lookup_mac",
+    "ssid:submit_correction"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__agent-firewall__get_firewall_policy_and_ledger"
+    ],
+    "ask": [],
+    "deny": [
+      "mcp__agent-firewall__evaluate_and_sign_transaction"
+    ]
+  }
+}

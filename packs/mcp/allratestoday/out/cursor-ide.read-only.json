@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "allratestoday:compare_official_rates",
+    "allratestoday:get_exchange_rate",
+    "allratestoday:get_historical_rates",
+    "allratestoday:get_official_rate_history",
+    "allratestoday:get_official_rates",
+    "allratestoday:get_publication_calendar",
+    "allratestoday:get_rates_authenticated",
+    "allratestoday:get_reference_rate",
+    "allratestoday:list_central_banks",
+    "allratestoday:list_currencies"
+  ]
+}

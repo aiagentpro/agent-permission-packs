@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "policyforge:audit_compliance",
+    "policyforge:check_generation",
+    "policyforge:check_policy_freshness",
+    "policyforge:get_disclosure_checklist",
+    "policyforge:get_integration_guide",
+    "policyforge:get_policy",
+    "policyforge:get_usage",
+    "policyforge:list_policies",
+    "policyforge:list_policy_types",
+    "policyforge:list_policy_versions"
+  ]
+}

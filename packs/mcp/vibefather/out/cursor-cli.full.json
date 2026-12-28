@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(vibefather:get_design_md)",
+      "Mcp(vibefather:get_prompt)",
+      "Mcp(vibefather:get_source)",
+      "Mcp(vibefather:get_style_tokens)",
+      "Mcp(vibefather:get_template)",
+      "Mcp(vibefather:list_styles)",
+      "Mcp(vibefather:list_tags)",
+      "Mcp(vibefather:search_components)",
+      "Mcp(vibefather:search_motion)",
+      "Mcp(vibefather:search_templates)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "mcpAllowlist": [
+    "ilang:ilang_audit",
+    "ilang:ilang_book_check",
+    "ilang:ilang_faq",
+    "ilang:ilang_full",
+    "ilang:ilang_lookup",
+    "ilang:ilang_mem_forever",
+    "ilang:ilang_route",
+    "ilang:ilang_runtime",
+    "ilang:ilang_runtime_lite",
+    "ilang:ilang_soul",
+    "ilang:ilang_source_book",
+    "ilang:ilang_validate",
+    "ilang:ilang_video"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(xiaozhaobao:get_company_profile)",
+      "Mcp(xiaozhaobao:get_exam_insights)",
+      "Mcp(xiaozhaobao:get_job_detail)",
+      "Mcp(xiaozhaobao:get_stats)",
+      "Mcp(xiaozhaobao:list_urgent_deadlines)",
+      "Mcp(xiaozhaobao:search_campus_jobs)"
+    ],
+    "deny": []
+  }
+}

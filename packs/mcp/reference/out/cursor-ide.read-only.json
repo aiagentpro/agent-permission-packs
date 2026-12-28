@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "reference:get_control",
+    "reference:get_obligation",
+    "reference:get_obligations",
+    "reference:get_pattern",
+    "reference:get_template",
+    "reference:get_term",
+    "reference:list_controls",
+    "reference:list_patterns",
+    "reference:list_templates",
+    "reference:map_clause",
+    "reference:search_bok",
+    "reference:search_glossary"
+  ]
+}

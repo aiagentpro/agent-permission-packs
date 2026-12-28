@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(preclick:url_scanner_async_scan)",
+      "Mcp(preclick:url_scanner_async_scan_with_intent)",
+      "Mcp(preclick:url_scanner_async_task_result)",
+      "Mcp(preclick:url_scanner_async_task_status)",
+      "Mcp(preclick:url_scanner_scan)",
+      "Mcp(preclick:url_scanner_scan_with_intent)"
+    ],
+    "deny": []
+  }
+}

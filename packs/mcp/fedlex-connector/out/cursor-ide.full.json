@@ -1,0 +1,8 @@
+{
+  "mcpAllowlist": [
+    "fedlex-connector:get_article",
+    "fedlex-connector:get_law_text",
+    "fedlex-connector:list_amendments",
+    "fedlex-connector:search_by_title"
+  ]
+}

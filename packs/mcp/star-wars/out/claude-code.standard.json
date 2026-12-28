@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__star-wars__sw_get",
+      "mcp__star-wars__sw_list",
+      "mcp__star-wars__sw_random",
+      "mcp__star-wars__sw_search"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(cabal-hunter:check_cabal_risk)",
+      "Mcp(cabal-hunter:check_wallet_in_token)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "mcpAllowlist": [
+    "mirastack-redfish:get_bios_attributes",
+    "mirastack-redfish:get_boot_config",
+    "mirastack-redfish:get_chassis",
+    "mirastack-redfish:get_component_inventory",
+    "mirastack-redfish:get_firmware_inventory",
+    "mirastack-redfish:get_health_summary",
+    "mirastack-redfish:get_log_entries",
+    "mirastack-redfish:get_manager",
+    "mirastack-redfish:get_power",
+    "mirastack-redfish:get_sensors",
+    "mirastack-redfish:get_system",
+    "mirastack-redfish:get_task",
+    "mirastack-redfish:get_thermal",
+    "mirastack-redfish:list_accounts",
+    "mirastack-redfish:list_chassis",
+    "mirastack-redfish:list_endpoints",
+    "mirastack-redfish:list_managers",
+    "mirastack-redfish:list_systems",
+    "mirastack-redfish:list_tasks",
+    "mirastack-redfish:list_virtual_media",
+    "mirastack-redfish:redfish_describe_schema",
+    "mirastack-redfish:redfish_get",
+    "mirastack-redfish:redfish_list_available_actions",
+    "mirastack-redfish:redfish_walk",
+    "mirastack-redfish:service_info"
+  ]
+}

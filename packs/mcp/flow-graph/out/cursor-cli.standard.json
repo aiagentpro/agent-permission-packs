@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Mcp(flow-graph:delete_graph)",
+      "Mcp(flow-graph:remove_block)"
+    ]
+  }
+}

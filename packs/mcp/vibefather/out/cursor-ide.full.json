@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "vibefather:get_design_md",
+    "vibefather:get_prompt",
+    "vibefather:get_source",
+    "vibefather:get_style_tokens",
+    "vibefather:get_template",
+    "vibefather:list_styles",
+    "vibefather:list_tags",
+    "vibefather:search_components",
+    "vibefather:search_motion",
+    "vibefather:search_templates"
+  ]
+}

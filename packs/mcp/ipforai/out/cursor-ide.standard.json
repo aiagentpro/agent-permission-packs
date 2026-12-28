@@ -1,0 +1,9 @@
+{
+  "mcpAllowlist": [
+    "ipforai:check_ai_weather",
+    "ipforai:check_my_ip",
+    "ipforai:generate_test_address",
+    "ipforai:lookup_asn",
+    "ipforai:lookup_ip"
+  ]
+}

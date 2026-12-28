@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(the-scribble-thing:get_scribble_service_info)",
+      "Mcp(the-scribble-thing:get_scribe_animation)",
+      "Mcp(the-scribble-thing:get_scribe_animation_download)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "mcpAllowlist": [
+    "cabal-hunter:check_cabal_risk",
+    "cabal-hunter:check_wallet_in_token"
+  ]
+}

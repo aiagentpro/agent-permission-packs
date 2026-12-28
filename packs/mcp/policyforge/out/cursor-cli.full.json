@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(policyforge:audit_compliance)",
+      "Mcp(policyforge:check_generation)",
+      "Mcp(policyforge:check_policy_freshness)",
+      "Mcp(policyforge:get_disclosure_checklist)",
+      "Mcp(policyforge:get_integration_guide)",
+      "Mcp(policyforge:get_policy)",
+      "Mcp(policyforge:get_usage)",
+      "Mcp(policyforge:list_policies)",
+      "Mcp(policyforge:list_policy_types)",
+      "Mcp(policyforge:list_policy_versions)"
+    ],
+    "deny": []
+  }
+}

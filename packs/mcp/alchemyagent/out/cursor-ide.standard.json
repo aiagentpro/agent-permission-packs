@@ -1,0 +1,16 @@
+{
+  "mcpAllowlist": [
+    "alchemyagent:agent_readiness",
+    "alchemyagent:ai_crawler_check",
+    "alchemyagent:ai_render_check",
+    "alchemyagent:authority_check",
+    "alchemyagent:cwv_trend",
+    "alchemyagent:data_connections",
+    "alchemyagent:entity_check",
+    "alchemyagent:gsc_query_classifier",
+    "alchemyagent:pagespeed_check",
+    "alchemyagent:schema_check",
+    "alchemyagent:security_headers",
+    "alchemyagent:wikipedia_presence"
+  ]
+}

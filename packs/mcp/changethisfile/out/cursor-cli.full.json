@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(changethisfile:check_job)",
+      "Mcp(changethisfile:list_conversions)"
+    ],
+    "deny": []
+  }
+}

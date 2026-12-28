@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(memeboat:get_meme_template)",
+      "Mcp(memeboat:search_meme_templates)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(galon:check_domain)",
+      "Mcp(galon:galon_actions)",
+      "Mcp(galon:get_approval)",
+      "Mcp(galon:get_billing)",
+      "Mcp(galon:get_job)",
+      "Mcp(galon:get_status)",
+      "Mcp(galon:list_deploys)",
+      "Mcp(galon:query_search_index)",
+      "Mcp(galon:quote_domain)",
+      "Mcp(galon:read_web_page)"
+    ],
+    "deny": [
+      "Mcp(galon:commit_upload)",
+      "Mcp(galon:create_chat_completion)",
+      "Mcp(galon:create_database)",
+      "Mcp(galon:deploy_archive)",
+      "Mcp(galon:galon_call)",
+      "Mcp(galon:manage_compute_instance)",
+      "Mcp(galon:request_approval)",
+      "Mcp(galon:send_email)",
+      "Mcp(galon:start_upload)"
+    ]
+  }
+}

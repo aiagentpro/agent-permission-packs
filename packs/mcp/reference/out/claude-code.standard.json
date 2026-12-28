@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__reference__get_control",
+      "mcp__reference__get_obligation",
+      "mcp__reference__get_obligations",
+      "mcp__reference__get_pattern",
+      "mcp__reference__get_template",
+      "mcp__reference__get_term",
+      "mcp__reference__list_controls",
+      "mcp__reference__list_patterns",
+      "mcp__reference__list_templates",
+      "mcp__reference__map_clause",
+      "mcp__reference__search_bok",
+      "mcp__reference__search_glossary"
+    ],
+    "ask": [],
+    "deny": []
+  }
+}

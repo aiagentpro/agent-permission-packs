@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__a2uicatalog-catalog__amiga",
+      "mcp__a2uicatalog-catalog__build_multi_page_surface",
+      "mcp__a2uicatalog-catalog__deck_schema",
+      "mcp__a2uicatalog-catalog__deck_validate",
+      "mcp__a2uicatalog-catalog__describe_playbook",
+      "mcp__a2uicatalog-catalog__diagram_studio",
+      "mcp__a2uicatalog-catalog__distill_document",
+      "mcp__a2uicatalog-catalog__draw_architecture",
+      "mcp__a2uicatalog-catalog__draw_sequence",
+      "mcp__a2uicatalog-catalog__emit_deployment",
+      "mcp__a2uicatalog-catalog__emit_runbook_surface",
+      "mcp__a2uicatalog-catalog__emit_training_runbook",
+      "mcp__a2uicatalog-catalog__export_reading",
+      "mcp__a2uicatalog-catalog__find_atoms",
+      "mcp__a2uicatalog-catalog__get_atom_schema",
+      "mcp__a2uicatalog-catalog__get_catalog",
+      "mcp__a2uicatalog-catalog__get_profile",
+      "mcp__a2uicatalog-catalog__identify_model",
+      "mcp__a2uicatalog-catalog__list_catalogs",
+      "mcp__a2uicatalog-catalog__list_readings",
+      "mcp__a2uicatalog-catalog__make_film",
+      "mcp__a2uicatalog-catalog__make_surface_url",
+      "mcp__a2uicatalog-catalog__open_workspace",
+      "mcp__a2uicatalog-catalog__preview_url",
+      "mcp__a2uicatalog-catalog__render_ping",
+      "mcp__a2uicatalog-catalog__render_surface",
+      "mcp__a2uicatalog-catalog__required_catalogs",
+      "mcp__a2uicatalog-catalog__sketch_agent_poll",
+      "mcp__a2uicatalog-catalog__wall_calc",
+      "mcp__a2uicatalog-catalog__wasm_spike",
+      "mcp__a2uicatalog-catalog__whoami"
+    ],
+    "ask": [
+      "mcp__a2uicatalog-catalog__deck_build",
+      "mcp__a2uicatalog-catalog__drawio_open",
+      "mcp__a2uicatalog-catalog__publish_url",
+      "mcp__a2uicatalog-catalog__read_article",
+      "mcp__a2uicatalog-catalog__render_reading_to_slack",
+      "mcp__a2uicatalog-catalog__save_profile",
+      "mcp__a2uicatalog-catalog__save_reading",
+      "mcp__a2uicatalog-catalog__sketch_agent_start"
+    ],
+    "deny": [
+      "mcp__a2uicatalog-catalog__delete_reading",
+      "mcp__a2uicatalog-catalog__unlink_slack_account",
+      "mcp__a2uicatalog-catalog__unpublish_url"
+    ]
+  }
+}

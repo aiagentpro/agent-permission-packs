@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(pepys:ask_transcription)",
+      "Mcp(pepys:export_transcript)",
+      "Mcp(pepys:get_credit_balance)",
+      "Mcp(pepys:get_transcription)",
+      "Mcp(pepys:list_podcast_episodes)",
+      "Mcp(pepys:list_transcriptions)",
+      "Mcp(pepys:search_transcript)",
+      "Mcp(pepys:upload_file)"
+    ],
+    "deny": []
+  }
+}

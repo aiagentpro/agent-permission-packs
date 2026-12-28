@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "mcp__testiv__approve_all",
+      "mcp__testiv__approve_snapshot",
+      "mcp__testiv__explain_snapshot",
+      "mcp__testiv__get_diff",
+      "mcp__testiv__get_report",
+      "mcp__testiv__get_snapshot_diff",
+      "mcp__testiv__get_visual_results",
+      "mcp__testiv__list_baselines"
+    ]
+  }
+}

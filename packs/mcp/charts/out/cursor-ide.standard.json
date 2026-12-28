@@ -1,0 +1,11 @@
+{
+  "mcpAllowlist": [
+    "charts:get_changelog",
+    "charts:get_chart",
+    "charts:get_setup",
+    "charts:get_source",
+    "charts:list_charts",
+    "charts:search_charts",
+    "charts:show_chart"
+  ]
+}

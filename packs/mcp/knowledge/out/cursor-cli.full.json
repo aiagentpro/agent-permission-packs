@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Mcp(knowledge:answer_sources)",
+      "Mcp(knowledge:auction_history)",
+      "Mcp(knowledge:class_races)",
+      "Mcp(knowledge:collection_gap)",
+      "Mcp(knowledge:completion_progress)",
+      "Mcp(knowledge:coverage)",
+      "Mcp(knowledge:ecosystem_projects)",
+      "Mcp(knowledge:entity_relations)",
+      "Mcp(knowledge:everloot_plan)",
+      "Mcp(knowledge:fetch)",
+      "Mcp(knowledge:get_by_name)",
+      "Mcp(knowledge:get_entity)",
+      "Mcp(knowledge:gold_ledger)",
+      "Mcp(knowledge:guild_board)",
+      "Mcp(knowledge:guild_rankings)",
+      "Mcp(knowledge:guild_search)",
+      "Mcp(knowledge:item_categories)",
+      "Mcp(knowledge:item_page)",
+      "Mcp(knowledge:market_value)",
+      "Mcp(knowledge:npc_page)",
+      "Mcp(knowledge:object_page)",
+      "Mcp(knowledge:population)",
+      "Mcp(knowledge:profession_path)",
+      "Mcp(knowledge:quest_page)",
+      "Mcp(knowledge:recent_changes)",
+      "Mcp(knowledge:recipe_thresholds)",
+      "Mcp(knowledge:search)",
+      "Mcp(knowledge:search_knowledge)",
+      "Mcp(knowledge:talent_plan)",
+      "Mcp(knowledge:talent_tree)",
+      "Mcp(knowledge:vendor_page)",
+      "Mcp(knowledge:world_map_near)"
+    ],
+    "deny": []
+  }
+}

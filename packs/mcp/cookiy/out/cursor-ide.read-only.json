@@ -1,0 +1,14 @@
+{
+  "mcpAllowlist": [
+    "cookiy:get_interview",
+    "cookiy:get_study",
+    "cookiy:get_workspace_info",
+    "cookiy:list_interviews",
+    "cookiy:list_studies",
+    "cookiy:preview_recruitment",
+    "cookiy:voices_interview",
+    "cookiy:voices_query",
+    "cookiy:voices_search",
+    "cookiy:voices_studies"
+  ]
+}
